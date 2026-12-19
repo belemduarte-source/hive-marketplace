@@ -119,11 +119,12 @@ function descricao(c, ex) {
   if (c.fonte === 'us-wa') return `${c.prova}. UBI ${c.ids[1]}. Source: Washington State Department of Labor & Industries contractor register. Based in ${c.cidade}, WA.`;
   if (c.fonte === 'us-or') return `${c.prova}. Source: Oregon Construction Contractors Board. Based in ${c.cidade}, OR.`;
   if (c.fonte === 'us-nyc') return `${c.prova}. Source: NYC Open Data, Issued Licenses. Based in ${c.cidade}, NY.`;
+  if (c.fonte === 'us-ca') return `${c.prova}. Source: California Contractors State License Board (CSLB) license master list. Based in ${c.cidade}, CA.`;
   if (c.fonte === 'es-cat') return `${c.prova}. CIF ${c.ids[0]}. Fuente: Registre d'Agents de la Seguretat Industrial de Catalunya (RASIC), Generalitat de Catalunya. Sede en ${c.cidade}.`;
   if (c.fonte === 'no-brreg') return `${c.prova}. Kilde: Enhetsregisteret (Brønnøysundregistrene). Forretningsadresse i ${c.cidade}.`;
   return at;
 }
-const TAG = { 'fr-rge': 'registo RGE', 'ca-rbq': 'registo RBQ', 'us-wa': 'licença L&I', 'us-or': 'licença CCB', 'us-nyc': 'licença DCWP','es-cat': 'registo RASIC', 'no-brreg': 'registo Brønnøysund' };
+const TAG = { 'fr-rge': 'registo RGE', 'ca-rbq': 'registo RBQ', 'us-wa': 'licença L&I', 'us-or': 'licença CCB', 'us-nyc': 'licença DCWP', 'us-ca': 'licença CSLB', 'es-gas': 'registo RII gás', 'es-cat': 'registo RASIC','no-brreg': 'registo Brønnøysund' };
 // email/site de grande grupo → fora (generalista); email do certificador ou da ordem → não é canal da empresa
 const GRUPO_DOM = /(^|\.|@)(vinci|vinci-construction|eiffage|bouygues|bouygues-construction|spie|engie|dalkia|bureauveritas|veritas|socotec|apave|dekra|edf|idex|fayat|colas|eurovia)\./;
 const EMAIL_CERT = /@(qualifelec|qualit-?enr|qualibat|opqibi|cnoa|certibat|cerqual|afnor)\./;

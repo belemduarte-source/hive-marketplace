@@ -157,6 +157,43 @@ async function usNyc() {
   return out.filter(c => c.tel);
 }
 
+// ── Califórnia: "License Master" do CSLB (ficheiro descarregado com autorização do dono para ../downloads/ca-cslb, lido só como dados) ──
+// Só licenças CLEAR e no prazo, de sociedades (fora "Sole Owner"), com telefone e morada que não seja caixa postal.
+// Classificação CSLB → atividade; o nome manda quando diz um dos ofícios; empreiteiro geral (B) com muitas especialidades fica só geral.
+const CSLB = { B: 'construcao_geral', B2: 'chave_na_mao_remodelacao', C2: 'isolamento', C4: 'climatizacao_avac', C5: 'carpinteiros', C6: 'carpinteiros', C7: 'domotica_automacao',
+  C8: 'betao_cimento', C9: 'gesso_cartonado', C10: 'eletricistas', C12: 'escavacao', C13: 'vedacoes_muros', C15: 'pavimentos', C16: 'seguranca_alarmes', C17: 'vidraceiros',
+  C20: 'climatizacao_avac', C21: 'demolicao', C23: 'serralharia', C27: 'paisagismo_jardins', C28: 'seguranca_alarmes', C29: 'pedreiros', C33: 'pintores', C35: 'estucadores',
+  C36: 'picheleiros', C38: 'climatizacao_avac', C39: 'telhados_coberturas', C42: 'canalizacao_saneamento', C43: 'serralharia', C46: 'energias_renovaveis', C51: 'estruturas_metalicas',
+  C53: 'piscinas', C54: 'azulejos', C55: 'picheleiros', C57: 'pocos_agua', C60: 'serralharia', D28: 'portoes_vedacoes', D49: 'jardineiros' };
+function usCa() {
+  const t = fs.readFileSync(dados('../downloads/ca-cslb/MasterLicenseData.csv'), 'utf8');
+  const linha = s => { const o = []; let c = '', q = false; for (let i = 0; i < s.length; i++) { const ch = s[i]; if (q) { if (ch === '"') { if (s[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; } else if (ch === '"') q = true; else if (ch === ',') { o.push(c); c = ''; } else c += ch; } o.push(c); return o; };
+  const L = t.split(/\r?\n/).filter(Boolean), H = linha(L[0]), ix = n => H.indexOf(n);
+  const hoje = new Date().toISOString().slice(0, 10), out = [];
+  const iso = d => { const m = String(d || '').match(/^(\d\d)\/(\d\d)\/(\d{4})$/); return m ? `${m[3]}-${m[1]}-${m[2]}` : ''; };
+  for (const r of L.slice(1).map(linha)) {
+    if (r[ix('State')] !== 'CA' || r[ix('PrimaryStatus')] !== 'CLEAR' || !/Corporation|Limited Liability|Partnership|JointVenture/.test(r[ix('BusinessType')] || '')) continue;
+    if (iso(r[ix('ExpirationDate')]) < hoje || /^\s*P\.?\s*O\.?\s*BOX|^\s*BOX\b/i.test(r[ix('MailingAddress')] || '')) continue;
+    const tel = M.telFormatar('us', r[ix('BusinessPhone')]); if (!tel) continue;
+    const cls = String(r[ix('Classifications(s)')] || '').split('|').map(s => s.trim().toUpperCase().replace('-', '')).filter(Boolean);
+    let ativs = [...new Set(cls.map(c => CSLB[c]).filter(Boolean))];
+    if (!ativs.length) continue;
+    const nN = require('./ficha').N(r[ix('BusinessName')] || '');
+    const esp = ativs.filter(s => s !== 'construcao_geral');
+    if (ativs.includes('construcao_geral') && esp.length > 2) ativs = ['construcao_geral'];   // generalista: só o geral
+    const bate = ativs.find(s => (M.OFICIO_NOME[s] || /^$/).test(nN));
+    if (bate) ativs = [bate, ...ativs.filter(s => s !== bate)]; else ativs = [...esp.filter(s => ativs.includes(s)), ...(ativs.includes('construcao_geral') ? ['construcao_geral'] : [])];
+    const desde = iso(r[ix('IssueDate')]), ate = iso(r[ix('ExpirationDate')]);
+    out.push({ fonte: 'us-ca', pais: 'us', regiao: 'us-ca', estado: 'CA', id: 'USCA' + r[ix('LicenseNo')], ids: [r[ix('LicenseNo')]], licenca: r[ix('LicenseNo')],
+      nome: M.nomeBonito(r[ix('BusinessName')] || ''), forma: r[ix('BusinessType')], morada: r[ix('MailingAddress')] || '', cp: String(r[ix('ZIPCode')] || '').slice(0, 5),
+      cidade: M.nomeBonito(r[ix('City')] || ''), lat: null, lng: null, tel, email: '', site: '', ativs, primario: ativs[0], desde,
+      prova: `California CSLB contractor license ${r[ix('LicenseNo')]} (classifications ${cls.join(', ')}), status clear, licensed since ${desde.slice(0, 4)}, valid until ${ate}`,
+      provaUrl: 'https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx', servePart: true });
+  }
+  console.log(`[us-ca] linhas ${L.length - 1} | candidatas ${out.length}`);
+  return out;
+}
+
 // ── Catalunha: RASIC, empresas instaladoras habilitadas (analisi.transparenciacatalunya.cat) ──
 // Só pessoas coletivas (CIF com letra de sociedade; fora associações, entes públicos e pessoas singulares) e não unipessoais (SLU/SAU).
 const CIF_SOC = /^[ABCDFJUV]\d{7}[0-9A-J]$/;
@@ -257,7 +294,7 @@ async function noBrreg() {
 
 (async () => {
   const f = process.argv[2];
-  const L = f === 'fr-rge' ? frRge() : f === 'ca-rbq' ? await caRbq() : f === 'us-wa' ? await usWa() : f === 'us-or' ? await usOr() : f === 'us-nyc' ? await usNyc() : f === 'es-gas' ? esGas() : f === 'es-cat' ? await esCat() : f === 'no-brreg' ? await noBrreg() : null;
+  const L = f === 'fr-rge' ? frRge() : f === 'ca-rbq' ? await caRbq() : f === 'us-wa' ? await usWa() : f === 'us-or' ? await usOr() : f === 'us-nyc' ? await usNyc() : f === 'us-ca' ? usCa() : f === 'es-gas' ? esGas() : f === 'es-cat' ? await esCat() : f === 'no-brreg' ? await noBrreg() : null;
   if (!L) { console.log('fonte? fr-rge | ca-rbq | us-wa | us-or | es-cat | no-brreg'); process.exit(1); }
   fs.writeFileSync(D(`mundo-cand-${f}.json`), JSON.stringify(L));
   const c = {}; for (const x of L) c[x.primario] = (c[x.primario] || 0) + 1;
