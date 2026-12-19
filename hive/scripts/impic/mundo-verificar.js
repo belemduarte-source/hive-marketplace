@@ -26,9 +26,15 @@ const [fonte, nA] = process.argv.slice(2);
     if (y.cb !== 7) prob.push(`${x.id} created_by ${y.cb}`);
     if (1 + (+y.tel) + (+y.em) + (+y.web) < 2) prob.push(`${x.id} menos de 2 canais`);
   }
-  const caixas = r.map(x => `(lat BETWEEN ${x.lat - 0.0002} AND ${x.lat + 0.0002} AND lng BETWEEN ${x.lng - 0.0003} AND ${x.lng + 0.0003})`).join(' OR ');
-  const viz = await q(`SELECT id::int id, lat::float8 lat, lng::float8 lng FROM companies WHERE status = 'approved' AND (${caixas})`);
-  let perto = 0; for (const a of r) for (const b of viz) if (b.id !== a.id && km(a.lat, a.lng, b.lat, b.lng) * 1000 < 5) { perto++; prob.push(`${a.id} a ${(km(a.lat, a.lng, b.lat, b.lng) * 1000).toFixed(1)} m de ${b.id}`); }
+  // pinos a < 5 m de outra aprovada: em blocos de 300 fichas (uma pergunta com milhares de caixas seria grande demais), com pausa
+  let perto = 0;
+  for (let i = 0; i < r.length; i += 300) {
+    const parte = r.slice(i, i + 300);
+    const caixas = parte.map(x => `(lat BETWEEN ${x.lat - 0.0002} AND ${x.lat + 0.0002} AND lng BETWEEN ${x.lng - 0.0003} AND ${x.lng + 0.0003})`).join(' OR ');
+    const viz = await q(`SELECT id::int id, lat::float8 lat, lng::float8 lng FROM companies WHERE status = 'approved' AND (${caixas})`);
+    for (const a of parte) for (const b of viz) if (b.id !== a.id && km(a.lat, a.lng, b.lat, b.lng) * 1000 < 5) { perto++; prob.push(`${a.id} a ${(km(a.lat, a.lng, b.lat, b.lng) * 1000).toFixed(1)} m de ${b.id}`); }
+    await new Promise(s => setTimeout(s, 500));
+  }
   const pais = {}; for (const y of r) pais[y.country] = (pais[y.country] || 0) + 1;
   console.log(`[verificar${fonte ? ' ' + fonte : ''}] no log ${L.length} | na BD ${r.length} | aprovadas ${r.filter(y => y.status === 'approved').length} | com site ${r.filter(y => y.web).length} | com email ${r.filter(y => y.em).length} | pares < 5 m ${perto} | por país ${JSON.stringify(pais)}`);
   // amostra na API pública
