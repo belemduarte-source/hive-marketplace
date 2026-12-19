@@ -4,6 +4,9 @@ const pool = require('../db');
 const { requireAdmin } = require('../middleware/auth');
 const { pushToUser } = require('../push');
 const { saudeMarketplace } = require('../saude-marketplace');
+const { sendBrandedEmail, esc } = require('../email');
+const { deferEmail } = require('./marketplace');
+const { nomeLegivel } = require('../texto-legivel');
 
 // All admin routes require admin auth
 router.use(requireAdmin);
@@ -275,6 +278,197 @@ router.delete('/client-errors/:id', async (req, res, next) => {
   try {
     await pool.query('DELETE FROM client_errors WHERE id = $1', [req.params.id]);
     res.json({ ok: true });
+  } catch (e) { next(e); }
+});
+
+// ── Pedidos de gestão de fichas ──────────────────────────────────────────────
+// Decisão do dono (2026-12): cada pedido para gerir uma ficha (código ao email
+// público confirmado, ou pedido sem prova com mensagem) espera aqui pela
+// aprovação do administrador — no site, não por email. Quem pediu é avisado
+// do resultado no site (GET /api/claims/mine) e por email.
+
+// Igual a hivexSlugify (app.js): o /c/ redireciona (301) se o slug não bater.
+const _slug = s => String(s == null ? '' : s)
+  .replace(/ß/g, 'ss').replace(/[æÆ]/g, 'ae').replace(/[øØ]/g, 'o').replace(/[œŒ]/g, 'oe').replace(/[łŁ]/g, 'l')
+  .normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '')
+  .slice(0, 80) || 'empresa';
+const _urlFicha = (c) => `/c/${c.id}-${_slug(nomeLegivel(c.name, c.country))}`;
+const _donoReal = (createdBy) => createdBy != null && String(createdBy) !== '7';
+const _erro = (status, msg, code) => Object.assign(new Error(msg), { status, code });
+
+// GET /api/admin/claims?estado=pendente|aprovado|recusado|todos (pendente por omissão)
+router.get('/claims', async (req, res, next) => {
+  try {
+    res.set('Cache-Control', 'private, no-store');
+    const estado = ['pendente', 'aprovado', 'recusado', 'todos'].includes(req.query.estado) ? req.query.estado : 'pendente';
+    const { rows } = await pool.query(
+      `SELECT cl.id, cl.company_id, c.name AS company_name, c.country AS company_country, c.email AS company_email,
+              c.created_by AS company_created_by, cl.user_id,
+              COALESCE(cl.nome, u.name) AS nome, COALESCE(cl.email, u.email) AS email,
+              (cl.user_id IS NOT NULL AND u.email_proven_at IS NOT NULL
+                AND (cl.email IS NULL OR LOWER(cl.email) = LOWER(u.email))) AS email_provado,
+              cl.telefone, cl.cargo, cl.mensagem, cl.sem_prova, cl.status,
+              cl.created_at, cl.verified_at, cl.revisto_em, cl.motivo
+         FROM claims cl
+         JOIN companies c ON c.id = cl.company_id
+         LEFT JOIN users u ON u.id = cl.user_id
+        WHERE ${estado === 'todos' ? `cl.status <> 'codigo'` : 'cl.status = $1'}
+        ORDER BY ${estado === 'pendente' ? 'cl.created_at ASC' : 'COALESCE(cl.revisto_em, cl.created_at) DESC'}
+        LIMIT 300`, estado === 'todos' ? [] : [estado]);
+    res.json(rows.map(r => ({
+      id: r.id, company_id: r.company_id, company_name: r.company_name,
+      company_slug_url: _urlFicha({ id: r.company_id, name: r.company_name, country: r.company_country }),
+      company_email_mascarado: r.company_email ? String(r.company_email).replace(/^(.).*(@.*)$/, '$1***$2') : null,
+      company_dono_real: _donoReal(r.company_created_by),
+      // email_provado: a conta provou o email de contacto (código/link). Falso
+      // nos pedidos sem sessão e nas contas registadas só com palavra-passe.
+      user_id: r.user_id, nome: r.nome, email: r.email, email_provado: !!r.email_provado, telefone: r.telefone, cargo: r.cargo,
+      mensagem: r.mensagem, sem_prova: r.sem_prova, status: r.status,
+      created_at: r.created_at, verified_at: r.verified_at, revisto_em: r.revisto_em, motivo: r.motivo,
+    })));
+  } catch (e) { next(e); }
+});
+
+// GET /api/admin/claims/count — o número no separador
+router.get('/claims/count', async (req, res, next) => {
+  try {
+    res.set('Cache-Control', 'private, no-store');
+    const { rows } = await pool.query(`SELECT COUNT(*)::int AS n FROM claims WHERE status = 'pendente'`);
+    res.json({ pendentes: rows[0].n });
+  } catch (e) { next(e); }
+});
+
+// Email e aviso no telemóvel a quem pediu, depois da decisão.
+function _avisarDecisao(cl, aprovado) {
+  // Abre a ficha NA APP (a /c/ é a página SEO, sem o estado do pedido).
+  const url = 'https://www.hivex.pt/?company=' + Number(cl.company_id);
+  const nome = nomeLegivel(cl.company_name, cl.company_country);
+  if (cl.email_aviso) {
+    deferEmail(() => sendBrandedEmail({
+      to: cl.email_aviso,
+      subject: aprovado ? `[Hivex] Já gere a ficha de ${nome}` : `[Hivex] Pedido para gerir a ficha de ${nome}`,
+      title: aprovado ? 'Hivex — Pedido aprovado' : 'Hivex — Pedido recusado',
+      bodyHtml: aprovado ? `
+        <p>A Hivex aprovou o seu pedido: <strong>já gere a ficha de ${esc(nome)}</strong>.</p>
+        <p>Pode editar os dados, responder a avaliações e ver as estatísticas de visitas e contactos.</p>
+        ${cl.por_codigo ? `<p>Para entrar, use <strong>este email</strong> em hivex.pt e escolha receber um código por email — não precisa de palavra-passe.</p>` : ''}
+        <p style="text-align:center;margin:24px 0"><a href="${url}" style="display:inline-block;background:#f97316;color:#fff;text-decoration:none;border-radius:8px;padding:12px 22px;font-weight:700">Abrir a ficha</a></p>` : `
+        <p>A Hivex analisou o seu pedido para gerir a ficha de <strong>${esc(nome)}</strong> e não o pôde aprovar.</p>
+        <p><strong>Motivo:</strong> ${esc(cl.motivo || '')}</p>
+        <p>Se a empresa é sua, pode fazer um novo pedido na página da ficha com mais informação.</p>
+        <p style="text-align:center;margin:24px 0"><a href="${url}" style="display:inline-block;background:#f97316;color:#fff;text-decoration:none;border-radius:8px;padding:12px 22px;font-weight:700">Abrir a ficha</a></p>`,
+    }), `claim ${aprovado ? 'aprovado' : 'recusado'} (claim ${cl.id})`);
+  }
+  if (cl.user_id) {
+    pushToUser(cl.user_id,
+      aprovado ? 'Pedido aprovado' : 'Pedido recusado',
+      aprovado ? `Já gere a ficha de ${nome} na Hivex.` : `O pedido para gerir ${nome} foi recusado.`,
+      { companyId: cl.company_id }).catch(() => {});
+  }
+}
+
+// POST /api/admin/claims/:id/aprovar — a ficha passa para quem pediu (numa só
+// transação: os outros pedidos da mesma ficha ficam recusados).
+router.post('/claims/:id/aprovar', async (req, res, next) => {
+  if (!/^\d+$/.test(String(req.params.id))) return res.status(404).json({ error: 'Pedido não encontrado' });
+  let cl;
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const { rows } = await client.query(
+      `SELECT cl.*, u.email AS user_email FROM claims cl LEFT JOIN users u ON u.id = cl.user_id
+        WHERE cl.id = $1 FOR UPDATE OF cl`, [req.params.id]);
+    cl = rows[0];
+    if (!cl) throw _erro(404, 'Pedido não encontrado');
+    if (cl.status !== 'pendente') throw _erro(409, 'Este pedido já não está à espera de decisão.', 'NAO_PENDENTE');
+    const { rows: cos } = await client.query(
+      `SELECT id, name, country, created_by FROM companies WHERE id = $1 FOR UPDATE`, [cl.company_id]);
+    const co = cos[0];
+    if (!co) throw _erro(404, 'Empresa não encontrada');
+    if (_donoReal(co.created_by) && String(co.created_by) !== String(cl.user_id || '')) {
+      throw _erro(409, 'Esta ficha já tem outro gestor. Recuse este pedido ou retire primeiro o gestor atual.', 'JA_TEM_DONO');
+    }
+    let userId = cl.user_id, contaNova = false, porCodigo = false;
+    if (!userId) {
+      // Pedido sem prova feito sem sessão: a conta do email indicado só nasce
+      // agora. O email NÃO fica provado (ninguém o confirmou): a pessoa entra
+      // com um código por email, que o prova.
+      const email = String(cl.email || '').trim().toLowerCase();
+      if (!email) throw _erro(422, 'O pedido não tem email de contacto.');
+      const { rows: criada } = await client.query(
+        `INSERT INTO users (name, email, email_verified) VALUES ($1, $2, TRUE)
+         ON CONFLICT (email) DO NOTHING RETURNING id`,
+        [String(cl.nome || co.name || 'Empresa').slice(0, 80), email]);
+      if (criada[0]) { userId = criada[0].id; contaNova = true; porCodigo = true; }
+      else userId = (await client.query(`SELECT id FROM users WHERE email = $1`, [email])).rows[0].id;
+      if (_donoReal(co.created_by) && String(co.created_by) !== String(userId)) {
+        throw _erro(409, 'Esta ficha já tem outro gestor.', 'JA_TEM_DONO');
+      }
+    }
+    if (cl.sem_prova) {
+      // Sem prova, nada liga a conta ao email: o registo com palavra-passe não
+      // prova o email (email_proven_at fica NULL) — quem registou o email da
+      // empresa ficaria com a ficha. Conta por provar → perde a palavra-passe
+      // e as sessões (como no provarEmail, mas sem dar o email por provado):
+      // só entra quem receber o código no email.
+      const { rows: us } = await client.query(
+        `SELECT id, email_proven_at FROM users WHERE id = $1 FOR UPDATE`, [userId]);
+      if (us[0] && !us[0].email_proven_at) {
+        await client.query(
+          `UPDATE users SET password_hash = NULL, sessions_valid_from = NOW() WHERE id = $1 AND email_proven_at IS NULL`, [userId]);
+        porCodigo = true;
+      }
+    }
+    await client.query(`UPDATE companies SET created_by = $1, updated_at = NOW() WHERE id = $2`, [userId, co.id]);
+    await client.query(
+      `UPDATE claims SET status = 'aprovado', user_id = $2, revisto_em = NOW(), revisto_por = $3, motivo = NULL WHERE id = $1`,
+      [cl.id, userId, req.user.id]);
+    // Os códigos por confirmar apagam-se (nunca chegaram a ser pedidos: não
+    // podem aparecer a ninguém como "recusado"); os outros pendentes recusam-se.
+    await client.query(`DELETE FROM claims WHERE company_id = $1 AND id <> $2 AND status = 'codigo'`, [co.id, cl.id]);
+    const { rows: outros } = await client.query(
+      `UPDATE claims SET status = 'recusado', motivo = 'Outro pedido foi aprovado', revisto_em = NOW(), revisto_por = $3
+        WHERE company_id = $1 AND id <> $2 AND status = 'pendente'
+        RETURNING id, status`, [co.id, cl.id, req.user.id]);
+    await client.query('COMMIT');
+    _avisarDecisao({ ...cl, user_id: userId, company_name: co.name, company_country: co.country,
+      email_aviso: cl.email || cl.user_email, por_codigo: porCodigo }, true);
+    res.json({ ok: true, status: 'aprovado', user_id: userId, conta_nova: contaNova, outros_recusados: outros.length });
+  } catch (e) {
+    await client.query('ROLLBACK').catch(() => {});
+    if (e.status) return res.status(e.status).json({ error: e.message, ...(e.code ? { code: e.code } : {}) });
+    next(e);
+  } finally {
+    client.release();
+  }
+});
+
+// POST /api/admin/claims/:id/recusar — { motivo } (obrigatório, ≤300)
+router.post('/claims/:id/recusar', async (req, res, next) => {
+  try {
+    if (!/^\d+$/.test(String(req.params.id))) return res.status(404).json({ error: 'Pedido não encontrado' });
+    const motivo = String((req.body && req.body.motivo) || '').replace(/\s+/g, ' ').trim();
+    if (motivo.length < 3 || motivo.length > 300) {
+      return res.status(400).json({ error: 'Indique o motivo (até 300 caracteres) — vai no email a quem pediu.' });
+    }
+    const { rows } = await pool.query(
+      `UPDATE claims SET status = 'recusado', motivo = $2, revisto_em = NOW(), revisto_por = $3
+        WHERE id = $1 AND status = 'pendente' RETURNING *`, [req.params.id, motivo, req.user.id]);
+    if (!rows[0]) {
+      const { rows: ex } = await pool.query(`SELECT 1 FROM claims WHERE id = $1`, [req.params.id]);
+      return ex[0] ? res.status(409).json({ error: 'Este pedido já não está à espera de decisão.', code: 'NAO_PENDENTE' })
+        : res.status(404).json({ error: 'Pedido não encontrado' });
+    }
+    const cl = rows[0];
+    const { rows: info } = await pool.query(
+      `SELECT c.name, c.country, u.email FROM companies c LEFT JOIN users u ON u.id = $2 WHERE c.id = $1`,
+      [cl.company_id, cl.user_id]);
+    const i = info[0] || {};
+    _avisarDecisao({ ...cl, company_name: i.name, company_country: i.country, email_aviso: cl.email || i.email }, false);
+    res.json({ ok: true, status: 'recusado' });
   } catch (e) { next(e); }
 });
 

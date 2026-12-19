@@ -17,6 +17,16 @@
  *  - cada email identifica o remetente (HIVEX_ENTIDADE_LEGAL) e leva link de
  *    opt-out + cabeçalhos List-Unsubscribe (cancelamento num clique).
  *
+ * Tudo pelo site (decisão do dono): o email não leva endereço de resposta
+ * (sem Reply-To nem "responda a este email"). O botão abre a ficha com
+ * ?gerir=1 → formulário «Gerir esta ficha»; o código de 6 dígitos vai para o
+ * email público da ficha e o pedido fica à espera da aprovação da Hivex no
+ * separador admin «Pedidos de gestão». Dúvidas, correções e pedidos de remoção
+ * seguem pelo mesmo formulário. O texto não promete que "este endereço não
+ * recebe respostas": o From é a caixa dedicada, que recebe — pôr nela uma
+ * resposta automática a apontar para o formulário (ou usar um CAMPAIGN_FROM
+ * noreply@ real).
+ *
  * Uso (porta 5432 bloqueada → driver HTTP do Neon; DATABASE_URL e SMTP_* vêm
  * do .env.diag na raiz do workspace quando não estão no ambiente):
  *   node hive/scripts/claim-campaign.js              # dry-run: contagens + exemplo
@@ -77,7 +87,6 @@ const HTML_OUT = opt('html', path.join(os.tmpdir(), 'claim-campaign-exemplo.html
 const BASE = 'https://www.hivex.pt';
 const PLATAFORMA = 7;   // created_by das fichas importadas, ainda não reclamadas
 const REMETENTE = (process.env.HIVEX_ENTIDADE_LEGAL || '').trim();
-const RESPOSTA = (process.env.CAMPAIGN_REPLY_TO || 'geral.hivex@gmail.com').trim();
 const EMAIL_OK = /^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i;
 const NIF_COLETIVA = /^[56]\d{8}$/;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -180,8 +189,9 @@ async function enviadosHoje(temTabela) {
 
 // ── Email ────────────────────────────────────────────────────────────────────
 function construirEmail(r, token, { teste = false } = {}) {
-  const ficha = `${BASE}/?company=${r.id}`;
+  // URL da campanha (contrato): a ficha abre já com «Gerir esta ficha».
   const publica = `${BASE}/c/${r.id}-${slugify(r.name)}`;
+  const ficha = `${publica}?gerir=1`;
   const optout = `${BASE}/api/reviews/optout?i=${token}`;
   const falta = r.sem_logo && r.sem_descricao ? 'logótipo nem descrição'
     : r.sem_logo ? 'logótipo' : 'descrição';
@@ -207,15 +217,15 @@ function construirEmail(r, token, { teste = false } = {}) {
     `Neste momento a ficha não tem ${falta}. Pode completá-la gratuitamente em poucos minutos:`,
     '',
     `1. Abra a ficha: ${ficha}`,
-    '2. Clique em «É a sua empresa? Reclame esta ficha» e inicie sessão (com Google ou email).',
-    `3. Introduza o código de 6 dígitos que enviamos para este endereço (${r.email}) — é assim que confirmamos que a empresa é sua.`,
+    '2. No formulário «Gerir esta ficha», peça o código de 6 dígitos.',
+    `3. Introduza o código que enviamos para este endereço (${r.email}) — é assim que confirmamos que a empresa é sua. A Hivex confirma o pedido e avisa-o no site e por email.`,
     '',
-    'Com a ficha reclamada pode:',
+    'Depois de aprovado pode:',
     ...vantagens.map(v => '- ' + v),
     '',
-    'Reclamar e manter a ficha não tem custos.',
+    'Gerir a ficha não tem custos.',
     '',
-    'Se algum dado estiver errado, ou se preferir que a ficha seja removida, basta responder a este email.',
+    'Se algum dado estiver errado, ou se preferir que a ficha seja removida, diga-nos pelo mesmo formulário «Gerir esta ficha».',
     '',
     'Cumprimentos,',
     'Equipa Hivex',
@@ -223,7 +233,9 @@ function construirEmail(r, token, { teste = false } = {}) {
     '--',
     motivo,
     `Não quero receber emails da Hivex: ${optout}`,
-    `${remetente} · hivex.pt · ${RESPOSTA}`,
+    `Ficha pública: ${publica}`,
+    `Dúvidas: use o formulário «Gerir esta ficha» na ficha.`,
+    `${remetente} · hivex.pt`,
   ].join('\n');
 
   const co = esc(r.name);
@@ -238,29 +250,32 @@ function construirEmail(r, token, { teste = false } = {}) {
     <p>Neste momento a ficha não tem <strong>${falta}</strong>. Pode completá-la gratuitamente em poucos minutos:</p>
     <ol style="padding-left:20px;margin:12px 0 18px">
       <li>Abra a <a href="${ficha}" style="color:#f97316;font-weight:700">ficha da ${co}</a>;</li>
-      <li>Clique em <strong>&laquo;É a sua empresa? Reclame esta ficha&raquo;</strong> e inicie sessão (com Google ou email);</li>
-      <li>Introduza o código de 6 dígitos que enviamos para este endereço (${esc(r.email)}) — é assim que confirmamos que a empresa é sua.</li>
+      <li>No formulário <strong>&laquo;Gerir esta ficha&raquo;</strong>, peça o código de 6 dígitos;</li>
+      <li>Introduza o código que enviamos para este endereço (${esc(r.email)}) — é assim que confirmamos que a empresa é sua. A Hivex confirma o pedido e avisa-o no site e por email.</li>
     </ol>
     <p style="text-align:center;margin:24px 0">
-      <a href="${ficha}" style="display:inline-block;background:#f97316;color:#fff;padding:13px 30px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px">Abrir a ficha da ${co} →</a>
+      <a href="${ficha}" style="display:inline-block;background:#f97316;color:#fff;padding:13px 30px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px">Gerir a ficha da ${co} →</a>
     </p>
-    <p style="margin-bottom:6px">Com a ficha reclamada pode:</p>
+    <p style="margin-bottom:6px">Depois de aprovado pode:</p>
     <ul style="padding-left:20px;margin:0 0 16px">${vantagens.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
-    <p>Reclamar e manter a ficha <strong>não tem custos</strong>.</p>
-    <p>Se algum dado estiver errado, ou se preferir que a ficha seja removida, basta responder a este email.</p>
+    <p>Gerir a ficha <strong>não tem custos</strong>.</p>
+    <p>Se algum dado estiver errado, ou se preferir que a ficha seja removida, diga-nos pelo mesmo formulário <a href="${ficha}" style="color:#f97316">&laquo;Gerir esta ficha&raquo;</a>.</p>
     <p style="margin-bottom:0">Cumprimentos,<br>Equipa Hivex</p>
     <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0 14px">
     <p style="color:#9ca3af;font-size:12px;line-height:1.55;margin:0">
       ${esc(motivo)}<br>
       <a href="${optout}" style="color:#9ca3af">Não quero receber emails da Hivex</a> ·
       <a href="${publica}" style="color:#9ca3af">ficha pública</a><br>
-      ${esc(remetente)} · <a href="${BASE}" style="color:#9ca3af">hivex.pt</a> · ${esc(RESPOSTA)}
+      Dúvidas: use o formulário &laquo;Gerir esta ficha&raquo; na ficha.<br>
+      ${esc(remetente)} · <a href="${BASE}" style="color:#9ca3af">hivex.pt</a>
     </p>
   </div>
 </div>`;
 
+  // Sem mailto: a campanha não tem caixa de respostas. O URL basta — o
+  // /api/reviews/optout aceita o POST do cancelamento num clique (RFC 8058).
   const headers = {
-    'List-Unsubscribe': `<${optout}>, <mailto:${RESPOSTA}?subject=${encodeURIComponent('Remover ' + r.email)}>`,
+    'List-Unsubscribe': `<${optout}>`,
     'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
   };
   return { subject, text, html, headers, ficha };
@@ -278,17 +293,19 @@ function transporteCampanha() {
     async enviar(to, m) {
       const info = await t.sendMail({
         from: (process.env.CAMPAIGN_FROM || '').trim() || `"Equipa Hivex" <${user}>`,
-        to, replyTo: RESPOSTA, subject: m.subject, text: m.text, html: m.html, headers: m.headers,
+        to, subject: m.subject, text: m.text, html: m.html, headers: m.headers,
       });
       return info.messageId || null;
     },
   };
 }
+// Nota: pela Resend o deliver() põe EMAIL_REPLY_TO/ADMIN_EMAIL como resposta
+// quando não há replyTo — só afeta o email de teste, que vai para o dono.
 function transportePrincipal() {
   return {
     nome: 'plataforma',
     async enviar(to, m) {
-      const r = await deliver({ to, replyTo: RESPOSTA, subject: m.subject, html: m.html, text: m.text, headers: m.headers });
+      const r = await deliver({ to, subject: m.subject, html: m.html, text: m.text, headers: m.headers });
       if (!r) throw new Error('nenhum fornecedor de email configurado (SMTP_* / RESEND_API_KEY+EMAIL_FROM)');
       this.nome = 'plataforma:' + r.provider;
       return r.id;

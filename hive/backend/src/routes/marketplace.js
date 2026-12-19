@@ -94,6 +94,26 @@ async function attachFileMeta(rows) {
 }
 
 // ── CLAIM A LISTING ───────────────────────────────────────────────────────────
+// Decisão do dono (2026-12): o código enviado ao email PÚBLICO da empresa
+// continua a ser a prova de controlo, mas já não transfere a ficha — o pedido
+// fica 'pendente' e é o administrador que aprova ou recusa no separador
+// "Pedidos de gestão" (routes/admin.js). Estados de claims.status:
+//   'codigo'   código enviado, ainda por confirmar
+//   'pendente' prova feita (ou pedido sem prova enviado), à espera da Hivex
+//   'aprovado' / 'recusado' decisão do administrador
+// Nenhum email vai para o administrador: os pedidos veem-se no site.
+const _ownerPlataforma = (co) => co.created_by == null || String(co.created_by) === '7';
+
+// Mensagem, cargo e telefone opcionais que acompanham o pedido.
+function _extrasDoPedido(b) {
+  const limpa = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n) || null;
+  return {
+    mensagem: String((b && b.mensagem) || '').trim().slice(0, 1000) || null,
+    cargo: limpa(b && b.cargo, 80),
+    telefone: limpa(b && b.telefone, 40),
+  };
+}
+
 // POST /api/claims/:companyId — logged-in user asks for a 6-digit code, sent
 // to the company's PUBLIC email (proof of control). 30-minute validity.
 router.post('/claims/:companyId', requireAuth, async (req, res, next) => {
@@ -108,19 +128,24 @@ router.post('/claims/:companyId', requireAuth, async (req, res, next) => {
     );
     const co = rows[0];
     if (!co) return res.status(404).json({ error: 'Empresa não encontrada' });
-    if (!co.email) return res.status(422).json({ error: 'Esta ficha não tem email público — contacte o suporte.' });
+    if (!co.email) return res.status(422).json({ error: 'Esta ficha não tem email público — envie um pedido à Hivex.', code: 'SEM_EMAIL' });
     // Listings already claimed by a real (non-platform) owner can't be re-claimed.
     await ensureAdminFlag(req);
-    const platformOwned = co.created_by == null || String(co.created_by) === '7';
+    const platformOwned = _ownerPlataforma(co);
     if (!platformOwned && String(co.created_by) !== String(req.user.id) && !req.user.is_admin) {
       return res.status(409).json({ error: 'Esta ficha já foi reclamada pelo proprietário. Se é um erro, contacte o suporte.' });
     }
+    const { rows: pend } = await pool.query(
+      `SELECT 1 FROM claims WHERE company_id = $1 AND user_id = $2 AND status = 'pendente' LIMIT 1`, [co.id, req.user.id]);
+    if (pend[0]) return res.status(409).json({ error: 'Já tem um pedido em análise para esta ficha.', code: 'PEDIDO_PENDENTE' });
 
+    const x = _extrasDoPedido(req.body);
     const code = String(crypto.randomInt(100000, 1000000));
-    await pool.query(`DELETE FROM claims WHERE company_id = $1 AND user_id = $2 AND verified_at IS NULL`, [co.id, req.user.id]);
+    await pool.query(`DELETE FROM claims WHERE company_id = $1 AND user_id = $2 AND status = 'codigo'`, [co.id, req.user.id]);
     await pool.query(
-      `INSERT INTO claims (company_id, user_id, code, expires_at) VALUES ($1, $2, $3, NOW() + INTERVAL '30 minutes')`,
-      [co.id, req.user.id, code]
+      `INSERT INTO claims (company_id, user_id, code, expires_at, status, mensagem, cargo, telefone)
+       VALUES ($1, $2, $3, NOW() + INTERVAL '30 minutes', 'codigo', $4, $5, $6)`,
+      [co.id, req.user.id, code, x.mensagem, x.cargo, x.telefone]
     );
 
     deferEmail(() => sendBrandedEmail({
@@ -129,7 +154,7 @@ router.post('/claims/:companyId', requireAuth, async (req, res, next) => {
       title: 'Hivex — Reclamar ficha de empresa',
       bodyHtml: `
         <p>Alguém (<strong>${esc(req.user.name || '')}</strong>, ${esc(req.user.email || '')}) pediu para reclamar a gestão da ficha de <strong>${esc(co.name)}</strong> no Hivex Marketplace.</p>
-        <p>Se foi você, introduza este código na página da empresa (válido 30 minutos):</p>
+        <p>Se foi você, introduza este código na página da empresa (válido 30 minutos). Depois a Hivex confirma o pedido e avisa-o por email:</p>
         <div style="text-align:center;margin:26px 0"><span style="display:inline-block;background:#fff7ed;border:2px dashed #f97316;border-radius:10px;padding:14px 34px;font-size:30px;font-weight:800;letter-spacing:6px;color:#9a3412">${code}</span></div>
         <p style="color:#6b7280;font-size:13px">Se não reconhece este pedido, ignore este email — nada será alterado. Reclamar a ficha dá acesso a: editar os dados, responder a avaliações e ver estatísticas de visitas e contactos.</p>`,
     }), `claim code (company ${co.id})`);
@@ -139,21 +164,22 @@ router.post('/claims/:companyId', requireAuth, async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
-// POST /api/claims/verify — { companyId, code } → transfers ownership.
+// POST /api/claims/verify — { companyId, code } → o pedido fica 'pendente'
+// (a ficha só muda de mãos quando a Hivex aprovar).
 router.post('/claims/verify', requireAuth, async (req, res, next) => {
   try {
     const { companyId, code } = req.body || {};
+    if (!/^\d+$/.test(String(companyId || ''))) return res.status(400).json({ error: 'Código inválido ou expirado. Peça um novo código.' });
     const { rows } = await pool.query(
       `SELECT id FROM claims
-        WHERE company_id = $1 AND user_id = $2 AND code = $3
+        WHERE company_id = $1 AND user_id = $2 AND code = $3 AND status = 'codigo'
           AND verified_at IS NULL AND expires_at > NOW()
         ORDER BY created_at DESC LIMIT 1`,
       [companyId, req.user.id, String(code || '').trim()]
     );
     if (!rows[0]) return res.status(400).json({ error: 'Código inválido ou expirado. Peça um novo código.' });
-    await pool.query(`UPDATE claims SET verified_at = NOW() WHERE id = $1`, [rows[0].id]);
-    await pool.query(`UPDATE companies SET created_by = $1, updated_at = NOW() WHERE id = $2`, [req.user.id, companyId]);
-    res.json({ ok: true });
+    await pool.query(`UPDATE claims SET verified_at = NOW(), status = 'pendente' WHERE id = $1`, [rows[0].id]);
+    res.json({ ok: true, estado: 'pendente' });
   } catch (e) { next(e); }
 });
 
@@ -161,10 +187,8 @@ router.post('/claims/verify', requireAuth, async (req, res, next) => {
 // O código enviado ao email PÚBLICO da empresa é a prova de controlo — a mesma
 // do fluxo com sessão. Para quem ainda não tem conta, essa prova serve também
 // de entrada: ao confirmar, entra na conta desse email (criada se não existir)
-// e a ficha fica sua — sem registo nem palavra-passe. Só para fichas ainda
-// sem dono (importadas pela plataforma).
-const _ownerPlataforma = (co) => co.created_by == null || String(co.created_by) === '7';
-
+// e o pedido fica à espera da Hivex — sem registo nem palavra-passe. Só para
+// fichas ainda sem dono (importadas pela plataforma).
 router.post('/claims/:companyId/guest', async (req, res, next) => {
   try {
     if (!/^\d+$/.test(String(req.params.companyId))) return res.status(404).json({ error: 'Empresa não encontrada' });
@@ -173,28 +197,30 @@ router.post('/claims/:companyId/guest', async (req, res, next) => {
       [req.params.companyId]);
     const co = rows[0];
     if (!co) return res.status(404).json({ error: 'Empresa não encontrada' });
-    if (!co.email) return res.status(422).json({ error: 'Esta ficha não tem email público — contacte o suporte.' });
+    if (!co.email) return res.status(422).json({ error: 'Esta ficha não tem email público — envie um pedido à Hivex.', code: 'SEM_EMAIL' });
     if (!_ownerPlataforma(co)) {
       return res.status(409).json({ error: 'Esta ficha já tem gestor. Se é o proprietário, entre na sua conta.', code: 'ALREADY_CLAIMED' });
     }
     // 1 código por minuto por empresa (protege a caixa da empresa de rajadas)
     const { rows: rec } = await pool.query(
-      `SELECT 1 FROM claims WHERE company_id = $1 AND user_id IS NULL
+      `SELECT 1 FROM claims WHERE company_id = $1 AND user_id IS NULL AND status = 'codigo'
           AND created_at > NOW() - INTERVAL '60 seconds' LIMIT 1`, [co.id]);
     if (rec[0]) return res.status(429).json({ error: 'Acabámos de enviar um código — aguarde um minuto.' });
 
+    const x = _extrasDoPedido(req.body);
     const code = String(crypto.randomInt(100000, 1000000));
-    await pool.query(`DELETE FROM claims WHERE company_id = $1 AND user_id IS NULL AND verified_at IS NULL`, [co.id]);
+    await pool.query(`DELETE FROM claims WHERE company_id = $1 AND user_id IS NULL AND status = 'codigo'`, [co.id]);
     await pool.query(
-      `INSERT INTO claims (company_id, user_id, code, expires_at) VALUES ($1, NULL, $2, NOW() + INTERVAL '30 minutes')`,
-      [co.id, code]);
+      `INSERT INTO claims (company_id, user_id, code, expires_at, status, mensagem, cargo, telefone)
+       VALUES ($1, NULL, $2, NOW() + INTERVAL '30 minutes', 'codigo', $3, $4, $5)`,
+      [co.id, code, x.mensagem, x.cargo, x.telefone]);
     deferEmail(() => sendBrandedEmail({
       to: co.email,
       subject: `[Hivex] Código para gerir a ficha de ${co.name}`,
       title: 'Hivex — Gerir a ficha da sua empresa',
       bodyHtml: `
         <p>Pediram para gerir a ficha de <strong>${esc(co.name)}</strong> na Hivex.</p>
-        <p>Se foi você, introduza este código na página da empresa (válido 30 minutos). Ao confirmar, entra automaticamente na Hivex com este email — não precisa de criar conta nem palavra-passe.</p>
+        <p>Se foi você, introduza este código na página da empresa (válido 30 minutos). Ao confirmar, entra automaticamente na Hivex com este email — não precisa de criar conta nem palavra-passe. Depois a Hivex confirma o pedido e avisa-o por email.</p>
         <div style="text-align:center;margin:26px 0"><span style="display:inline-block;background:#fff7ed;border:2px dashed #f97316;border-radius:10px;padding:14px 34px;font-size:30px;font-weight:800;letter-spacing:6px;color:#9a3412">${code}</span></div>
         <p style="color:#6b7280;font-size:13px">Se não reconhece este pedido, ignore este email — nada será alterado. Gerir a ficha permite editar os dados, responder a avaliações e ver estatísticas.</p>`,
     }), `guest claim code (company ${co.id})`);
@@ -212,7 +238,7 @@ router.post('/claims/:companyId/guest/verify', async (req, res, next) => {
     }
     const { rows } = await pool.query(
       `SELECT id, code, attempts FROM claims
-        WHERE company_id = $1 AND user_id IS NULL AND verified_at IS NULL AND expires_at > NOW()
+        WHERE company_id = $1 AND user_id IS NULL AND status = 'codigo' AND verified_at IS NULL AND expires_at > NOW()
         ORDER BY created_at DESC LIMIT 1`, [companyId]);
     const cl = rows[0];
     if (!cl) return res.status(400).json({ error: 'O código expirou. Peça um novo.' });
@@ -233,12 +259,87 @@ router.post('/claims/:companyId/guest/verify', async (req, res, next) => {
     if (!_ownerPlataforma(co)) {
       return res.status(409).json({ error: 'Esta ficha já tem gestor.', code: 'ALREADY_CLAIMED' });
     }
-    // O código chegou a este email: a conta fica com o email provado.
+    // O código chegou a este email: a conta fica com o email provado (entra já),
+    // mas a ficha só passa para esta conta quando a Hivex aprovar o pedido.
     const { issueSession, contaDoEmailProvado } = require('./auth');
-    const { user } = await contaDoEmailProvado(String(co.email).trim().toLowerCase(), String(co.name || 'Empresa').slice(0, 80));
-    await pool.query(`UPDATE claims SET verified_at = NOW(), user_id = $2 WHERE id = $1`, [cl.id, user.id]);
-    await pool.query(`UPDATE companies SET created_by = $1, updated_at = NOW() WHERE id = $2`, [user.id, companyId]);
-    res.json({ ok: true, ...(await issueSession(req, res, user)) });
+    const email = String(co.email).trim().toLowerCase();
+    const { user } = await contaDoEmailProvado(email, String(co.name || 'Empresa').slice(0, 80));
+    const { rows: pend } = await pool.query(
+      `SELECT id FROM claims WHERE company_id = $1 AND user_id = $2 AND status = 'pendente' LIMIT 1`, [companyId, user.id]);
+    if (pend[0]) {
+      // Já havia um pedido desta conta à espera: não se duplica na lista da Hivex.
+      await pool.query(`DELETE FROM claims WHERE id = $1`, [cl.id]);
+    } else {
+      await pool.query(
+        `UPDATE claims SET verified_at = NOW(), user_id = $2, status = 'pendente', email = $3 WHERE id = $1`,
+        [cl.id, user.id, email]);
+    }
+    res.json({ ok: true, estado: 'pendente', ...(await issueSession(req, res, user)) });
+  } catch (e) { next(e); }
+});
+
+// ── PEDIDO SEM PROVA ──────────────────────────────────────────────────────────
+// POST /api/claims/:companyId/pedido — para fichas sem email público, ou quando
+// quem pede não tem acesso a esse email: nome, email, telefone e uma mensagem
+// que a Hivex lê no separador "Pedidos de gestão" antes de decidir. Com sessão,
+// o nome e o email são os da conta. Sem sessão, a conta do email indicado só é
+// criada se a Hivex aprovar (routes/admin.js). Em nenhum dos casos o email é
+// prova: o painel diz se a conta o provou (email_provado) e, ao aprovar, uma
+// conta por provar perde a palavra-passe — só entra quem receber o código.
+router.post('/claims/:companyId/pedido', optionalAuth, async (req, res, next) => {
+  try {
+    if (!/^\d+$/.test(String(req.params.companyId))) return res.status(404).json({ error: 'Empresa não encontrada' });
+    const b = req.body || {};
+    if (b.website) return res.json({ ok: true, estado: 'pendente' }); // honeypot
+    const x = _extrasDoPedido(b);
+    const nome = String(req.user ? (req.user.name || b.nome || '') : (b.nome || '')).replace(/\s+/g, ' ').trim().slice(0, 120);
+    const email = String(req.user ? (req.user.email || '') : (b.email || '')).trim().toLowerCase().slice(0, 254);
+    if (!req.user && nome.length < 2) return res.status(400).json({ error: 'Indique o seu nome.' });
+    if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'Indique um email válido.' });
+    if (!x.telefone || x.telefone.replace(/\D/g, '').length < 9) return res.status(400).json({ error: 'Indique um telefone para a Hivex o contactar.' });
+    const msg = String(b.mensagem || '').trim();
+    if (msg.length < 10 || msg.length > 1000) {
+      return res.status(400).json({ error: 'Explique em 10 a 1000 caracteres a sua ligação à empresa.' });
+    }
+    const { rows } = await pool.query(
+      `SELECT id, name, created_by FROM companies WHERE id = $1 AND status = 'approved'`, [req.params.companyId]);
+    const co = rows[0];
+    if (!co) return res.status(404).json({ error: 'Empresa não encontrada' });
+    if (!_ownerPlataforma(co)) {
+      return res.status(409).json({ error: 'Esta ficha já tem gestor. Se é o proprietário, entre na sua conta.', code: 'ALREADY_CLAIMED' });
+    }
+    const userId = req.user ? req.user.id : null;
+    // No máximo um pedido em análise por empresa e pessoa (conta ou email).
+    const { rows: pend } = await pool.query(
+      `SELECT 1 FROM claims WHERE company_id = $1 AND status = 'pendente'
+          AND (user_id = $2 OR LOWER(email) = $3) LIMIT 1`, [co.id, userId, email]);
+    if (pend[0]) return res.status(409).json({ error: 'Já tem um pedido em análise para esta ficha.', code: 'PEDIDO_PENDENTE' });
+    const { rows: ins } = await pool.query(
+      `INSERT INTO claims (company_id, user_id, code, expires_at, status, sem_prova, mensagem, cargo, telefone, nome, email)
+       VALUES ($1, $2, '', NOW(), 'pendente', TRUE, $3, $4, $5, $6, $7) RETURNING id`,
+      [co.id, userId, msg, x.cargo, x.telefone, nome || null, email]);
+    res.status(201).json({ ok: true, estado: 'pendente', id: ins[0].id });
+  } catch (e) { next(e); }
+});
+
+// GET /api/claims/mine — o estado dos pedidos de gestão da conta (a ficha
+// mostra "Pedido em análise", "Pedido recusado" ou "Aprovado"). Inclui os
+// pedidos sem prova feitos sem sessão com o email desta conta — só se a conta
+// provou esse email (registar o email de outra pessoa não dá a ver os pedidos
+// dela; vê-se na BD, o "ep" do token pode estar desatualizado).
+router.get('/claims/mine', requireAuth, async (req, res, next) => {
+  try {
+    res.set('Cache-Control', 'private, no-store');
+    const { rows } = await pool.query(
+      `SELECT cl.id, cl.company_id, c.name AS company_name, cl.status, cl.sem_prova, cl.motivo,
+              cl.created_at, cl.revisto_em
+         FROM claims cl JOIN companies c ON c.id = cl.company_id
+        WHERE cl.status <> 'codigo'
+          AND (cl.user_id = $1 OR (cl.user_id IS NULL AND cl.sem_prova AND LOWER(cl.email) = LOWER($2)
+               AND EXISTS (SELECT 1 FROM users u WHERE u.id = $1 AND u.email_proven_at IS NOT NULL)))
+        ORDER BY cl.created_at DESC LIMIT 100`,
+      [req.user.id, String(req.user.email || '')]);
+    res.json(rows);
   } catch (e) { next(e); }
 });
 
@@ -1148,3 +1249,4 @@ router.get('/saved-searches/digest', async (req, res) => {
 
 module.exports = router;
 module.exports._provaEmailToken = _provaEmailToken;
+module.exports.deferEmail = deferEmail;

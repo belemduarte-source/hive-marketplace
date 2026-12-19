@@ -2,6 +2,70 @@
 // ── TRANSLATIONS ───────────────────────────────────────────────────────────────
 const translations = {
   pt: {
+    // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
+    gfTitle:'Gerir esta ficha',
+    gfIntro:'Para gerir esta ficha, prove que tem acesso ao email público da empresa: enviamos-lhe um código de 6 dígitos. Depois a Hivex confirma o pedido e passa a poder editar os dados, responder a avaliações e receber pedidos.',
+    gfGuestNote:'Não precisa de criar conta: ao confirmar o código entra na Hivex com este email.',
+    gfCargoLbl:'O seu cargo na empresa (opcional)',
+    gfCargoPh:'Ex.: sócio-gerente, administrativa',
+    gfTelLbl:'Telefone',
+    gfTelOpc:'Telefone (opcional)',
+    gfMsgLbl:'Mensagem para a Hivex (opcional)',
+    gfMsgLblReq:'Mensagem para a Hivex',
+    gfMsgPh:'Ex.: sou o sócio-gerente; o email da ficha é o da contabilidade.',
+    gfSemAcesso:'Não tem acesso a este email? Peça sem código →',
+    gfPedidoIntroSemEmail:'Esta ficha não tem email público. Diga-nos quem é e como o contactamos — a Hivex confirma o pedido antes de lhe dar a gestão da ficha.',
+    gfPedidoIntro:'Sem o código, a Hivex confirma o pedido por outra via (por exemplo, por telefone). Diga-nos quem é e como o contactamos.',
+    gfNomeLbl:'O seu nome',
+    gfEmailLbl:'O seu email',
+    gfPedidoBtn:'Enviar pedido',
+    gfVoltarCodigo:'← Voltar ao código por email',
+    gfNomeReq:'Indique o seu nome.',
+    gfEmailReq:'Indique um email válido.',
+    gfTelReq:'Indique um telefone para o contactarmos.',
+    gfMsgReq:'Escreva uma mensagem com pelo menos 10 caracteres.',
+    gfEnviado:'Pedido enviado — a Hivex vai confirmar em breve',
+    gfEnviadoSub:'Avisamos por email e aqui na ficha assim que o pedido for analisado.',
+    gfFechar:'Fechar',
+    gfEstPendente:'Pedido em análise',
+    gfEstPendenteSub:'A Hivex está a confirmar o seu pedido para gerir esta ficha.',
+    gfEstRecusado:'Pedido recusado',
+    gfTentarDeNovo:'Tentar de novo',
+    gfEstAprovado:'Aprovado — já gere esta ficha',
+    gfEditar:'Completar a ficha',
+    gfJaPendente:'Já tem um pedido em análise para esta ficha.',
+    gfErroEnvio:'Não foi possível enviar o pedido. Tente de novo.',
+    adminTabClaims:'Pedidos de gestão',
+    gfAdmSub:'Quem pediu para gerir uma ficha. Aprove só quando tiver a certeza de que a pessoa representa a empresa.',
+    gfAdmFPend:'Pendentes',
+    gfAdmFAprov:'Aprovados',
+    gfAdmFRecus:'Recusados',
+    gfAdmFTodos:'Todos',
+    gfAdmVazio:'Não há pedidos nesta lista.',
+    gfAdmProvaCodigo:'Código confirmado no email da ficha',
+    gfAdmSemProva:'Sem prova — pedido sem código',
+    gfAdmSoCodigo:'Código enviado, ainda não confirmado',
+    gfAdmTemDono:'Esta ficha já tem gestor',
+    gfAdmSemConta:'Sem conta — é criada ao aprovar',
+    gfAdmAprovar:'Aprovar',
+    gfAdmRecusar:'Recusar',
+    gfAdmVerFicha:'Abrir na Hivex',
+    gfAdmConfAprovar:'Dar a gestão de «{c}» a {p}?',
+    gfAdmMotivoPh:'Motivo (curto — vai no email à pessoa)',
+    gfAdmMotivoReq:'Indique o motivo.',
+    gfAdmConfirmarRecusa:'Confirmar recusa',
+    gfAdmCancelar:'Cancelar',
+    gfAdmAprovadoOk:'Pedido aprovado — a pessoa já gere a ficha.',
+    gfAdmRecusadoOk:'Pedido recusado.',
+    gfAdmRecebido:'Recebido a {d}',
+    gfAdmRevisto:'revisto a {d}',
+    gfAdmStPend:'Pendente',
+    gfAdmStAprov:'Aprovado',
+    gfAdmStRecus:'Recusado',
+    gfAdmStCod:'Sem código',
+    gfAdmMotivo:'Motivo:',
+    gfAdmOutroAprovado:'Outro pedido foi aprovado',
+    gfAdmEmailNaoConf:'email não confirmado',
     // ── Saúde do marketplace (painel de administração) ──
     adminTabHealth:'Saúde do marketplace',
     sdTitulo:'Saúde do marketplace',
@@ -788,6 +852,70 @@ const translations = {
     regCity:'Localidade / Cidade'
   },
   en: {
+    // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
+    gfTitle:'Manage this listing',
+    gfIntro:'To manage this listing, show that you can access the company’s public email: we’ll send it a 6-digit code. Hivex then confirms the request and you can edit the details, reply to reviews and receive requests.',
+    gfGuestNote:'No account needed: once you confirm the code, you’re signed in to Hivex with this email.',
+    gfCargoLbl:'Your role in the company (optional)',
+    gfCargoPh:'E.g. managing partner, office manager',
+    gfTelLbl:'Phone',
+    gfTelOpc:'Phone (optional)',
+    gfMsgLbl:'Message to Hivex (optional)',
+    gfMsgLblReq:'Message to Hivex',
+    gfMsgPh:'E.g. I’m the managing partner; the listing email is our accountant’s.',
+    gfSemAcesso:'No access to this email? Ask without a code →',
+    gfPedidoIntroSemEmail:'This listing has no public email. Tell us who you are and how to reach you — Hivex confirms the request before handing you the listing.',
+    gfPedidoIntro:'Without the code, Hivex confirms the request another way (by phone, for example). Tell us who you are and how to reach you.',
+    gfNomeLbl:'Your name',
+    gfEmailLbl:'Your email',
+    gfPedidoBtn:'Send request',
+    gfVoltarCodigo:'← Back to the email code',
+    gfNomeReq:'Enter your name.',
+    gfEmailReq:'Enter a valid email.',
+    gfTelReq:'Enter a phone number so we can reach you.',
+    gfMsgReq:'Write a message of at least 10 characters.',
+    gfEnviado:'Request sent — Hivex will confirm shortly',
+    gfEnviadoSub:'We’ll let you know by email and here on the listing once the request is reviewed.',
+    gfFechar:'Close',
+    gfEstPendente:'Request under review',
+    gfEstPendenteSub:'Hivex is confirming your request to manage this listing.',
+    gfEstRecusado:'Request declined',
+    gfTentarDeNovo:'Try again',
+    gfEstAprovado:'Approved — you now manage this listing',
+    gfEditar:'Complete the listing',
+    gfJaPendente:'You already have a request under review for this listing.',
+    gfErroEnvio:'We couldn’t send the request. Please try again.',
+    adminTabClaims:'Listing requests',
+    gfAdmSub:'People who asked to manage a listing. Approve only when you’re sure the person represents the company.',
+    gfAdmFPend:'Pending',
+    gfAdmFAprov:'Approved',
+    gfAdmFRecus:'Declined',
+    gfAdmFTodos:'All',
+    gfAdmVazio:'No requests in this list.',
+    gfAdmProvaCodigo:'Code confirmed at the listing email',
+    gfAdmSemProva:'No proof — request without a code',
+    gfAdmSoCodigo:'Code sent, not yet confirmed',
+    gfAdmTemDono:'This listing already has a manager',
+    gfAdmSemConta:'No account — created on approval',
+    gfAdmAprovar:'Approve',
+    gfAdmRecusar:'Decline',
+    gfAdmVerFicha:'Open on Hivex',
+    gfAdmConfAprovar:'Give management of “{c}” to {p}?',
+    gfAdmMotivoPh:'Reason (short — included in the email to the person)',
+    gfAdmMotivoReq:'Enter the reason.',
+    gfAdmConfirmarRecusa:'Confirm decline',
+    gfAdmCancelar:'Cancel',
+    gfAdmAprovadoOk:'Request approved — the person now manages the listing.',
+    gfAdmRecusadoOk:'Request declined.',
+    gfAdmRecebido:'Received {d}',
+    gfAdmRevisto:'reviewed {d}',
+    gfAdmStPend:'Pending',
+    gfAdmStAprov:'Approved',
+    gfAdmStRecus:'Declined',
+    gfAdmStCod:'No code',
+    gfAdmMotivo:'Reason:',
+    gfAdmOutroAprovado:'Another request was approved',
+    gfAdmEmailNaoConf:'email not confirmed',
     // ── Saúde do marketplace (painel de administração) ──
     adminTabHealth:'Marketplace health',
     sdTitulo:'Marketplace health',
@@ -1565,6 +1693,70 @@ const translations = {
     regCity:'Locality / City'
   },
   fr: {
+    // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
+    gfTitle:'Gérer cette fiche',
+    gfIntro:'Pour gérer cette fiche, prouvez que vous avez accès à l’e-mail public de l’entreprise : nous y envoyons un code à 6 chiffres. Hivex confirme ensuite la demande et vous pourrez modifier les données, répondre aux avis et recevoir des demandes.',
+    gfGuestNote:'Pas besoin de créer de compte : en confirmant le code, vous êtes connecté à Hivex avec cet e-mail.',
+    gfCargoLbl:'Votre fonction dans l’entreprise (facultatif)',
+    gfCargoPh:'Ex. : gérant, assistante administrative',
+    gfTelLbl:'Téléphone',
+    gfTelOpc:'Téléphone (facultatif)',
+    gfMsgLbl:'Message pour Hivex (facultatif)',
+    gfMsgLblReq:'Message pour Hivex',
+    gfMsgPh:'Ex. : je suis le gérant ; l’e-mail de la fiche est celui du comptable.',
+    gfSemAcesso:'Pas d’accès à cet e-mail ? Demandez sans code →',
+    gfPedidoIntroSemEmail:'Cette fiche n’a pas d’e-mail public. Dites-nous qui vous êtes et comment vous joindre — Hivex confirme la demande avant de vous confier la fiche.',
+    gfPedidoIntro:'Sans le code, Hivex confirme la demande autrement (par téléphone, par exemple). Dites-nous qui vous êtes et comment vous joindre.',
+    gfNomeLbl:'Votre nom',
+    gfEmailLbl:'Votre e-mail',
+    gfPedidoBtn:'Envoyer la demande',
+    gfVoltarCodigo:'← Revenir au code par e-mail',
+    gfNomeReq:'Indiquez votre nom.',
+    gfEmailReq:'Indiquez un e-mail valide.',
+    gfTelReq:'Indiquez un téléphone pour vous joindre.',
+    gfMsgReq:'Écrivez un message d’au moins 10 caractères.',
+    gfEnviado:'Demande envoyée — Hivex va la confirmer sous peu',
+    gfEnviadoSub:'Nous vous prévenons par e-mail et ici sur la fiche dès que la demande est examinée.',
+    gfFechar:'Fermer',
+    gfEstPendente:'Demande en cours d’examen',
+    gfEstPendenteSub:'Hivex confirme votre demande de gestion de cette fiche.',
+    gfEstRecusado:'Demande refusée',
+    gfTentarDeNovo:'Réessayer',
+    gfEstAprovado:'Approuvée — vous gérez désormais cette fiche',
+    gfEditar:'Compléter la fiche',
+    gfJaPendente:'Vous avez déjà une demande en cours pour cette fiche.',
+    gfErroEnvio:'Impossible d’envoyer la demande. Réessayez.',
+    adminTabClaims:'Demandes de gestion',
+    gfAdmSub:'Personnes ayant demandé à gérer une fiche. N’approuvez que si vous êtes sûr que la personne représente l’entreprise.',
+    gfAdmFPend:'En attente',
+    gfAdmFAprov:'Approuvées',
+    gfAdmFRecus:'Refusées',
+    gfAdmFTodos:'Toutes',
+    gfAdmVazio:'Aucune demande dans cette liste.',
+    gfAdmProvaCodigo:'Code confirmé sur l’e-mail de la fiche',
+    gfAdmSemProva:'Sans preuve — demande sans code',
+    gfAdmSoCodigo:'Code envoyé, pas encore confirmé',
+    gfAdmTemDono:'Cette fiche a déjà un gestionnaire',
+    gfAdmSemConta:'Sans compte — créé à l’approbation',
+    gfAdmAprovar:'Approuver',
+    gfAdmRecusar:'Refuser',
+    gfAdmVerFicha:'Ouvrir sur Hivex',
+    gfAdmConfAprovar:'Confier la gestion de « {c} » à {p} ?',
+    gfAdmMotivoPh:'Motif (court — envoyé par e-mail à la personne)',
+    gfAdmMotivoReq:'Indiquez le motif.',
+    gfAdmConfirmarRecusa:'Confirmer le refus',
+    gfAdmCancelar:'Annuler',
+    gfAdmAprovadoOk:'Demande approuvée — la personne gère désormais la fiche.',
+    gfAdmRecusadoOk:'Demande refusée.',
+    gfAdmRecebido:'Reçue le {d}',
+    gfAdmRevisto:'examinée le {d}',
+    gfAdmStPend:'En attente',
+    gfAdmStAprov:'Approuvée',
+    gfAdmStRecus:'Refusée',
+    gfAdmStCod:'Sans code',
+    gfAdmMotivo:'Motif :',
+    gfAdmOutroAprovado:'Une autre demande a été approuvée',
+    gfAdmEmailNaoConf:'e-mail non confirmé',
     // ── Saúde do marketplace (painel de administração) ──
     adminTabHealth:'Santé du marketplace',
     sdTitulo:'Santé du marketplace',
@@ -2346,6 +2538,70 @@ const translations = {
   },
 
   es: {
+    // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
+    gfTitle:'Gestionar esta ficha',
+    gfIntro:'Para gestionar esta ficha, demuestre que tiene acceso al email público de la empresa: le enviamos un código de 6 dígitos. Después Hivex confirma la solicitud y podrá editar los datos, responder a reseñas y recibir solicitudes.',
+    gfGuestNote:'No necesita crear cuenta: al confirmar el código entra en Hivex con este email.',
+    gfCargoLbl:'Su cargo en la empresa (opcional)',
+    gfCargoPh:'Ej.: socio-gerente, administrativa',
+    gfTelLbl:'Teléfono',
+    gfTelOpc:'Teléfono (opcional)',
+    gfMsgLbl:'Mensaje para Hivex (opcional)',
+    gfMsgLblReq:'Mensaje para Hivex',
+    gfMsgPh:'Ej.: soy el socio-gerente; el email de la ficha es el de la gestoría.',
+    gfSemAcesso:'¿No tiene acceso a este email? Pida sin código →',
+    gfPedidoIntroSemEmail:'Esta ficha no tiene email público. Díganos quién es y cómo contactarle — Hivex confirma la solicitud antes de darle la gestión de la ficha.',
+    gfPedidoIntro:'Sin el código, Hivex confirma la solicitud por otra vía (por ejemplo, por teléfono). Díganos quién es y cómo contactarle.',
+    gfNomeLbl:'Su nombre',
+    gfEmailLbl:'Su email',
+    gfPedidoBtn:'Enviar solicitud',
+    gfVoltarCodigo:'← Volver al código por email',
+    gfNomeReq:'Indique su nombre.',
+    gfEmailReq:'Indique un email válido.',
+    gfTelReq:'Indique un teléfono para contactarle.',
+    gfMsgReq:'Escriba un mensaje de al menos 10 caracteres.',
+    gfEnviado:'Solicitud enviada — Hivex la confirmará en breve',
+    gfEnviadoSub:'Le avisamos por email y aquí en la ficha en cuanto se revise la solicitud.',
+    gfFechar:'Cerrar',
+    gfEstPendente:'Solicitud en revisión',
+    gfEstPendenteSub:'Hivex está confirmando su solicitud para gestionar esta ficha.',
+    gfEstRecusado:'Solicitud rechazada',
+    gfTentarDeNovo:'Intentar de nuevo',
+    gfEstAprovado:'Aprobada — ya gestiona esta ficha',
+    gfEditar:'Completar la ficha',
+    gfJaPendente:'Ya tiene una solicitud en revisión para esta ficha.',
+    gfErroEnvio:'No se pudo enviar la solicitud. Inténtelo de nuevo.',
+    adminTabClaims:'Solicitudes de gestión',
+    gfAdmSub:'Quién pidió gestionar una ficha. Apruebe solo cuando esté seguro de que la persona representa a la empresa.',
+    gfAdmFPend:'Pendientes',
+    gfAdmFAprov:'Aprobadas',
+    gfAdmFRecus:'Rechazadas',
+    gfAdmFTodos:'Todas',
+    gfAdmVazio:'No hay solicitudes en esta lista.',
+    gfAdmProvaCodigo:'Código confirmado en el email de la ficha',
+    gfAdmSemProva:'Sin prueba — solicitud sin código',
+    gfAdmSoCodigo:'Código enviado, aún no confirmado',
+    gfAdmTemDono:'Esta ficha ya tiene gestor',
+    gfAdmSemConta:'Sin cuenta — se crea al aprobar',
+    gfAdmAprovar:'Aprobar',
+    gfAdmRecusar:'Rechazar',
+    gfAdmVerFicha:'Abrir en Hivex',
+    gfAdmConfAprovar:'¿Dar la gestión de «{c}» a {p}?',
+    gfAdmMotivoPh:'Motivo (breve — va en el email a la persona)',
+    gfAdmMotivoReq:'Indique el motivo.',
+    gfAdmConfirmarRecusa:'Confirmar rechazo',
+    gfAdmCancelar:'Cancelar',
+    gfAdmAprovadoOk:'Solicitud aprobada — la persona ya gestiona la ficha.',
+    gfAdmRecusadoOk:'Solicitud rechazada.',
+    gfAdmRecebido:'Recibida el {d}',
+    gfAdmRevisto:'revisada el {d}',
+    gfAdmStPend:'Pendiente',
+    gfAdmStAprov:'Aprobada',
+    gfAdmStRecus:'Rechazada',
+    gfAdmStCod:'Sin código',
+    gfAdmMotivo:'Motivo:',
+    gfAdmOutroAprovado:'Se aprobó otra solicitud',
+    gfAdmEmailNaoConf:'email no confirmado',
     // ── Saúde do marketplace (painel de administração) ──
     adminTabHealth:'Salud del marketplace',
     sdTitulo:'Salud del marketplace',
@@ -3119,6 +3375,70 @@ const translations = {
   },
 
   de: {
+    // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
+    gfTitle:'Diesen Eintrag verwalten',
+    gfIntro:'Um diesen Eintrag zu verwalten, zeigen Sie, dass Sie Zugriff auf die öffentliche E-Mail des Unternehmens haben: Wir senden dorthin einen 6-stelligen Code. Danach bestätigt Hivex die Anfrage und Sie können die Daten bearbeiten, auf Bewertungen antworten und Anfragen erhalten.',
+    gfGuestNote:'Kein Konto nötig: Nach Bestätigung des Codes sind Sie mit dieser E-Mail bei Hivex angemeldet.',
+    gfCargoLbl:'Ihre Funktion im Unternehmen (optional)',
+    gfCargoPh:'z. B. Geschäftsführer, Büroleitung',
+    gfTelLbl:'Telefon',
+    gfTelOpc:'Telefon (optional)',
+    gfMsgLbl:'Nachricht an Hivex (optional)',
+    gfMsgLblReq:'Nachricht an Hivex',
+    gfMsgPh:'z. B. Ich bin der Geschäftsführer; die E-Mail im Eintrag gehört unserem Steuerbüro.',
+    gfSemAcesso:'Kein Zugriff auf diese E-Mail? Ohne Code anfragen →',
+    gfPedidoIntroSemEmail:'Dieser Eintrag hat keine öffentliche E-Mail. Sagen Sie uns, wer Sie sind und wie wir Sie erreichen — Hivex bestätigt die Anfrage, bevor Sie den Eintrag verwalten.',
+    gfPedidoIntro:'Ohne Code bestätigt Hivex die Anfrage auf anderem Weg (z. B. telefonisch). Sagen Sie uns, wer Sie sind und wie wir Sie erreichen.',
+    gfNomeLbl:'Ihr Name',
+    gfEmailLbl:'Ihre E-Mail',
+    gfPedidoBtn:'Anfrage senden',
+    gfVoltarCodigo:'← Zurück zum E-Mail-Code',
+    gfNomeReq:'Bitte Ihren Namen angeben.',
+    gfEmailReq:'Bitte eine gültige E-Mail angeben.',
+    gfTelReq:'Bitte eine Telefonnummer angeben, damit wir Sie erreichen.',
+    gfMsgReq:'Bitte eine Nachricht mit mindestens 10 Zeichen schreiben.',
+    gfEnviado:'Anfrage gesendet — Hivex bestätigt in Kürze',
+    gfEnviadoSub:'Wir informieren Sie per E-Mail und hier im Eintrag, sobald die Anfrage geprüft ist.',
+    gfFechar:'Schließen',
+    gfEstPendente:'Anfrage wird geprüft',
+    gfEstPendenteSub:'Hivex prüft Ihre Anfrage, diesen Eintrag zu verwalten.',
+    gfEstRecusado:'Anfrage abgelehnt',
+    gfTentarDeNovo:'Erneut versuchen',
+    gfEstAprovado:'Genehmigt — Sie verwalten jetzt diesen Eintrag',
+    gfEditar:'Eintrag vervollständigen',
+    gfJaPendente:'Für diesen Eintrag wird bereits eine Anfrage von Ihnen geprüft.',
+    gfErroEnvio:'Die Anfrage konnte nicht gesendet werden. Bitte erneut versuchen.',
+    adminTabClaims:'Verwaltungsanfragen',
+    gfAdmSub:'Wer einen Eintrag verwalten möchte. Nur genehmigen, wenn sicher ist, dass die Person das Unternehmen vertritt.',
+    gfAdmFPend:'Offen',
+    gfAdmFAprov:'Genehmigt',
+    gfAdmFRecus:'Abgelehnt',
+    gfAdmFTodos:'Alle',
+    gfAdmVazio:'Keine Anfragen in dieser Liste.',
+    gfAdmProvaCodigo:'Code an der E-Mail des Eintrags bestätigt',
+    gfAdmSemProva:'Ohne Nachweis — Anfrage ohne Code',
+    gfAdmSoCodigo:'Code gesendet, noch nicht bestätigt',
+    gfAdmTemDono:'Dieser Eintrag hat bereits einen Verwalter',
+    gfAdmSemConta:'Kein Konto — wird bei Genehmigung erstellt',
+    gfAdmAprovar:'Genehmigen',
+    gfAdmRecusar:'Ablehnen',
+    gfAdmVerFicha:'Auf Hivex öffnen',
+    gfAdmConfAprovar:'Die Verwaltung von „{c}“ an {p} übergeben?',
+    gfAdmMotivoPh:'Grund (kurz — steht in der E-Mail an die Person)',
+    gfAdmMotivoReq:'Bitte den Grund angeben.',
+    gfAdmConfirmarRecusa:'Ablehnung bestätigen',
+    gfAdmCancelar:'Abbrechen',
+    gfAdmAprovadoOk:'Anfrage genehmigt — die Person verwaltet jetzt den Eintrag.',
+    gfAdmRecusadoOk:'Anfrage abgelehnt.',
+    gfAdmRecebido:'Eingegangen am {d}',
+    gfAdmRevisto:'geprüft am {d}',
+    gfAdmStPend:'Offen',
+    gfAdmStAprov:'Genehmigt',
+    gfAdmStRecus:'Abgelehnt',
+    gfAdmStCod:'Ohne Code',
+    gfAdmMotivo:'Grund:',
+    gfAdmOutroAprovado:'Eine andere Anfrage wurde genehmigt',
+    gfAdmEmailNaoConf:'E-Mail nicht bestätigt',
     // ── Saúde do marketplace (painel de administração) ──
     adminTabHealth:'Marktplatz-Zustand',
     sdTitulo:'Zustand des Marktplatzes',
@@ -4852,6 +5172,7 @@ function setLanguage(lang) {
   if (typeof _tnRelang === 'function') _tnRelang();
   if (typeof _smRelang === 'function') _smRelang();
   if (typeof _sdRelang === 'function') _sdRelang();
+  if (typeof _gfRelang === 'function') _gfRelang();
 }
 
 // Cycle through PT → EN → FR → ES → ZH → PT for the mobile flag button
@@ -10259,12 +10580,8 @@ function _renderDetailPanel(c) {
     // aparecia a visitantes em ~2/3 das fichas PT (sem logótipo).
     const _dpBody = document.querySelector('#detailPanel .dp-body');
     if (_dpBody && claimRow.parentNode !== _dpBody) _dpBody.appendChild(claimRow);
-    const _cb = claimRow.querySelector('button');
-    if (_cb) {
-      const k = 'claimLink';
-      _cb.setAttribute('data-i18n', k);
-      _cb.textContent = t(k) || _cb.textContent;
-    }
+    // Convite, ou o estado do pedido desta pessoa ("Pedido em análise"…).
+    if (!isOwner) _gfLinhaDaFicha(c, claimRow);
   }
 
   // SEO: per-company LocalBusiness structured data + page meta.
@@ -10423,50 +10740,225 @@ window.closeStreetView = closeStreetView;
 // MARKETPLACE v2 — claim de fichas, pedidos de orçamento (RFQ), inbox, destaque
 // ═══════════════════════════════════════════════════════════════════════════════
 
-// ── CLAIM ──────────────────────────────────────────────────────────────────────
+// ── GERIR ESTA FICHA (claim) ───────────────────────────────────────────────────
 let _claimCompanyId = null;
-// Reclamar funciona COM ou SEM conta: o código vai para o email público da
-// empresa; sem conta, confirmar o código também abre a sessão (conta desse
-// email, criada se não existir). No fim segue direto para completar a ficha.
+// Pedir para gerir funciona COM ou SEM conta, por dois caminhos:
+//  · com prova: código de 6 dígitos para o email público da ficha; sem conta,
+//    confirmar o código também abre a sessão (conta desse email);
+//  · sem prova (ficha sem email, ou sem acesso a ele): nome, telefone e uma
+//    mensagem (POST /claims/:id/pedido).
+// Nos dois a ficha NÃO muda logo de mãos: o pedido fica 'pendente' até a Hivex
+// o aprovar no separador "Pedidos de gestão" do painel (decisão do dono,
+// 2026-12). A pessoa vê o estado aqui na ficha e recebe o resultado por email.
 let _claimComoConvidado = false;
+let _gfTemEmail = false;
 const _claimMascara = (email) => String(email || '').replace(/^(.).*(@.*)$/, '$1***$2');
+const _gfEu = () => { try { return JSON.parse(localStorage.getItem('hive_user') || 'null'); } catch (_) { return null; } };
+
+// Estado dos pedidos da própria conta (GET /claims/mine), por empresa — o mais
+// recente decide. Cache de 1 minuto; recarrega-se depois de cada pedido.
+const _gfMeus = { uid: null, porEmpresa: new Map(), quando: 0, aCarregar: null };
+function _gfCarregarMeus(forcar) {
+  const me = _gfEu();
+  if (!me) { _gfMeus.uid = null; _gfMeus.porEmpresa = new Map(); return Promise.resolve(_gfMeus.porEmpresa); }
+  if (!forcar && _gfMeus.uid === me.id && Date.now() - _gfMeus.quando < 60000) return Promise.resolve(_gfMeus.porEmpresa);
+  if (_gfMeus.aCarregar) return _gfMeus.aCarregar;
+  _gfMeus.aCarregar = apiFetch('/claims/mine').then(rows => {
+    const m = new Map();
+    (Array.isArray(rows) ? rows : []).slice()
+      .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
+      .forEach(r => m.set(Number(r.company_id), r));
+    _gfMeus.uid = me.id; _gfMeus.porEmpresa = m; _gfMeus.quando = Date.now();
+    return m;
+  }).catch(() => _gfMeus.porEmpresa)   // servidor antigo / offline: fica o que havia
+    .finally(() => { _gfMeus.aCarregar = null; });
+  return _gfMeus.aCarregar;
+}
+// Pedido sem prova feito SEM conta: o servidor não o liga a ninguém até à
+// aprovação, por isso só este browser sabe que ficou pendente (30 dias).
+const _GF_LOCAL = 'hx_gf_pedidos';
+function _gfLocal() {
+  try {
+    const o = JSON.parse(localStorage.getItem(_GF_LOCAL) || '{}') || {};
+    for (const k of Object.keys(o)) if (Date.now() - o[k] > 30 * 864e5) delete o[k];
+    return o;
+  } catch (_) { return {}; }
+}
+function _gfLocalMarcar(id) {
+  try { const o = _gfLocal(); o[Number(id)] = Date.now(); localStorage.setItem(_GF_LOCAL, JSON.stringify(o)); } catch (_) {}
+}
+// { status: 'pendente'|'recusado'|'aprovado', motivo, origem: 'servidor'|'local' }
+// ou null (sem pedido, ou só um código enviado e por confirmar — volta a
+// mostrar o convite normal). 'local' = só a marca deste browser (pedido sem
+// conta): não se sabe o que a Hivex decidiu, por isso não fecha o formulário.
+function _gfEstado(companyId) {
+  const id = Number(companyId);
+  const me = _gfEu();
+  const r = (me && _gfMeus.uid === me.id) ? _gfMeus.porEmpresa.get(id) : null;
+  if (r && ['pendente', 'recusado', 'aprovado'].includes(r.status)) return { status: r.status, motivo: r.motivo || '', origem: 'servidor' };
+  if (_gfLocal()[id]) return { status: 'pendente', motivo: '', origem: 'local' };
+  return null;
+}
+// O motivo automático do servidor (em PT) passa a texto na língua da página.
+const _gfMotivo = (m) => (m === 'Outro pedido foi aprovado' ? t('gfAdmOutroAprovado') : String(m || ''));
+const _gfTemDonoReal = (c) => !!c && c.created_by != null && String(c.created_by) !== '7';
+// Linha no fim da ficha: convite, "Pedido em análise", recusa com motivo, ou
+// aprovação. Também serve as fichas da lista sem mapa (telemóveis/tablets).
+function _gfDesenharLinha(c, row) {
+  if (!c || !row) return;
+  const est = _gfEstado(c.id);
+  let h;
+  if (est && est.status === 'pendente' && est.origem === 'local') {
+    // Só este browser sabe do pedido: "enviado", e o formulário continua à
+    // mão (se ainda estiver pendente, o servidor responde PEDIDO_PENDENTE).
+    h = '<div class="gf-estado gf-est-pend" role="status"><strong>' + escHtml(t('gfEnviado')) + '</strong>' +
+      '<span>' + escHtml(t('gfEnviadoSub')) + '</span>' +
+      '<button type="button" class="auth-link" onclick="openClaimModal()">' + escHtml(t('claimLink')) + '</button></div>';
+  } else if (est && est.status === 'pendente') {
+    h = '<div class="gf-estado gf-est-pend" role="status"><strong>' + escHtml(t('gfEstPendente')) + '</strong>' +
+      '<span>' + escHtml(t('gfEstPendenteSub')) + '</span></div>';
+  } else if (est && est.status === 'recusado') {
+    // Ficha que entretanto ganhou gestor: sem "Tentar de novo" (dava 409).
+    h = '<div class="gf-estado gf-est-recus" role="status"><strong>' + escHtml(t('gfEstRecusado')) + (est.motivo ? ':' : '') + '</strong>' +
+      (est.motivo ? '<span>' + escHtml(_gfMotivo(est.motivo)) + '</span>' : '') +
+      (_gfTemDonoReal(c) ? '' : '<button type="button" class="auth-link" onclick="openClaimModal()">' + escHtml(t('gfTentarDeNovo')) + '</button>') + '</div>';
+  } else if (est && est.status === 'aprovado') {
+    h = '<div class="gf-estado gf-est-aprov" role="status"><strong>' + escHtml(t('gfEstAprovado')) + '</strong>' +
+      '<button type="button" class="auth-link" onclick="gfEditarAprovada()">' + escHtml(t('gfEditar')) + '</button></div>';
+  } else {
+    h = '<button type="button" onclick="openClaimModal()" style="background:none;border:0;padding:0;color:var(--primary);cursor:pointer;font-family:inherit;text-align:left;line-height:1.45">' +
+      escHtml(t('claimLink')) + '</button>';
+  }
+  row.innerHTML = h;
+}
+// Chamada por _renderDetailPanel: desenha já com o que se sabe e outra vez
+// quando chegar o estado do servidor (se a ficha ainda for a mesma).
+function _gfLinhaDaFicha(c, row) {
+  _gfDesenharLinha(c, row);
+  if (!_gfEu()) return;
+  _gfCarregarMeus().then(() => {
+    if (Number(selectedId) === Number(c.id) && row.style.display !== 'none') _gfDesenharLinha(c, row);
+  });
+}
+// Aprovado no servidor mas o catálogo em memória ainda tem o dono antigo.
+function gfEditarAprovada() {
+  const me = _gfEu();
+  const c = companies.find(x => Number(x.id) === Number(selectedId));
+  if (c && me) c.created_by = Number(me.id);
+  try { openEditCompany(); } catch (_) {}
+}
+
+const _GF_PASSOS = { '1': 'claimStep1', '2': 'claimStep2', pedido: 'claimStepPedido', feito: 'claimStepFeito' };
+function _gfPasso(p) {
+  for (const k of Object.keys(_GF_PASSOS)) {
+    const el = document.getElementById(_GF_PASSOS[k]);
+    if (el) el.style.display = k === p ? '' : 'none';
+  }
+}
+function _gfFeito(titKey, subKey) {
+  document.getElementById('gfFeitoTit').textContent = t(titKey);
+  document.getElementById('gfFeitoSub').textContent = t(subKey);
+  _gfPasso('feito');
+}
+let _gfUltima = null;
 function openClaimModal() {
   if (!selectedId) return;
   _ev('reclamar');
   _claimCompanyId = selectedId;
-  const me = JSON.parse(localStorage.getItem('hive_user') || 'null');
+  const me = _gfEu();
   const c = companies.find(x => Number(x.id) === Number(selectedId));
   _claimComoConvidado = !me;
-  const temEmail = !!(c && c.email && String(c.email).trim());
+  _gfTemEmail = !!(c && c.email && String(c.email).trim());
+  // Outra ficha: limpa o que ficou escrito para a anterior.
+  if (_gfUltima !== Number(selectedId)) {
+    _gfUltima = Number(selectedId);
+    ['gfCargo1', 'gfTel1', 'gfMsg1', 'gfTel', 'gfCargo', 'gfMsg', 'claimCode'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  }
+  const nomeEmp = document.getElementById('gfEmpresa');
+  if (nomeEmp) nomeEmp.textContent = c ? c.name : '';
   const alvo = document.getElementById('claimTarget');
-  if (alvo) alvo.textContent = temEmail ? _claimMascara(c.email) : '';
-  const linhaAlvo = document.getElementById('claimTargetRow');
-  if (linhaAlvo) linhaAlvo.style.display = temEmail ? '' : 'none';
+  if (alvo) alvo.textContent = _gfTemEmail ? _claimMascara(c.email) : '';
   const nota = document.getElementById('claimGuestNote');
-  if (nota) nota.style.display = (_claimComoConvidado && temEmail) ? '' : 'none';
-  const semEmail = document.getElementById('claimNoEmail');
-  if (semEmail) semEmail.style.display = temEmail ? 'none' : '';
-  const enviar = document.querySelector('#claimStep1 .btn-submit');
-  if (enviar) enviar.style.display = temEmail ? '' : 'none';
-  document.getElementById('claimStep1').style.display = '';
-  document.getElementById('claimStep2').style.display = 'none';
+  if (nota) nota.style.display = _claimComoConvidado ? '' : 'none';
   const code = document.getElementById('claimCode'); if (code) code.value = '';
+  const est = _gfEstado(selectedId);
+  if (est && est.status === 'pendente' && est.origem === 'servidor') _gfFeito('gfEstPendente', 'gfEstPendenteSub');
+  else if (_gfTemEmail) _gfPasso('1');
+  else gfMostrarPedido();
   document.getElementById('claimOverlay').classList.add('open');
 }
 function closeClaimModal() { document.getElementById('claimOverlay').classList.remove('open'); }
+// Pedido sem prova: para fichas sem email público, ou "não tenho acesso".
+function gfMostrarPedido() {
+  const intro = document.getElementById('gfPedidoIntro');
+  if (intro) intro.textContent = t(_gfTemEmail ? 'gfPedidoIntro' : 'gfPedidoIntroSemEmail');
+  const conv = document.getElementById('gfGuestFields');
+  if (conv) conv.style.display = _gfEu() ? 'none' : '';
+  const voltar = document.getElementById('gfVoltarRow');
+  if (voltar) voltar.style.display = _gfTemEmail ? '' : 'none';
+  // O que já escreveu no passo do código passa para aqui.
+  [['gfCargo1', 'gfCargo'], ['gfTel1', 'gfTel'], ['gfMsg1', 'gfMsg']].forEach(([de, para]) => {
+    const a = document.getElementById(de), b = document.getElementById(para);
+    if (a && b && a.value.trim() && !b.value.trim()) b.value = a.value;
+  });
+  _gfPasso('pedido');
+}
+function gfVoltarCodigo() { _gfPasso('1'); }
+const _gfVal = (id) => String((document.getElementById(id) || {}).value || '').trim();
+async function gfEnviarPedido(btn) {
+  if (!_claimCompanyId) return;
+  const me = _gfEu();
+  const corpo = { telefone: _gfVal('gfTel'), cargo: _gfVal('gfCargo'), mensagem: _gfVal('gfMsg') };
+  if (!me) {
+    corpo.nome = _gfVal('gfNome');
+    corpo.email = _gfVal('gfEmail');
+    if (corpo.nome.length < 2) { showToast(t('gfNomeReq')); document.getElementById('gfNome').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(corpo.email)) { showToast(t('gfEmailReq')); document.getElementById('gfEmail').focus(); return; }
+  }
+  if (corpo.telefone.replace(/\D/g, '').length < 9) { showToast(t('gfTelReq')); document.getElementById('gfTel').focus(); return; }
+  if (corpo.mensagem.length < 10) { showToast(t('gfMsgReq')); document.getElementById('gfMsg').focus(); return; }
+  if (btn) btn.disabled = true;
+  const id = _claimCompanyId;
+  try {
+    await apiFetch('/claims/' + id + '/pedido', { method: 'POST', body: corpo });
+    _gfDepoisDoPedido(id, !me);
+  } catch (e) {
+    if (e.status === 409 && /PEDIDO_PENDENTE/.test(e.body || '')) _gfDepoisDoPedido(id, !me, true);
+    else showToast(e.message || t('gfErroEnvio'));
+  } finally { if (btn) btn.disabled = false; }
+}
+// Pedido entregue (com código confirmado ou sem prova): fica à espera da Hivex.
+function _gfDepoisDoPedido(id, semConta, jaHavia) {
+  if (semConta) _gfLocalMarcar(id);
+  _gfFeito(jaHavia ? 'gfEstPendente' : 'gfEnviado', jaHavia ? 'gfEstPendenteSub' : 'gfEnviadoSub');
+  _ev('reclamada');
+  const linha = () => {
+    const c = companies.find(x => Number(x.id) === Number(id));
+    const row = document.getElementById('dpClaimRow');
+    if (c && row && Number(selectedId) === Number(id)) _gfDesenharLinha(c, row);
+  };
+  linha();
+  _gfCarregarMeus(true).then(linha);
+}
 async function claimSendCode(btn) {
   if (!_claimCompanyId) return;
   if (btn) { btn.disabled = true; btn.textContent = t('sendingBtn'); }
+  const extras = { cargo: _gfVal('gfCargo1'), telefone: _gfVal('gfTel1'), mensagem: _gfVal('gfMsg1') };
   try {
     const r = _claimComoConvidado
-      ? await apiFetch('/claims/' + _claimCompanyId + '/guest', { method: 'POST' })
-      : await api.requestClaimCode(_claimCompanyId);
+      ? await apiFetch('/claims/' + _claimCompanyId + '/guest', { method: 'POST', body: extras })
+      : await apiFetch('/claims/' + _claimCompanyId, { method: 'POST', body: extras });
     document.getElementById('claimSentEmail').textContent = r.sentTo || '';
-    document.getElementById('claimStep1').style.display = 'none';
-    document.getElementById('claimStep2').style.display = '';
+    _gfPasso('2');
     setTimeout(() => document.getElementById('claimCode')?.focus(), 150);
   } catch (e) {
-    if (e.status === 409 && _claimComoConvidado) {
+    const corpo = e.body || '';
+    if (e.status === 409 && /PEDIDO_PENDENTE/.test(corpo)) {
+      _gfDepoisDoPedido(_claimCompanyId, false, true);
+    } else if (e.status === 422 && /SEM_EMAIL/.test(corpo)) {
+      _gfTemEmail = false;
+      gfMostrarPedido();
+    } else if (e.status === 409 && _claimComoConvidado) {
       // Ficha com gestor: se for o próprio, basta entrar na conta.
       closeClaimModal();
       showToast(e.message || t('claimNeedLogin'));
@@ -10480,28 +10972,34 @@ async function claimVerify(btn) {
   const code = (document.getElementById('claimCode')?.value || '').replace(/\D/g, '');
   if (code.length !== 6) { showToast(t('claimCodeInvalid')); return; }
   if (btn) btn.disabled = true;
+  const id = _claimCompanyId;
   try {
-    let me;
+    let r, me;
     if (_claimComoConvidado) {
-      const r = await apiFetch('/claims/' + _claimCompanyId + '/guest/verify', { method: 'POST', body: { code } });
+      // O código prova o email da ficha: entra já na Hivex com ele.
+      r = await apiFetch('/claims/' + id + '/guest/verify', { method: 'POST', body: { code } });
       me = r.user;
       localStorage.setItem('hive_user', JSON.stringify(me));
       isAdminMode = me.is_admin === true;
       updateNavAuth();
       try { syncFavouritesFromServer(); } catch (_) {}
+      _claimComoConvidado = false;
     } else {
-      await api.verifyClaim(_claimCompanyId, code);
-      me = JSON.parse(localStorage.getItem('hive_user') || 'null');
+      r = await api.verifyClaim(id, code);
+      me = _gfEu();
     }
-    // Reflect the new ownership locally so ✎ / inbox appear immediately.
+    if (r && r.estado && r.estado !== 'aprovado') {
+      // Fluxo atual: a Hivex aprova no site antes de a ficha mudar de mãos.
+      _gfDepoisDoPedido(id, false);
+      return;
+    }
+    // Servidor antigo (sem 'estado'): a ficha já passou para esta conta.
     // Number(): o id da conta chega como texto (BIGINT) e o editor compara com número.
-    const c = companies.find(x => Number(x.id) === Number(_claimCompanyId));
+    const c = companies.find(x => Number(x.id) === Number(id));
     if (c && me) c.created_by = Number(me.id);
-    const id = _claimCompanyId;
     closeClaimModal();
-    showToast(t('claimSuccess'));
+    showToast(t('gfEstAprovado'));
     _ev('reclamada');
-    // Segue direto para completar a ficha (descrição, logótipo, fotos…).
     try {
       openDetail(id);
       setTimeout(() => { try { if (selectedId === id) openEditCompany(); } catch (_) {} }, 900);
@@ -10510,10 +11008,58 @@ async function claimVerify(btn) {
     showToast(e.message || 'Código inválido');
   } finally { if (btn) btn.disabled = false; }
 }
+// Link da campanha "reclame a sua ficha": /c/{id}-{slug}?gerir=1 → a página da
+// empresa leva à app com ?company={id}&gerir=1 e o formulário abre sozinho
+// assim que a ficha estiver aberta (com ou sem mapa). Tira o gerir do endereço
+// para um F5 não o reabrir.
+(function () {
+  try {
+    const p = new URLSearchParams(location.search);
+    if (p.get('gerir') !== '1') return;
+    const m = /^\/c\/(\d+)/.exec(location.pathname);
+    const id = Number(p.get('company') || (m && m[1]));
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete('gerir');
+      history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash);
+    } catch (_) {}
+    if (!Number.isFinite(id) || id <= 0) return;
+    let n = 0, pedidoAbrir = false;
+    const iv = setInterval(() => {
+      if (++n > 75) { clearInterval(iv); return; }   // ~15 s
+      // Sem ?company (ex.: só o caminho /c/): abre a ficha quando houver catálogo.
+      if (!p.get('company') && !pedidoAbrir && typeof companyFindOpen === 'function' && (companies || []).length) {
+        pedidoAbrir = true; clearInterval(iv); companyFindOpen(id, 'claim'); return;
+      }
+      if (Number(selectedId) !== id) return;
+      clearInterval(iv);
+      setTimeout(() => {
+        try {
+          const row = document.getElementById('dpClaimRow');
+          if (row && row.style.display === 'none') return;   // já é o gestor
+          openClaimModal();
+        } catch (_) {}
+      }, 350);
+    }, 200);
+  } catch (_) {}
+})();
+// Mudança de língua: a linha da ficha e o separador do painel são desenhados em JS.
+function _gfRelang() {
+  try {
+    const row = document.getElementById('dpClaimRow');
+    const c = selectedId != null ? companies.find(x => Number(x.id) === Number(selectedId)) : null;
+    if (row && c && row.style.display !== 'none') _gfDesenharLinha(c, row);
+    if (_adminCurrentTab === 'gestao' && document.getElementById('adminPanel').classList.contains('open')) _gfAdmDesenhar();
+  } catch (_) {}
+}
 window.openClaimModal = openClaimModal;
 window.closeClaimModal = closeClaimModal;
 window.claimSendCode = claimSendCode;
 window.claimVerify = claimVerify;
+window.gfMostrarPedido = gfMostrarPedido;
+window.gfVoltarCodigo = gfVoltarCodigo;
+window.gfEnviarPedido = gfEnviarPedido;
+window.gfEditarAprovada = gfEditarAprovada;
 
 // ── RFQ (pedido de orçamento multi-empresa) ────────────────────────────────────
 function openRfqModal(prefSector) {
@@ -14571,8 +15117,9 @@ let _adminCurrentTab = 'stats';
 // mobile drawer link). Fed by /admin/stats.pending. Inline-styled (no CSS bump).
 async function refreshAdminPendingBadge() {
   try {
-    const s = await apiFetch('/admin/stats');
-    const n = (s && s.pending) ? s.pending : 0;
+    // Empresas por aprovar + pedidos para gerir uma ficha (separador próprio).
+    const [s, g] = await Promise.all([apiFetch('/admin/stats'), _gfAdmContar()]);
+    const n = ((s && s.pending) ? s.pending : 0) + (g || 0);
     document.querySelectorAll('.admin-menu-item, .admin-mobile-link').forEach(el => {
       let b = el.querySelector('.admin-pending-badge');
       if (n > 0) {
@@ -14592,6 +15139,7 @@ window.refreshAdminPendingBadge = refreshAdminPendingBadge;
 function openAdminPanel() {
   document.getElementById('adminPanel').classList.add('open');
   adminSwitchTab('stats');
+  _gfAdmContar();   // contador dos pedidos de gestão no separador
 }
 
 function closeAdminPanel() {
@@ -14601,15 +15149,175 @@ function closeAdminPanel() {
 function adminSwitchTab(tab) {
   _adminCurrentTab = tab;
   document.querySelectorAll('.admin-tab').forEach((el, i) => {
-    el.classList.toggle('active', ['stats','saude','pending','all','reports','errors'][i] === tab);
+    el.classList.toggle('active', ['stats','saude','gestao','pending','all','reports','errors'][i] === tab);
   });
   if (tab === 'stats') adminLoadStats();
   else if (tab === 'saude') adminLoadSaude();
+  else if (tab === 'gestao') adminLoadClaims();
   else if (tab === 'pending') adminLoadCompanies('pending');
   else if (tab === 'reports') adminLoadReports('pending');
   else if (tab === 'errors') adminLoadErrors();
   else adminLoadCompanies();
 }
+
+// ── ADMIN: PEDIDOS DE GESTÃO ──────────────────────────────────────────────
+// O dono aprova cada pedido para gerir uma ficha aqui no site, não por email
+// (decisão de 2026-12). GET /admin/claims?estado=… lista; aprovar dá a ficha
+// à conta de quem pediu (e recusa os outros pedidos da mesma ficha); recusar
+// pede um motivo curto, que segue no email à pessoa.
+let _gfAdmEstado = 'pendente';
+let _gfAdmRows = [];
+let _gfAdmErro = '';
+let _gfAdmPendentes = 0;
+const _gfAdmLocale = () => ({ pt: 'pt-PT', en: 'en-GB', fr: 'fr-FR', es: 'es-ES', de: 'de-DE' }[currentLang] || 'pt-PT');
+const _gfAdmData = (d) => { try { return d ? new Date(d).toLocaleString(_gfAdmLocale(), { dateStyle: 'medium', timeStyle: 'short' }) : ''; } catch (_) { return ''; } };
+// Contador no separador (e somado ao do menu de administração).
+function _gfAdmBadge(n) {
+  _gfAdmPendentes = Math.max(0, Number(n) || 0);
+  const b = document.getElementById('admGfBadge');
+  if (!b) return;
+  b.textContent = String(_gfAdmPendentes);
+  b.hidden = !_gfAdmPendentes;
+}
+async function _gfAdmContar() {
+  try { const r = await apiFetch('/admin/claims/count'); _gfAdmBadge(r && r.pendentes); return _gfAdmPendentes; }
+  catch (_) { return 0; }
+}
+async function adminLoadClaims(estado) {
+  if (estado) _gfAdmEstado = estado;
+  const body = document.getElementById('adminBody');
+  if (!body) return;
+  _gfAdmRows = null; _gfAdmErro = '';
+  _gfAdmDesenhar();
+  try {
+    const rows = await apiFetch('/admin/claims?estado=' + encodeURIComponent(_gfAdmEstado));
+    if (_adminCurrentTab !== 'gestao') return;   // entretanto abriu-se outro separador
+    _gfAdmRows = Array.isArray(rows) ? rows : [];
+    if (_gfAdmEstado === 'pendente') _gfAdmBadge(_gfAdmRows.filter(r => r.status === 'pendente').length);
+  } catch (e) {
+    if (_adminCurrentTab !== 'gestao') return;
+    _gfAdmRows = []; _gfAdmErro = e.message || t('admError');
+  }
+  _gfAdmDesenhar();
+}
+function _gfAdmDesenhar() {
+  const body = document.getElementById('adminBody');
+  if (!body || _adminCurrentTab !== 'gestao') return;
+  const filtros = [['pendente', 'gfAdmFPend'], ['aprovado', 'gfAdmFAprov'], ['recusado', 'gfAdmFRecus'], ['todos', 'gfAdmFTodos']]
+    .map(([v, k]) => '<button type="button" class="gf-adm-filtro" aria-pressed="' + (v === _gfAdmEstado) + '" onclick="adminLoadClaims(\'' + v + '\')">' + escHtml(t(k)) + '</button>').join('');
+  let lista;
+  if (_gfAdmRows === null) lista = '<div class="gf-adm-vazio">' + escHtml(t('loadingGeneric')) + '</div>';
+  else if (_gfAdmErro) lista = '<div class="gf-adm-vazio" style="color:var(--red)">' + escHtml(_gfAdmErro) + '</div>';
+  else if (!_gfAdmRows.length) lista = '<div class="gf-adm-vazio">' + escHtml(t('gfAdmVazio')) + '</div>';
+  else lista = _gfAdmRows.map(_gfAdmLinha).join('');
+  body.innerHTML = '<div class="gf-adm">' +
+    '<p class="gf-adm-sub">' + escHtml(t('gfAdmSub')) + '</p>' +
+    '<div class="gf-adm-filtros" role="group">' + filtros + '</div>' +
+    '<div id="gfAdmLista">' + lista + '</div></div>';
+}
+function _gfAdmLinha(r) {
+  const st = { pendente: ['pending', 'gfAdmStPend'], aprovado: ['approved', 'gfAdmStAprov'], recusado: ['rejected', 'gfAdmStRecus'], codigo: ['removed', 'gfAdmStCod'] }[r.status] || ['removed', r.status];
+  const url = r.company_slug_url || ('/?company=' + Number(r.company_id));
+  // O email de contacto só vale como prova se a conta o provou.
+  const contacto = [
+    r.email ? '<a href="mailto:' + escHtml(r.email) + '">' + escHtml(r.email) + '</a>' +
+      (r.email_provado === false ? ' <span class="gf-adm-aviso">' + escHtml(t('gfAdmEmailNaoConf')) + '</span>' : '') : '',
+    r.telefone ? '<a href="tel:' + escHtml(String(r.telefone).replace(/[^\d+]/g, '')) + '">' + escHtml(r.telefone) + '</a>' : '',
+  ].filter(Boolean).join(' · ');
+  const prova = r.sem_prova
+    ? '<span class="gf-adm-prova gf-adm-semprova">' + escHtml(t('gfAdmSemProva')) + '</span>'
+    : (r.status === 'codigo' || !r.verified_at
+      ? '<span class="gf-adm-prova gf-adm-semprova">' + escHtml(t('gfAdmSoCodigo')) + '</span>'
+      : '<span class="gf-adm-prova gf-adm-comprova">✓ ' + escHtml(t('gfAdmProvaCodigo')) + (r.company_email_mascarado ? ' <strong>' + escHtml(r.company_email_mascarado) + '</strong>' : '') + '</span>');
+  const avisos = [
+    r.company_dono_real ? '<span class="gf-adm-aviso">' + escHtml(t('gfAdmTemDono')) + '</span>' : '',
+    (r.sem_prova && !r.user_id && r.status === 'pendente') ? '<span class="gf-adm-nota">' + escHtml(t('gfAdmSemConta')) + '</span>' : '',
+  ].join('');
+  const datas = escHtml(_gfFmt(t('gfAdmRecebido'), { d: _gfAdmData(r.created_at) })) +
+    (r.revisto_em ? ' · ' + escHtml(_gfFmt(t('gfAdmRevisto'), { d: _gfAdmData(r.revisto_em) })) : '');
+  const acoes = r.status === 'pendente'
+    ? '<button type="button" class="admin-action-btn gf-adm-aprovar" onclick="adminClaimAprovar(' + Number(r.id) + ', this)">' + escHtml(t('gfAdmAprovar')) + '</button>' +
+      '<button type="button" class="admin-action-btn danger" onclick="adminClaimRecusar(' + Number(r.id) + ')">' + escHtml(t('gfAdmRecusar')) + '</button>'
+    : '';
+  return '<div class="admin-company-row gf-adm-row" id="gfAdmRow' + Number(r.id) + '">' +
+    '<div class="gf-adm-topo"><div class="gf-adm-emp"><a href="' + escHtml(url) + '" target="_blank" rel="noopener">' + escHtml(r.company_name || ('#' + r.company_id)) + '</a>' +
+      ' <span class="gf-adm-id">#' + Number(r.company_id) + '</span></div>' +
+      '<span class="admin-status-badge ' + st[0] + '">' + escHtml(t(st[1])) + '</span></div>' +
+    '<div class="gf-adm-quem"><strong>' + escHtml(r.nome || '—') + '</strong>' + (r.cargo ? ' <span class="gf-adm-cargo">(' + escHtml(r.cargo) + ')</span>' : '') +
+      (contacto ? '<div class="gf-adm-contacto">' + contacto + '</div>' : '') + '</div>' +
+    '<div>' + prova + avisos + '</div>' +
+    (r.mensagem ? '<blockquote class="gf-adm-msg">' + escHtml(r.mensagem) + '</blockquote>' : '') +
+    (r.status === 'recusado' && r.motivo ? '<div class="gf-adm-motivo"><strong>' + escHtml(t('gfAdmMotivo')) + '</strong> ' + escHtml(_gfMotivo(r.motivo)) + '</div>' : '') +
+    '<div class="gf-adm-datas">' + datas + '</div>' +
+    '<div class="gf-adm-acoes">' + acoes +
+      '<button type="button" class="admin-action-btn" onclick="adminViewReportedCompany(' + Number(r.company_id) + ')">' + escHtml(t('gfAdmVerFicha')) + '</button></div>' +
+    '<div class="gf-adm-recusa" id="gfAdmRecusa' + Number(r.id) + '" hidden>' +
+      '<input type="text" class="contact-input" maxlength="300" id="gfAdmMotivo' + Number(r.id) + '" placeholder="' + escHtml(t('gfAdmMotivoPh')) + '" onkeydown="if(event.key===\'Enter\')adminClaimConfirmarRecusa(' + Number(r.id) + ', this.nextElementSibling)"/>' +
+      '<button type="button" class="admin-action-btn danger" onclick="adminClaimConfirmarRecusa(' + Number(r.id) + ', this)">' + escHtml(t('gfAdmConfirmarRecusa')) + '</button>' +
+      '<button type="button" class="admin-action-btn" onclick="this.parentNode.hidden=true">' + escHtml(t('gfAdmCancelar')) + '</button>' +
+    '</div></div>';
+}
+const _gfFmt = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m));
+// Depois de decidir: a linha muda no sítio e o contador desce.
+function _gfAdmAtualizar(id, patch) {
+  const r = (_gfAdmRows || []).find(x => Number(x.id) === Number(id));
+  if (!r) return;
+  const eraPendente = r.status === 'pendente';
+  Object.assign(r, patch);
+  if (eraPendente && r.status !== 'pendente') _gfAdmBadge(_gfAdmPendentes - 1);
+  const el = document.getElementById('gfAdmRow' + Number(id));
+  if (el) el.outerHTML = _gfAdmLinha(r);
+}
+async function adminClaimAprovar(id, btn) {
+  const r = (_gfAdmRows || []).find(x => Number(x.id) === Number(id));
+  if (!r) return;
+  if (!confirm(_gfFmt(t('gfAdmConfAprovar'), { c: r.company_name || ('#' + r.company_id), p: r.nome || r.email || '' }))) return;
+  if (btn) btn.disabled = true;
+  try {
+    const res = await apiFetch('/admin/claims/' + Number(id) + '/aprovar', { method: 'POST', body: {} });
+    const agora = new Date().toISOString();
+    _gfAdmAtualizar(id, { status: 'aprovado', revisto_em: (res && res.revisto_em) || agora, user_id: (res && res.user_id) || r.user_id });
+    // Os outros pedidos da mesma ficha foram recusados no servidor.
+    (_gfAdmRows || []).filter(x => Number(x.company_id) === Number(r.company_id) && Number(x.id) !== Number(id) && x.status === 'pendente')
+      .forEach(x => _gfAdmAtualizar(x.id, { status: 'recusado', motivo: t('gfAdmOutroAprovado'), revisto_em: agora }));
+    // A ficha em memória passa a ter dono (o "É a sua empresa?" desaparece).
+    const c = companies.find(x => Number(x.id) === Number(r.company_id));
+    if (c && (res && res.user_id || r.user_id)) c.created_by = Number((res && res.user_id) || r.user_id);
+    showToast(t('gfAdmAprovadoOk'));
+    _gfAdmMenuBadge();
+  } catch (e) {
+    showToast(e.message || t('admError'));
+    if (btn) btn.disabled = false;
+  }
+}
+function adminClaimRecusar(id) {
+  const caixa = document.getElementById('gfAdmRecusa' + Number(id));
+  if (!caixa) return;
+  caixa.hidden = false;
+  const inp = document.getElementById('gfAdmMotivo' + Number(id));
+  if (inp) inp.focus();
+}
+async function adminClaimConfirmarRecusa(id, btn) {
+  const inp = document.getElementById('gfAdmMotivo' + Number(id));
+  const motivo = String((inp && inp.value) || '').trim().slice(0, 300);
+  if (!motivo) { showToast(t('gfAdmMotivoReq')); if (inp) inp.focus(); return; }
+  if (btn) btn.disabled = true;
+  try {
+    const res = await apiFetch('/admin/claims/' + Number(id) + '/recusar', { method: 'POST', body: { motivo } });
+    _gfAdmAtualizar(id, { status: 'recusado', motivo, revisto_em: (res && res.revisto_em) || new Date().toISOString() });
+    showToast(t('gfAdmRecusadoOk'));
+    _gfAdmMenuBadge();
+  } catch (e) {
+    showToast(e.message || t('admError'));
+    if (btn) btn.disabled = false;
+  }
+}
+// O contador do menu de administração soma empresas pendentes e pedidos de gestão.
+function _gfAdmMenuBadge() { try { refreshAdminPendingBadge(); } catch (_) {} }
+window.adminLoadClaims = adminLoadClaims;
+window.adminClaimAprovar = adminClaimAprovar;
+window.adminClaimRecusar = adminClaimRecusar;
+window.adminClaimConfirmarRecusa = adminClaimConfirmarRecusa;
 
 // ── ADMIN REPORTS QUEUE ───────────────────────────────────────────────────
 async function adminLoadReports(status) {

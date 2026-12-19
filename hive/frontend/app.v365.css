@@ -5184,3 +5184,57 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
   .sm-push>span{flex:1 1 calc(100% - 24px)}
   .sm-push .btn-submit{min-height:40px;font-size:14px;margin-left:24px}
 }
+/* ── Gerir esta ficha: pedido com código ou sem prova, aprovado pela Hivex ── */
+.gf-modal .gf-empresa{font-size:15px;font-weight:700;color:var(--text);margin:-6px 0 10px}
+.gf-modal .gf-empresa:empty{display:none}
+.gf-modal .gf-intro{font-size:15px;color:var(--text-secondary);line-height:1.55;margin:0 0 10px}
+.gf-modal .form-row{margin-bottom:10px}
+.gf-modal .form-row .contact-input{font-size:15px;padding:10px 12px;border-radius:10px;background:var(--bg)}
+.gf-modal textarea.contact-input{resize:vertical;min-height:72px;line-height:1.45}
+.gf-modal .gf-btn{width:100%;font-size:17px;padding:13px;margin-top:4px}
+.gf-modal .gf-btn:disabled{opacity:.6;cursor:default}
+.gf-campos{margin:12px 0 6px}
+.gf-feito{text-align:center;padding:6px 0 2px}
+.gf-feito-ico{width:52px;height:52px;margin:4px auto 10px;border-radius:50%;background:var(--green-light);color:var(--green);font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gf-feito-tit{font-size:18px;font-weight:800;color:var(--text);margin:0 0 6px;line-height:1.35}
+.gf-feito-sub{font-size:14px;color:var(--text-secondary);line-height:1.5;margin:0 0 16px}
+/* Estado do pedido no fim da ficha */
+.gf-estado{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:14px;line-height:1.45;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text-secondary)}
+.gf-estado strong{color:var(--text)}
+.gf-estado span{flex:1 1 200px}
+.gf-est-pend{border-color:#f59e0b;background:var(--gold-light)}
+.gf-est-recus{border-color:var(--red);background:var(--red-light)}
+.gf-est-aprov{border-color:var(--green);background:var(--green-light)}
+/* Painel de administração: separador "Pedidos de gestão" */
+.gf-adm-badge{margin-left:6px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;border-radius:9px;padding:1px 6px;vertical-align:1px}
+.gf-adm-sub{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.45}
+.gf-adm-filtros{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.gf-adm-filtro{font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface);color:var(--text-secondary);cursor:pointer}
+.gf-adm-filtro[aria-pressed="true"]{border-color:var(--primary);background:var(--primary);color:#fff}
+.gf-adm-vazio{text-align:center;padding:32px;color:var(--muted)}
+.gf-adm-row{flex-direction:column;align-items:stretch;gap:6px}
+.gf-adm-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gf-adm-emp{font-weight:800;font-size:15px;min-width:0;overflow-wrap:anywhere}
+.gf-adm-emp a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.gf-adm-id{font-size:11px;color:var(--muted);font-weight:400}
+.gf-adm-quem{font-size:14px;color:var(--text)}
+.gf-adm-cargo{color:var(--text-secondary)}
+.gf-adm-contacto{font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.gf-adm-contacto a{color:var(--primary)}
+.gf-adm-prova{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;margin-right:6px}
+.gf-adm-comprova{background:var(--green-light);color:var(--green)}
+.gf-adm-semprova{background:var(--gold-light);color:#92400e}
+[data-theme="dark"] .gf-adm-semprova{color:#fcd34d}
+[data-theme="dark"] .gf-adm-comprova{color:#6ee7b7}
+.gf-adm-aviso{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;margin-right:6px;background:var(--red-light);color:var(--red)}
+[data-theme="dark"] .gf-adm-aviso{color:#fca5a5}
+.gf-adm-nota{font-size:12px;color:var(--muted)}
+.gf-adm-msg{margin:2px 0;padding:8px 12px;border-left:3px solid var(--border);background:var(--bg);border-radius:0 8px 8px 0;font-size:14px;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.gf-adm-motivo{font-size:13px;color:var(--text-secondary)}
+.gf-adm-datas{font-size:12px;color:var(--muted)}
+.gf-adm-acoes{display:flex;gap:6px;flex-wrap:wrap}
+.gf-adm-aprovar{border-color:var(--green);color:var(--green)}
+.gf-adm-aprovar:hover{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
+.gf-adm-recusa{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.gf-adm-recusa[hidden]{display:none}
+.gf-adm-recusa .contact-input{flex:1 1 220px;font-size:14px;padding:8px 10px;border-radius:8px}

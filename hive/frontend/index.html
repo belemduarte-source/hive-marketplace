@@ -184,7 +184,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v364.css"/>
+  <link rel="stylesheet" href="app.v365.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -557,6 +557,7 @@
     <div class="admin-tabs">
       <div class="admin-tab active" onclick="adminSwitchTab('stats')" data-i18n="adminTabStats">Estatísticas</div>
       <div class="admin-tab" onclick="adminSwitchTab('saude')" data-i18n="adminTabHealth">Saúde do marketplace</div>
+      <div class="admin-tab" onclick="adminSwitchTab('gestao')"><span data-i18n="adminTabClaims">Pedidos de gestão</span><span class="gf-adm-badge" id="admGfBadge" hidden></span></div>
       <div class="admin-tab" onclick="adminSwitchTab('pending')" data-i18n="adminTabPending">Pendentes</div>
       <div class="admin-tab" onclick="adminSwitchTab('all')" data-i18n="adminTabAll">Todas</div>
       <div class="admin-tab" onclick="adminSwitchTab('reports')" data-i18n="adminTabReports">Reportes</div>
@@ -1760,24 +1761,50 @@
   </div>
 </div>
 
+<!-- GERIR ESTA FICHA — prova pelo código no email público da ficha OU pedido sem
+     prova (nome/telefone/mensagem). Em ambos os casos o pedido fica à espera da
+     Hivex (separador "Pedidos de gestão" do painel de administração). -->
 <div class="overlay" id="claimOverlay" onclick="if(event.target===this)closeClaimModal()" role="dialog" aria-modal="true" aria-labelledby="claimTitle">
-  <div class="modal" style="width:520px">
+  <div class="modal gf-modal" style="width:520px">
     <button class="modal-close" onclick="closeClaimModal()" aria-label="Fechar">×</button>
-    <h2 id="claimTitle" class="legal-title" data-i18n="claimTitle">Reclamar ficha da empresa</h2>
+    <h2 id="claimTitle" class="legal-title" data-i18n="gfTitle">Gerir esta ficha</h2>
+    <p class="gf-empresa" id="gfEmpresa"></p>
     <div id="claimStep1">
-      <p style="font-size:16px;color:var(--text-secondary);line-height:1.6" data-i18n="claimIntro">Para provar que gere esta empresa, enviamos um código de 6 dígitos para o email público da ficha. Com a ficha reclamada pode editar os dados, responder a avaliações e ver estatísticas.</p>
+      <p class="gf-intro" data-i18n="gfIntro">Para gerir esta ficha, prove que tem acesso ao email público da empresa: enviamos-lhe um código de 6 dígitos. Depois a Hivex confirma o pedido e passa a poder editar os dados, responder a avaliações e receber pedidos.</p>
       <p class="claim-target" id="claimTargetRow"><span data-i18n="claimTargetLbl">Enviaremos o código para</span> <strong id="claimTarget"></strong></p>
-      <p class="claim-note" id="claimGuestNote" data-i18n="claimGuestNote">Não precisa de criar conta: ao confirmar o código, entra na Hivex com este email e a ficha fica sua.</p>
-      <p class="claim-note" id="claimNoEmail" style="display:none" data-i18n="claimNoEmailMsg">Esta ficha não tem email público. Escreva-nos para geral.hivex@gmail.com e tratamos do pedido.</p>
-      <button class="btn-submit" style="width:100%;font-size:18px;padding:14px" onclick="claimSendCode(this)" data-i18n="claimSendBtn">Enviar código para o email da ficha</button>
-      <p class="claim-note" data-i18n-html="claimNoAccess">Não tem acesso a este email? Escreva-nos para <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a>.</p>
+      <p class="claim-note" id="claimGuestNote" data-i18n="gfGuestNote">Não precisa de criar conta: ao confirmar o código entra na Hivex com este email.</p>
+      <div class="gf-campos">
+        <div class="form-row"><label for="gfCargo1" data-i18n="gfCargoLbl">O seu cargo na empresa (opcional)</label><input type="text" id="gfCargo1" class="contact-input" maxlength="80" autocomplete="organization-title" data-i18n-ph="gfCargoPh" placeholder="Ex.: sócio-gerente, administrativa"/></div>
+        <div class="form-row"><label for="gfTel1" data-i18n="gfTelOpc">Telefone (opcional)</label><input type="tel" id="gfTel1" class="contact-input" maxlength="30" autocomplete="tel"/></div>
+        <div class="form-row"><label for="gfMsg1" data-i18n="gfMsgLbl">Mensagem para a Hivex (opcional)</label><textarea id="gfMsg1" class="contact-input" maxlength="1000" rows="3" data-i18n-ph="gfMsgPh" placeholder="Ex.: sou o sócio-gerente; o email da ficha é o da contabilidade."></textarea></div>
+      </div>
+      <button class="btn-submit gf-btn" onclick="claimSendCode(this)" data-i18n="claimSendBtn">Enviar código para o email da ficha</button>
+      <p class="claim-note"><button type="button" class="auth-link" onclick="gfMostrarPedido()" data-i18n="gfSemAcesso">Não tem acesso a este email? Peça sem código →</button></p>
     </div>
     <div id="claimStep2" style="display:none">
       <p style="font-size:16px;color:var(--text-secondary)"><span data-i18n="claimSentTo">Código enviado para</span> <strong id="claimSentEmail"></strong></p>
       <div class="form-row" style="margin:14px 0">
-        <input type="text" id="claimCode" class="contact-input" inputmode="numeric" maxlength="6" placeholder="______" style="text-align:center;font-size:30px;letter-spacing:12px;font-weight:800"/>
+        <input type="text" id="claimCode" class="contact-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="______" style="text-align:center;font-size:30px;letter-spacing:12px;font-weight:800"/>
       </div>
-      <button class="btn-submit" style="width:100%;font-size:18px;padding:14px" onclick="claimVerify(this)" data-i18n="claimVerifyBtn">Confirmar código</button>
+      <button class="btn-submit gf-btn" onclick="claimVerify(this)" data-i18n="claimVerifyBtn">Confirmar código</button>
+    </div>
+    <div id="claimStepPedido" style="display:none">
+      <p class="gf-intro" id="gfPedidoIntro"></p>
+      <div id="gfGuestFields">
+        <div class="form-row"><label for="gfNome" data-i18n="gfNomeLbl">O seu nome</label><input type="text" id="gfNome" class="contact-input" maxlength="120" autocomplete="name"/></div>
+        <div class="form-row"><label for="gfEmail" data-i18n="gfEmailLbl">O seu email</label><input type="email" id="gfEmail" class="contact-input" maxlength="254" autocomplete="email"/></div>
+      </div>
+      <div class="form-row"><label for="gfTel" data-i18n="gfTelLbl">Telefone</label><input type="tel" id="gfTel" class="contact-input" maxlength="30" autocomplete="tel"/></div>
+      <div class="form-row"><label for="gfCargo" data-i18n="gfCargoLbl">O seu cargo na empresa (opcional)</label><input type="text" id="gfCargo" class="contact-input" maxlength="80" autocomplete="organization-title" data-i18n-ph="gfCargoPh" placeholder="Ex.: sócio-gerente, administrativa"/></div>
+      <div class="form-row"><label for="gfMsg" data-i18n="gfMsgLblReq">Mensagem para a Hivex</label><textarea id="gfMsg" class="contact-input" maxlength="1000" rows="4" data-i18n-ph="gfMsgPh" placeholder="Ex.: sou o sócio-gerente; o email da ficha é o da contabilidade."></textarea></div>
+      <button class="btn-submit gf-btn" onclick="gfEnviarPedido(this)" data-i18n="gfPedidoBtn">Enviar pedido</button>
+      <p class="claim-note" id="gfVoltarRow"><button type="button" class="auth-link" onclick="gfVoltarCodigo()" data-i18n="gfVoltarCodigo">← Voltar ao código por email</button></p>
+    </div>
+    <div id="claimStepFeito" class="gf-feito" style="display:none">
+      <div class="gf-feito-ico" aria-hidden="true">✓</div>
+      <p class="gf-feito-tit" id="gfFeitoTit" role="status"></p>
+      <p class="gf-feito-sub" id="gfFeitoSub"></p>
+      <button class="btn-submit gf-btn" onclick="closeClaimModal()" data-i18n="gfFechar">Fechar</button>
     </div>
   </div>
 </div>
@@ -2059,7 +2086,7 @@
      vetoriais OpenFreeMap sem chave, clustering nativo e 3D) entra nesta fila
      pelo <head>, e só nos computadores (ver hx-sem-mapa). -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v364.js"></script>
+<script defer src="app.v365.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->

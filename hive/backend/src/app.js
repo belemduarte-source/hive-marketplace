@@ -861,6 +861,28 @@ const MIGRATIONS = [
   // de outra pessoa pode ter uma sessão aberta (provarEmail, routes/auth.js).
   // NULL = nenhuma sessão revogada.
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS sessions_valid_from TIMESTAMPTZ`,
+
+  // v18: pedidos de gestão de fichas (decisão do dono, 2026-12): o código do
+  // claim prova o controlo do email, mas a ficha só muda de mãos quando o
+  // administrador aprova no separador "Pedidos de gestão". status: 'codigo'
+  // (código enviado), 'pendente' (à espera da Hivex), 'aprovado', 'recusado'.
+  // sem_prova = pedido com mensagem, sem código (ficha sem email público ou
+  // quem pede não tem acesso a ele); nome/email = contacto escrito nesse pedido.
+  `ALTER TABLE claims ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'codigo'`,
+  `ALTER TABLE claims ADD COLUMN IF NOT EXISTS sem_prova BOOLEAN NOT NULL DEFAULT false`,
+  `ALTER TABLE claims ADD COLUMN IF NOT EXISTS mensagem TEXT`,
+  `ALTER TABLE claims ADD COLUMN IF NOT EXISTS telefone TEXT`,
+  `ALTER TABLE claims ADD COLUMN IF NOT EXISTS cargo TEXT`,
+  `ALTER TABLE claims ADD COLUMN IF NOT EXISTS nome TEXT`,
+  `ALTER TABLE claims ADD COLUMN IF NOT EXISTS email TEXT`,
+  `ALTER TABLE claims ADD COLUMN IF NOT EXISTS revisto_em TIMESTAMPTZ`,
+  `ALTER TABLE claims ADD COLUMN IF NOT EXISTS revisto_por BIGINT`,
+  `ALTER TABLE claims ADD COLUMN IF NOT EXISTS motivo TEXT`,
+  // Os claims confirmados antes desta regra já tinham transferido a ficha. Os
+  // novos passam a 'pendente' no mesmo UPDATE que grava verified_at, por isso
+  // repetir isto em cada bump não mexe em nada.
+  `UPDATE claims SET status = 'aprovado' WHERE verified_at IS NOT NULL AND status = 'codigo'`,
+  `CREATE INDEX IF NOT EXISTS idx_claims_pendente ON claims(status) WHERE status = 'pendente'`,
 ];
 
 // Version sentinel: bump this integer WHENEVER a statement is added to
@@ -869,7 +891,7 @@ const MIGRATIONS = [
 // on mismatch (or missing table) they run everything and store the new
 // version. Unlike the old column-existence sentinel this can never skip DROP
 // migrations, because the version is written only after a full run.
-const SCHEMA_VERSION = 17; // v17: users.sessions_valid_from (contas registadas com o email de outra pessoa)
+const SCHEMA_VERSION = 18; // v18: claims.status e pedidos de gestão aprovados pelo administrador
 
 async function ensureSchema() {
   if (_migrated) return;
@@ -951,6 +973,7 @@ app.post('/api/companies/:id/event', eventLimiter);     // analytics ping flood 
 app.post('/api/companies/:id/contact', contactLimiter); // guest-contact spam guard
 app.post('/api/claims/:companyId', claimLimiter);       // claim-code email guard
 app.post('/api/claims/:companyId/guest', claimLimiter); // claim sem conta — mesmo orçamento
+app.post('/api/claims/:companyId/pedido', claimLimiter); // pedido sem prova — mesmo orçamento
 app.post('/api/auth/code/request', codeLimiter);       // código de acesso por email
 app.post('/api/quote-requests', rfqLimiter);            // RFQ email fan-out guard
 app.use(['/api/tenders', '/api/tender-invites'], (req, res, next) =>
@@ -1226,7 +1249,15 @@ app.get('/c/:idslug', async (req, res, next) => {
     const BASE = 'https://www.hivex.pt';
     const slugCanon = `${c.id}-${hivexSlugify(c.name)}`;
     // Slug errado/antigo → 301 para a forma canónica (evita conteúdo duplicado)
-    if (req.params.idslug !== slugCanon) return res.redirect(301, `/c/${slugCanon}`);
+    // (o ?gerir=1 da campanha "reclame a sua ficha" segue no redirecionamento)
+    const gerir = req.query.gerir === '1';
+    if (req.params.idslug !== slugCanon) return res.redirect(301, `/c/${slugCanon}` + (gerir ? '?gerir=1' : ''));
+    // Campanha: o botão do email abre a ficha NA APP com o formulário «Gerir
+    // esta ficha» aberto (esta página SEO não carrega o JS da app).
+    if (gerir) {
+      res.set('Cache-Control', 'private, no-store');
+      return res.redirect(302, `/?company=${c.id}&gerir=1`);
+    }
     const canonical = `${BASE}/c/${slugCanon}`;
     const label = SECTOR_LABELS_PT[c.sector] ||
       (c.sector ? c.sector.charAt(0).toUpperCase() + c.sector.slice(1).replace(/_/g, ' ') : 'Empresa');
