@@ -4405,12 +4405,13 @@ button,input,select,textarea{font-family:inherit}
 .btn-submit.how-sec{background:var(--surface) !important;color:var(--primary) !important;border:1px solid var(--primary) !important;box-shadow:none !important}
 [data-theme="dark"] .how-ico{color:#93c5fd}
 
-/* ── Empresas Destacadas: coluna direita do mapa (computador ≥1280px) ──
-   Acento âmbar = destaque (o mesmo do selo "★ Destacado"). A ficha de uma
-   empresa abre exatamente por cima desta coluna (_sizeDetailPanel). */
+/* ── Empresas Destacadas: grupo da coluna esquerda do mapa (computador com
+   mapa, ≥1025px), entre os filtros e as Empresas Próximas ──
+   Acento âmbar = destaque (o mesmo do selo "★ Destacado"). Antes era uma
+   coluna à direita do mapa; ver "Coluna esquerda 40% | mapa 60%" mais abaixo. */
 .feat-panel{display:none}
-@media (min-width:1280px){
-  .feat-panel{display:flex;flex-direction:column;width:360px;min-width:340px;flex-shrink:0;background:var(--surface);border-left:1px solid var(--border);overflow:hidden}
+@media (min-width:1025px){
+  .feat-panel{display:flex;flex-direction:column;flex:0 0 auto;width:auto;min-width:0;background:transparent;border-bottom:1px solid var(--border)}
 }
 .feat-panel-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;flex-shrink:0}
 .feat-panel-title{display:flex;align-items:center;gap:8px;font-size:var(--fs-md);font-weight:600;color:var(--text)}
@@ -4436,13 +4437,13 @@ button,input,select,textarea{font-family:inherit}
 [data-theme="dark"] .feat-cta:hover{color:#fcd34d}
 /* Selo do alvará: escudo em ícone de linha (era emoji) à escala do texto */
 .badge-alvara svg{width:1em;height:1em;flex-shrink:0}
-@media (min-width:1600px){.feat-panel{width:412px}}
-/* Colunas do mapa e lista 30% maiores (pedido do dono, 19/12/2026): filtros e
-   Empresas Próximas à esquerda, Empresas Destacadas à direita e a vista Lista.
-   O zoom aumenta tudo por igual (letra, ícones, espaços e largura) por cima do
-   zoom fluido do body. Nada lá dentro se posiciona por coordenadas; a ficha
-   mede a coluna direita em px visuais (_sizeDetailPanel) e acompanha-a. */
-@media (min-width:1025px){.filter-sidebar,.feat-panel,#searchListView{zoom:1.3}}
+/* Coluna do mapa e lista 30% maiores (pedido do dono, 19/12/2026): a coluna
+   esquerda (filtros, Empresas Destacadas e Empresas Próximas) e a vista Lista.
+   O zoom aumenta tudo por igual (letra, ícones e espaços) por cima do zoom
+   fluido do body. As Destacadas estão dentro da coluna e herdam o zoom dela
+   (um zoom próprio somava-se: 1,69). Nada lá dentro se posiciona por
+   coordenadas. */
+@media (min-width:1025px){.filter-sidebar,#searchListView{zoom:1.3}}
 /* Pré-visualização do logótipo no registo: inteiro, como aparece nos cartões */
 .reg-logo-preview.has-img{background-color:#fff !important;background-size:contain !important;background-origin:content-box;padding:4px}
 /* Folha "Área" no telemóvel: ícones de linha por grupo */
@@ -4728,6 +4729,9 @@ a.tn-file-name:hover{text-decoration:underline}
 .feat-name{font-size:calc(var(--fs-sm) * 1.3)}
 .feat-sector,.feat-local,.feat-desc,.feat-foot{font-size:calc(var(--fs-xs) * 1.3)}
 .feat-sector .slc-dot{width:12px;height:12px}
+/* texto do setor num span: com o .feat-sector em flex, as reticências só pegam num filho */
+.feat-sector-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nearby-so-dest{padding:14px 12px;font-size:var(--fs-xs);color:var(--text-secondary);text-align:center}
 .feat-foot .badge-alvara{font-size:calc(var(--fs-xs) * 1.3) !important}
 
 /* ══ Vista "Lista" no computador: os cartões ocupam toda a área, da coluna
@@ -5316,3 +5320,40 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
 .maplibregl-ctrl-group button{width:40px !important;height:40px !important}
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon{background-size:32px 32px}
 .maplibregl-ctrl-group{border-radius:8px !important}
+
+/* ══ Coluna esquerda 40% | mapa 60% (pedido do dono, 19/12/2026) ══
+   Computador com mapa (≥1025px): uma só coluna à esquerda com ~40% da largura
+   e o mapa à direita com ~60%. Na coluna, num só scroll: os filtros (pesquisa
+   assistida, raio, Explorar por país), as Empresas Destacadas (com o
+   "Destaque a sua empresa" no fim do grupo) e as Empresas Próximas por
+   distância, sem repetir as destacadas (renderNearbyPanel). O mapa leva 60%
+   (sem zoom próprio) e a coluna o resto: uma largura em % na coluna, que tem
+   zoom 1,3, não daria 40% certos. A ficha abre à direita, por cima do mapa
+   (_sizeDetailPanel), e o openDetail reserva-lhe o espaço (_dpTapaMapa).
+   Vista Lista: a coluna volta à largura fixa de antes (as destacadas saem) e
+   os cartões ficam com o resto. Telemóveis e tablets (≤1024px) não têm
+   #searchPane (hx-sem-mapa): nada muda lá. */
+@media (min-width:1025px){
+  #searchPane > .filter-sidebar{flex:1 1 0 !important;width:auto !important;min-width:0 !important;max-width:none !important;overflow-x:hidden !important;overflow-y:auto !important;overscroll-behavior:contain}
+  #searchPane > .map-panel{flex:0 0 60%;min-width:0}
+  #searchPane > .filter-sidebar > .nearby-panel{flex:0 0 auto !important;min-height:auto !important;overflow:visible}
+  #searchPane #nearbyList,#searchPane #featList{flex:0 0 auto !important;min-height:auto;overflow:visible !important}
+  #searchPane .radius-section{border-bottom:0 !important;padding-bottom:12px !important}
+  #searchPane .country-pills{padding:0 16px 16px !important;border-bottom:1px solid var(--border)}
+  #searchPane .feat-panel-header{padding-top:16px}
+  #searchPane .feat-cta{margin:4px 12px 16px}
+  #searchPane.vista-lista > .filter-sidebar{flex:0 0 auto !important;width:380px !important;min-width:360px !important}
+  #searchPane.vista-lista > .map-panel{flex:1 1 0}
+  /* ficha aberta: o que flutua no mapa arruma-se na parte que se vê (--dp-tapa,
+     --vt-x, --vt-top e --loc-top: _dpMarcaTapa) — o Mapa | Lista e a rota ao
+     centro dela, sem tapar o + / −, o localizar e o aviso de sem área
+     encostados à ficha */
+  body.dp-aberto #searchPane .route-info,body.dp-aberto #searchPane .route-steps{left:calc((100% - var(--dp-tapa,0px)) / 2)}
+  body.dp-aberto #searchPane .view-toggle-bar{left:var(--vt-x,calc((100% - var(--dp-tapa,0px)) / 2));top:var(--vt-top,12px);max-width:var(--vt-max,none)}
+  body.dp-aberto #searchPane .view-result-count{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.dp-aberto #searchPane .btn-my-location{right:calc(12px + var(--dp-tapa,0px));top:var(--loc-top,12px)}
+  body.dp-aberto #searchPane .map-empty-hint{right:calc(16px + var(--dp-tapa,0px));max-width:min(520px,calc(100% - 32px - var(--dp-tapa,0px)))}
+  /* atribuição do mapa (licença OSM): dentro do #map os px são visuais
+     (contra-zoom 1/--z) e o --dp-tapa vem em px de CSS do .map-panel — daí o × --z */
+  body.dp-aberto #searchPane .maplibregl-ctrl-bottom-right{right:calc(var(--dp-tapa,0px) * var(--z,1))}
+}

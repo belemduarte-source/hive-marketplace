@@ -760,6 +760,10 @@
            "Todo", que já é o estado por defeito.) -->
     </div>
 
+    <!-- Explorar por país: pílulas com bandeira + contagem (clicar voa lá).
+         Fica com os filtros, por cima das Destacadas e das Próximas. -->
+    <div class="country-pills" id="countryPills" style="display:none"></div>
+
     <!-- SORT + FEATURED (combined) -->
     <div class="filter-section" style="display:none">
       <div class="filter-section-title"><i data-lucide="arrow-up-down"></i><span data-i18n="sortBy">Ordenar Por</span></div>
@@ -819,16 +823,32 @@
 
     </div><!-- /filters-layer2 -->
 
-    <!-- EMPRESAS PRÓXIMAS — na coluna esquerda, por baixo do raio (antes era uma
-         coluna à direita só a partir de 1500px e esta coluna ficava vazia).
-         Lista as empresas na zona visível do mapa. Só no computador. -->
+    <!-- EMPRESAS DESTACADAS — na coluna esquerda, por cima das Próximas (pedido
+         do dono, 19/12/2026: uma só coluna à esquerda com ~40% e o mapa à
+         direita com ~60%; antes era uma coluna à direita do mapa). Só as
+         empresas com destaque: as que cumprem os filtros ativos primeiro,
+         depois por proximidade à zona visível do mapa (renderFeaturedPanel).
+         Só no computador com mapa (≥1025px). -->
+    <aside class="feat-panel" id="featPanel" aria-labelledby="featPanelTitle">
+      <div class="feat-panel-header">
+        <span class="feat-panel-title" id="featPanelTitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span data-i18n="ubFeaturedBtn">Empresas Destacadas</span>
+        </span>
+        <span class="feat-count" id="featCount">0</span>
+      </div>
+      <div class="feat-panel-body" id="featList"></div>
+      <button type="button" class="feat-cta" onclick="featCta()"><span data-i18n="featCta">Quer aparecer aqui primeiro? Destaque a sua empresa</span> →</button>
+    </aside>
+
+    <!-- EMPRESAS PRÓXIMAS — na coluna esquerda, por baixo das Destacadas.
+         Lista as empresas na zona visível do mapa, sem repetir as destacadas
+         que já estão por cima. Só no computador. -->
     <div class="nearby-panel" id="nearbyPanel">
       <div class="nearby-panel-header">
         <span class="nearby-panel-title"><i data-lucide="map-pin"></i><span data-i18n="nearbyTitle">Empresas Próximas</span></span>
         <span class="nearby-count" id="nearbyCount">0</span>
       </div>
-      <!-- Explorar por país: pílulas com bandeira + contagem (clicar voa lá) -->
-      <div class="country-pills" id="countryPills" style="display:none"></div>
       <!-- Ordenação + filtros ativos -->
       <div class="nearby-tools">
         <div class="nearby-sort">
@@ -921,22 +941,6 @@
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8" stroke-dasharray="none" opacity=".3"/></svg>
     </button>
   </div>
-
-  <!-- EMPRESAS DESTACADAS — coluna direita do mapa (computador ≥1280px).
-       Só as empresas com destaque: as que cumprem os filtros ativos primeiro,
-       depois por proximidade à zona visível do mapa (renderFeaturedPanel).
-       A ficha de uma empresa abre exatamente por cima desta coluna. -->
-  <aside class="feat-panel" id="featPanel" aria-labelledby="featPanelTitle">
-    <div class="feat-panel-header">
-      <span class="feat-panel-title" id="featPanelTitle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span data-i18n="ubFeaturedBtn">Empresas Destacadas</span>
-      </span>
-      <span class="feat-count" id="featCount">0</span>
-    </div>
-    <div class="feat-panel-body" id="featList"></div>
-    <button type="button" class="feat-cta" onclick="featCta()"><span data-i18n="featCta">Quer aparecer aqui primeiro? Destaque a sua empresa</span> →</button>
-  </aside>
 
 </div>
 
