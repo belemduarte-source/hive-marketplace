@@ -24,6 +24,8 @@ const COLS = ['name', 'sector', 'sectors', 'nif', 'alvara', 'address', 'postal_c
 const dorme = ms => new Promise(r => setTimeout(r, ms));
 // ordinais que a capitalização estragou: "8Th Ave" → "8th Ave" (EUA), "2E Rue" / "1Re Avenue" → "2e Rue" / "1re Avenue" (Québec, França)
 const ordinais = (s, pais) => String(s || '').replace(pais === 'us' ? /(\d)(St|Nd|Rd|Th)\b/g : /(\d)(Er|Re|E|Eme|Ème)\b/g, (m, d, x) => /^(us|ca|fr)$/.test(pais) ? d + x.toLowerCase() : m);
+// "Mcallen", "Mcminnville" → "McAllen", "McMinnville" (EUA e Canadá)
+const mc = (s, pais) => /^(us|ca)$/.test(pais) ? String(s || '').replace(/\bMc([a-z])/g, (m, l) => 'Mc' + l.toUpperCase()) : s;
 // domínio próprio (site ou email). Não servem para casar nem contam como próprios: portais, ordens e certificadores, operadoras de
 // correio (orange.fr, videotron.ca) e domínios de rede (o mesmo domínio em 3 ou mais empresas do registo, ex. a franquia avenir-renovations.fr)
 const REDE = (() => { const n = new Map();
@@ -33,11 +35,11 @@ const REDE = (() => { const n = new Map();
 const proprio = d => !!d && !M.correioGeral(d) && !M.ehPortal(d) && !REDE.has(d);
 const domDe = x => { const d = x.website ? M.dominioDe(x.website) : (x.email ? x.email.split('@')[1].toLowerCase() : ''); return proprio(d) ? d : ''; };
 (async () => {
-  for (const x of L) { x.name = ordinais(x.name, x.pais); x.address = ordinais(x.address, x.pais);
+  for (const x of L) { x.name = mc(ordinais(x.name, x.pais), x.pais); x.address = mc(ordinais(x.address, x.pais), x.pais); x.city = mc(x.city, x.pais);
     x.confidence = (x.website || proprio(x.email ? x.email.split('@')[1].toLowerCase() : '')) ? 3 : 2; }   // 3 = site validado ou email de domínio próprio
   const fila = L.filter(x => !FEITOS.has(x.idRegisto));
   if (!fila.length) { console.log('nada por gravar'); return; }
-  const pais = fila[0].pais, k = M.TEL[pais].n;
+  const pais = fila[0].pais, k = M.TEL[pais].k || M.TEL[pais].n;   // algarismos do fim do telefone com que se casa na BD
   // nome parecido só pesa perto (≤ 30 km, ou a mesma cidade se a ficha da BD não tiver pino): "Empire Concrete" em Washington não é
   // a "Empire Construction" do Connecticut; os duplicados verdadeiros apanham-se pelo registo, email, telefone ou domínio, em qualquer sítio
   const perto = (r, x) => (r.lat != null && r.lng != null) ? km(r.lat, r.lng, x.lat, x.lng) <= 30 : (!!r.city && F.N(r.city) === F.N(x.city));
@@ -49,7 +51,7 @@ const domDe = x => { const d = x.website ? M.dominioDe(x.website) : (x.email ? x
   const duros = [], nomes = [], semPonto = []; let leituras = 0, linhas = 0, n = 0; const novos = [];
   for (let b = 0; b < fila.length; b += BLOCO) {
     const parte = fila.slice(b, b + BLOCO);
-    const ids = parte.map(x => x.nif), emails = parte.map(x => (x.email || '').trim().toLowerCase()).filter(Boolean), tels = parte.map(x => M.telNacional(pais, x.phone)).filter(Boolean);
+    const ids = parte.map(x => x.nif), emails = parte.map(x => (x.email || '').trim().toLowerCase()).filter(Boolean), tels = parte.map(x => M.telChave(pais, x.phone)).filter(Boolean);
     const doms = parte.map(domDe).filter(Boolean).map(d => '%' + d + '%');
     const marcas = [...new Set(parte.map(x => M.marca(x.name)).filter(Boolean))].map(m => '%' + m.toLowerCase() + '%');
     const hits = await q(`SELECT id::int id, name, status, city, lower(country) country, nif, lat::float8 lat, lng::float8 lng, lower(btrim(email)) e, right(regexp_replace(coalesce(phone,''),'[^0-9]','','g'), ${k}) t,
@@ -65,7 +67,7 @@ const domDe = x => { const d = x.website ? M.dominioDe(x.website) : (x.email ? x
     const ocupado = (a, c) => ocup.some(([u, v]) => km(a, c, u, v) * 1000 < 5) || ocupRun.some(([u, v]) => Math.abs(u - a) < 0.001 && km(a, c, u, v) * 1000 < 5);
     const ok = [];
     for (const x of parte) {
-      const d = domDe(x), t = M.telNacional(pais, x.phone), e = (x.email || '').trim().toLowerCase();
+      const d = domDe(x), t = M.telChave(pais, x.phone), e = (x.email || '').trim().toLowerCase();
       const h = hits.filter(r => r.nif === x.nif || (e && r.e === e) || (t && r.country === pais && r.t === t) || (d && r.w.includes(d)));
       if (h.length) { duros.push(`${x.name} ← ${h.map(r => `${r.id} ${r.name} [${r.status}, ${r.city}]`).join(' ; ').slice(0, 170)}`); continue; }
       const ja = chaves(x).map(c => vistos.get(c)).find(Boolean);

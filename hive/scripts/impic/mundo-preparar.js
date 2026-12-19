@@ -108,7 +108,7 @@ function ruaSemCidade(c) {
 // Canadá: geolocalização oficial do NRCan (geogratis.gc.ca, sem chave); só se o título repetir o número da porta e a cidade
 async function nrcan(c) {
   const rua = ruaSemCidade(c), num = (rua.match(/^\s*(\d+)/) || [])[1];
-  const j = await getJ('https://geogratis.gc.ca/services/geolocation/en/locate?q=' + encodeURIComponent(`${rua}, ${c.cidade}, QC`));
+  const j = await getJ('https://geogratis.gc.ca/services/geolocation/en/locate?q=' + encodeURIComponent(`${rua}, ${c.cidade}, ${c.estado || 'QC'}`));
   for (const f of (Array.isArray(j) ? j : [])) {
     if (!/Street|Address/.test(f.type || '')) continue;
     const t = F.N(f.title || '');
@@ -122,16 +122,23 @@ function descricao(c, ex) {
   const at = c.ativs.map(s => nomeAtiv[s] || s).join(', ');
   if (c.pais === 'fr') return `Entreprise certifiée RGE (Reconnu Garant de l'Environnement) : ${c.prova}. SIREN ${c.siret.slice(0, 9)}. Source : liste officielle des entreprises RGE (ADEME). Siège à ${c.cidade}.`;
   if (c.fonte === 'ca-rbq') return `Entrepreneur titulaire de la licence RBQ ${c.licenca}, en vigueur (sous-catégories ${c.prova.replace(/^Licence RBQ \S+ \(|\)$/g, '')}). NEQ ${c.ids[1]}. Source : registre des licences de la Régie du bâtiment du Québec. Établi à ${c.cidade}.`;
+  if (c.fonte === 'ca-on-pocos') return `${c.prova}. Source: Ontario Data Catalogue (Open Government Licence – Ontario). Based in ${c.cidade}, ON.`;
   if (c.fonte === 'us-wa') return `${c.prova}. UBI ${c.ids[1]}. Source: Washington State Department of Labor & Industries contractor register. Based in ${c.cidade}, WA.`;
   if (c.fonte === 'us-or') return `${c.prova}. Source: Oregon Construction Contractors Board. Based in ${c.cidade}, OR.`;
   if (c.fonte === 'us-nyc') return `${c.prova}. Source: NYC Open Data, Issued Licenses. Based in ${c.cidade}, NY.`;
+  if (c.fonte === 'us-nycdob') return `${c.prova}. Source: NYC Open Data, Department of Buildings License Info. Based in ${c.cidade}, NY.`;
   if (c.fonte === 'us-ca') return `${c.prova}. Source: California Contractors State License Board (CSLB) license master list. Based in ${c.cidade}, CA.`;
+  if (c.fonte === 'us-tx') return `${c.prova}. Source: Texas Department of Licensing and Regulation (TDLR) licence file. Based in ${c.cidade}, TX.`;
+  if (c.fonte === 'us-mn') return `${c.prova}. Source: Minnesota Department of Labor and Industry licence export. Based in ${c.cidade}, MN.`;
   if (c.fonte === 'es-cat') return `${c.prova}. CIF ${c.ids[0]}. Fuente: Registre d'Agents de la Seguretat Industrial de Catalunya (RASIC), Generalitat de Catalunya. Sede en ${c.cidade}.`;
   if (c.fonte === 'no-brreg') return `${c.prova}. Kilde: Enhetsregisteret (Brønnøysundregistrene). Forretningsadresse i ${c.cidade}.`;
+  if (c.fonte === 'lv-bis') return `${c.prova}. Uzņēmuma reģ. Nr. ${c.ids[0]}. Avots: Būvkomersantu reģistrs (Būvniecības informācijas sistēma), data.gov.lv. Adrese: ${c.cidade}.`;
+  if (c.fonte === 'ee-rik') return `${c.prova}. Allikas: e-äriregister (RIK avaandmed). Aadress: ${c.cidade}.`;
   if (c.fonte === 'es-gas') return `${c.prova}. CIF ${c.ids[0]}. Fuente: Registro Integrado Industrial, Ministerio de Industria y Turismo (empresas instaladoras de gas). Sede en ${c.cidade}.`;
+  if (c.fonte === 'es-aragon') return `${c.prova}. CIF ${c.ids[0]}. Fuente: Gobierno de Aragón, Registro de Empresas Instaladoras y Mantenedoras (Aragón Open Data). Sede en ${c.cidade}.`;
   throw new Error('sem descrição para a fonte ' + c.fonte + ' (' + at + ')');   // nunca a lista de ofícios em português no lugar da licença
 }
-const TAG = { 'fr-rge': 'registo RGE', 'ca-rbq': 'registo RBQ', 'us-wa': 'licença L&I', 'us-or': 'licença CCB', 'us-nyc': 'licença DCWP', 'us-ca': 'licença CSLB', 'es-gas': 'registo RII gás', 'es-cat': 'registo RASIC','no-brreg': 'registo Brønnøysund' };
+const TAG = { 'fr-rge': 'registo RGE', 'ca-rbq': 'registo RBQ', 'us-wa': 'licença L&I', 'us-or': 'licença CCB', 'us-nyc': 'licença DCWP', 'us-ca': 'licença CSLB', 'us-tx': 'licença TDLR', 'us-mn': 'licença DLI Minnesota', 'us-nycdob': 'licença DOB NYC', 'ca-on-pocos': 'licença poços Ontário', 'lv-bis': 'registo BIS Letónia', 'ee-rik': 'registo RIK Estónia', 'es-gas': 'registo RII gás', 'es-cat': 'registo RASIC', 'es-aragon': 'registo instaladores Aragão', 'no-brreg': 'registo Brønnøysund' };
 // email/site de grande grupo → fora (generalista); email do certificador ou da ordem → não é canal da empresa
 const GRUPO_DOM = /(^|\.|@)(vinci|vinci-construction|eiffage|bouygues|bouygues-construction|spie|engie|dalkia|bureauveritas|veritas|socotec|apave|dekra|edf|idex|fayat|colas|eurovia)\./;
 const EMAIL_CERT = /@(qualifelec|qualit-?enr|qualibat|opqibi|cnoa|certibat|cerqual|afnor)\./;
@@ -178,11 +185,12 @@ async function prepararNova(c) {
     // posição
     let pos = null;
     if (c.pais === 'fr') { pos = await ban(c); if (pos && c.lat != null && km(pos.lat, pos.lng, c.lat, c.lng) > 3) pos = null; if (!pos && c.lat != null) pos = { lat: c.lat, lng: c.lng, fonte: 'ademe' }; }
-    else if (c.pais === 'us' && c.fonte === 'us-nyc') pos = c.lat != null ? { lat: c.lat, lng: c.lng, fonte: 'nyc-registo' } : null;   // ponto do próprio registo da cidade (edifício)
-    else if (c.pais === 'us') { pos = await census(c); if (!pos) pos = await photon(c, 'us', { WA: /Washington/, OR: /Oregon/, CA: /California/ }[c.estado || 'WA']); }
+    else if (c.pais === 'us' && (c.fonte === 'us-nyc' || c.fonte === 'us-nycdob')) pos = c.lat != null ? { lat: c.lat, lng: c.lng, fonte: 'nyc-registo' } : null;   // ponto do próprio registo da cidade (edifício)
+    else if (c.pais === 'us') { pos = await census(c); if (!pos) pos = await photon(c, 'us', { WA: /Washington/, OR: /Oregon/, CA: /California/, TX: /Texas/, MN: /Minnesota/ }[c.estado || 'WA']); }
     else if (c.pais === 'es') { pos = (c.regiao === 'es-cat' || /CATALU/i.test(c.ccaa || '')) ? await icgc(c) : null; if (!pos) pos = await cartociudad(c); if (pos) c.morada = pos.etiqueta ? pos.etiqueta.replace(/,\s*[^,]+$/, '') : moradaEs(c.morada).rua; }
     else if (c.pais === 'no') pos = await geonorge(c);
-    else if (c.pais === 'ca') { pos = await nrcan(c); if (!pos) pos = await photon(c, 'ca', /Qu[ée]bec/); if (pos) c.morada = ruaSemCidade(c); }
+    else if (c.pais === 'lv' || c.pais === 'ee') pos = await photon(c, c.pais, null);   // Letónia e Estónia: Photon, casa/rua na cidade certa ou no mesmo código postal
+    else if (c.pais === 'ca') { pos = await nrcan(c); if (!pos) pos = await photon(c, 'ca', c.estado === 'ON' ? /Ontario/ : /Qu[ée]bec/); if (pos) c.morada = ruaSemCidade(c); }
     await dorme(400);
     if (!pos) return { fora: `${c.nome}: morada sem posição fiável (${c.morada}, ${c.cidade})`, k: 'morada sem posição fiável' };
     const emailProprio = c.email && !F.FREEMAIL.has(c.email.split('@')[1]);

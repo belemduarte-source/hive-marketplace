@@ -9,20 +9,25 @@ const D = f => dados(f);
 
 // ── telefones ─────────────────────────────────────────────────────────
 // número nacional significativo por país (sem indicativo nem 0 inicial) e quantos dígitos usar para comparar
-const TEL = { fr: { cc: '33', n: 9 }, es: { cc: '34', n: 9 }, us: { cc: '1', n: 10 }, ca: { cc: '1', n: 10 }, no: { cc: '47', n: 8 } };
+// n = algarismos do número nacional; min = mais curto aceite (Estónia: fixos de 7, móveis de 8); k = quantos algarismos do fim
+// servem para casar telefones na BD (por omissão n)
+const TEL = { fr: { cc: '33', n: 9 }, es: { cc: '34', n: 9 }, us: { cc: '1', n: 10 }, ca: { cc: '1', n: 10 }, no: { cc: '47', n: 8 }, lv: { cc: '371', n: 8 }, ee: { cc: '372', n: 8, min: 7, k: 7 } };
 function telNacional(pais, s) {
   const t = TEL[pais]; let d = String(s || '').replace(/\D/g, '');
   if (!t || !d) return '';
   if (d.startsWith('00' + t.cc)) d = d.slice(2 + t.cc.length); else if (d.length > t.n && d.startsWith(t.cc)) d = d.slice(t.cc.length);
   if (d.length === t.n + 1 && d.startsWith('0')) d = d.slice(1);
-  return d.length === t.n ? d : '';
+  return d.length >= (t.min || t.n) && d.length <= t.n ? d : '';
 }
+const telChave = (pais, s) => { const d = telNacional(pais, s), t = TEL[pais]; return d ? d.slice(-(t.k || t.n)) : ''; };   // para casar na BD
 function telFormatar(pais, s) {
   const d = telNacional(pais, s); if (!d) return '';
   if (pais === 'fr') return `+33 ${d[0]} ${d.slice(1, 3)} ${d.slice(3, 5)} ${d.slice(5, 7)} ${d.slice(7)}`;
   if (pais === 'es') return `+34 ${d.slice(0, 3)} ${d.slice(3, 5)} ${d.slice(5, 7)} ${d.slice(7)}`;
   if (pais === 'us' || pais === 'ca') return `+1 ${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
   if (pais === 'no') return `+47 ${d.slice(0, 2)} ${d.slice(2, 4)} ${d.slice(4, 6)} ${d.slice(6)}`;
+  if (pais === 'lv' && /^[26]/.test(d)) return `+371 ${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5)}`;   // Letónia: 2xxxxxxx móvel, 6xxxxxxx fixo
+  if (pais === 'ee') return d.length === 7 ? `+372 ${d.slice(0, 3)} ${d.slice(3)}` : `+372 ${d.slice(0, 4)} ${d.slice(4)}`;   // Estónia: fixo 7, móvel 7–8
   return '';
 }
 
@@ -109,19 +114,19 @@ function vazias(lat, lng, ativs, raio = 10) {
 // é rega e não incêndio, BULLETPROOF não é ROOF, DOUGLASS/HOURGLASS/FIBERGLASS não são vidro, IRON RIDGE/IRON BULL são marcas (só
 // IRONWORKS é serralharia), STEELHEAD é um peixe, SANITATION são sanitários portáteis, CERAMIC COATINGS é pintura de carros
 const OFICIO_NOME = {
-  eletricistas: /ELECTRIC|ELECTRICITE|\bELEC\b|ELEKTRO|ELECTRICIDAD/, picheleiros: /PLUMB|PLOMB|FONTANER|\bROR\b|\bVVS\b/,
-  climatizacao_avac: /HVAC|HEATING|COOLING|\bAIR\b|MECHANICAL|CLIMA|CHAUFFAGE|THERM|FROID|VARME/, pintores: /PAINT|PEINTURE|PEINTRE|PINTUR|MALER/,
+  eletricistas: /ELECTRIC|ELECTRICITE|\bELEC\b|ELEKTRO|ELECTRICIDAD/, picheleiros: /PLUMB|PLOMB|FONTANER|\bROR\b|\bVVS\b|SANTEHN/,
+  climatizacao_avac: /HVAC|HEATING|COOLING|\bAIR\b|MECHANICAL|CLIMA|CHAUFFAGE|THERM|FROID|VARME|VENTILAC|KLIMAT/, pintores: /PAINT|PEINTURE|PEINTRE|PINTUR|MALER/,
   pavimentos: /FLOOR|PLANCHER|PAVIMENT|GULV/, paisagismo_jardins: /LANDSCAP|GARDEN(?! HOME)|JARDIN|PAYSAG|\bHAGE\b|\bHAGE(SERVICE|ANLEGG|PLEIE|ARKITEKT|DESIGN|GARTNER|TJENEST|SPESIALIST)|\bLAWN|IRRIGAT/,
   jardineiros: /LANDSCAP|GARDEN(?! HOME)|JARDIN|PAYSAG/,
   telhados_coberturas: /(?<!P)ROOF|TOITURE|COUVERT|COUVREUR|TEJAD|\bTAK\b/, betao_cimento: /CONCRETE|BETON|HORMIGON/, gesso_cartonado: /DRYWALL|GYPSE|PLACO|PLADUR/,
   vidraceiros: /(?<!DOUG|HOUR|FIBER)GLASS|\bGLAZ|VITR|VIDRI/, azulejos: /\bTILE|CERAMI(?!C COATING)|CARREL|AZULEJ|\bFLIS/, isolamento: /\bINSUL|ISOLATION|AISLAM|ISOLASJON/,
   caixilharia: /WINDOW|FENETRE|MENUISERIE|VENTAN|\bSTORES?\b/, energias_renovaveis: /SOLAR|SOLAIRE|PHOTOVOLT|RENOUV|\bPV\b/,
-  construcao_geral: /CONSTRUCT|BUILD|BATIMENT|CONSTRUC|BYGG|HOMES|REMODEL|RENOV/, carpinteiros: /CARPENT|CABINET|MILLWORK|MENUIS|CHARPENT|TOMRER|CARPINTER/,
+  construcao_geral: /CONSTRUCT|BUILD|BATIMENT|CONSTRUC|BYGG|HOMES|REMODEL|RENOV|\bBUVE\b|BUVNIEC|CELTNIEC/, carpinteiros: /CARPENT|CABINET|MILLWORK|MENUIS|CHARPENT|TOMRER|CARPINTER/,
   pedreiros: /MASONRY|MACONN|ALBANIL|\bMUR(S?\b|ER|MEST|SERVICE|ING|ARBEID|PUSS|ENTREPREN|BYGG|FORRETNING|SPESIALIST|FIRMA|TEKNIKK)/,
   portoes_vedacoes: /GARAGE DOOR|(?<!GOLDEN |IRON )\bGATES?\b|(?<!AGGRE|DELE|NAVI|INVESTI)GATES\b|PORTAIL|(?<!NEXT )\bDOOR/,
   seguranca_alarmes: /ALARM|SECURI|FIRE PROTECT|FIRE SPRINKLER|INCEND|EXTINCT/,
-  canalizacao_saneamento: /SEWER|SEPTIC|\bSANIT(?!ATION)|DRAIN|ASSAINISS/, arquitetura_projetos: /ARCHI/, certificacao_energetica: /AUDIT|DIAGNOS|ENERG|THERM|ETUDE/,
-  chave_na_mao_remodelacao: /RENOV|REMODEL|REHABILIT/, gas: /\bGAZ\b|\bGAS\b|PROPANE/, fachadas: /SIDING|FACADE|BARDAGE|RAVALEMENT/,
+  canalizacao_saneamento: /SEWER|SEPTIC|\bSANIT(?!ATION)|DRAIN|ASSAINISS/, arquitetura_projetos: /ARCHI|ARHITEKT/, certificacao_energetica: /AUDIT|DIAGNOS|ENERG|THERM|ETUDE/,
+  chave_na_mao_remodelacao: /RENOV|REMODEL|REHABILIT/, gas: /\bGAZ\b|\bGAS\b|PROPANE|\bGAZES?\b/, fachadas: /SIDING|FACADE|BARDAGE|RAVALEMENT/,
   escavacao: /EXCAVAT|TERRASS|EARTHWORK/, piscinas: /POOLS?\b|\bPOOL(?!E)|PISCINE|PISCINA/, estruturas_metalicas: /\bSTEEL(?!HEAD|E\b)|METAL|ACIER/,
   serralharia: /METAL|WELD(?!ON)|\bIRON\b|IRON ?WORK|WROUGHT IRON|ORNAMENTAL IRON|\bFER\b/ };
 // Oregon e Nova Iorque (o ofício vem SÓ do nome, sem licença de especialidade): fora as palavras que lá são sobretudo marcas ou
@@ -131,4 +136,4 @@ const ehPortal = dom => PORTAIS.test(String(dom || '').toLowerCase());
 // correio de operadoras e gratuito fora de PT (o FREEMAIL da ficha.js é o português): orange.fr ou videotron.ca não são o domínio da empresa
 const CORREIO_GERAL = /^(orange|wanadoo|free|sfr|neuf|club-internet|bbox|numericable|aliceadsl|cegetel|noos|voila|laposte|outlook|live|hotmail|msn|yahoo|gmail|icloud)\.(fr|net|ca|es|no|co\.uk)$|^(videotron|bellnet|sympatico|cgocable|globetrotter|cooptel\.qc|bell|telus|shaw|rogers|cogeco|ebox|derytele|tlb\.sympatico)\.(ca|net)$|^(telefonica|terra|euskalnet|arrakis|ono|movistar|jazztel|ya|wanadoo|teleline|eresmas|mixmail|telecable|orange)\.(es|net|com)$|^(comcast|att|verizon|sbcglobal|frontier|charter|cox|earthlink|centurylink|bellsouth|q|embarqmail|windstream|ymail|rocketmail|optonline|juno|netzero|mac|me|aol|proton|protonmail|hushmail|mail|gmx|zoho|yandex)\.(net|com|me)$|^(online|getmail|broadpark|frisurf|start|c2i|altibox|lyse|hotmail|live|outlook|yahoo|gmail)\.no$/;
 const correioGeral = d => { d = String(d || '').toLowerCase(); return require('./ficha').FREEMAIL.has(d) || CORREIO_GERAL.test(d); };
-module.exports = { correioGeral, OFICIO_NOME, OFICIO_SO_NOME, TEL,telNacional, telFormatar, distintivas, marca, nomeBonito, siteDaEmpresa, dominioDe, ehPortal, vazias, UA };
+module.exports = { correioGeral, OFICIO_NOME, OFICIO_SO_NOME, TEL, telNacional, telChave, telFormatar, distintivas, marca, nomeBonito, siteDaEmpresa, dominioDe, ehPortal, vazias, UA };

@@ -69,6 +69,34 @@ async function caRbq() {
   return out.filter(c => c.ativs.length);
 }
 
+// ── Ontário: empreiteiros de poços licenciados (MECP, Ontario Data Catalogue, Open Government Licence – Ontario) ──
+// A morada vem numa só linha ("RUA , CIDADE , ON A1A 1A1"). Sem forma jurídica no registo: só nomes com sufixo de sociedade.
+// Só quem tem licença de poços de água (classes 1, 2 ou 3): a classe 4 (furos de sondagem e rebaixamento) e a 5 (geotermia) são
+// sobretudo firmas de ambiente/geotecnia, que não fazem o poço de uma casa; fora também consultoras e laboratórios pelo nome.
+async function caOnPocos() {
+  const j = await getJ('https://data.ontario.ca/api/3/action/datastore_search?resource_id=c1f2604e-b5f2-406c-9e2b-a8096d6a88a5&limit=5000', 120000);
+  const out = [];
+  for (const x of (j && j.result && j.result.records) || []) {
+    const nome = String(x['Well Contractor'] || '').trim(), nN = require('./ficha').N(nome), classe = String(x['License Class'] || '').trim();
+    const classes = new Set((classe.toUpperCase().replace(/EXEMPT[- ]*CLASS\s*\d/g, '').match(/\d/g) || []));
+    if (!/\b(LTD|LIMITED|INC|INCORPORATED|CORP|CORPORATION|LTEE|CO)\b/.test(nN) || !['1', '2', '3'].some(k => classes.has(k))) continue;
+    if (/ENVIRONMENT|GEOTECH|ENGINEER|TESTING|INVESTIGAT|CONSULT|LABORATOR|INSPECTION|\bGEO\b|\bSOIL|PAVING|\b(WSP|EXP|PARSONS|GOLDER|STANTEC|AECOM|TETRA TECH|PINCHIN|TERRAPEX|THURBER|SLR|ARCADIS|JACOBS)\b/.test(nN)) continue;
+    // nas cidades a lista é sobretudo de sondagens ("X Drilling" é muitas vezes geotecnia, "Groundwater" é rebaixamento de obra):
+    // fica só quem diz o ofício da casa no nome (poço, bomba, água)
+    if (!/\bWELLS?\b|PUMP|WATER|AQUA/.test(nN) || /GROUNDWATER|DEWATER/.test(nN)) continue;
+    const p = String(x['Address'] || '').split(',').map(s => s.trim()).filter(Boolean), cp = (String(x['Address'] || '').match(/([A-Z]\d[A-Z])\s?(\d[A-Z]\d)\s*$/i) || []).slice(1).join(' ').toUpperCase();
+    if (p.length < 3 || !cp || /^P\.?\s*O\.?\s*BOX|^BOX\b|^RR\s*\d/i.test(p[0])) continue;
+    const tel = M.telFormatar('ca', String(x['Phone Number'] || '').replace(/\D/g, '').slice(-10)); if (!tel) continue;
+    const lic = String(x['Licence Number'] || '').trim(), oa = nome.split(/\s+O\/A\s+/i);   // "1734935 Ontario Inc. O/A All Halton Water": mostra-se o nome de operação
+    out.push({ fonte: 'ca-on-pocos', pais: 'ca', regiao: 'ca-on', estado: 'ON', id: 'CAON' + lic.replace(/\W/g, ''), ids: [lic], licenca: lic, nome: M.nomeBonito(oa[oa.length - 1]), forma: 'empresa',
+      morada: p[0], cp, cidade: M.nomeBonito(p[p.length - 2]), lat: null, lng: null, tel, email: '', site: '', ativs: ['pocos_agua'], primario: 'pocos_agua',
+      prova: `Ontario licensed well contractor, licence ${lic} (${classe.replace(/\s+/g, ' ').toLowerCase()}), Ministry of the Environment, Conservation and Parks`,
+      provaUrl: 'https://data.ontario.ca/dataset/well-contractors', servePart: true });
+  }
+  console.log(`[ca-on-pocos] empreiteiros ${(j && j.result && j.result.records || []).length} | candidatas ${out.length}`);
+  return out;
+}
+
 // ── Washington: licenças L&I (data.wa.gov) ──────────────────────────
 const WA = { 'GENERAL|CONSTRUCTION CONTRACTOR': 'construcao_geral', 'GENERAL|ELECTRICAL CONTRACTOR': 'eletricistas', 'RESIDENTIAL|ELECTRICAL CONTRACTOR': 'eletricistas',
   'HVAC/RFRG|ELECTRICAL CONTRACTOR': 'climatizacao_avac', 'JOURNEY LEVEL|PLUMBING CONTRACTOR': 'picheleiros', 'RESIDENTIAL|PLUMBING CONTRACTOR': 'picheleiros',
@@ -155,6 +183,38 @@ async function usNyc() {
         provaUrl: 'https://data.cityofnewyork.us/d/w7w3-xahh', servePart: true });
     }
     console.log(`[us-nyc] ${off + L.length} licenças lidas | candidatas ${out.length}`); if (L.length < 20000) break; off += 20000; await dorme(2000);
+  }
+  return out.filter(c => c.tel);
+}
+
+// ── Nova Iorque (cidade): licenças do Department of Buildings (data.cityofnewyork.us t8hj-ruu2, "License Info") ──
+// Só ACTIVE e só tipos de empresa com dados comerciais (a ELECTRICAL CONTRACTOR individual não os traz); sociedades pelo sufixo do nome;
+// o pino é o do próprio registo (BIN do edifício), por isso só moradas na cidade. Telefone e email comerciais do registo.
+const DOB_NYC = { 'GENERAL CONTRACTOR': 'construcao_geral', 'MASTER PLUMBER': 'picheleiros', 'ELECTRICAL FIRM': 'eletricistas',
+  'FIRE SUPPRESSION CONTRACTOR': 'seguranca_alarmes', 'OIL BURNER INSTALLER': 'climatizacao_avac' };
+// o campo da cidade vem às vezes cortado ("NE", "ST"): aí fica o bairro (borough) mais perto do pino do registo
+const BAIRROS_NYC = [['Brooklyn', 40.6501, -73.9496], ['Queens', 40.7282, -73.7949], ['New York', 40.7831, -73.9712], ['Bronx', 40.8448, -73.8648], ['Staten Island', 40.5795, -74.1502]];
+const cidadeNyc = x => { const c = String(x.license_business_city || '').trim(); if (c.length > 3) return M.nomeBonito(c);
+  return BAIRROS_NYC.map(([n, a, b]) => [n, (a - x.lat) ** 2 + ((b - x.long) * 0.76) ** 2]).sort((p, q) => p[1] - q[1])[0][0]; };
+async function usNycDob() {
+  const out = []; const tipos = Object.keys(DOB_NYC).map(t => `'${t}'`).join(',');
+  const onde = encodeURIComponent(`license_status='ACTIVE' AND license_type in (${tipos})`);
+  for (let off = 0; ; off += 20000) {
+    const L = await getJ(`https://data.cityofnewyork.us/resource/t8hj-ruu2.json?$where=${onde}&$limit=20000&$offset=${off}&$order=license_sl_no`, 120000);
+    for (const x of L) {
+      const nN = require('./ficha').N(x.business_name || '');
+      if (!EMPRESA_US.test(nN) || x.business_state !== 'NY' || !x.lat || !x.long) continue;
+      const base = DOB_NYC[x.license_type]; let ativs = [base];
+      // empreiteiro geral: o nome pode dizer o ofício (tabela estrita, como no DCWP); os outros já têm o ofício na licença
+      if (base === 'construcao_geral') for (const [s, re] of Object.entries(M.OFICIO_SO_NOME)) if (re.test(nN) && !['certificacao_energetica', 'arquitetura_projetos', 'jardineiros'].includes(s) && !ativs.includes(s)) ativs.unshift(s);
+      const tipo = x.license_type.toLowerCase().replace(/\b\w/g, l => l.toUpperCase());
+      out.push({ fonte: 'us-nycdob', pais: 'us', regiao: 'us-nyc', estado: 'NY', id: 'USNYCDOB' + String(x.license_number || '').replace(/\W/g, ''), ids: [x.license_number], licenca: x.license_number,
+        nome: M.nomeBonito(x.business_name || ''), forma: 'empresa', morada: `${x.business_house_number || ''} ${x.business_street_name || ''}`.trim(), cp: String(x.business_zip_code || '').slice(0, 5),
+        cidade: cidadeNyc(x), lat: +x.lat, lng: +x.long, tel: M.telFormatar('us', x.business_phone_number), email: String(x.business_email || '').trim().toLowerCase(), site: '',
+        ativs, primario: ativs[0], prova: `New York City Department of Buildings ${tipo} license ${x.license_number}, status active`,
+        provaUrl: 'https://data.cityofnewyork.us/d/t8hj-ruu2', servePart: true });
+    }
+    console.log(`[us-nycdob] ${off + L.length} licenças lidas | candidatas ${out.length}`); if (L.length < 20000) break; await dorme(2000);
   }
   return out.filter(c => c.tel);
 }
@@ -259,6 +319,203 @@ function esGas() {
   return out.filter(c => c.tel || c.email);
 }
 
+// ── Aragão: Registro de Empresas Instaladoras y Mantenedoras (Gobierno de Aragón, Aragón Open Data, recurso 328) ──
+// Uma linha por especialidade/categoria; junta-se por CIF. Só sociedades (CIF de pessoa coletiva, fora SLU/SAU), com telefone.
+// O ficheiro completo (JSON, descarregado com o sim do dono para ../downloads/es-aragon) chega cortado: o servidor fecha a ligação
+// a meio (~3 min). Lê-se até ao último registo completo; a especialidade que ficou a meio (proteção contra incêndios) vem à parte,
+// por província, pela pré-visualização do portal (até 1000 linhas por pedido: em Saragoça fica no limite).
+const ESP_ARAGON = [[/EL[EÉ]CTRICAS DE BAJA/i, 'eletricistas'], [/T[EÉ]RMICAS/i, 'climatizacao_avac'], [/FRIGOR/i, 'climatizacao_avac'], [/\bGAS\b|GASES COMBUSTIBLES/i, 'gas'],
+  [/INCENDIOS/i, 'seguranca_alarmes'], [/FONTANER|AGUA/i, 'picheleiros'], [/TELECOMUNICAC/i, 'domotica_automacao']];
+function esAragon() {
+  const d = dados('../downloads/es-aragon');
+  const lerAteOndeDer = f => { const s = fs.readFileSync(f, 'utf8'); try { return JSON.parse(s); } catch (_) { return JSON.parse(s.slice(0, s.lastIndexOf('},{') + 1) + ']'); } };
+  const completo = path.join(d, 'empresas-instaladoras.json'), fich = fs.existsSync(completo) ? 'empresas-instaladoras.json (+ incêndios por província)' : 'preview-328.json';
+  const L = fs.existsSync(completo) ? lerAteOndeDer(completo).filter(x => !/INCENDIOS/i.test(x.denominacion || '')) : lerAteOndeDer(path.join(d, 'preview-328.json'));
+  if (fs.existsSync(completo)) for (const p of ['ZARAGOZA', 'HUESCA', 'TERUEL']) { const f = path.join(d, `pci-${p}.json`); if (fs.existsSync(f)) L.push(...lerAteOndeDer(f)); }
+  const porCif = new Map();
+  for (const x of L) {
+    const cif = String(x.empresa_cif || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!CIF_SOC.test(cif)) continue;
+    const nN = require('./ficha').N(x.empresa_razon_social || '');
+    if (/\b(SLU|S L U|SAU|S A U|UNIPERSONAL)\b/.test(nN)) continue;
+    const esp = String(x.denominacion || '').trim(), ativ = (ESP_ARAGON.find(([re]) => re.test(esp)) || [])[1];
+    if (!porCif.has(cif)) porCif.set(cif, { x, esps: new Set(), ativs: [] });
+    const o = porCif.get(cif); o.esps.add(esp + (x.denom_categoria ? ` (${String(x.denom_categoria).trim()})` : '')); if (ativ && !o.ativs.includes(ativ)) o.ativs.push(ativ);
+  }
+  const out = [];
+  for (const [cif, { x, esps, ativs }] of porCif) {
+    if (!ativs.length) continue;
+    const t1 = (String(x.telefono || '').replace(/[.\-()]/g, ' ').match(/(?:\+?34\s*)?([6-9]\d{2}\s?\d{3}\s?\d{3})/) || [])[1];
+    const web = String(x.web || '').trim().replace(/^(?!https?:\/\/)/i, 'https://');
+    out.push({ fonte: 'es-aragon', pais: 'es', regiao: 'es', ccaa: 'ARAGÓN', id: 'ES' + cif, ids: [cif], nome: M.nomeBonito(x.empresa_razon_social || ''), forma: cif[0],
+      morada: x.domicilio_social || '', cp: String(x.cp || '').padStart(5, '0'), cidade: M.nomeBonito(x.municipio || x.poblacion || ''), provincia: x.provincia, lat: null, lng: null,
+      tel: M.telFormatar('es', t1), email: '', site: /^https:\/\/[^\s/]+\.[a-z]{2,}/i.test(web) ? web : '', ativs, primario: ativs[0],
+      prova: `Empresa instaladora habilitada en el Registro de Empresas Instaladoras y Mantenedoras de Aragón: ${[...esps].slice(0, 4).join('; ')}`,
+      provaUrl: 'https://opendata.aragon.es/GA_OD_Core/preview?resource_id=328', servePart: true });
+  }
+  console.log(`[es-aragon] ficheiro ${fich} | linhas ${L.length} | sociedades não unipessoais com especialidade útil ${out.length}`);
+  return out.filter(c => c.tel);
+}
+
+// ── Texas: licenças do TDLR (ficheiro ltlicfile.csv, descarregado com autorização do dono para ../downloads/tx-tdlr, lido só como dados) ──
+// Só "Electrical Contractor" (as de A/C não trazem morada nem telefone no ficheiro público; os instaladores de eletrodomésticos têm
+// licença estreita demais para "eletricistas"). Sem campo de forma jurídica: só nomes comerciais com sufixo de sociedade.
+// Licença no prazo, morada comercial no Texas que não seja caixa postal, telefone comercial.
+async function txTdlr() {
+  const readline = require('readline'), hoje = new Date().toISOString().slice(0, 10), out = [];
+  const linha = s => { const o = []; let c = '', q = false; for (let i = 0; i < s.length; i++) { const ch = s[i]; if (q) { if (ch === '"') { if (s[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; } else if (ch === '"') q = true; else if (ch === ',') { o.push(c); c = ''; } else c += ch; } o.push(c); return o; };
+  const rl = readline.createInterface({ input: fs.createReadStream(dados('../downloads/tx-tdlr/ltlicfile.csv'), 'utf8'), crlfDelay: Infinity });
+  let H = null, n = 0;
+  for await (const l of rl) {
+    if (!H) { H = linha(l); continue; }
+    const r = linha(l); if (r[0] !== 'Electrical Contractor') continue; n++;
+    const m = String(r[2] || '').trim().match(/^(\d\d)\/(\d\d)\/(\d{4})$/), ate = m ? `${m[3]}-${m[1]}-${m[2]}` : '';
+    const nome = String(r[9] || '').trim(), nN = require('./ficha').N(nome), morada = [r[10], r[11]].map(s => String(s || '').trim()).filter(Boolean).join(', ');
+    const cid = String(r[12] || '').trim().match(/^(.*?)\s+([A-Z]{2})\s+(\d{5})(?:-\d{4})?$/);
+    if (!ate || ate < hoje || !EMPRESA_US.test(nN) || !cid || cid[2] !== 'TX' || !morada || /^P ?O BOX|^PO BX|^BOX\b/.test(require('./ficha').N(morada))) continue;
+    const tel = M.telFormatar('us', String(r[16] || '').replace(/\D/g, '').slice(-10)); if (!tel) continue;
+    out.push({ fonte: 'us-tx', pais: 'us', regiao: 'us-tx', estado: 'TX', id: 'USTX' + String(r[1]).trim(), ids: [String(r[1]).trim()], licenca: String(r[1]).trim(),
+      nome: M.nomeBonito(nome), forma: 'empresa', morada, cp: cid[3], cidade: M.nomeBonito(cid[1]), lat: null, lng: null, tel, email: '', site: '', ativs: ['eletricistas'], primario: 'eletricistas',
+      prova: `Texas TDLR Electrical Contractor license ${String(r[1]).trim()}, valid until ${ate}`, provaUrl: 'https://www.tdlr.texas.gov/LicenseSearch/', servePart: true });
+  }
+  console.log(`[us-tx] licenças de Electrical Contractor ${n} | candidatas ${out.length}`);
+  return out;
+}
+
+// ── Minnesota: licenças do Department of Labor and Industry (exportações CSV descarregadas com o sim do dono para ../downloads/us-mn) ──
+// Só licenças de empresa (Bus_Pers = Business) emitidas e no prazo, com sufixo de sociedade no nome (fora empresários em nome
+// individual), morada no Minnesota que não seja caixa postal, telefone. Uma empresa com várias licenças fica uma ficha com vários ofícios.
+const MN_TIPOS = { 'Residential Building Contractor': 'construcao_geral', 'Residential Remodeler Contractor': 'chave_na_mao_remodelacao', 'Residential Roofer Contractor': 'telhados_coberturas',
+  'Class A Electrical Contractor': 'eletricistas', 'Plumbing Contractor': 'picheleiros', 'Restricted Plumbing Contractor': 'picheleiros', 'Mechanical Contractor Bond': 'climatizacao_avac' };
+function usMn() {
+  const linha = s => { const o = []; let c = '', q = false; for (let i = 0; i < s.length; i++) { const ch = s[i]; if (q) { if (ch === '"') { if (s[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; } else if (ch === '"') q = true; else if (ch === ',') { o.push(c); c = ''; } else c += ch; } o.push(c); return o; };
+  const hoje = new Date().toISOString().slice(0, 10), porEmp = new Map(), dir = dados('../downloads/us-mn');
+  for (const f of ['Residential_Contractors', 'Electrical', 'Plumbing', 'Mechanical_Contractor_Bond']) {
+    const L = fs.readFileSync(path.join(dir, `MNDLILicRegCertExport_${f}.csv`), 'utf8').split(/\r?\n/).filter(Boolean), H = linha(L[0]), ix = k => H.indexOf(k);
+    for (const l of L.slice(1)) {
+      const r = linha(l), sub = r[ix('License_Subtype')], ativ = MN_TIPOS[sub];
+      if (!ativ || r[ix('Bus_Pers')] !== 'Business' || !/^(Issued|LICENSED)$/i.test(r[ix('Status')]) || r[ix('St')] !== 'MN') continue;
+      const m = String(r[ix('Exp_Date')] || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/), ate = m ? `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}` : '';
+      if (ate && ate < hoje) continue;
+      const nome = String(r[ix('Name')] || '').trim(), nN = require('./ficha').N(nome), morada = [r[ix('Addr1')], r[ix('Addr2')]].map(s => String(s || '').trim()).filter(Boolean).join(', ');
+      if (!EMPRESA_US.test(nN) || !morada || /^P ?O BOX|^PO BX|^BOX\b/.test(require('./ficha').N(morada))) continue;
+      const tel = M.telFormatar('us', String(r[ix('Phone_No')] || '').replace(/\D/g, '').slice(-10)); if (!tel) continue;
+      const k = M.telNacional('us', tel) + '|' + nN;
+      if (!porEmp.has(k)) porEmp.set(k, { nome, dba: String(r[ix('DBA_Name')] || '').trim(), morada, cp: String(r[ix('Zip')] || '').slice(0, 5), cidade: M.nomeBonito(r[ix('City')] || ''), tel, lic: [], ativs: [] });
+      const o = porEmp.get(k); o.lic.push(`${sub} ${r[ix('Lic_Number')]}${ate ? ` (valid until ${ate})` : ''}`); if (!o.ativs.includes(ativ)) o.ativs.push(ativ);
+    }
+  }
+  const out = [];
+  for (const o of porEmp.values()) {
+    const id = String(o.lic[0]).match(/(\S+)(?: \(valid|$)/)[1];
+    // a licença geral de construção junta-se aos ofícios: o principal é o especializado, se houver
+    const ativs = [...o.ativs.filter(s => s !== 'construcao_geral'), ...(o.ativs.includes('construcao_geral') ? ['construcao_geral'] : [])];
+    out.push({ fonte: 'us-mn', pais: 'us', regiao: 'us-mn', estado: 'MN', id: 'USMN' + id.replace(/\W/g, ''), ids: o.lic, licenca: id, nome: M.nomeBonito(o.dba || o.nome), forma: 'empresa',
+      morada: o.morada, cp: o.cp, cidade: o.cidade, lat: null, lng: null, tel: o.tel, email: '', site: '', ativs, primario: ativs[0],
+      prova: `Minnesota Department of Labor and Industry license${o.lic.length > 1 ? 's' : ''}: ${o.lic.slice(0, 3).join('; ')}`,
+      provaUrl: 'https://secure.doli.state.mn.us/lookup/licensing.aspx', servePart: true });
+  }
+  console.log(`[us-mn] empresas com licença ativa ${out.length}`);
+  return out;
+}
+
+// ── Letónia: Būvkomersantu reģistrs (registo dos empreiteiros de construção, Sistema de Informação da Construção — BIS),
+// publicado em data.gov.lv (CC0), lido pela API do CKAN. Só ativos, com sede na Letónia, sociedades (fora "Individuālais komersants",
+// estrangeiros e sucursais). O ofício vem das esferas de atividade do registo (onde a empresa tem especialistas certificados);
+// esferas só de projeto, estradas, drenagem agrícola e telecomunicações ficam de fora.
+const ESFERA_LV = [[/^Ēku būvdarbu/i, 'construcao_geral'], [/^Elektroietaišu izbūves/i, 'eletricistas'], [/^Siltumapgādes, ventilācijas/i, 'climatizacao_avac'],
+  [/^Ūdensapgādes un kanalizācijas/i, 'picheleiros'], [/gāzapgādes/i, 'gas'], [/^Restaurācijas būvdarbu/i, 'fachadas'], [/^Arhitekta prakse/i, 'arquitetura_projetos']];
+const FORMA_LV = /^(Sabiedrība ar ierobežotu atbildību|Akciju sabiedrība|Pilnsabiedrība|Komandītsabiedrība)$/;
+// nome à maneira letã: forma abreviada à frente e a marca entre aspas — "Sabiedrība ar ierobežotu atbildību "X"", "SIA X", ""X" SIA" → SIA "X"
+const nomeLv = s => {
+  let t = String(s || '').trim().replace(/\s+/g, ' ').replace(/[“”„]/g, '"')
+    .replace(/^Sabiedrība ar ierobežotu atbildību\b\s*/i, 'SIA ').replace(/^Akciju sabiedrība\b\s*/i, 'AS ').replace(/^Pilnsabiedrība\b\s*/i, 'PS ').replace(/^Komandītsabiedrība\b\s*/i, 'KS ');
+  let forma = (t.match(/^(SIA|AS|PS|KS)\b/) || t.match(/\b(SIA|AS|PS|KS)$/) || [])[1] || '';
+  let marca = t.replace(/^(SIA|AS|PS|KS)\b\s*/, '').replace(/\s*\b(SIA|AS|PS|KS)$/, '').replace(/"/g, '').trim();
+  if (marca === marca.toUpperCase() && marca.length > 3) marca = marca.split(' ').map(w => w.length <= 3 ? w : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');   // siglas curtas (RBS) ficam
+  return forma ? `${forma} "${marca}"` : marca;
+};
+async function lvBis() {
+  const R = '528504c4-7391-4d92-9824-b94f38a7fc9c', out = [];
+  const filtro = encodeURIComponent(JSON.stringify({ Aktualais_statuss: 'Aktīvs' }));
+  for (let off = 0; ; off += 10000) {
+    const j = await getJ(`https://data.gov.lv/dati/api/3/action/datastore_search?resource_id=${R}&limit=10000&offset=${off}&filters=${filtro}`, 180000);
+    const L = (j && j.result && j.result.records) || [];
+    for (const x of L) {
+      if (x.Mitnes_valsts !== 'LV' || !FORMA_LV.test(String(x.Komersanta_veids || '').trim())) continue;
+      const nN = require('./ficha').N(x.Nosaukums || '');
+      // empresas municipais e distribuidoras (Jūrmalas ūdens é a empresa das águas de Jūrmala, não um canalizador)
+      if (/\b(UDENS|SILTUMS|SILTUMTIKLI|NAMSAIMNIEKS|NAMU PARVALDE|KOMUNALIE|KOMUNALAIS|LATVENERGO|SADALES TIKLS|LATVIJAS GAZE|GASO|CONEXUS|PASVALDIBAS)\b/.test(nN)) continue;
+      const esferas = [...new Set(String(x.Darbibas_sferas || '').split(';').map(s => s.trim()).filter(Boolean))];
+      let ativs = [...new Set(esferas.map(e => (ESFERA_LV.find(([re]) => re.test(e)) || [])[1]).filter(Boolean))];
+      // quem também constrói estradas ou drenagem agrícola é empreiteiro de obra pública: faz redes de água e esgoto e obra geral,
+      // não é o eletricista nem o canalizador de uma casa
+      if (esferas.some(e => /^Ceļu būvdarbu|^Meliorācijas/i.test(e))) ativs = [...new Set(ativs.map(s => s === 'picheleiros' ? 'canalizacao_saneamento' : s))].filter(s => ['construcao_geral', 'canalizacao_saneamento', 'arquitetura_projetos'].includes(s));
+      // a esfera é "direção e fiscalização de obra": um gabinete de projeto/engenharia/fiscalização ou um ateliê de arquitetura não é
+      // quem faz a obra; fica só como arquiteto, se tiver essa esfera
+      if (/PROJEKT|BIROJ|UZRAUDZ|EKSPERT|KONSULT|CONSULT|INZENIER|ENGINEER|PROJECT|DESIGN|SUPERVIS|ARHITEKT|ARCHITECT|STUDIJ/.test(nN)) ativs = ativs.filter(s => s === 'arquitetura_projetos');
+      if (!ativs.length) continue;
+      const adr = String(x.Kontaktu_adrese || x.Juridiska_adrese || '').split(',').map(s => s.trim()).filter(Boolean);
+      const cpM = (adr[adr.length - 1] || '').match(/^LV-?(\d{4})$/i); if (!cpM || adr.length < 3) continue;
+      const meio = adr.slice(1, -1), cidade = meio.find(s => !/(nov\.|novads|pag\.|pagasts)$/i.test(s)) || meio[0];
+      const t1 = (String(x.Kontaktu_talrunis || '').match(/(?:\+?371\s*)?([26]\d(?:\s?\d){6})/) || [])[1];
+      const email = (String(x.Kontaktu_e_pasta_adrese || '').toLowerCase().match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/) || [''])[0];
+      const web = String(x.Majas_lapa || '').trim().split(/[\s,;]+/)[0].replace(/^(?!https?:\/\/)/i, 'https://');
+      const regNr = String(x.Registracijas_numurs_mitnes_valsti || '').replace(/\D/g, '');
+      if (!regNr) continue;
+      out.push({ fonte: 'lv-bis', pais: 'lv', regiao: 'lv', id: 'LV' + regNr, ids: [regNr, x.Registra_numurs], licenca: x.Registra_numurs, nome: nomeLv(x.Nosaukums),
+        forma: x.Komersanta_veids, morada: adr[0], cp: 'LV-' + cpM[1], cidade, lat: null, lng: null, tel: M.telFormatar('lv', t1), email, site: /^https:\/\/[^\s/]+\.[a-z]{2,}/i.test(web) ? web : '',
+        ativs, primario: ativs[0], esferas,
+        prova: `Reģistrēts Būvkomersantu reģistrā, reģ. Nr. ${x.Registra_numurs}${x.Aktuala_kvalifikacijas_klase ? `, ${String(x.Aktuala_kvalifikacijas_klase).replace(/\s*klase\s*$/i, '')} kvalifikācijas klase` : ''}. Darbības sfēras: ${esferas.slice(0, 3).join('; ').toLowerCase()}`,
+        provaUrl: 'https://data.gov.lv/dati/lv/dataset/916d8750-8ad8-4245-bf1a-82c1f4f5b44f', servePart: true });
+    }
+    console.log(`[lv-bis] ${off + L.length} ativos lidos | candidatas ${out.length}`);
+    if (L.length < 10000) break; await dorme(2000);
+  }
+  return out.filter(c => c.tel || c.email);
+}
+
+// ── Estónia: e-äriregister (RIK, avaandmed, CC BY 4.0; ficheiro descarregado com o sim do dono, filtrado por mundo-ee-stream.js
+// para ee-construcao.jsonl). Só registadas (staatus R), sociedades (OÜ, AS, TÜ, UÜ; fora FIE = empresário em nome individual,
+// sucursais e associações), e a atividade PRINCIPAL declarada tem de ser um ofício de construção ou arquitetura.
+// O EMTAK vem em duas versões (2 = 2008, 3 = 2025, a da NACE 2.1): 4391 é telhados em 2008 e alvenaria em 2025.
+function ofEmtak(a) {
+  const v = +a.emtak_versioon, k4 = String(a.emtak_kood || '').slice(0, 4), t = String(a.emtak_tekstina || '');
+  if (k4 === '4100' || k4 === '4120') return ['construcao_geral'];
+  if (k4 === '4321') return ['eletricistas'];
+  if (k4 === '4322') { const ar = /Kütte|ventilats|kliima/i.test(t), agua = /Veetoru|sanitaar/i.test(t); return ar && !agua ? ['climatizacao_avac'] : agua && !ar ? ['picheleiros'] : ['picheleiros', 'climatizacao_avac']; }
+  if (k4 === '4323' && v >= 3) return ['isolamento'];
+  if (k4 === '4331') return ['estucadores']; if (k4 === '4332') return ['carpinteiros']; if (k4 === '4333') return ['pavimentos']; if (k4 === '4334') return ['pintores'];
+  if (k4 === '4341' && v >= 3) return ['telhados_coberturas']; if (k4 === '4391') return [v >= 3 ? 'pedreiros' : 'telhados_coberturas'];
+  if (k4 === '4311') return ['demolicao']; if (k4 === '4312') return ['escavacao'];
+  if (k4 === '7111') return ['arquitetura_projetos'];
+  return [];
+}
+function eeRik() {
+  const out = [];
+  for (const l of fs.readFileSync(dados('ee-construcao.jsonl'), 'utf8').split('\n')) {
+    if (!l.trim()) continue; let r; try { r = JSON.parse(l); } catch (_) { continue; }
+    const y = r.yldandmed || {};
+    if (y.staatus !== 'R' || !/^(OÜ|AS|TÜ|UÜ)$/.test(y.oiguslik_vorm || '')) continue;
+    const ativas = (y.teatatud_tegevusalad || []).filter(a => !a.lopp_kpv), pr = ativas.find(a => a.on_pohitegevusala);
+    const ativs0 = pr ? ofEmtak(pr) : []; if (!ativs0.length) continue;   // a atividade principal manda
+    const ativs = [...new Set([...ativs0, ...ativas.filter(a => a !== pr).flatMap(ofEmtak)])];
+    const ctt = (y.sidevahendid || []).filter(s => !s.lopp_kpv), um = liik => (ctt.find(s => s.liik === liik) || {}).sisu || '';
+    const tel = M.telFormatar('ee', um('TEL') || um('MOB')), email = (String(um('EMAIL')).toLowerCase().match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/) || [''])[0];
+    const web = String(um('WWW')).trim().split(/[\s,;]+/)[0].replace(/^(?!https?:\/\/)/i, 'https://');
+    const ad = (y.aadressid || []).find(a => !a.lopp_kpv) || {}, partes = String(ad.aadress_ads__ads_normaliseeritud_taisaadress || '').split(',').map(s => s.trim()).filter(Boolean);
+    if (partes.length < 3 || !ad.postiindeks) continue;
+    const mun = partes[1], cidade = /\bvald$/.test(mun) ? partes[2].replace(/\s+(alevik|alev|küla|linn)$/, '') : mun.replace(/\s+linn$/, '');
+    out.push({ fonte: 'ee-rik', pais: 'ee', regiao: 'ee', id: 'EE' + r.ariregistri_kood, ids: [String(r.ariregistri_kood)], nome: String(r.nimi || '').trim(), forma: y.oiguslik_vorm,
+      morada: partes[partes.length - 1], cp: String(ad.postiindeks), cidade, lat: null, lng: null, tel, email, site: /^https:\/\/[^\s/]+\.[a-z]{2,}/i.test(web) ? web : '',
+      ativs, primario: ativs[0],
+      prova: `Registreeritud äriregistris (registrikood ${r.ariregistri_kood}), põhitegevusala EMTAK ${pr.emtak_kood} ${String(pr.emtak_tekstina || '').trim()}`,
+      provaUrl: 'https://ariregister.rik.ee/est/company/' + r.ariregistri_kood, servePart: true });
+  }
+  console.log(`[ee-rik] sociedades registadas com atividade principal de construção ${out.length}`);
+  return out.filter(c => c.tel || c.email);
+}
+
 // ── Noruega: Enhetsregisteret (Brønnøysund), por código de atividade NACE ──
 // Só AS/ASA (fora ENK = empresário em nome individual), sem falência nem liquidação, e com pelo menos um contacto publicado.
 // códigos SN2025 (NACE 2.1), os que o registo usa desde 2025: 43.910 é alvenaria e o telhado passou a 43.410
@@ -297,7 +554,7 @@ async function noBrreg() {
 
 (async () => {
   const f = process.argv[2];
-  const L = f === 'fr-rge' ? frRge() : f === 'ca-rbq' ? await caRbq() : f === 'us-wa' ? await usWa() : f === 'us-or' ? await usOr() : f === 'us-nyc' ? await usNyc() : f === 'us-ca' ? usCa() : f === 'es-gas' ? esGas() : f === 'es-cat' ? await esCat() : f === 'no-brreg' ? await noBrreg() : null;
+  const L = f === 'fr-rge' ? frRge() : f === 'ca-rbq' ? await caRbq() : f === 'ca-on-pocos' ? await caOnPocos() : f === 'us-wa' ? await usWa() : f === 'us-or' ? await usOr() : f === 'us-nyc' ? await usNyc() : f === 'us-nycdob' ? await usNycDob() : f === 'us-ca' ? usCa() : f === 'es-gas' ? esGas() : f === 'es-cat' ? await esCat() : f === 'es-aragon' ? esAragon() : f === 'us-tx' ? await txTdlr() : f === 'us-mn' ? usMn() : f === 'lv-bis' ? await lvBis() : f === 'ee-rik' ? eeRik() : f === 'no-brreg' ? await noBrreg() : null;
   if (!L) { console.log('fonte? fr-rge | ca-rbq | us-wa | us-or | es-cat | no-brreg'); process.exit(1); }
   fs.writeFileSync(D(`mundo-cand-${f}.json`), JSON.stringify(L));
   const c = {}; for (const x of L) c[x.primario] = (c[x.primario] || 0) + 1;
