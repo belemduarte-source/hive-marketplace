@@ -69,6 +69,8 @@ const RE_TRAB_TEMP = /\bTRABALHO TEMPORARIO\b|\bRECURSOS HUMANOS\b/;
 // Administradoras de condomínios: gerem prédios e contratam as obras, não as fazem para o público. Saem quando o nome
 // não tem palavra de obra, como as gestoras imobiliárias (o singular "Condomínio" já sai em RE_ENTIDADE).
 const RE_CONDOMINIOS = /\bCONDOMINIOS\b/;
+// Decisão do dono (19/12/2026): nada de empresas só com certificado PAR (obras particulares) no catálogo; só entra o alvará PUB.
+const soPar = alvara => /\bPAR\b/.test(String(alvara || '')) && !/\bPUB\b/.test(String(alvara || ''));
 function filtroEntidade(nome, nif) {
   const n = N(nome);
   if (!nif) return 'eni-nif-oculto';                      // o IMPIC esconde o NIF dos empresários em nome individual
@@ -232,4 +234,4 @@ function categoriaPrincipal(det) {
 const EMOJI = { construcao_geral: '🏗️', engenharia_civil: '🏗️', eletricistas: '⚡', climatizacao_avac: '❄️', jardineiros: '🌿', picheleiros: '🔧', canalizacao_saneamento: '🔧', serralharia: '🔩', estruturas_metalicas: '🔩', aluminios_pvc: '🔩', pintores: '🎨', estucadores: '✨', carpinteiros: '🪚', escavacao: '🚜', calcetamento: '🧱', demolicao: '🧱', pavimentos: '🧱', impermeabilizacao: '🏠', telhados_coberturas: '🏠', cofragem: '🏗️', fachadas: '🏗️', energias_renovaveis: '⚡', domotica_automacao: '⚡', seguranca_alarmes: '🔒', gas: '🔥', pocos_agua: '💧', isolamento: '🌡️', gesso_cartonado: '🛠️', vidraceiros: '🪟', marmoraria: '🏛️', piscinas: '🏊' };
 const COR = s => (s === 'construcao_geral' || s === 'engenharia_civil') ? '#2563eb' : '#f97316';
 
-module.exports = { EMOJI, COR, parseDetalhe, nifValido, filtroEntidade, limparEmail, emailProprio, dominio, limparTelefone, fmtTel, capitalizar, classificar, categoriaPrincipal, setorDoNome, setorDaSub, N, strip, FREEMAIL };
+module.exports = { EMOJI, COR, parseDetalhe, nifValido, filtroEntidade, soPar,limparEmail, emailProprio, dominio, limparTelefone, fmtTel, capitalizar, classificar, categoriaPrincipal, setorDoNome, setorDaSub, N, strip, FREEMAIL };

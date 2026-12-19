@@ -21,7 +21,7 @@ function shuffle(a, seed) {
 // GeoAPI.pt /gps: morada INE mais próxima do ponto (rua, nº, CP) + concelho/freguesia do ponto
 async function reverso(lat, lng) {
   try {
-    const r = await fetch(`https://json.geoapi.pt/gps/${lat},${lng}`, { headers: { accept: 'application/json', 'User-Agent': 'hivex.pt verificação (geral.hivex@gmail.com)' } });
+    const r = await fetch(`https://json.geoapi.pt/gps/${lat},${lng}`, { headers: { accept: 'application/json', 'User-Agent': 'hivex.pt verificação' } });
     if (!r.ok) return null;
     const j = await r.json();
     return { street: j.rua, housenumber: j.n_porta, postcode: j.CP, city: j.freguesia, concelho: j.concelho };

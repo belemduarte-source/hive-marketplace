@@ -10,6 +10,9 @@ Dados (caches, registos, contactos) ficam FORA do repositório, em `IMPIC_DADOS`
 
 ## Regras aplicadas (decisões do dono)
 
+- **Só alvarás PUB.** Empresas só com certificado PAR (obras particulares) não entram no catálogo (decisão do dono a
+  19/12/2026; nesse dia retiraram-se 6 428 fichas assim). `soPar` em `ficha.js`; `candidatas.js` já só lê a listagem PUB e
+  `inserir.js`, `alvo-selecionar.js`, `alvo-gravar.js` e `piloto-gravar.js` recusam qualquer ficha só PAR.
 - Só pessoas coletivas (NIF começado por 5). Fora: unipessoais (também as gralhas e abreviaturas do
   IMPIC: Unpessoal, Uniopessoal, Unipe, Unipl, Uniplda, Unp Lda, Unilda…), empresários em nome
   individual (o IMPIC esconde-lhes o NIF), municípios, associações, ACE, EM, insolventes,
@@ -39,7 +42,11 @@ Dados (caches, registos, contactos) ficam FORA do repositório, em `IMPIC_DADOS`
 
 Só análise, salvo o piloto. `gap-query.js` faz UMA query agregada (sem `logo`); o resto corre offline: `gap-municipios.js` (população e centro, GeoAPI), `gap-centros.js` (centro = mediana das fichas), `gap-analise.js` (tabelas), `fontes-avaliar.js` e `fontes-avaliar2.js` (o que cada fonte fecharia), `osm-pt.js` + `osm-avaliar.js` (OSM, Overpass), `sites-evidencia.js` (palavras nos sites: muito ruído). `hierarquia.json` vem de `SECTOR_HIERARCHY` do frontend. As listas oficiais (DGEG, ACT) ficam em `../fontes`, fora do repositório, descompactadas. O piloto escolhe-se à mão em `piloto-preparar.js`, `piloto-gravar.js` só grava com `--gravar`, e `piloto-verificar.js` confere por ids.
 
-**Atividades pelas licenças:** `licencas-plano.js` → `licencas-filtro.js` (regras revistas à mão) → `licencas-gravar.js` (só acrescenta a `sectors`; ensaio por omissão, `--gravar`, `--reverter`). `licencas-amostra.js` e `licencas-validar.js` leem sites para validar cada ligação entre linha da licença e atividade. **Novas fichas dirigidas:** `alvo-selecionar.js` e `alvo-dgeg.js` escolhem só o que fecha lacunas, `alvo-preparar.js` valida sites e pinos, `alvo-gravar.js` grava (ensaio por omissão), `alvo-verificar.js` confere. **Sites:** `site-valida.js` é a regra estrita, também usada por `sites.js`; `sites-suspeitos.js`, `sites-reverificar.js` e `sites-veredito.js` reveem os já gravados.
+**Dados perdidos?** `det-refazer.js` volta a buscar ao IMPIC os detalhes em falta (um só cliente; `REFAZER=1` renova os que não são de hoje, para confirmar antes de gravar) e `gap-centros-bd.js` recalcula os centros dos concelhos com uma query agregada. `gap-resumo.js` compara matrizes (antes/depois) e `gap-descontar.js` tira de uma fotografia as mudanças de um log, para separar o efeito de cada passo sem voltar a medir.
+
+**Gás pela lista da DGEG nas fichas que já existem:** `gas-casar.js` (uma leitura por telefone, email e domínio; especialistas vs generalistas; só fichas importadas e não reclamadas) → revisão à mão → `gas-gravar.js` (só acrescenta `gas` a `sectors`; ensaio por omissão, `--gravar`, `--reverter`; log `gas-dgeg-alteradas.jsonl`).
+
+**Atividades pelas licenças:** `licencas-plano.js` → `licencas-filtro.js` (regras revistas à mão) → `licencas-gravar.js` (só acrescenta a `sectors`; ensaio por omissão, `--gravar`, `--reverter`). `licencas-amostra.js` e `licencas-validar.js` leem sites para validar cada ligação entre linha da licença e atividade. **Novas fichas dirigidas:** `alvo-selecionar.js` e `alvo-dgeg.js` escolhem só o que fecha lacunas (descontando o que as licenças e o gás DGEG já fecham), `alvo-frescos.js` confere as escolhidas com o detalhe do IMPIC pedido no próprio dia, `alvo-preparar.js` valida sites e pinos, `alvo-gravar.js` grava (ensaio por omissão), `alvo-verificar.js` confere. **Sites:** `site-valida.js` é a regra estrita, também usada por `sites.js`; `sites-suspeitos.js`, `sites-reverificar.js` e `sites-veredito.js` reveem os já gravados.
 
 ## Ordem
 

@@ -4,7 +4,7 @@
 //  3) CP7 desconhecido → Photon estrito (CP4 + concelho) ou NADA (a ficha fica de fora)
 // Guardas: o concelho do CP7 tem de bater com o do IMPIC; sem posição honesta → null.
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const UA = 'hivex.pt importador IMPIC (geral.hivex@gmail.com)';
+const UA = 'hivex.pt importador IMPIC';   // sem email nos cabeçalhos (pedido do dono)
 const strip = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '');
 const norm = s => strip(s).toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const STOP = new Set(['RUA', 'R', 'AVENIDA', 'AV', 'TRAVESSA', 'TV', 'TRV', 'PRACETA', 'PCT', 'PRACA', 'PC', 'PCA', 'LARGO', 'LG', 'ESTRADA', 'EST', 'ESTR', 'CAMINHO', 'CAM', 'CMO', 'LUGAR', 'LUG', 'BECO', 'BC', 'CALCADA', 'CC', 'ALAMEDA', 'AL', 'URBANIZACAO', 'URB', 'BAIRRO', 'BR', 'BRR', 'ZONA', 'ZN', 'INDUSTRIAL', 'IND', 'QUINTA', 'QTA', 'EDIFICIO', 'EDF', 'ED', 'LOTE', 'LT', 'LOJA', 'LJ', 'ANDAR', 'DTO', 'ESQ', 'FRT', 'FTE', 'RC', 'RCH', 'CV', 'BLOCO', 'BL', 'PISO', 'FRACAO', 'FR', 'APARTADO', 'APT', 'SALA', 'ARMAZEM', 'ARM', 'PAVILHAO', 'PAV', 'NUM', 'NO', 'N', 'SN', 'S', 'DE', 'DA', 'DO', 'DAS', 'DOS', 'E', 'O', 'A', 'AO', 'NA', 'NAS', 'NOS', 'EN', 'ER', 'SR', 'SRA', 'DR', 'DONA', 'D', 'STA', 'STO', 'SAO', 'S', 'NOSSA', 'SENHORA']);

@@ -8,7 +8,8 @@ const path = require('path');
 const { q } = require('./db');
 const D = f => dados(f);
 const GRAVAR = process.argv.includes('--gravar'), REVERTER = process.argv.includes('--reverter');
-const LOG = D('licencas-alteradas.jsonl'), LOTE = 100;
+const LOG = D('licencas-alteradas.jsonl'), LOTE = 50;
+if (fs.existsSync(D('licencas-lote-em-curso.json'))) { console.error('[licencas] há um lote interrompido (licencas-lote-em-curso.json): conferir essas fichas na BD e apagar o ficheiro antes de continuar'); process.exit(1); }
 const dorme = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   if (REVERTER) {
@@ -46,13 +47,16 @@ const dorme = ms => new Promise(r => setTimeout(r, ms));
   let feitosN = 0;
   for (let i = 0; i < lista.length; i += LOTE) {
     const lote = lista.slice(i, i + LOTE);
+    // se a ligação cair a meio, este ficheiro diz que fichas estavam no lote (conferir na BD antes de repetir)
+    fs.writeFileSync(D('licencas-lote-em-curso.json'), JSON.stringify(lote.map(x => ({ id: x.f.id, antes: x.r.sectors, novos: x.novos }))));
     const r = await q(`UPDATE companies c SET sectors = c.sectors || ARRAY(SELECT n FROM jsonb_array_elements_text(v.novos) n WHERE NOT n = ANY(c.sectors)), updated_at = NOW()
         FROM jsonb_to_recordset($1::jsonb) AS v(id bigint, novos jsonb) WHERE c.id = v.id AND c.created_by = 7 AND c.status = 'approved' RETURNING c.id::int id, c.sectors`,
       [JSON.stringify(lote.map(x => ({ id: x.f.id, novos: x.novos })))]);
     const depois = new Map(r.map(o => [o.id, o.sectors]));
     for (const x of lote) { if (!depois.has(x.f.id)) continue; fs.appendFileSync(LOG, JSON.stringify({ t: new Date().toISOString(), id: x.f.id, name: x.f.name, sector: x.r.sector, antes: x.r.sectors, acrescentadas: x.novos, depois: depois.get(x.f.id), porque: x.f.porque }) + '\n'); feitosN++; }
+    fs.unlinkSync(D('licencas-lote-em-curso.json'));
     console.log(`[licencas] ${Math.min(i + LOTE, lista.length)}/${lista.length}`);
     await dorme(1000);
   }
   console.log(`[licencas] GRAVADAS ${feitosN} fichas`);
-})().catch(e => { console.error('[licencas] ERRO', e.message.slice(0, 400)); process.exit(1); });
+})().catch(e => { console.error('[licencas] ERRO', /402|quota/i.test(e.message) ? 'Neon 402 (quota): PARADO' : '', e.message.slice(0, 400)); process.exit(1); });

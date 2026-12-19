@@ -12,7 +12,7 @@ const alias = { 'calheta sao jorge': 'calheta de sao jorge', 'calheta acores': '
   'lagoa algarve': 'lagoa', 'lagoa sao miguel': 'lagoa acores', 'praia da vitoria': 'praia da vitoria',
   'sobral monte agraco': 'sobral de monte agraco', 'freixo espada a cinta': 'freixo de espada a cinta' };
 // grafias do IMPIC que diferem do nome oficial do município (inserir.js grava o oficial; corrigir-grafia.js corrige as já gravadas)
-const GRAFIA = { 'Sobral Monte Agraço': 'Sobral de Monte Agraço', 'Meda': 'Mêda', 'Alfandega da Fé': 'Alfândega da Fé', 'Freixo Espada à Cinta': 'Freixo de Espada à Cinta',
+const GRAFIA = { 'Oliveira de Azemeis': 'Oliveira de Azeméis', 'Sobral Monte Agraço': 'Sobral de Monte Agraço','Meda': 'Mêda', 'Alfandega da Fé': 'Alfândega da Fé', 'Freixo Espada à Cinta': 'Freixo de Espada à Cinta',
   'Vila Velha de Rodão': 'Vila Velha de Ródão', 'Vila Nova de Foz Coa': 'Vila Nova de Foz Côa' };
 function distritoDe(city) {
   const k = norm(city);

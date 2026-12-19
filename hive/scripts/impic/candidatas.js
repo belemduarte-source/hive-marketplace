@@ -8,7 +8,7 @@ const { regiao, norm } = require('./geo-pt');
 
 function lerListagem() {
   const out = [];
-  for (const obj of ['17', '18']) {
+  for (const obj of ['17']) {          // só alvarás PUB (17); os certificados PAR (18) ficam de fora por decisão do dono (19/12/2026)
     const base = dados('cache', 'lista', obj);
     if (!fs.existsSync(base)) continue;
     for (const d of fs.readdirSync(base)) {

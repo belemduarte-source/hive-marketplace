@@ -1,12 +1,13 @@
 // Análise offline das lacunas concelho × atividade, a partir de gap-bruto.json (uma query) e municipios.json (GeoAPI).
 // Não toca na BD. "Atividade" = as 53 do site (sector ou sectors), como no filtro do site; raio medido a partir do
-// centro mediano do concelho, com a grelha de ~1 km da query. Escreve gap-matriz.json e gap-relatorio.md.
+// centro mediano do concelho, com a grelha de ~1 km da query. Escreve gap-matriz.json e gap-relatorio.md
+// (node gap-analise.js [bruto.json] [matriz.json] [relatorio.md] para comparar fotografias).
 const dados = require('./dados');   // ficheiros de dados fora do repositório (IMPIC_DADOS)
 const fs = require('fs');
 const path = require('path');
 const { norm } = require('./geo-pt');
 const D = f => dados(f);
-const R = JSON.parse(fs.readFileSync(D('gap-bruto.json'), 'utf8'));
+const R = JSON.parse(fs.readFileSync(D(process.argv[2] || 'gap-bruto.json'), 'utf8'));
 const MUN = Object.values(JSON.parse(fs.readFileSync(D('municipios.json'), 'utf8')));
 const H = JSON.parse(fs.readFileSync(D('hierarquia.json'), 'utf8'));
 const km = (a, b, c, d) => { const r = x => x * Math.PI / 180, RT = 6371; const h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2; return 2 * RT * Math.asin(Math.sqrt(h)); };
@@ -33,7 +34,7 @@ const matriz = MUN.map(m => {
   for (const s of ATIV) a[s] = { nome: nomeC.get(norm(m.nome) + '|' + s) || 0, r10: conta(m, s, 10), r25: conta(m, s, 25) };
   return { ...m, a };
 }).sort((x, y) => y.pop - x.pop);
-fs.writeFileSync(D('gap-matriz.json'), JSON.stringify(matriz));
+fs.writeFileSync(D(process.argv[3] || 'gap-matriz.json'), JSON.stringify(matriz));
 
 const TIERS = [['≥ 100 mil hab.', m => m.pop >= 100000], ['50–100 mil', m => m.pop >= 50000 && m.pop < 100000], ['20–50 mil', m => m.pop >= 20000 && m.pop < 50000], ['< 20 mil', m => m.pop < 20000]];
 const out = []; const p = s => out.push(s);
@@ -75,5 +76,5 @@ p('|---|---:|---:|---|');
 for (const m of matriz.slice(0, 30)) { const f = NUCLEO.filter(s => m.a[s].r10 === 0); p(`| ${m.nome} | ${m.pop.toLocaleString('pt-PT')} | ${f.length} | ${f.map(s => H[AREA_DE[s]].subs[s]).join(', ')} |`); }
 p('');
 const md = out.join('\n');
-fs.writeFileSync(D('gap-relatorio.md'), md);
+fs.writeFileSync(D(process.argv[4] || 'gap-relatorio.md'), md);
 console.log(md);

@@ -11,7 +11,7 @@ const path = require('path');
 const { q } = require('./db');
 const { km } = require('./geocode');
 const { nucleo, jacc } = require('./candidatas');
-const { filtroEntidade, classificar, EMOJI, COR } = require('./ficha');
+const { filtroEntidade, soPar, classificar, EMOJI, COR } = require('./ficha');
 const { GRAFIA } = require('./geo-pt');
 const DET = dados('cache', 'det');
 
@@ -71,6 +71,7 @@ const COLS = ['name', 'sector', 'sectors', 'nif', 'alvara', 'address', 'postal_c
   for (const x of ok) {
     if (jaInseridas.has(x.key)) { conta('ja-inserida'); continue; }
     if (SO && !SO.has(x.distrito)) continue;
+    if (soPar(x.alvara || (x.ficha && x.ficha.alvara))) { conta('so-certificado-par'); continue; }   // decisão do dono, 19/12/2026
     const fe = filtroEntidade(x.nome, x.nif);                 // regras de entidade re-aplicadas (podem ter mudado)
     if (fe) { conta(fe); continue; }
     if (mesmaPerto(x.ficha.lat, x.ficha.lng, x.nome)) { conta('nome-igual-a-ficha-perto'); continue; }

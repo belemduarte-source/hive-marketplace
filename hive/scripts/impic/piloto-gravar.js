@@ -10,7 +10,7 @@ const F = require('./ficha');
 const { km } = require('./geocode');
 const D = f => dados(f);
 const GRAVAR = process.argv.includes('--gravar');
-const L = JSON.parse(fs.readFileSync(D('piloto-final.json'), 'utf8'));
+const L = JSON.parse(fs.readFileSync(D('piloto-final.json'), 'utf8')).filter(x => !F.soPar(x.alvara));   // nada só com certificado PAR (dono, 19/12/2026)
 const COLS = ['name', 'sector', 'sectors', 'nif', 'alvara', 'address', 'postal_code', 'city', 'country', 'email', 'phone', 'website', 'tags', 'description', 'lat', 'lng', 'emoji', 'color', 'confidence', 'created_by', 'status', 'is_new', 'verified'];
 const tel = s => String(s || '').replace(/\D/g, '').replace(/^351(?=\d{9}$)/, '');
 const dominio = x => x.website ? new URL(x.website).hostname.replace(/^www\./, '') : (x.email && F.emailProprio(x.email) ? F.dominio(x.email) : '');

@@ -13,8 +13,9 @@ const ins = ler('inseridas.jsonl').filter(x => !ret.has(+x.id) && /PUB/.test(x.a
 const MAT = JSON.parse(fs.readFileSync(D('gap-matriz.json'), 'utf8'));
 const low = s => F.N(s).toLowerCase();
 const NOVAS = [['alvenarias', /alvenarias/, ['pedreiros', 'alvenaria']], ['estuques', /estuques|pinturas/, ['estucadores']], ['isolamentos', /impermeabilizacoes e isolamentos/, ['isolamento']], ['betao', /estruturas e elementos de betao/, ['betao_cimento']], ['ajardinamentos', /ajardinamentos/, ['paisagismo_jardins']]];
-// linhas da tabela atual que não devem dar atividade por si só: sinalização e obras de estrada não são escavação
-const FRACAS = /sinalizacao nao el|vias de circulacao|pontes e viadutos|obras de arte correntes|infraestruturas de desporto|oleodutos/;
+// linhas da tabela atual que não devem dar atividade por si só: sinalização e obras de estrada não são escavação;
+// obras portuárias e armazenamento de combustíveis não são canalização e saneamento
+const FRACAS = /sinalizacao nao el|vias de circulacao|pontes e viadutos|obras de arte correntes|infraestruturas de desporto|oleodutos|obras portuarias|armazenamento de produtos de petroleo/;
 const plano = [];
 for (const x of ins) {
   const fd = D('cache/det/' + x.key + '.json'); if (!fs.existsSync(fd)) continue;

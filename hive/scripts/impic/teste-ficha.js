@@ -92,4 +92,5 @@ eq('tração elétrica → eletricistas', f.classificar(hab('4ª', '8.ª - Insta
 eq('obras portuárias → hidráulicas', f.classificar(hab('3ª Categoria - Obras hidráulicas', '2.ª - Obras portuárias'), 'XPTO LDA').primario, 'canalizacao_saneamento');
 eq('subcategoria desconhecida → fora (não construção geral)', f.classificar(hab('9ª', '99.ª - Coisa nova'), 'XPTO LDA'), { primario: null, setores: [], motivo: 'habilitacoes-desconhecidas' });
 eq('PAR sem habilitações → construção geral', f.classificar({ habs: [] }, 'XPTO LDA').primario, 'construcao_geral');
+eq('só certificado PAR → fora (dono, 19/12/2026)', ['80999 - PAR', '623 - PUB', '', null, '623 - PUB; 80999 - PAR'].map(f.soPar), [true, false, false, false, false]);
 console.log(falhas ? `\n${falhas} FALHA(S)` : '\nTUDO OK');

@@ -1,4 +1,5 @@
 // Confere as fichas de alvo-inseridas.jsonl (leitura por ids, sem logo): estado, canais, atividades e pontos a < 5 m.
+// DESDE=AAAA-MM-DD limita às gravadas a partir dessa data.
 const dados = require('./dados');   // ficheiros de dados fora do repositório (IMPIC_DADOS)
 const fs = require('fs');
 const path = require('path');
@@ -6,7 +7,8 @@ const { q } = require('./db');
 const { km } = require('./geocode');
 const D = f => dados(f);
 (async () => {
-  const L = fs.readFileSync(D('alvo-inseridas.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+  // DESDE=2026-12-19: só as gravadas a partir dessa data
+  const L = fs.readFileSync(D('alvo-inseridas.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(x => !process.env.DESDE || x.t >= process.env.DESDE);
   const ids = L.map(x => x.id);
   const r = await q(`SELECT id::int id, name, status, sector, sectors, city, confidence, created_by::int created_by, (coalesce(alvara,'')<>'') alv, (coalesce(email,'')<>'') em, (coalesce(phone,'')<>'') tel, (coalesce(website,'')<>'') web, lat::float8 lat, lng::float8 lng FROM companies WHERE id = ANY($1) ORDER BY id`, [ids]);
   const canais = x => (+x.alv) + (+x.em) + (+x.tel) + (+x.web);

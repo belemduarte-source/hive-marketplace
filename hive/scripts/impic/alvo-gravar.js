@@ -8,6 +8,7 @@ const path = require('path');
 const { q } = require('./db');
 const F = require('./ficha');
 const { km } = require('./geocode');
+const { GRAFIA } = require('./geo-pt');
 const { distintivas } = require('./site-valida');
 const D = f => dados(f);
 const GRAVAR = process.argv.includes('--gravar');
@@ -21,7 +22,9 @@ const SAPO = /(^|\.)(sapo\.pt|netcabo\.pt|clix\.pt|telepac\.pt|netvisao\.pt|nos\
 const marca = nome => { const t = distintivas(nome)[0]; return t && t.length >= 5 ? t.toLowerCase() : null; };
 const dorme = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
-  const fila = L.filter(x => !FEITOS.has(x.key || x.aut));
+  const soPar = L.filter(x => F.soPar(x.alvara));   // decisão do dono (19/12/2026): nada de empresas só com certificado PAR
+  if (soPar.length) console.log('fora, só certificado PAR:', soPar.map(x => x.name).join(' | '));
+  const fila = L.filter(x => !FEITOS.has(x.key || x.aut) && !F.soPar(x.alvara));
   const nifs = fila.map(x => x.nif).filter(Boolean), emails = fila.map(x => x.email).filter(Boolean), tels = fila.map(x => tel(x.phone)).filter(Boolean);
   const doms = fila.map(dominio).filter(d => d && !SAPO.test(d)).map(d => '%' + d + '%'), marcas = [...new Set(fila.map(x => marca(x.name)).filter(Boolean))].map(m => '%' + m + '%');
   const hits = await q(`SELECT id::int id, name, status, city, nif, lower(btrim(email)) e, right(regexp_replace(coalesce(phone,''),'\\D','','g'),9) t, lower(coalesce(website,'')) w,
@@ -29,7 +32,8 @@ const dorme = ms => new Promise(r => setTimeout(r, ms));
     FROM companies
     WHERE nif = ANY($1) OR lower(btrim(email)) = ANY($2) OR right(regexp_replace(coalesce(phone,''),'\\D','','g'),9) = ANY($3)
        OR lower(coalesce(website,'')) LIKE ANY($4) OR translate(lower(name), 'áàâãéêíóôõúç', 'aaaaeeiooouc') LIKE ANY($5)`, [nifs, emails, tels, doms, marcas]);
-  const caixas = fila.map(x => `(lat BETWEEN ${x.lat - 0.0015} AND ${x.lat + 0.0015} AND lng BETWEEN ${x.lng - 0.002} AND ${x.lng + 0.002})`).join(' OR ');
+  // a caixa tem de cobrir também as portas alternativas (até 0,6 km): com ±170 m, uma porta vizinha já ocupada parecia livre
+  const caixas = fila.map(x => `(lat BETWEEN ${x.lat - 0.0065} AND ${x.lat + 0.0065} AND lng BETWEEN ${x.lng - 0.0085} AND ${x.lng + 0.0085})`).join(' OR ');
   const viz = fila.length ? await q(`SELECT lat::float8 lat, lng::float8 lng FROM companies WHERE status='approved' AND lat IS NOT NULL AND (${caixas})`) : [];
   const ocup = viz.map(r => [r.lat, r.lng]);
   const ocupado = (a, b) => ocup.some(([u, v]) => km(a, b, u, v) * 1000 < 5);
@@ -49,7 +53,7 @@ const dorme = ms => new Promise(r => setTimeout(r, ms));
       if (!livre) { semPonto.push(x.name); continue; }
       [lat, lng] = livre; geo += '+porta-vizinha';
     }
-    ocup.push([lat, lng]); ok.push({ ...x, lat, lng, geo });
+    ocup.push([lat, lng]); ok.push({ ...x, lat, lng, geo, city: GRAFIA[x.city] || x.city });   // grafia oficial do concelho, como no inserir.js
   }
   console.log(`fila ${fila.length} | a gravar ${ok.length} (IMPIC ${ok.filter(x => x.fonte === 'IMPIC').length}, DGEG ${ok.filter(x => x.fonte === 'DGEG').length}) | duplicados ${duros.length} | nome a rever ${nomes.length} | sem ponto livre ${semPonto.length}`);
   for (const s of duros) console.log('  DUPLICADO:', s);
