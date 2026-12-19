@@ -156,7 +156,7 @@ if (process.env.ANTES && fs.existsSync(D(process.env.ANTES))) for (const c of JS
 const chaveDe = c => `${c.nome}|${c.cidade}|${c.cp || ''}`;
 const daCache = c => {
   const a = CACHE.get(c.id); if (!a) return null;
-  if (a.fora) return a.contactos === `${c.tel}|${c.email || ''}` && a.chave === chaveDe(c) ? a : null;
+  if (a.fora) return a.contactos === `${c.tel}|${c.email || ''}` && a.chave === chaveDe(c) && (!a.morada || a.morada === c.morada) ? a : null;   // morada corrigida: tenta outra vez
   const r = a.row, e = EMAIL_CERT.test(c.email || '') ? '' : (c.email || '');
   if (r.name !== c.nome || r.city !== c.cidade || (r.postal_code || '') !== (c.cp || '')) return null;
   if ((r.phone || '') !== (c.tel || '') || (r.email || '') !== e) return null;   // contactos mudaram (ex.: email de terceiros tirado): prepara de novo
@@ -166,9 +166,9 @@ const daCache = c => {
 // uma ficha: devolve { row } ou { fora: motivo }
 async function preparar(c) {
     const ant = daCache(c); if (ant) return ant;
-    const chave = chaveDe(c), contactos = `${c.tel}|${c.email || ''}`;   // antes de prepararNova, que pode mudar c (morada, email)
+    const chave = chaveDe(c), contactos = `${c.tel}|${c.email || ''}`, morada = c.morada;   // antes de prepararNova, que pode mudar c (morada, email)
     const r = await prepararNova(c);
-    if (r.fora) Object.assign(r, { contactos, chave });
+    if (r.fora) Object.assign(r, { contactos, chave, morada });
     return r;
 }
 async function prepararNova(c) {

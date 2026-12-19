@@ -491,6 +491,15 @@ function ofEmtak(a) {
   if (k4 === '7111') return ['arquitetura_projetos'];
   return [];
 }
+// nome à maneira estónia: marca e forma no fim — "osaühing KRIHAN VIIMISTLUS", "OÜ Ideaalkaminad", "aktsiaselts Electrum" → "Krihan Viimistlus OÜ", "Ideaalkaminad OÜ", "Electrum AS"
+const FORMAS_EE = [[/^osaühing(?=\s)/i, 'OÜ'], [/^aktsiaselts(?=\s)/i, 'AS'], [/^usaldusühing(?=\s)/i, 'UÜ'], [/^täisühing(?=\s)/i, 'TÜ'], [/^(OÜ|AS|UÜ|TÜ)(?=\s)/, null]];   // \b não vê o "Ü" como letra
+const nomeEe = s => {
+  let t = String(s || '').trim().replace(/\s+/g, ' ').replace(/[“”„]/g, '"'), forma = (t.match(/\s(OÜ|AS|UÜ|TÜ)$/) || [])[1] || '';
+  for (const [re, f] of FORMAS_EE) if (re.test(t)) { forma = f || t.match(re)[1]; t = t.replace(re, '').trim(); break; }
+  t = t.replace(/\s(OÜ|AS|UÜ|TÜ)$/, '').replace(/^"(.*)"$/, '$1').trim();
+  if (t === t.toUpperCase() && t.length > 3) t = t.split(' ').map(w => w.length <= 3 ? w : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
+  return forma ? `${t} ${forma}` : t;
+};
 function eeRik() {
   const out = [];
   for (const l of fs.readFileSync(dados('ee-construcao.jsonl'), 'utf8').split('\n')) {
@@ -506,8 +515,8 @@ function eeRik() {
     const ad = (y.aadressid || []).find(a => !a.lopp_kpv) || {}, partes = String(ad.aadress_ads__ads_normaliseeritud_taisaadress || '').split(',').map(s => s.trim()).filter(Boolean);
     if (partes.length < 3 || !ad.postiindeks) continue;
     const mun = partes[1], cidade = /\bvald$/.test(mun) ? partes[2].replace(/\s+(alevik|alev|küla|linn)$/, '') : mun.replace(/\s+linn$/, '');
-    out.push({ fonte: 'ee-rik', pais: 'ee', regiao: 'ee', id: 'EE' + r.ariregistri_kood, ids: [String(r.ariregistri_kood)], nome: String(r.nimi || '').trim(), forma: y.oiguslik_vorm,
-      morada: partes[partes.length - 1], cp: String(ad.postiindeks), cidade, lat: null, lng: null, tel, email, site: /^https:\/\/[^\s/]+\.[a-z]{2,}/i.test(web) ? web : '',
+    out.push({ fonte: 'ee-rik', pais: 'ee', regiao: 'ee', id: 'EE' + r.ariregistri_kood, ids: [String(r.ariregistri_kood)], nome: nomeEe(r.nimi), forma: y.oiguslik_vorm,
+      morada: partes[partes.length - 1].replace(/(\d+[A-Za-z]?)-\d+$/, '$1'), cp: String(ad.postiindeks), cidade, lat: null, lng: null, tel, email, site: /^https:\/\/[^\s/]+\.[a-z]{2,}/i.test(web) ? web : '',   // "Rahu tn 46-64" = casa 46, apartamento 64
       ativs, primario: ativs[0],
       prova: `Registreeritud äriregistris (registrikood ${r.ariregistri_kood}), põhitegevusala EMTAK ${pr.emtak_kood} ${String(pr.emtak_tekstina || '').trim()}`,
       provaUrl: 'https://ariregister.rik.ee/est/company/' + r.ariregistri_kood, servePart: true });
