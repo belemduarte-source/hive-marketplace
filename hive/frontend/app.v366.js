@@ -7789,6 +7789,7 @@ function renderSectorFilters() {
   allBtn.title = _allSelected ? t('sectorAllDeselectAll') : t('sectorAllSelectAll');
   allBtn.innerHTML = `
     ${_allSelected ? '<span class="cat-icon" style="line-height:1">✓</span>' : ''}
+    <span class="cat-ico" aria-hidden="true"><i data-lucide="layout-grid"></i></span>
     <span class="cat-label">${t('sectorAllLabel')}</span>
   `;
   allBtn.addEventListener('click', (e) => {
@@ -7842,9 +7843,11 @@ function renderSectorFilters() {
     });
     dropdownHTML += `</div>`;
 
+    // Computador: ícone por cima; nome, atividades escolhidas e seta por baixo
+    const nEscolhidas = allSubKeys.filter(k => activeSectors.has(k)).length;
     catItem.innerHTML = `
-      <span class="cat-label">${shortName}</span>
-      <span class="cat-arrow" aria-hidden="true">▾</span>
+      <span class="cat-ico" aria-hidden="true"><i data-lucide="${_iconesGrupos()[groupKey] || 'box'}"></i></span>
+      <span class="cat-row"><span class="cat-label">${shortName}</span><span class="cat-cnt"${nEscolhidas ? '' : ' hidden'}>${nEscolhidas || ''}</span><span class="cat-arrow" aria-hidden="true">▾</span></span>
       ${dropdownHTML}
     `;
 
@@ -7917,7 +7920,9 @@ function renderSectorFilters() {
   clearSectors.id = 'sectorClearBtn';
   clearSectors.title = 'Limpar áreas de atividade';
   clearSectors.style.display = activeSectors.size > 0 ? '' : 'none';
-  clearSectors.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+  // Telemóvel: só o ✕. Computador: separador "Limpar" com ícone (ver a CSS).
+  const _svgX = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+  clearSectors.innerHTML = `<span class="cat-x">${_svgX}</span><span class="cat-ico" aria-hidden="true">${_svgX}</span><span class="cat-label">${escHtml(t('compareClear'))}</span>`;
   clearSectors.addEventListener('click', (e) => {
     e.stopPropagation();
     activeSectors.clear();
@@ -7965,6 +7970,10 @@ function refreshSectorFilterLabels() {
     const all = item.querySelector('.cat-dd-all');
     if (all) all.textContent = '☰ ' + label;
   });
+  const masterLabel = container.querySelector('.cat-item-master .cat-label');
+  if (masterLabel) masterLabel.textContent = t('sectorAllLabel');
+  const clearLabel = container.querySelector('.cat-clear-btn .cat-label');
+  if (clearLabel) clearLabel.textContent = t('compareClear');
   container.querySelectorAll('.cat-dd-head[data-cat]').forEach(h => {
     const cat = h.dataset.cat;
     h.textContent = sg[cat] || h.textContent;
@@ -8016,7 +8025,10 @@ function updateSectorActiveStates() {
     if (!group) return;
     const allSubKeys = [];
     Object.values(group.categories).forEach(cat => Object.keys(cat.subcategories).forEach(k => allSubKeys.push(k)));
-    catItem.classList.toggle('active', allSubKeys.some(k => activeSectors.has(k)));
+    const n = allSubKeys.filter(k => activeSectors.has(k)).length;
+    catItem.classList.toggle('active', n > 0);
+    const cnt = catItem.querySelector('.cat-cnt');
+    if (cnt) { cnt.textContent = n || ''; cnt.hidden = !n; }
   });
   // Update each dropdown item's active class
   document.querySelectorAll('.cat-dd-item[data-sector]').forEach(item => {
@@ -8062,12 +8074,17 @@ function toggleTagFilter(tag) {
 }
 
 // ── Mobile filter chip bar + bottom sheet ─────────────────────────────────────
-// Ícones de linha por grupo (os mesmos do cartão de boas-vindas)
-const _mspIcones = {
-  'estrutura_fundacao':'building-2','instalacoes':'zap','acabamentos':'paintbrush',
-  'carpintaria':'hammer','serralharia_metal':'wrench','exterior_jardim':'leaf',
-  'projeto_gestao':'ruler','chave_na_mao':'key-round'
-};
+// Ícones de linha por grupo (os mesmos do cartão de boas-vindas). Numa função
+// (içada) porque a barra das áreas do computador também os usa e pode
+// desenhar-se antes desta linha correr.
+function _iconesGrupos() {
+  return {
+    'estrutura_fundacao':'building-2','instalacoes':'zap','acabamentos':'paintbrush',
+    'carpintaria':'hammer','serralharia_metal':'wrench','exterior_jardim':'leaf',
+    'projeto_gestao':'ruler','chave_na_mao':'key-round'
+  };
+}
+const _mspIcones = _iconesGrupos();
 
 let _mspActiveSheet = null;
 
