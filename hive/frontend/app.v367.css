@@ -5259,3 +5259,54 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
 .gf-adm-recusa{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .gf-adm-recusa[hidden]{display:none}
 .gf-adm-recusa .contact-input{flex:1 1 220px;font-size:14px;padding:8px 10px;border-radius:8px}
+
+/* ══ Cabeçalho maior (pedido do dono, 19/12/2026): caixa da pesquisa, letra e
+   botões maiores no computador. O logótipo e o banner ficam como estão.
+   1025–1279px (uma linha de 76/88px): caixa e botão de 46px, letra de 17px.
+   ≥1280px (duas linhas, 160px): a coluna da pesquisa cresce com o ecrã
+   (480–680px), caixa e botão de 54px com letra de 19/18px; à direita, Entrar
+   fica por cima do idioma e do tema (duas linhas, como o logótipo e a
+   pesquisa à esquerda), para os botões crescerem sem tirar largura ao banner.
+   A altura do cabeçalho não muda (--nav-h). ══ */
+@media (min-width:1025px){
+  nav.nav-map-grid > .ub-search-in-nav{gap:10px !important}
+  nav.nav-map-grid > .ub-search-in-nav .ub-input{height:46px !important;padding:0 10px 0 14px !important;gap:10px;border-radius:10px !important}
+  nav.nav-map-grid > .ub-search-in-nav .ub-input input{font-size:17px !important}
+  nav.nav-map-grid > .ub-search-in-nav .ub-input .ub-ico{width:20px;height:20px}
+  nav.nav-map-grid > .ub-search-in-nav .btn-locate{padding:4px}
+  nav.nav-map-grid > .ub-search-in-nav .btn-locate :is(svg,[data-lucide]){width:19px;height:19px}
+  nav.nav-map-grid > .ub-search-in-nav .ub-btn{height:46px !important;padding:0 18px !important;gap:8px;font-size:17px !important;border-radius:10px !important}
+  nav.nav-map-grid > .ub-search-in-nav .ub-btn :is(svg,[data-lucide]){width:18px;height:18px}
+  nav.nav-map-grid .search-suggest-box .ss-item{font-size:17px;padding:12px 15px;gap:10px}
+  nav.nav-map-grid .search-suggest-box .ss-group{font-size:14px}
+  nav.nav-map-grid .search-suggest-box .ss-n{font-size:14px}
+  nav.nav-map-grid > .nav-right,nav.nav-map-grid > .nav-right .nav-right-bottom{gap:10px !important}
+  nav.nav-map-grid > .nav-right :is(.btn-login,.lang-btn,.theme-toggle){height:44px !important;min-height:0 !important;flex:0 0 auto !important;font-size:17px !important;border-radius:10px !important}
+  nav.nav-map-grid > .nav-right .btn-login{padding:0 18px !important;gap:10px}
+  nav.nav-map-grid > .nav-right .lang-btn{padding:0 12px !important;gap:8px}
+  nav.nav-map-grid > .nav-right .theme-toggle{width:44px !important}
+  nav.nav-map-grid > .nav-right :is(.btn-login,.theme-toggle) svg{width:20px;height:20px}
+  nav.nav-map-grid > .nav-right .lang-btn .arrow{font-size:11px}
+  nav.nav-map-grid > .nav-right .avatar{width:44px !important;height:44px !important;font-size:18px !important}
+}
+@media (min-width:1280px){
+  nav.nav-map-grid{grid-template-columns:clamp(480px, calc(100vw / var(--z, 1) * .45), 680px) minmax(0,1fr) auto !important}
+  nav.nav-map-grid > .ub-search-in-nav .ub-input{height:54px !important;padding:0 12px 0 18px !important;gap:12px;border-radius:12px !important}
+  nav.nav-map-grid > .ub-search-in-nav .ub-input input{font-size:19px !important}
+  nav.nav-map-grid > .ub-search-in-nav .ub-input .ub-ico{width:22px;height:22px}
+  nav.nav-map-grid > .ub-search-in-nav .btn-locate :is(svg,[data-lucide]){width:21px;height:21px}
+  nav.nav-map-grid > .ub-search-in-nav .ub-btn{height:54px !important;padding:0 24px !important;gap:9px;font-size:18px !important;font-weight:700 !important;border-radius:12px !important}
+  nav.nav-map-grid > .ub-search-in-nav .ub-btn :is(svg,[data-lucide]){width:20px;height:20px}
+  nav.nav-map-grid .search-suggest-box .ss-item{font-size:18px}
+  nav.nav-map-grid > .nav-right{flex-direction:column !important;align-items:stretch !important;justify-content:center;align-self:stretch !important;border-left:0}
+  nav.nav-map-grid > .nav-right #authArea{display:flex;justify-content:flex-end}
+  nav.nav-map-grid > .nav-right .btn-login{width:100% !important}
+  nav.nav-map-grid > .nav-right .nav-right-bottom{justify-content:flex-end}
+  nav.nav-map-grid > .nav-right .lang-switcher{flex:1 1 auto !important}
+  nav.nav-map-grid > .nav-right .lang-btn{width:100% !important;flex:1 1 auto !important;justify-content:center}
+  nav.nav-map-grid > .nav-right :is(.btn-login,.lang-btn,.theme-toggle){height:48px !important;font-size:18px !important;border-radius:12px !important}
+  nav.nav-map-grid > .nav-right .theme-toggle{width:48px !important}
+  nav.nav-map-grid > .nav-right :is(.btn-login,.theme-toggle) svg{width:22px;height:22px}
+  nav.nav-map-grid > .nav-right .lang-btn .lang-flag{width:30px;height:21px}
+  nav.nav-map-grid > .nav-right .avatar{width:48px !important;height:48px !important;font-size:19px !important}
+}
