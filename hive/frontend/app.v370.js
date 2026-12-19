@@ -672,7 +672,7 @@ const translations = {
     statCompanies:'Empresas registadas', statAreas:'Áreas de atividade', statSpecialties:'Especialidades', statCoverage:'Todo Portugal',
     featuredOverline:'Empresas em destaque', featuredTitle:'Os mais bem avaliados', featuredSeeAll:'Ver todas as empresas →', featuredEmpty:'Nenhuma empresa em destaque ainda.',
     featuredVerified:'✓ Verificado', featuredReviews:'avaliações',
-    ubFeaturedBtn:'Empresas Destacadas', featEmpty:'Ainda não há empresas destacadas.', featCta:'Quer aparecer aqui primeiro? Destaque a sua empresa', featuredBadge:'Destacado',
+    ubFeaturedBtn:'Empresas Destacadas', featEmpty:'Ainda não há empresas destacadas.', featCta:'Quer aparecer aqui primeiro? Destaque a sua empresa', featTodas:'Ver todas as {n}', featMenos:'Mostrar menos', featuredBadge:'Destacado',
     lpStep1Title:'Pesquise', lpStep1Desc:'Filtre por setor, localização e avaliação. O mapa mostra os resultados em tempo real.',
     lpStep2Title:'Compare', lpStep2Desc:'Veja perfis detalhados com avaliações multidimensionais e especialidades de cada empresa.',
     lpStep3Title:'Contacte', lpStep3Desc:'Peça orçamentos diretamente por email ou chat. Sem intermediários, sem demoras.',
@@ -1523,7 +1523,7 @@ const translations = {
     statCompanies:'Registered Companies', statAreas:'Activity Areas', statSpecialties:'Specialties', statCoverage:'All Portugal',
     featuredOverline:'Featured Companies', featuredTitle:'Top rated', featuredSeeAll:'View all companies →', featuredEmpty:'No featured companies yet.',
     featuredVerified:'✓ Verified', featuredReviews:'reviews',
-    ubFeaturedBtn:'Featured Companies', featEmpty:'No featured companies yet.', featCta:'Want to appear here first? Feature your company', featuredBadge:'Featured',
+    ubFeaturedBtn:'Featured Companies', featEmpty:'No featured companies yet.', featCta:'Want to appear here first? Feature your company', featTodas:'See all {n}', featMenos:'Show less', featuredBadge:'Featured',
     lpStep1Title:'Search', lpStep1Desc:'Filter by sector, location and rating. The map shows results in real time.',
     lpStep2Title:'Compare', lpStep2Desc:"View detailed profiles with multidimensional ratings and each company's specialties.",
     lpStep3Title:'Contact', lpStep3Desc:'Request quotes directly by email or chat. No intermediaries, no delays.',
@@ -2367,7 +2367,7 @@ const translations = {
     statCompanies:'Entreprises enregistrées', statAreas:"Domaines d'activité", statSpecialties:'Spécialités', statCoverage:'Tout le Portugal',
     featuredOverline:'Entreprises en vedette', featuredTitle:'Les mieux notés', featuredSeeAll:'Voir toutes les entreprises →', featuredEmpty:'Aucune entreprise en vedette encore.',
     featuredVerified:'✓ Vérifié', featuredReviews:'avis',
-    ubFeaturedBtn:'Entreprises en Vedette', featEmpty:'Aucune entreprise en vedette pour l’instant.', featCta:'Vous voulez apparaître ici en premier ? Mettez votre entreprise en avant', featuredBadge:'En vedette',
+    ubFeaturedBtn:'Entreprises en Vedette', featEmpty:'Aucune entreprise en vedette pour l’instant.', featCta:'Vous voulez apparaître ici en premier ? Mettez votre entreprise en avant', featTodas:'Voir les {n}', featMenos:'Afficher moins', featuredBadge:'En vedette',
     lpStep1Title:'Recherchez', lpStep1Desc:'Filtrez par secteur, lieu et évaluation. La carte affiche les résultats en temps réel.',
     lpStep2Title:'Comparez', lpStep2Desc:"Consultez des profils détaillés avec des évaluations multidimensionnelles et les spécialités de chaque entreprise.",
     lpStep3Title:'Contactez', lpStep3Desc:'Demandez des devis directement par e-mail ou chat. Sans intermédiaires, sans délais.',
@@ -3207,7 +3207,7 @@ const translations = {
     statCompanies:'Empresas registradas', statAreas:'Áreas de actividad', statSpecialties:'Especialidades', statCoverage:'Todo Portugal',
     featuredOverline:'Empresas destacadas', featuredTitle:'Los mejor valorados', featuredSeeAll:'Ver todas las empresas →', featuredEmpty:'Ninguna empresa destacada aún.',
     featuredVerified:'✓ Verificado', featuredReviews:'valoraciones',
-    ubFeaturedBtn:'Empresas Destacadas', featEmpty:'Aún no hay empresas destacadas.', featCta:'¿Quiere aparecer aquí primero? Destaque su empresa', featuredBadge:'Destacado',
+    ubFeaturedBtn:'Empresas Destacadas', featEmpty:'Aún no hay empresas destacadas.', featCta:'¿Quiere aparecer aquí primero? Destaque su empresa', featTodas:'Ver las {n}', featMenos:'Mostrar menos', featuredBadge:'Destacado',
     lpStep1Title:'Busque', lpStep1Desc:'Filtre por sector, ubicación y valoración. El mapa muestra los resultados en tiempo real.',
     lpStep2Title:'Compare', lpStep2Desc:'Vea perfiles detallados con valoraciones multidimensionales y especialidades.',
     lpStep3Title:'Contacte', lpStep3Desc:'Solicite presupuestos directamente por email o chat. Sin intermediarios.',
@@ -4044,7 +4044,7 @@ const translations = {
     statCompanies:'Registrierte Unternehmen', statAreas:'Tätigkeitsbereiche', statSpecialties:'Fachbereiche', statCoverage:'Ganz Portugal',
     featuredOverline:'Empfohlene Unternehmen', featuredTitle:'Bestbewertet', featuredSeeAll:'Alle Unternehmen ansehen →', featuredEmpty:'Noch keine empfohlenen Unternehmen.',
     featuredVerified:'✓ Verifiziert', featuredReviews:'Bewertungen',
-    ubFeaturedBtn:'Empfohlene Unternehmen', featEmpty:'Noch keine empfohlenen Unternehmen.', featCta:'Möchten Sie hier zuerst erscheinen? Heben Sie Ihr Unternehmen hervor', featuredBadge:'Empfohlen',
+    ubFeaturedBtn:'Empfohlene Unternehmen', featEmpty:'Noch keine empfohlenen Unternehmen.', featCta:'Möchten Sie hier zuerst erscheinen? Heben Sie Ihr Unternehmen hervor', featTodas:'Alle {n} anzeigen', featMenos:'Weniger anzeigen', featuredBadge:'Empfohlen',
     lpStep1Title:'Suchen', lpStep1Desc:'Nach Gewerk, Standort und Bewertung filtern. Die Karte zeigt Ergebnisse in Echtzeit.',
     lpStep2Title:'Vergleichen', lpStep2Desc:'Detailprofile, Bewertungsübersichten und Fachbereiche der Unternehmen einsehen.',
     lpStep3Title:'Kontaktieren', lpStep3Desc:'Direkt per E-Mail oder Chat anfragen. Ohne Zwischenhändler.',
@@ -9579,8 +9579,24 @@ function renderFeaturedPanel(filtered) {
   const [lat, lng] = _nearbyViewPoint();
   const ordem = feat.map(c => ({ c, f: _featSet.has(c.id) ? 1 : 0, d: calculateDistance(lat, lng, +c.lat, +c.lng) }))
     .sort((a, b) => (b.f - a.f) || (a.d - b.d));
-  list.innerHTML = ordem.map(o => _featCardHtml(o.c)).join('');
+  // Só as 3 primeiras (pedido do dono): com todas abertas as Próximas ficavam
+  // muito abaixo. O botão abre/fecha as restantes.
+  const mostra = _featTodas ? ordem : ordem.slice(0, _FEAT_INICIAIS);
+  list.innerHTML = mostra.map(o => _featCardHtml(o.c)).join('') +
+    (ordem.length > _FEAT_INICIAIS
+      ? '<button type="button" class="feat-todas" onclick="_featAlterna()">' +
+        escHtml(_featTodas ? t('featMenos') : String(t('featTodas')).replace('{n}', ordem.length)) + '</button>'
+      : '');
 }
+const _FEAT_INICIAIS = 3;
+let _featTodas = false;
+function _featAlterna() {
+  _featTodas = !_featTodas;
+  try { renderFeaturedPanel(_nearbyLastFiltered); } catch (_) {}
+  // Ao fechar, o grupo volta ao topo da vista (senão a coluna fica a meio das Próximas).
+  if (!_featTodas) { const p = document.getElementById('featPanel'); if (p) p.scrollIntoView({ block: 'nearest' }); }
+}
+window._featAlterna = _featAlterna;
 window.renderFeaturedPanel = renderFeaturedPanel;
 
 function _featCardHtml(c) {

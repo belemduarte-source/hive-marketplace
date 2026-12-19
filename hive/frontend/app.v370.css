@@ -4433,6 +4433,10 @@ button,input,select,textarea{font-family:inherit}
 .feat-empty{font-size:var(--fs-sm);color:var(--muted);text-align:center;padding:24px 12px}
 .feat-cta{flex-shrink:0;margin:0 12px 12px;padding:10px 12px;border:1px dashed var(--border);border-radius:var(--rad-md);background:transparent;color:var(--text-secondary);font-size:var(--fs-xs);font-weight:600;cursor:pointer;text-align:center;line-height:1.4}
 .feat-cta:hover{border-color:#d97706;color:#b45309}
+/* "Ver todas as N" destacadas (só 3 abertas de início, pedido do dono) */
+.feat-todas{display:block;width:calc(100% - 24px);margin:2px 12px 8px;padding:9px 12px;border:1px solid #f59e0b;border-radius:var(--rad-md);background:#fffbeb;color:#b45309;font-size:var(--fs-sm);font-weight:700;cursor:pointer;text-align:center}
+.feat-todas:hover{background:#fef3c7}
+[data-theme="dark"] .feat-todas{background:rgba(245,158,11,.12);color:#fcd34d;border-color:rgba(245,158,11,.5)}
 [data-theme="dark"] .feat-count{background:rgba(245,158,11,.16);color:#fcd34d}
 [data-theme="dark"] .feat-cta:hover{color:#fcd34d}
 /* Selo do alvará: escudo em ícone de linha (era emoji) à escala do texto */
