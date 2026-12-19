@@ -5365,3 +5365,51 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
      (contra-zoom 1/--z) e o --dp-tapa vem em px de CSS do .map-panel — daí o × --z */
   body.dp-aberto #searchPane .maplibregl-ctrl-bottom-right{right:calc(var(--dp-tapa,0px) * var(--z,1))}
 }
+/* ── Coluna do mapa mais legível (pedido do dono, 19/12/2026) ─────────────
+   Letra maior onde estava pequena (raio, marcas, país, cabeçalhos, convite),
+   hierarquia clara nos cartões (nome forte, área, local com ícone, rodapé
+   separado) e as Destacadas marcadas com uma barra âmbar. Só a vista Mapa no
+   computador; os px são de CSS (a coluna tem zoom 1,105 por cima do --z). */
+@media (min-width:1025px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-title{font-size:17px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .radius-section{padding:16px 16px 14px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .radius-label{font-size:17px !important;font-weight:700;color:var(--text)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .radius-label svg{width:18px;height:18px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .radius-live-val{font-size:15px !important;padding:3px 12px !important;border-radius:999px !important;background:var(--primary-light) !important;color:var(--primary-dark) !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .radius-marks span{font-size:14.5px !important;font-weight:600 !important;color:var(--text-secondary) !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .country-explore-btn{font-size:16px !important;font-weight:600;min-height:44px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-panel-header,#searchPane:not(.vista-lista) > .filter-sidebar .nearby-panel-header{padding:18px 16px 12px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-panel-title,#searchPane:not(.vista-lista) > .filter-sidebar .nearby-panel-title{font-size:20px !important;font-weight:700 !important;letter-spacing:-.01em}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-panel-title svg,#searchPane:not(.vista-lista) > .filter-sidebar .nearby-panel-title svg,#searchPane:not(.vista-lista) > .filter-sidebar .nearby-panel-title i{width:21px !important;height:21px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-count,#searchPane:not(.vista-lista) > .filter-sidebar .nearby-count{font-size:14.5px !important;font-weight:700 !important;padding:3px 12px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyRef{font-size:14.5px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-panel-body{gap:12px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card,#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nearby-card{padding:16px 18px !important;border-radius:14px !important;transition:border-color .15s,box-shadow .15s,transform .15s}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card:hover,#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nearby-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card{border-left:4px solid #f59e0b;background:linear-gradient(90deg,rgba(245,158,11,.06),transparent 45%),var(--surface)}
+  [data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .feat-card{background:linear-gradient(90deg,rgba(245,158,11,.10),transparent 45%),var(--surface)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-name,#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-name{font-size:20px !important;font-weight:700 !important;line-height:1.3 !important;color:var(--text)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-sector,#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-sector{font-size:16px !important;font-weight:500;color:var(--text-secondary);margin-top:4px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-local{font-size:16px;color:var(--text-secondary);margin-top:4px;display:flex;align-items:center;gap:5px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-local::before{content:"";flex:none;width:15px;height:15px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--border-light);font-size:15px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .badge-alvara,#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .badge-alvara{font-size:14.5px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-ver{font-size:15px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--primary-light);color:var(--primary-dark)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card:hover .feat-ver{background:var(--primary);color:#fff}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-dist{font-size:14.5px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-address{font-size:15px !important;color:var(--text-secondary)}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-compare{font-size:14.5px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-todas{font-size:16px;padding:11px 14px;border-radius:12px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-cta{font-size:15px !important;padding:12px 14px !important;line-height:1.4}
+  #searchPane:not(.vista-lista) > .filter-sidebar .list-more-btn{font-size:16px}
+  /* Próximas: distância (e selo Destacado) à direita do nome; morada e Comparar alinhados com o texto */
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-top{flex-wrap:nowrap !important;align-items:flex-start !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-side{flex:0 0 auto !important;flex-direction:column !important;align-items:flex-end !important;padding-left:0 !important;gap:6px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-cred{margin-top:6px}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-address,#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-compare{margin-left:69px}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-address{margin-top:8px !important}
+  /* Destacada sem selo: sem linha a separar, o Ver ficha encosta ao texto */
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot:not(:has(.badge-alvara)){border-top:0;padding-top:0;margin-top:2px}
+  [data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .radius-live-val,[data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .feat-ver{color:#bfdbfe !important}
+  [data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .feat-card:hover .feat-ver{color:#fff !important}
+}
