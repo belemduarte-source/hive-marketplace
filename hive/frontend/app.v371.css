@@ -4448,6 +4448,10 @@ button,input,select,textarea{font-family:inherit}
    (um zoom próprio somava-se: 1,69). Nada lá dentro se posiciona por
    coordenadas. */
 @media (min-width:1025px){.filter-sidebar,#searchListView{zoom:1.3}}
+/* Na vista Mapa a coluna da esquerda fica 15% mais pequena (pedido do dono,
+   19/12/2026): 1,3 x 0,85 = 1,105. A largura continua 40% (o mapa tem 60% fixo);
+   a vista Lista mantém o 1,3. */
+@media (min-width:1025px){#searchPane:not(.vista-lista) > .filter-sidebar{zoom:1.105}}
 /* Pré-visualização do logótipo no registo: inteiro, como aparece nos cartões */
 .reg-logo-preview.has-img{background-color:#fff !important;background-size:contain !important;background-origin:content-box;padding:4px}
 /* Folha "Área" no telemóvel: ícones de linha por grupo */
