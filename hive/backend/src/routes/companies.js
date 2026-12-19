@@ -86,6 +86,9 @@ function isValidPortugueseNIF(input) {
 // O logo (base64, ~32KB/empresa) tornava a lista ~3,7MB; aqui projeta-se
 // como URL para GET /:id/logo (cache imutável no browser; ?v= muda quando o
 // logo muda). O frontend usa c.logo igual para data-URIs e URLs.
+// descricao_curta: resumo (240 car.) só das empresas com destaque, para os
+// cartões da coluna do mapa (~10 linhas); nas outras é NULL e o compactRow
+// tira-o. A descrição completa continua só na ficha (GET /:id).
 const LIST_COLS = `
   id, name, sectors, sector, nif, cae, alvara, certidao_permanente,
   address, postal_code, city, country, zone,
@@ -95,7 +98,9 @@ const LIST_COLS = `
   CASE WHEN logo IS NOT NULL
        THEN '/api/companies/' || id || '/logo?v=' || extract(epoch from updated_at)::bigint
        ELSE NULL END AS logo,
-  status, created_by, created_at
+  status, created_by, created_at,
+  CASE WHEN featured AND description IS NOT NULL AND description <> ''
+       THEN left(description, 240) ELSE NULL END AS descricao_curta
 `.trim();
 
 // Lista compacta (?compact=1, pedida pelo catálogo do frontend): sem os campos

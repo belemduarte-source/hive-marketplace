@@ -724,6 +724,29 @@
       <span class="frc-arrow" aria-hidden="true">→</span>
     </button>
 
+    <!-- Barra de filtros compacta (computador, vista Mapa; pedido do dono,
+         19/12/2026): uma linha de chips no lugar do bloco do raio e do
+         "Explorar por país". O Raio abre o próprio #radiusSlider num popover e
+         o País o menu de países (ambos mais abaixo, escondidos nesta vista);
+         "Com alvará" filtra e "Melhor avaliados" ordena as Próximas (o mesmo
+         estado do cabeçalho delas). Telemóveis, tablets e vista Lista: escondida. -->
+    <div class="cc-chips" id="ccChips" role="toolbar" aria-label="Filtros" data-i18n-aria="filterTitle">
+      <button type="button" class="cc-fchip" id="ccChipRaio" aria-expanded="false" onclick="ccChipRaio(event)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <span><span data-i18n="ccRaio">Raio</span>: <strong id="ccRaioVal">Todo</strong></span><span class="cc-seta" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" class="cc-fchip" id="ccChipPais" aria-controls="countryPills" aria-expanded="false" onclick="ccChipPais(event)">
+        <span class="cc-pais-lbl" id="ccPaisLbl"><span data-i18n="ccPais">País</span></span><span class="cc-seta" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" class="cc-fchip" id="ccChipAlvara" aria-pressed="false" onclick="ccChipAlvara()" data-i18n-title="ccComAlvaraTip" title="Mostrar só empresas com alvará ou licença verificados">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span data-i18n="ccComAlvara">Com alvará</span>
+      </button>
+      <button type="button" class="cc-fchip hx-rating-ui" id="ccChipAval" aria-pressed="false" onclick="ccChipAval()" data-i18n-title="ccMelhorAval" title="Melhor avaliados">
+        <span class="cc-estrela" aria-hidden="true">★</span><span class="cc-aval-txt" data-i18n="ccMelhorAval">Melhor avaliados</span>
+      </button>
+    </div>
+
     <div class="filter-result">
       <strong id="countNum">0</strong>&nbsp;<span data-i18n="companiesFound">empresas encontradas</span>
     </div>
@@ -852,8 +875,9 @@
       <!-- Ordenação + filtros ativos -->
       <div class="nearby-tools">
         <div class="nearby-sort">
-          <button data-ns="dist" class="active" onclick="setNearbySort('dist')" data-i18n="sortDist">Distância</button>
-          <button class="hx-rating-ui" data-ns="rating" onclick="setNearbySort('rating')" data-i18n="sortRating2">Avaliação</button>
+          <!-- na coluna do mapa (computador) lê-se "Mais perto · Melhor avaliados"; na vista Lista fica como antes -->
+          <button data-ns="dist" class="active" onclick="setNearbySort('dist')"><span class="cc-ns-lista" data-i18n="sortDist">Distância</span><span class="cc-ns-mapa" data-i18n="ccMaisPerto">Mais perto</span></button>
+          <button class="hx-rating-ui" data-ns="rating" onclick="setNearbySort('rating')"><span class="cc-ns-lista" data-i18n="sortRating2">Avaliação</span><span class="cc-ns-mapa" data-i18n="ccMelhorAval">Melhor avaliados</span></button>
         </div>
         <div class="nearby-chips" id="nearbyChips" style="display:none"></div>
         <div class="nearby-ref" id="nearbyRef" hidden style="font-size:var(--fs-xs);color:var(--muted);margin-top:6px"></div>

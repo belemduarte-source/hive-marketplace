@@ -498,6 +498,9 @@ const translations = {
     detailCredentials:'Credenciais & Áreas de Atividade',
     detailActivities:'Áreas de Atividade', detailAlvara:'Alvará', detailCertidao:'Certidão Permanente',
     alvaraImpic:'Alvará IMPIC', alvaraImpicTip:'Empresa com alvará de construção registado no IMPIC, a autoridade pública portuguesa da construção.',
+    // coluna do mapa (cartões, barra de filtros compacta)
+    ccLicencaTip:'Licença {x} confirmada no registo oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de empreiteiro de obras particulares registado no IMPIC (não é um alvará).', ccFeatSemFiltro:'Nenhuma empresa destacada com estes filtros.',
+    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccRaio:'Raio', ccPais:'País', ccComAlvara:'Com alvará', ccComAlvaraTip:'Mostrar só empresas com alvará ou licença verificados', ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
     detailNoActivities:'Sem áreas de atividade indicadas',
     credRequired:'Obrigatória', credOptional:'Opcional',
     credLoginToView:'Inicie sessão para ver',
@@ -1349,6 +1352,9 @@ const translations = {
     detailCredentials:'Credentials & Areas of Activity',
     detailActivities:'Areas of Activity', detailAlvara:'Alvará (Licence)', detailCertidao:'Permanent Certificate',
     alvaraImpic:'IMPIC Licence', alvaraImpicTip:'Holds a construction licence registered with IMPIC, the Portuguese public construction authority.',
+    // coluna do mapa (cartões, barra de filtros compacta)
+    ccLicencaTip:'Licence {x} confirmed in the official register', ccCertImpic:'IMPIC certificate', ccCertImpicTip:'Private-works contractor certificate registered with IMPIC (not a full licence).', ccFeatSemFiltro:'No featured companies match these filters.',
+    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccRaio:'Radius', ccPais:'Country', ccComAlvara:'Licensed', ccComAlvaraTip:'Show only companies with a verified licence', ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
     detailNoActivities:'No areas of activity listed',
     credRequired:'Required', credOptional:'Optional',
     credLoginToView:'Sign in to view',
@@ -2190,6 +2196,9 @@ const translations = {
     detailCredentials:'Accréditations & Domaines d\'activité',
     detailActivities:'Domaines d\'activité', detailAlvara:'Alvará (Licence)', detailCertidao:'Certificat Permanent',
     alvaraImpic:'Licence IMPIC', alvaraImpicTip:'Licence de construction enregistrée auprès de IMPIC, autorité publique portugaise de la construction.',
+    // coluna do mapa (cartões, barra de filtros compacta)
+    ccLicencaTip:'Licence {x} confirmée dans le registre officiel', ccCertImpic:'Certificat IMPIC', ccCertImpicTip:'Certificat d\'entrepreneur de travaux privés enregistré auprès de l\'IMPIC (pas une licence complète).', ccFeatSemFiltro:'Aucune entreprise mise en avant avec ces filtres.',
+    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccRaio:'Rayon', ccPais:'Pays', ccComAlvara:'Avec licence', ccComAlvaraTip:'Afficher seulement les entreprises avec une licence vérifiée', ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
     detailNoActivities:'Aucun domaine d\'activité indiqué',
     credRequired:'Obligatoire', credOptional:'Facultatif',
     credLoginToView:'Connectez-vous pour voir',
@@ -3033,6 +3042,9 @@ const translations = {
     detailCredentials:'Credenciales y Áreas de Actividad',
     detailActivities:'Áreas de Actividad', detailAlvara:'Alvará (Licencia)', detailCertidao:'Certificado Permanente',
     alvaraImpic:'Licencia IMPIC', alvaraImpicTip:'Licencia de construcción registrada en el IMPIC, autoridad pública portuguesa de la construcción.',
+    // coluna do mapa (cartões, barra de filtros compacta)
+    ccLicencaTip:'Licencia {x} confirmada en el registro oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de contratista de obras particulares registrado en el IMPIC (no es una licencia completa).', ccFeatSemFiltro:'Ninguna empresa destacada con estos filtros.',
+    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccRaio:'Radio', ccPais:'País', ccComAlvara:'Con licencia', ccComAlvaraTip:'Mostrar solo empresas con licencia verificada', ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
     detailNoActivities:'Sin áreas de actividad indicadas',
     credRequired:'Obligatorio', credOptional:'Opcional',
     credLoginToView:'Inicia sesión para ver',
@@ -3870,6 +3882,9 @@ const translations = {
     detailCredentials:'Nachweise & Tätigkeitsbereiche',
     detailActivities:'Tätigkeitsbereiche', detailAlvara:'Alvará (Lizenz)', detailCertidao:'Handelsregisterauszug',
     alvaraImpic:'IMPIC-Lizenz', alvaraImpicTip:'Bei IMPIC registrierte Baugenehmigung (portugiesische Baubehörde).',
+    // coluna do mapa (cartões, barra de filtros compacta)
+    ccLicencaTip:'Lizenz {x} im amtlichen Register bestätigt', ccCertImpic:'IMPIC-Zertifikat', ccCertImpicTip:'Bei IMPIC registriertes Zertifikat für private Bauarbeiten (keine volle Lizenz).', ccFeatSemFiltro:'Keine hervorgehobenen Unternehmen mit diesen Filtern.',
+    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccRaio:'Umkreis', ccPais:'Land', ccComAlvara:'Mit Lizenz', ccComAlvaraTip:'Nur Unternehmen mit geprüfter Lizenz anzeigen', ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
     detailNoActivities:'Keine Tätigkeitsbereiche angegeben',
     credRequired:'Erforderlich', credOptional:'Optional',
     credLoginToView:'Zum Anzeigen anmelden',
@@ -5410,7 +5425,7 @@ function _moradaLegivel(morada) {
 window._moradaLegivel = _moradaLegivel;
 
 function dbRowToCompany(row) {
-  return {
+  const o = {
     id:        Number(row.id),
     name:      _nomeLegivel(row.name, row.country),
     nif:       row.nif       || '',
@@ -5448,6 +5463,10 @@ function dbRowToCompany(row) {
     // Same coercion as id above so isOwner checks (created_by === user.id) match.
     created_by: row.created_by != null ? Number(row.created_by) : null,
   };
+  // resumo curto das empresas com destaque (cartões da coluna do mapa); só
+  // existe nessas ~10 linhas, por isso não se acrescenta às outras
+  if (row.descricao_curta) o.descricao_curta = String(row.descricao_curta);
+  return o;
 }
 
 // Returns the highest numeric id + 1; falls back to current if no numeric ids
@@ -7010,7 +7029,8 @@ class HxMarker {
     // próprio .hx-pin, pisava o scale por zoom (--pinScale) e a transition de
     // transform do CSS fazia os pins "flutuar" atrás do mapa ao arrastar.
     const el = document.createElement('div');
-    el.className = 'hx-mk' + (this._cid != null && this._cid === window._hxPinSel ? ' hx-sel' : '');
+    el.className = 'hx-mk' + (this._cid != null && this._cid === window._hxPinSel ? ' hx-sel' : '')
+      + (this._cid != null && this._cid === window._hxPinHl ? ' hx-hl' : '');
     el.innerHTML = this._opts.htmlFn ? this._opts.htmlFn() : (this._opts.html || '');
     if (this._opts.zIndex) el.style.zIndex = String(this._opts.zIndex);
     el.addEventListener('click', (e) => {
@@ -7020,6 +7040,11 @@ class HxMarker {
       // decidido AO CLIQUE, não na criação — o viewport pode mudar de classe.
       if (this._popupFn && (this._opts.popupAlways || window.matchMedia('(min-width:769px)').matches)) this.openPopup();
     });
+    // pin ↔ cartão da coluna do mapa (_ccPinSobre): só ao entrar/sair do pin
+    if (this._cid != null) {
+      el.addEventListener('mouseenter', () => { try { _ccPinSobre(this._cid, true); } catch (_) {} });
+      el.addEventListener('mouseleave', () => { try { _ccPinSobre(this._cid, false); } catch (_) {} });
+    }
     return el;
   }
   _show() {
@@ -7571,6 +7596,7 @@ function updateRadius(sliderVal) {
   // Live label in the sidebar
   const liveEl = document.getElementById('radiusLiveVal');
   if (liveEl) liveEl.textContent = isAll ? (t('radiusAll') || 'Todo') : (km + ' km');
+  try { _ccChipsSync(); } catch (_) {}
   // Update the orange circle on the map (Leaflet takes metres). When "all",
   // hide the circle entirely since there's no distance limit.
   try {
@@ -8781,6 +8807,7 @@ function getFiltered() {
   // por defeito (pedido do dono); os filtros só estreitam quando o utilizador
   // os aplica. O clustering do Leaflet mantém a performance com o catálogo todo.
 
+  const soLic = _ccSoAlvaraAtivo();
   // Single-pass filter (no intermediate array copies)
   const res = [];
   for (let i = 0; i < companies.length; i++) {
@@ -8788,6 +8815,8 @@ function getFiltered() {
     // Sector — only applied when the user has selected at least one sector
     // filtro por país (dropdown Explorar por país)
     if (window._countryFilter && (c.country || 'pt').toLowerCase() !== window._countryFilter) continue;
+    // chip "Com alvará" da coluna do mapa (só na vista Mapa do computador)
+    if (soLic && !_ccTemLicenca(c)) continue;
     if (hasSectorFilter && !activeSectors.has(c.sector) && !(c.sectors && c.sectors.some(s => activeSectors.has(s)))) continue;
     // Radius (cached Haversine) — skipped entirely when "ignore radius" is on.
     // "Todo o país" (slider at max) shows EVERY company. It used to scope to the
@@ -8924,6 +8953,7 @@ function _runApplyFilters() {
     if (rAny && !rAny.checked) filterCount++;
     if (_keywordFilter !== '') filterCount++;
     if (rSld && parseInt(rSld.value, 10) < 100) filterCount++;
+    if (_ccSoAlvaraAtivo()) filterCount++;
     const hasFilters = filterCount > 0;
     if (clearBtn) clearBtn.dataset.active = hasFilters ? 'true' : 'false';
     if (filterBadge) {
@@ -8980,6 +9010,7 @@ function clearAllFilters() {
   const _chk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = v; };
   _chk('filterTopRated', false); _chk('filterVerified', false); _chk('filterNew', false);
   _chk('ratingAny', true); _chk('sortAll', true);
+  _ccSoAlvara = false;   // chip "Com alvará" da coluna do mapa
   const _uniInput = document.getElementById('searchUnified'); if(_uniInput) _uniInput.value = '';
   const _rs = document.getElementById('radiusSlider'); if (_rs) _rs.value = 100;   // "Todo o país"
   const _ir = document.getElementById('ignoreRadius');
@@ -9013,6 +9044,11 @@ function setSearchView(mode) {
     btnMap?.classList.remove('active');
     btnList?.classList.add('active');
     hints.forEach(h => h.style.visibility = 'hidden');
+    _ccFechaPops();
+    _ccLimpaPin();
+    try { _ccRefazProximas(); } catch (_) {}
+    // "Com alvará" só vale na vista Mapa (o chip não existe na Lista)
+    if (_ccSoAlvara) { try { applyFilters.now(); } catch (_) {} }
     renderSearchList();
     try { _updateViewCount(_nearbyLastFiltered); } catch (_) {}
     // mapa escondido: o tapa dá 0 e as variáveis da ficha saem (o Mapa | Lista
@@ -9038,6 +9074,8 @@ function setSearchView(mode) {
       }
     }, 100);
     // a coluna das destacadas esteve escondida: volta a preenchê-la
+    if (_ccSoAlvara) { try { applyFilters.now(); } catch (_) {} }
+    else { try { _ccRefazProximas(); } catch (_) {} }
     try { if (_nearbyLastFiltered) renderFeaturedPanel(_nearbyLastFiltered); } catch (_) {}
     try { _updateViewCount(_nearbyLastFiltered); } catch (_) {}
   }
@@ -9462,7 +9500,9 @@ function renderNearbyPanel(filtered, fromMapMove) {
   _nearbyData = fora.map(c => ({ c, v: haVista, dv: calculateDistance(refLat, refLng, c.lat, c.lng) }))
     .sort((a, b) => (!comColunaDestaque && a.v && b.v ? ((b.c.featured ? 1 : 0) - (a.c.featured ? 1 : 0)) : 0)
       || (_nearbySort === 'rating' ? ((b.c.rating || 0) - (a.c.rating || 0)) : (a.dv - b.dv)));
-  if (countEl) countEl.textContent = (bb ? nVista : filtered.length).toLocaleString('pt-PT');
+  // "18 026 nesta zona": o número diz o que conta (as empresas na zona visível)
+  _ccNearbyN = bb ? nVista : filtered.length;
+  if (countEl) countEl.textContent = _ccContaTxt(_ccNearbyN);
   listEl.innerHTML = '';
   _nearbyRendered = 0;
   _appendNearbyCards(listEl, Math.min(_NEARBY_PAGE, _nearbyData.length));
@@ -9515,6 +9555,44 @@ function _openBadgeHtml(c) {
 }
 
 function _appendNearbyCards(listEl, upTo, sentinel) {
+  // Vista Lista (a coluna é a de antes, 380px): os cartões de sempre
+  if (!_ccColunaAtiva()) return _appendNearbyCardsLista(listEl, upTo, sentinel);
+  const tr = translations[currentLang] || translations.pt;
+  const sc = tr.sectors || {};
+  const frag = document.createDocumentFragment();
+  for (let i = _nearbyRendered; i < upTo; i++) {
+    const { c } = _nearbyData[i];
+    const sectorLabel = sc[c.sector] || c.sector || '';
+    // Cartão da coluna do mapa (computador): ícone do ofício sem logótipo, uma
+    // linha do que a empresa faz (só texto real) e um rodapé com "Localidade ·
+    // N km", os sinais de confiança legíveis (o n.º do alvará fica na ficha e no
+    // title) e as ações rápidas no hover. A morada completa continua na ficha.
+    const desc = _ccDescricao(c, sectorLabel);
+    const confia = _ccConfiancaHtml(c);
+    const div = document.createElement('div');
+    div.className = 'nearby-card cc-card';
+    div.dataset.companyId = c.id;
+    // O cartão é clicável com o rato; para o teclado e leitores de ecrã o
+    // controlo é o nome (ligação para a ficha) — um role="button" com botões
+    // e uma caixa de seleção dentro esconderia as ações aos leitores de ecrã.
+    div.onclick = () => openDetail(c.id);
+    div.innerHTML = `
+      <div class="nc-top">
+        ${_ccLogoHtml(c, 'nc-logo')}
+        <div class="nc-main">
+          <div class="nc-name">${_ccNomeHtml(c)}</div>
+          <div class="nc-sector"><span class="nc-dot" style="background:${escHtml(c.color || '')}"></span>${escHtml(sectorLabel)}</div>
+          ${desc ? '<div class="cc-desc" title="' + escHtml(desc) + '">' + escHtml(desc) + '</div>' : ''}
+        </div>
+        ${c.featured ? '<div class="nc-side"><span class="nc-feat-badge">★ ' + escHtml(t('featuredBadge')) + '</span></div>' : ''}
+      </div>
+      <div class="cc-foot">${_ccLocalHtml(c, 'cc-local')}${confia}${_ccAcoesHtml(c)}</div>`;
+    frag.appendChild(div);
+  }
+  if (sentinel) listEl.insertBefore(frag, sentinel); else listEl.appendChild(frag);
+  _nearbyRendered = upTo;
+}
+function _appendNearbyCardsLista(listEl, upTo, sentinel) {
   const tr = translations[currentLang] || translations.pt;
   const sc = tr.sectors || {};
   const frag = document.createDocumentFragment();
@@ -9554,6 +9632,463 @@ function _appendNearbyCards(listEl, upTo, sentinel) {
   if (sentinel) listEl.insertBefore(frag, sentinel); else listEl.appendChild(frag);
   _nearbyRendered = upTo;
 }
+
+/* ── Coluna do mapa: cartões, ligação cartão ↔ pin e barra de filtros ─────────
+   (pedido do dono, 19/12/2026). Só a coluna do mapa no computador (#featList e
+   #nearbyList, ≥1025px): telemóveis e tablets não têm mapa nem esta coluna, e a
+   vista Lista tem os seus cartões (_appendListCards), que não mudam. */
+
+// Números na língua da página ("3,6 km" em pt/fr/es/de, "3.6 km" em en)
+function _ccLoc() { return ({ pt: 'pt-PT', en: 'en-GB', fr: 'fr-FR', es: 'es-ES', de: 'de-DE' })[currentLang] || 'pt-PT'; }
+function _ccNum(v, casas) {
+  try { return Number(v).toLocaleString(_ccLoc(), { minimumFractionDigits: casas, maximumFractionDigits: casas }); }
+  catch (_) { return Number(v).toFixed(casas); }
+}
+// Distância como nos cartões: "3,6 km" abaixo de 10 km, "35 km" acima.
+function _ccDist(c) {
+  const d = _nearbyLabelDist(c);
+  return d < 10 ? _ccNum(d, 1) + ' km' : _ccNum(Math.round(d), 0) + ' km';
+}
+// Nome da empresa como ligação para a ficha (?company=id, o mesmo URL que a
+// ficha aberta põe na barra): é o controlo do cartão para teclado e leitores
+// de ecrã, e Ctrl/⌘+clique abre a ficha noutro separador. O clique normal
+// segue para o onclick do cartão (openDetail), sem navegar.
+function _ccNomeHtml(c) {
+  return '<a class="cc-nome" href="?company=' + Number(c.id) + '" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey){event.stopPropagation()}else{event.preventDefault()}">' + escHtml(c.name) + '</a>';
+}
+// "Belver · 3,6 km" com a distância em destaque (a ordem por omissão é a
+// distância); a localidade corta com reticências, a distância nunca.
+function _ccLocalHtml(c, cls) {
+  const l = _ccLocal(c);
+  return '<span class="' + cls + '">' + (l ? '<span class="cc-cid">' + escHtml(l) + ' ·</span>' : '') +
+    '<strong class="cc-km">' + escHtml(_ccDist(c)) + '</strong></span>';
+}
+// "Belver · 3,6 km": a localidade (c.city ou, sem ela, o último troço da
+// morada sem o código postal), nunca a morada completa — essa fica na ficha.
+function _ccLocal(c) {
+  let s = String(c.city || '').trim();
+  if (!s) {
+    // Só com "rua, [código postal] localidade": o último troço sem o código
+    // postal. Uma morada só com a rua (comum nas importações do OSM) não diz a
+    // localidade — fica só a distância.
+    const partes = String(c.address || '').split(',').map(x => x.trim()).filter(Boolean)
+      .filter(x => !/^[a-z]{2}$/i.test(x));   // ", pt" no fim de algumas moradas
+    const ult = partes.length > 1 ? partes[partes.length - 1].replace(/^[A-Z]{0,2}-?\d[\d -]{2,}\s*/i, '').trim() : '';
+    s = ult && !/\d/.test(ult) && ult.length <= 40 ? ult : '';
+  }
+  return _moradaLegivel(s);
+}
+
+// Alvará (PT, IMPIC) ou licença oficial de outro país (etiqueta posta pela
+// importação a partir do registo oficial). Certificações e registos que não
+// são licença (RGE, RII, Brønnøysund…) não contam. Usado pelo selo e pelo
+// filtro "Com alvará" — o mesmo critério nos dois.
+// Só certificado PAR (obras particulares) sem alvará PUB: é um certificado
+// IMPIC, não um alvará — leva outra etiqueta e não conta para "Com alvará".
+function _ccSoPar(a) { return /\bPAR\b/i.test(a) && !/\bPUB\b/i.test(a); }
+// Entidade emissora de cada etiqueta de licença estrangeira (para o title)
+var _CC_LIC_ENT = { 'licença cslb': 'CSLB (California)', 'licença ccb': 'CCB (Oregon)', 'licença dcwp': 'DCWP (New York City)', 'licença l&i': 'L&I (Washington)', 'registo rbq': 'RBQ (Québec)' };
+function _ccLicenca(c) {
+  if (!c) return null;
+  if (c.alvara && c.country === 'pt') {
+    const a = String(c.alvara);
+    const num = (a.match(/\d+/) || [''])[0];
+    if (_ccSoPar(a)) return { lbl: t('ccCertImpic'), tip: t('ccCertImpic') + (num ? ' ' + num : '') + ' — ' + t('ccCertImpicTip'), par: 1 };
+    return { lbl: t('ccAlvaraVerif'), tip: t('alvaraImpic') + (num ? ' ' + num : '') + ' — ' + t('alvaraImpicTip') };
+  }
+  const tag = (c.tags || []).find(x => /^(licença (l&i|ccb|dcwp|cslb)|registo rbq)$/i.test(String(x).trim()));
+  if (!tag) return null;
+  const ent = _CC_LIC_ENT[String(tag).trim().toLowerCase()] || String(tag);
+  return { lbl: t('ccLicencaVerif'), tip: String(t('ccLicencaTip')).replace('{x}', ent) };
+}
+window._ccLicenca = _ccLicenca;
+// Só o sim/não (corre nas ~55k empresas a cada filtragem: sem textos)
+function _ccTemLicenca(c) {
+  return !!c && ((!!c.alvara && c.country === 'pt' && !_ccSoPar(c.alvara)) || (!!c.tags && c.tags.some(x => /^(licença (l&i|ccb|dcwp|cslb)|registo rbq)$/i.test(String(x).trim()))));
+}
+
+var _CC_ESCUDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
+// Linha de confiança: só sinais com dados por trás — alvará/licença, empresa
+// verificada (c.verified, o selo da Certidão Permanente) e estrelas só com
+// avaliações reais. Sem dados, nada (nunca "aberto agora" nem selos por omissão).
+function _ccConfiancaHtml(c) {
+  const out = [];
+  const lic = _ccLicenca(c);
+  // O texto vai num .cc-chip-txt: quando as ações rápidas aparecem numa coluna
+  // estreita, o selo fica só com o ícone (o texto continua para leitores de
+  // ecrã e no title) em vez de ficar tapado.
+  if (lic) out.push('<span class="cc-chip cc-chip-lic' + (lic.par ? ' cc-chip-par' : '') + '" title="' + escHtml(lic.tip) + '">' + _CC_ESCUDO + '<span class="cc-chip-txt">' + escHtml(lic.lbl) + '</span></span>');
+  if (c.verified === true) out.push('<span class="cc-chip cc-chip-ver" title="' + escHtml(t('verifiedTooltip') || '') + '"><span aria-hidden="true">✓</span><span class="cc-chip-txt">' + escHtml(t('ccEmpresaVerif')) + '</span></span>');
+  const rv = Number(c.rating) || 0, n = Number(c.reviews) || 0;
+  if (rv > 0 && n > 0) out.push('<span class="cc-chip cc-chip-aval" title="' + escHtml(String(t('ccAvalTip')).replace('{n}', n)) + '"><span class="nc-stars">★</span> <strong>' + _ccNum(rv, 1) + '</strong> <span class="nc-reviews cc-chip-txt">(' + n + ')</span></span>');
+  return out.length ? '<div class="cc-trust">' + out.join('') + '</div>' : '';
+}
+
+// Ações rápidas (aparecem no hover/foco; sempre à vista em ecrãs táteis):
+// Comparar, Ligar (só com telefone) e Pedir orçamento (só com email — o mesmo
+// critério dos cartões da Lista; abre o formulário de pedido dessa empresa sem
+// passar pela ficha, via pedirOrcamento). Nenhum clique abre a ficha.
+function _ccAcoesHtml(c) {
+  const id = Number(c.id);
+  const tel = String(c.phone || '').replace(/[^\d+]/g, '');
+  const cmp = typeof _compareIds !== 'undefined' && _compareIds.has(id);
+  return '<div class="cc-acoes" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">' +
+    '<label class="cc-act cc-cmp' + (cmp ? ' on' : '') + '" title="' + escHtml(t('dpCompare')) + '">' +
+      '<input type="checkbox" aria-label="' + escHtml(t('dpCompare') + ' — ' + c.name) + '" ' + (cmp ? 'checked ' : '') + 'onchange="this.parentNode.classList.toggle(\x27on\x27,this.checked);toggleCompare(' + id + ')"/>' +
+      // ícone "comparar" (lucide git-compare-arrows): reconhece-se o controlo
+      // quando a coluna estreita esconde a palavra
+      '<svg class="cc-cmp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></svg>' +
+      '<span class="cc-act-txt">' + escHtml(t('dpCompare')) + '</span></label>' +
+    (tel ? '<a class="cc-act cc-ligar" href="tel:' + escHtml(tel) + '" title="' + escHtml(String(c.phone)) + '" aria-label="' + escHtml(t('fcCall') + ' ' + c.phone) + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
+      '<span class="cc-act-txt">' + escHtml(t('fcCall')) + '</span></a>' : '') +
+    (String(c.email || '').trim() ? '<button type="button" class="cc-act cc-orc" onclick="_ccPedirOrc(' + id + ')">' + escHtml(t('ccPedirOrc')) + '</button>' : '') +
+  '</div>';
+}
+// "Pedir orçamento" num cartão com a ficha de OUTRA empresa aberta: o
+// formulário usa o selectedId global, que a ficha aberta também usa (favorito,
+// denúncia, avaliação, reclamar…). Guarda-se o da ficha e repõe-se ao fechar o
+// formulário (closeContactModal), para a ficha não ficar a apontar para a
+// empresa do cartão.
+var _ccSelAntes = null;
+function _ccPedirOrc(id) {
+  const dp = document.getElementById('detailPanel');
+  _ccSelAntes = (dp && dp.classList.contains('open') && selectedId != null && selectedId !== id) ? selectedId : null;
+  pedirOrcamento(id);
+  // pedirOrcamento não abriu nada (empresa fora do catálogo): repõe já
+  if (_ccSelAntes != null && !document.getElementById('contactModal').classList.contains('open')) { selectedId = _ccSelAntes; _ccSelAntes = null; }
+}
+window._ccPedirOrc = _ccPedirOrc;
+
+// Ícone do ofício (o mesmo lucide do grupo na barra de atividades e nos
+// filtros), na cor da empresa sobre um fundo claro, para quem não tem
+// logótipo — em vez das iniciais. Só nos cartões da coluna.
+var _ccIcoCache = null;
+function _ccGrupo(c) {
+  const g = s => SUB_TO_SECTOR[s] || (SECTOR_COLORS[s] ? s : '');
+  return g(c.sector) || (c.sectors || []).map(g).find(Boolean) || '';
+}
+function _ccIcoSvg(nome) {
+  if (!_ccIcoCache) _ccIcoCache = new Map();
+  if (_ccIcoCache.has(nome)) return _ccIcoCache.get(nome);
+  let svg = '';
+  try {
+    const pascal = nome.replace(/(^|-)([a-z0-9])/g, (_, __, ch) => ch.toUpperCase());
+    const node = typeof lucide !== 'undefined' && lucide.icons && lucide.icons[pascal];
+    if (node && typeof lucide.createElement === 'function') {
+      const el = lucide.createElement(node);
+      el.setAttribute('aria-hidden', 'true');
+      svg = el.outerHTML;
+    }
+  } catch (_) { svg = ''; }
+  if (svg) _ccIcoCache.set(nome, svg);   // sem lucide ainda: tenta de novo no próximo render
+  return svg;
+}
+function _ccLogoHtml(c, cls) {
+  if (c && c.logo) {
+    // Logótipo que falha: cai no ícone do ofício (não nas iniciais)
+    const ico = _ccIcoSvg(_iconesGrupos()[_ccGrupo(c)] || 'hard-hat');
+    let html = _logoHtml(c, cls);
+    if (ico) html = html.replace('class="' + cls + ' hx-logo hx-logo-img"', 'class="' + cls + ' hx-logo hx-logo-img" data-ico="' + escHtml(ico) + '"')
+      .replace("p.classList.add('logo-mono');p.textContent=p.dataset.ini", "if(p.dataset.ico){p.classList.add('cc-ico');p.innerHTML=p.dataset.ico}else{p.classList.add('logo-mono');p.textContent=p.dataset.ini}");
+    return html;
+  }
+  const ico = _ccIcoSvg(_iconesGrupos()[_ccGrupo(c)] || 'hard-hat');
+  if (!ico) return _logoHtml(c, cls);
+  let cor = c.color || '';
+  if (!/^#[0-9a-f]{3,8}$/i.test(cor)) { try { cor = getSectorColor(c); } catch (_) { cor = '#2563eb'; } }
+  return '<div class="' + cls + ' hx-logo cc-ico" style="--mc:' + cor + '">' + ico + '</div>';
+}
+
+// Uma linha do que a empresa faz — só texto real. As descrições geradas pelas
+// importações (alvará IMPIC, DGEG, RGE, RBQ, CSLB…) repetem dados de registo e
+// saem; listas de palavras-chave também. Sem texto útil: as etiquetas
+// específicas da empresa (as raras no catálogo, sem as internas/OSM); senão nada.
+var _CC_DESC_MOLDE = /(Alvar[áa] IMPIC|inscrit[oa] desde|autorizada pela DGEG|certifi[ée]e RGE|licence RBQ|\b(Source|Fuente|Kilde)\s?:|Enhetsregisteret|Registro Integrado Industrial|Contractors? (State )?(License|Board)|Issued Licenses|Labor & Industries|Sede em [^.]+\.\s*$)/i;
+// Texto raspado de sites que não descreve a empresa: publicidade, chamadas
+// para newsletter/loja, contactos, códigos de rastreio, hashtags.
+var _CC_DESC_LIXO = /(casino|cassino|b[oô]nus|newsletter|novidades[^.]*e-?mail|loja online|online shop|magazine|\bUA-\d|#\w{3,}|https?:\/\/|www\.|@[\w-]+\.\w{2,}|\+?\d[\d .]{8,}\d)/i;
+function _ccDescReal(d) {
+  d = String(d || '')
+    .replace(/<[^>]*>/g, ' ')                       // HTML colado de sites
+    .replace(/&(nbsp|amp|quot|#39|lt|gt);/g, ' ')
+    .replace(/\s*\b(Fonte|Source|Fuente|Quelle)\s*:[^]*$/i, '')   // nota da fonte no fim
+    .replace(/\s+/g, ' ').trim();
+  if (d.length < 20 || _CC_DESC_MOLDE.test(d) || _CC_DESC_LIXO.test(d)) return '';
+  const itens = d.split(/[,;]/);
+  if (itens.length >= 8 && d.length / itens.length < 16) return '';   // sopa de palavras-chave
+  // cortado a meio de uma palavra (importações truncadas): não serve
+  if (d.length >= 60 && /\s[a-zà-ÿ]{1,2}$/.test(d)) return '';
+  return d;
+}
+var _ccTagFreq = null, _ccTagFreqN = -1;
+function _ccTagsUteis(c, setorLbl) {
+  if (!c.tags || !c.tags.length) return [];
+  if (_ccTagFreqN !== companies.length) {
+    _ccTagFreqN = companies.length;
+    _ccTagFreq = new Map();
+    for (const x of companies) {
+      if (!x.tags || !x.tags.length) continue;
+      for (const tg of new Set(x.tags.map(v => String(v).toLowerCase().trim()))) _ccTagFreq.set(tg, (_ccTagFreq.get(tg) || 0) + 1);
+    }
+  }
+  const setor = _ccNorm(setorLbl || '');
+  const vistos = new Set();
+  return c.tags.map(v => String(v).trim()).filter(v => {
+    const k = v.toLowerCase();
+    if (!v || vistos.has(k)) return false;
+    vistos.add(k);
+    const n = _ccTagFreq.get(k) || 0;
+    if (n >= 30 || k.includes('_') || /registo|reabilitad|certific|impic|dgeg|licen[cç]|^so-|^osm/.test(k)) return false;
+    if (/^[a-z]+$/.test(k) && n >= 3) return false;   // valores OSM em inglês (locksmith…)
+    const kn = _ccNorm(v);
+    return !(setor && (setor.includes(kn) || kn.includes(setor)));
+  }).slice(0, 4).map(v => v[0].toUpperCase() + v.slice(1));
+}
+// Contador das Próximas: na coluna do mapa "18 026 nesta zona"; na vista
+// Lista só o número (como antes).
+var _ccNearbyN = 0;
+function _ccContaTxt(n) {
+  // na vista Lista fica como antes (só o número, pt-PT)
+  return _ccColunaAtiva() ? _ccNum(n || 0, 0) + ' ' + t('ccNaZona') : Number(n || 0).toLocaleString('pt-PT');
+}
+// Troca Mapa ↔ Lista: refaz os cartões já mostrados das Próximas no estilo da
+// vista (mesmos dados e quantidade; o "Mostrar mais" fica onde está).
+function _ccRefazProximas() {
+  const listEl = document.getElementById('nearbyList');
+  const countEl = document.getElementById('nearbyCount');
+  if (countEl && countEl.textContent !== '0') countEl.textContent = _ccContaTxt(_ccNearbyN);
+  if (!listEl || !_nearbyData.length || !_nearbyRendered) return;
+  const n = _nearbyRendered;
+  listEl.querySelectorAll('.nearby-card').forEach(el => el.remove());
+  _nearbyRendered = 0;
+  _appendNearbyCards(listEl, n, listEl.firstChild || null);
+}
+function _ccNorm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); }
+function _ccDescricao(c, setorLbl) {
+  let d = c.description;
+  if (!d && c.descricao_curta) {
+    d = String(c.descricao_curta);
+    // o resumo do catálogo vem cortado aos 240 carateres: corta na última palavra
+    if (d.length >= 240) d = d.replace(/\s+\S*$/, '') + '…';
+  }
+  return _ccDescReal(d) || _ccTagsUteis(c, setorLbl).join(' · ');
+}
+// O catálogo (?compact=1) não traz descrições (só a ficha as usa); para as
+// Destacadas vem um resumo curto à parte (descricao_curta, só nas empresas com
+// destaque — ~10 linhas, ver LIST_COLS no backend). Campo próprio: o
+// c.description da ficha, das recomendações e da meta description não muda.
+
+// ── Cartão ↔ pin ────────────────────────────────────────────────────────────
+// Passar/focar um cartão destaca o pin da empresa (salto + anel); se estiver
+// dentro de um balão, o balão que a contém fica azul e um anel marca o sítio.
+// Passar num pin destaca o cartão (e só rola a coluna se o cartão estiver
+// mesmo ao lado da parte visível). Nada corre por mousemove: só ao entrar e
+// sair de um cartão/pin.
+var _ccHlRing = null, _ccHlCard = null;
+function _ccColunaAtiva() {
+  const sp = document.getElementById('searchPane');
+  return !!map && !!sp && !sp.classList.contains('vista-lista') && window.innerWidth > 1024;
+}
+function _ccLimpaPin() {
+  window._hxPinHl = null;
+  document.querySelectorAll('.hx-mk.hx-hl,.hx-cluster.hx-hl').forEach(el => el.classList.remove('hx-hl'));
+  if (_ccHlRing) { try { _ccHlRing.remove(); } catch (_) {} _ccHlRing = null; }
+}
+function _ccRealcaPin(id) {
+  _ccLimpaPin();
+  if (id == null || !_ccColunaAtiva()) return;
+  const m = markerMap[id];
+  if (!m) return;
+  window._hxPinHl = id;
+  const el = m._m && m._m.getElement();
+  if (el) { el.classList.add('hx-hl'); return; }
+  try {
+    const ml = map._ml;
+    const ring = document.createElement('div');
+    ring.className = 'hx-hl-ring';
+    ring.innerHTML = '<span></span>';
+    _ccHlRing = new maplibregl.Marker({ element: ring, anchor: 'center' }).setLngLat(m._ll).addTo(ml);
+    // por cima dos balões (que trazem z-index inline), senão o anel fica meio tapado
+    ring.style.zIndex = '10000';
+    // o balão mais próximo no ecrã (raio do agrupamento: 48px) é o que a contém
+    const p = ml.project(m._ll);
+    let melhor = null, dMin = 75 * 75;
+    for (const v of _hxShown.values()) {
+      if (v.t !== 'c') continue;
+      const q = ml.project(v.m.getLngLat());
+      const d = (q.x - p.x) * (q.x - p.x) + (q.y - p.y) * (q.y - p.y);
+      if (d < dMin) { dMin = d; melhor = v.m; }
+    }
+    if (melhor) melhor.getElement().classList.add('hx-hl');
+  } catch (_) {}
+}
+function _ccCartaoDe(alvo) {
+  return alvo && alvo.closest ? alvo.closest('#featList .feat-card, #nearbyList .nearby-card') : null;
+}
+function _ccEntraCartao(card) {
+  if (card === _ccHlCard) return;
+  _ccHlCard = card;
+  if (card) _ccRealcaPin(Number(card.dataset.companyId)); else _ccLimpaPin();
+}
+(function () {
+  const side = document.querySelector('#searchPane > .filter-sidebar');
+  if (!side) return;
+  side.addEventListener('mouseover', (e) => { const c = _ccCartaoDe(e.target); if (c) _ccEntraCartao(c); });
+  side.addEventListener('mouseout', (e) => {
+    const c = _ccCartaoDe(e.target);
+    if (c && !(e.relatedTarget && c.contains(e.relatedTarget))) _ccEntraCartao(_ccCartaoDe(e.relatedTarget));
+  });
+  side.addEventListener('focusin', (e) => { const c = _ccCartaoDe(e.target); if (c) _ccEntraCartao(c); });
+  side.addEventListener('focusout', (e) => { if (!_ccCartaoDe(e.relatedTarget)) _ccEntraCartao(null); });
+})();
+// Chamado pelo HxMarker (mouseenter/mouseleave do pin)
+function _ccPinSobre(id, dentro) {
+  document.querySelectorAll('.cc-hl').forEach(el => el.classList.remove('cc-hl'));
+  if (!dentro || id == null || !_ccColunaAtiva()) return;
+  const cards = document.querySelectorAll('#featList .feat-card[data-company-id="' + Number(id) + '"], #nearbyList .nearby-card[data-company-id="' + Number(id) + '"]');
+  if (!cards.length) return;
+  cards.forEach(el => el.classList.add('cc-hl'));
+  const side = document.querySelector('#searchPane > .filter-sidebar');
+  if (!side) return;
+  const s = side.getBoundingClientRect(), b = cards[0].getBoundingClientRect();
+  // Já à vista: nada. Logo ao lado (menos de ~1 cartão): rola com suavidade o
+  // necessário. Longe: só o destaque — a coluna nunca salta.
+  const perto = Math.max(160, b.height);
+  if (b.top >= s.top && b.bottom <= s.bottom) return;
+  if (b.bottom > s.bottom && b.top - s.bottom < perto) side.scrollBy({ top: b.bottom - s.bottom + 12, behavior: 'smooth' });
+  else if (b.top < s.top && s.top - b.bottom < perto) side.scrollBy({ top: b.top - s.top - 12, behavior: 'smooth' });
+}
+window._ccPinSobre = _ccPinSobre;
+
+// ── Barra de filtros compacta (computador, vista Mapa) ───────────────────────
+// Uma linha de chips no lugar do bloco do raio e do "Explorar por país":
+// "Raio: Todo ▾" abre o próprio #radiusSlider num popover (a mesma lógica,
+// updateRadius), "País ▾" abre o menu de países que já existe, "Com alvará"
+// filtra (getFiltered — pins, contagens e listas batem certo) e "Melhor
+// avaliados" é a mesma ordenação do cabeçalho das Próximas (_nearbySort).
+var _ccSoAlvara = false;
+// Sem teste de largura: uma janela de computador encolhida para ≤1024px
+// mantém o mapa e os pins, e o filtro tem de continuar a bater certo com eles.
+function _ccSoAlvaraAtivo() {
+  const sp = document.getElementById('searchPane');
+  return _ccSoAlvara && !!map && !!sp && !sp.classList.contains('vista-lista');
+}
+function _ccSide() { return document.querySelector('#searchPane > .filter-sidebar'); }
+function _ccPopTopo() {
+  const side = _ccSide(), bar = document.getElementById('ccChips');
+  if (side && bar) side.style.setProperty('--cc-pop-top', (bar.offsetTop + bar.offsetHeight + 4) + 'px');
+}
+function _ccFechaPops(exceto) {
+  const side = _ccSide();
+  if (exceto !== 'raio' && side && side.classList.contains('cc-raio-aberto')) side.classList.remove('cc-raio-aberto');
+  if (exceto !== 'pais') {
+    const box = document.getElementById('countryPills');
+    if (box && box.dataset.open === '1') { try { toggleCountryMenu(); } catch (_) {} }
+  }
+  _ccChipsSync();
+}
+function ccChipRaio(e) {
+  if (e) e.stopPropagation();
+  const side = _ccSide();
+  if (!side) return;
+  const abrir = !side.classList.contains('cc-raio-aberto');
+  const sec = side.querySelector('.radius-section');
+  if (sec && !sec.id) { sec.id = 'ccRaioPop'; document.getElementById('ccChipRaio').setAttribute('aria-controls', 'ccRaioPop'); }
+  _ccFechaPops('raio');
+  _ccPopTopo();
+  side.classList.toggle('cc-raio-aberto', abrir);
+  _ccChipsSync();
+  if (abrir) setTimeout(() => { try { document.getElementById('radiusSlider').focus(); } catch (_) {} }, 30);
+}
+function ccChipPais(e) {
+  if (e) e.stopPropagation();
+  _ccFechaPops('pais');
+  _ccPopTopo();
+  try { toggleCountryMenu(); } catch (_) {}
+  _ccChipsSync();
+  const box = document.getElementById('countryPills');
+  if (box && box.dataset.open === '1') setTimeout(() => { try { box.querySelector('.country-row').focus(); } catch (_) {} }, 30);
+}
+function ccChipAlvara() {
+  _ccSoAlvara = !_ccSoAlvara;
+  _ccChipsSync();
+  try { applyFilters.now(); } catch (_) { applyFilters(); }
+}
+function ccChipAval() { setNearbySort(_nearbySort === 'rating' ? 'dist' : 'rating'); }
+function _ccChipsSync() {
+  const bar = document.getElementById('ccChips');
+  if (!bar) return;
+  const side = _ccSide();
+  const raioAberto = !!side && side.classList.contains('cc-raio-aberto');
+  const box = document.getElementById('countryPills');
+  const paisAberto = !!box && box.dataset.open === '1';
+  const sl = document.getElementById('radiusSlider');
+  const todo = !sl || parseInt(sl.value, 10) >= 100;
+  const rv = document.getElementById('ccRaioVal');
+  if (rv) rv.textContent = todo ? t('radiusAll') : sliderToKm(sl.value) + ' km';
+  const cr = document.getElementById('ccChipRaio');
+  if (cr) { cr.setAttribute('aria-expanded', raioAberto ? 'true' : 'false'); cr.classList.toggle('cc-on', !todo); }
+  const cp = document.getElementById('ccChipPais');
+  if (cp) {
+    cp.setAttribute('aria-expanded', paisAberto ? 'true' : 'false');
+    const sel = window._countryFilter;
+    cp.classList.toggle('cc-on', !!sel);
+    const lbl = document.getElementById('ccPaisLbl');
+    if (lbl) {
+      let nome = t('ccPais');
+      if (sel) { try { nome = new Intl.DisplayNames([currentLang], { type: 'region' }).of((_FLAG_CC[sel] || sel).toUpperCase()); } catch (_) { nome = String(sel).toUpperCase(); } }
+      lbl.innerHTML = (sel ? _flagImg(sel) : _ICO_GLOBO) + '<span>' + escHtml(nome) + '</span>';
+    }
+  }
+  const ca = document.getElementById('ccChipAlvara');
+  if (ca) { ca.setAttribute('aria-pressed', _ccSoAlvara ? 'true' : 'false'); ca.classList.toggle('cc-on', _ccSoAlvara); }
+  const cv = document.getElementById('ccChipAval');
+  if (cv) { cv.setAttribute('aria-pressed', _nearbySort === 'rating' ? 'true' : 'false'); cv.classList.toggle('cc-on', _nearbySort === 'rating'); }
+}
+// Fecha os popovers ao clicar fora e com Escape (o foco volta ao chip)
+document.addEventListener('click', (e) => {
+  const side = _ccSide();
+  if (!side) return;
+  const raio = side.classList.contains('cc-raio-aberto');
+  const box = document.getElementById('countryPills');
+  const pais = !!box && box.dataset.open === '1' && _ccColunaAtiva();
+  if (!raio && !pais) return;
+  const t0 = e.target;
+  if (raio && !(t0.closest && t0.closest('.radius-section, #ccChipRaio'))) { side.classList.remove('cc-raio-aberto'); _ccChipsSync(); }
+  if (pais && !(t0.closest && t0.closest('#countryPills, #ccChipPais'))) { try { toggleCountryMenu(); } catch (_) {} _ccChipsSync(); }
+});
+// O foco sai do popover (Tab para o cartão seguinte): fecha, senão o cartão
+// focado ficava por baixo dele
+document.addEventListener('focusout', (e) => {
+  const de = e.target, para = e.relatedTarget;
+  if (!para || !de || !de.closest) return;   // foco para fora da janela ou clique no vazio: trata o clique
+  const side = _ccSide();
+  if (side && side.classList.contains('cc-raio-aberto') && de.closest('.radius-section, #ccChipRaio') && !(para.closest && para.closest('.radius-section, #ccChipRaio'))) { side.classList.remove('cc-raio-aberto'); _ccChipsSync(); }
+  const box = document.getElementById('countryPills');
+  if (box && box.dataset.open === '1' && _ccColunaAtiva() && de.closest('#countryPills, #ccChipPais') && !(para.closest && para.closest('#countryPills, #ccChipPais'))) { try { toggleCountryMenu(); } catch (_) {} _ccChipsSync(); }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const side = _ccSide();
+  if (!side) return;
+  const box = document.getElementById('countryPills');
+  if (side.classList.contains('cc-raio-aberto')) {
+    side.classList.remove('cc-raio-aberto'); _ccChipsSync();
+    try { document.getElementById('ccChipRaio').focus(); } catch (_) {}
+    e.stopPropagation();
+  } else if (box && box.dataset.open === '1' && _ccColunaAtiva()) {
+    try { toggleCountryMenu(); } catch (_) {}
+    _ccChipsSync();
+    try { document.getElementById('ccChipPais').focus(); } catch (_) {}
+    e.stopPropagation();
+  }
+}, true);
+window.ccChipRaio = ccChipRaio;
+window.ccChipPais = ccChipPais;
+window.ccChipAlvara = ccChipAlvara;
+window.ccChipAval = ccChipAval;
+window._ccChipsSync = _ccChipsSync;
 window.renderNearbyPanel = renderNearbyPanel;
 
 // ── EMPRESAS DESTACADAS (coluna esquerda do mapa, por cima das Próximas;
@@ -9574,9 +10109,14 @@ function renderFeaturedPanel(filtered) {
   if (aCarregar) {
     try { feat = (JSON.parse(localStorage.getItem('hivex_featured_cache') || '[]') || []).filter(c => c && isFinite(+c.lat) && isFinite(+c.lng)); } catch (_) { feat = []; }
   }
+  // Coluna do mapa: as destacadas respeitam o país e o "Com alvará" dos chips
+  // (um chip "Espanha" por cima de destacadas portuguesas não batia certo)
+  const cfF = window._countryFilter, soF = _ccSoAlvaraAtivo();
+  const filtrou = !!(cfF || soF) && feat.length > 0;
+  if (cfF || soF) feat = feat.filter(c => (!cfF || (c.country || 'pt').toLowerCase() === cfF) && (!soF || _ccTemLicenca(c)));
   const cnt = document.getElementById('featCount');
   if (cnt) cnt.textContent = feat.length || (aCarregar ? '…' : 0);
-  if (!feat.length) { list.innerHTML = aCarregar ? '' : '<div class="feat-empty">' + escHtml(t('featEmpty')) + '</div>'; return; }
+  if (!feat.length) { list.innerHTML = aCarregar ? '' : '<div class="feat-empty">' + escHtml(t(filtrou ? 'ccFeatSemFiltro' : 'featEmpty')) + '</div>'; return; }
   if (_featSetDe !== filtered) { _featSetDe = filtered; _featSet = new Set((filtered || []).map(c => c.id)); }
   const [lat, lng] = _nearbyViewPoint();
   const ordem = feat.map(c => ({ c, f: _featSet.has(c.id) ? 1 : 0, d: calculateDistance(lat, lng, +c.lat, +c.lng) }))
@@ -9604,23 +10144,20 @@ window.renderFeaturedPanel = renderFeaturedPanel;
 function _featCardHtml(c) {
   const tr = translations[currentLang] || translations.pt;
   const setor = (tr.sectors && tr.sectors[c.sector]) || c.sector || '';
-  const d = _nearbyLabelDist(c);
-  const dist = d < 10 ? d.toFixed(1).replace('.', ',') + ' km' : Math.round(d) + ' km';
-  const local = _moradaLegivel(String(c.city || '').trim() || String(c.address || '').split(',')[0].trim());
-  const desc = String(c.description || '').replace(/\s+/g, ' ').trim();
-  const aval = c.rating > 0
-    ? '<span class="feat-aval"><span class="nc-stars">★</span> <strong>' + c.rating.toFixed(1) + '</strong> <span class="nc-reviews">(' + (c.reviews || 0) + ')</span></span>'
-    : '';
-  return '<div class="feat-card" role="button" tabindex="0" data-company-id="' + c.id + '" onclick="_ev(\x27destacada\x27);openDetail(' + c.id + ')" ' +
-      'onkeydown="if(event.key===\'Enter\')openDetail(' + c.id + ')">' +
-    '<div class="feat-top">' + _logoHtml(c, 'feat-logo') +
+  // Mesma linguagem das Próximas (ver _appendNearbyCards): ícone do ofício sem
+  // logótipo, uma linha de descrição real, "Localidade · N km", sinais de
+  // confiança e ações rápidas no hover.
+  const desc = _ccDescricao(c, setor);
+  // Clique no cartão com o rato; o controlo de teclado é o nome (_ccNomeHtml)
+  return '<div class="feat-card cc-card" data-company-id="' + c.id + '" onclick="_ev(\x27destacada\x27);openDetail(' + c.id + ')">' +
+    '<div class="feat-top">' + _ccLogoHtml(c, 'feat-logo') +
       '<div class="feat-main">' +
-        '<div class="feat-name">' + escHtml(c.name) + '</div>' +
+        '<div class="feat-name">' + _ccNomeHtml(c) + '</div>' +
         '<div class="feat-sector"><span class="slc-dot" style="background:' + escHtml(c.color || '') + '"></span><span class="feat-sector-txt">' + escHtml(setor) + '</span></div>' +
-        '<div class="feat-local">' + (local ? escHtml(local) + ' · ' : '') + dist + '</div>' +
+        (desc ? '<div class="cc-desc" title="' + escHtml(desc) + '">' + escHtml(desc) + '</div>' : '') +
+        _ccLocalHtml(c, 'feat-local') +
       '</div></div>' +
-    (desc ? '<div class="feat-desc">' + escHtml(desc) + '</div>' : '') +
-    '<div class="feat-foot">' + alvaraBadgeHtml(c) + aval + '<span class="feat-ver">' + escHtml(t('recsSeeProfile')) + ' →</span></div>' +
+    '<div class="feat-foot cc-foot">' + _ccConfiancaHtml(c) + _ccAcoesHtml(c) + '<span class="feat-ver">' + escHtml(t('recsSeeProfile')) + ' →</span></div>' +
   '</div>';
 }
 
@@ -15181,6 +15718,10 @@ function closeContactModal() {
   document.getElementById('contactModal').classList.remove('open');
   // Pedido feito a partir da lista (sem ficha aberta): larga a empresa
   if (!document.getElementById('detailPanel').classList.contains('open')) selectedId = null;
+  // Pedido a partir de um cartão da coluna do mapa com a ficha de outra
+  // empresa aberta (_ccPedirOrc): a ficha volta a ser a empresa selecionada
+  else if (typeof _ccSelAntes !== 'undefined' && _ccSelAntes != null) selectedId = _ccSelAntes;
+  if (typeof _ccSelAntes !== 'undefined') _ccSelAntes = null;
 }
 
 // "Pedir Orçamento" nos cartões da lista: abre logo o formulário de pedido,
@@ -16322,6 +16863,7 @@ function renderCountryPills() {
       '<span class="cr-n">' + n + '</span></button>').join('')
       : '<div class="country-row" style="opacity:.55;cursor:default">…</div>') +
     '</div>';
+  try { _ccChipsSync(); } catch (_) {}
 }
 function toggleCountryMenu(e) {
   if (e) e.stopPropagation();
@@ -16333,6 +16875,7 @@ function toggleCountryMenu(e) {
   box.dataset.open = abrir ? '1' : '0';
   const arrow = box.querySelector('.country-explore-btn .arrow');
   if (arrow) arrow.textContent = abrir ? '▴' : '▾';
+  try { _ccChipsSync(); } catch (_) {}
 }
 window.toggleCountryMenu = toggleCountryMenu;
 window.renderCountryPills = renderCountryPills;
@@ -16440,7 +16983,8 @@ window._buildSuggestIndex = _buildSuggestIndex;
 let _nearbySort = 'dist';
 function setNearbySort(k) {
   _nearbySort = k;
-  document.querySelectorAll('.nearby-sort button').forEach(b => b.classList.toggle('active', b.dataset.ns === k));
+  document.querySelectorAll('.nearby-sort button').forEach(b => { b.classList.toggle('active', b.dataset.ns === k); b.setAttribute('aria-pressed', b.dataset.ns === k ? 'true' : 'false'); });
+  try { _ccChipsSync(); } catch (_) {}   // o chip "Melhor avaliados" é o mesmo estado
   try { applyFilters.now(); } catch (_) { applyFilters(); }
 }
 window.setNearbySort = setNearbySort;
