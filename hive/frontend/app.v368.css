@@ -5310,3 +5310,9 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
   nav.nav-map-grid > .nav-right .lang-btn .lang-flag{width:30px;height:21px}
   nav.nav-map-grid > .nav-right .avatar{width:48px !important;height:48px !important;font-size:19px !important}
 }
+
+/* Botoes + / - do mapa maiores (pedido do dono): 40px e icone a acompanhar.
+   So ha mapa acima de 1024px, por isso vale para todos os ecras com mapa. */
+.maplibregl-ctrl-group button{width:40px !important;height:40px !important}
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon{background-size:32px 32px}
+.maplibregl-ctrl-group{border-radius:8px !important}
