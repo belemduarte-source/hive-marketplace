@@ -39,7 +39,7 @@ const GEN = new Set(('LDA LIMITADA SA SAS SASU SARL EURL SNC SCI ETS ETABLISSEME
   'TOITURE TOITURES MENUISERIES ISOLATIONS SUD NORD OUEST EST CENTRE AZUR COTE PROVENCE ALPES ATLANTIQUE INTER EXPERT EXPERTS PRO PLUS ' +
   'FLOORING FLOORS FLOOR GARAGE DOORS DOOR TILE TILES STONE CONCRETE DRYWALL PAINTERS LANDSCAPE LANDSCAPES GARDENER GARDENERS CABINETRY CABINETS ' +
   'CUSTOM MASTER RESIDENTIAL RESD SERV GLASS WINDOWS SIDING MECHANICAL SYSTEMS SYS QUALITY PREMIER ELITE ALLIANCE EVERGREEN CASCADE SOUND PUGET ' +
-  'RAINIER VALLEY CONSTRUCTION REMODEL BUILD SONS BROTHERS FAMILY INDUSTRIAL INDUSTRIES INDUSTRIE INDUSTRIEL ' +
+  'RAINIER VALLEY CONSTRUCTION REMODEL BUILD SONS BROTHERS FAMILY CLIMA CALOR TERMO INDUSTRIAL INDUSTRIES INDUSTRIE INDUSTRIEL ' +
   'EXCAVATION MACONNERIE PAYSAGISTE PAYSAGE AMENAGEMENT PAVAGE SECURITE PORTES GYPSE JOINTS PLANCHER COUVREUR ARTISANS FILS FRERES ' +
   'DE DES DU LA LE LES ET EN Y DEL EL LOS LAS DA DO DOS DAS E').split(' '));
 const distintivas = nome => F.N(nome).split(' ').filter(p => p.length >= 4 && !GEN.has(p));
@@ -47,7 +47,7 @@ const marca = nome => { const p = distintivas(nome)[0]; return p && p.length >= 
 const MAIUS = new Set(['SA', 'SAS', 'SASU', 'SARL', 'EURL', 'SNC', 'SCI', 'LLC', 'INC', 'LLP', 'LP', 'SL', 'SLU', 'AS', 'ASA', 'HVAC', 'RGE', 'II', 'III', 'USA']);
 const MINUS = new Set(['de', 'des', 'du', 'la', 'le', 'les', 'et', 'and', 'of', 'the', 'y', 'del', 'el', 'og', 'à', 'au', 'aux', 'en']);
 function nomeBonito(s) {
-  const t = String(s || '').trim().replace(/\s+/g, ' ');
+  const t = String(s || '').trim().replace(/(\s*-)+\s*$/, '').replace(/\s+/g, ' ');   // sem hífenes soltos no fim ("Pujol Clima SL - -")
   if (t !== t.toUpperCase()) return t;   // já vem com maiúsculas e minúsculas: respeitar
   return t.toLowerCase().split(' ').map((w, i) => {
     const u = w.toUpperCase().replace(/[.,]/g, '');

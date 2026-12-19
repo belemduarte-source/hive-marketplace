@@ -37,11 +37,17 @@ async function ban(c) {
   return { lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0], fonte: 'ban-' + p.type, cidade: p.city };
 }
 // Espanha: a morada do RASIC vem como "Carrer VENTALLO núm. 48, pis Baix": número depois de "núm." e sem andar/porta/local
+// (o registo nacional abrevia: "CL SIGFRIDO Nº 46", "AV AVDA. ESPERANZA DE TRIANA, 51 BAJO LOCAL", "CR./ RECALDE 36")
+const ABR_ES = [[/^\s*(CL|C\/|CALLE|C\.)\s*\.?\/?\s*/i, 'Calle '], [/^\s*(AV|AVDA|AVENIDA)\s*\.?\s*(AVDA\.?\s*)?/i, 'Avenida '], [/^\s*(CR|CTRA|CRTA|CARRETERA)\s*\.?\/?\s*/i, 'Carretera '],
+  [/^\s*(PZ|PZA|PL|PLAZA)\s*\.?\s*/i, 'Plaza '], [/^\s*(PS|PSO|PASEO)\s*\.?\s*/i, 'Paseo '], [/^\s*(RD|RDA|RONDA)\s*\.?\s*/i, 'Ronda ']];
 function moradaEs(m) {
-  let s = String(m || '').replace(/,?\s*\b(pis|planta|porta|local|bajos?|baix|esc\.?|escala|nave|naus?)\b.*$/i, '');
-  const num = (s.match(/n[úu]m\.?\s*(\d+)/i) || [])[1] || (s.replace(/\bkm\.?\s*[\d,.]+/i, '').match(/\b(\d+)\b/) || [])[1];
-  s = s.replace(/\s*n[úu]m\.?\s*/i, ' ').replace(/,\s*$/, '').replace(/\s+/g, ' ').trim();
-  return { rua: M.nomeBonito(s), num };
+  let s = String(m || '').replace(/,?\s*\b(pis|planta|plta|porta|puerta|pta|local|lonja|lonj|bajos?|bj|baix|esc\.?|escala|escalera|nave|naus?|dcha|izq|izqda|derecha|izquierda)\b.*$/i, '');
+  const num = (s.match(/n[úu]m\.?\s*(\d+)|n[º°o]\.?\s*(\d+)/i) || []).slice(1).find(Boolean) || (s.replace(/\bkm\.?\s*[\d,.]+/i, '').match(/\b(\d+)\b/) || [])[1];
+  s = s.replace(/\s*(n[úu]m\.?|n[º°]\.?)\s*/gi, ' ').replace(/\b\d+º\s*[A-Z]?\b/g, '');
+  for (const [re, t] of ABR_ES) if (re.test(s)) { s = s.replace(re, t); break; }
+  s = s.replace(/,\s*$/, '').replace(/\s+/g, ' ').trim();
+  const semNum = s.replace(new RegExp('[,\\s]*\\b' + (num || 'x') + '\\b.*$'), '').trim();   // a rua sem o número (e sem o que vem depois)
+  return { rua: M.nomeBonito(s), ruaSemNum: M.nomeBonito(semNum || s), num };
 }
 // Catalunha: geocodificador do ICGC (Institut Cartogràfic i Geològic de Catalunya, sem chave), com o número de portal exato
 async function icgc(c) {
@@ -57,8 +63,9 @@ async function icgc(c) {
 }
 // Espanha: CartoCiudad (geocodificador oficial, sem chave); só portal com o mesmo número e o município certo
 async function cartociudad(c) {
-  const { rua, num } = moradaEs(c.morada);
-  const j = await getJ('https://www.cartociudad.es/geocoder/api/geocoder/find?q=' + encodeURIComponent(`${rua}, ${c.cp} ${c.cidade}`));
+  const { ruaSemNum, num } = moradaEs(c.morada);
+  // sem o código postal: com ele, o CartoCiudad baralha os números e devolve outro portal da mesma rua
+  const j = await getJ('https://www.cartociudad.es/geocoder/api/geocoder/find?q=' + encodeURIComponent(num ? `${ruaSemNum}, ${num}, ${c.cidade}` : `${ruaSemNum}, ${c.cidade}`));
   if (!j || j.lat == null || !igual(j.muni || '', c.cidade)) return null;
   if (j.type !== 'portal' || (num && String(j.portalNumber) !== num)) return null;
   return { lat: j.lat, lng: j.lng, fonte: 'cartociudad-portal', cidade: j.muni };
@@ -111,11 +118,12 @@ function descricao(c, ex) {
   if (c.fonte === 'ca-rbq') return `Entrepreneur titulaire de la licence RBQ ${c.licenca}, en vigueur (sous-catégories ${c.prova.replace(/^Licence RBQ \S+ \(|\)$/g, '')}). NEQ ${c.ids[1]}. Source : registre des licences de la Régie du bâtiment du Québec. Établi à ${c.cidade}.`;
   if (c.fonte === 'us-wa') return `${c.prova}. UBI ${c.ids[1]}. Source: Washington State Department of Labor & Industries contractor register. Based in ${c.cidade}, WA.`;
   if (c.fonte === 'us-or') return `${c.prova}. Source: Oregon Construction Contractors Board. Based in ${c.cidade}, OR.`;
+  if (c.fonte === 'us-nyc') return `${c.prova}. Source: NYC Open Data, Issued Licenses. Based in ${c.cidade}, NY.`;
   if (c.fonte === 'es-cat') return `${c.prova}. CIF ${c.ids[0]}. Fuente: Registre d'Agents de la Seguretat Industrial de Catalunya (RASIC), Generalitat de Catalunya. Sede en ${c.cidade}.`;
   if (c.fonte === 'no-brreg') return `${c.prova}. Kilde: Enhetsregisteret (Brønnøysundregistrene). Forretningsadresse i ${c.cidade}.`;
   return at;
 }
-const TAG = { 'fr-rge': 'registo RGE', 'ca-rbq': 'registo RBQ', 'us-wa': 'licença L&I', 'us-or': 'licença CCB', 'es-cat': 'registo RASIC', 'no-brreg': 'registo Brønnøysund' };
+const TAG = { 'fr-rge': 'registo RGE', 'ca-rbq': 'registo RBQ', 'us-wa': 'licença L&I', 'us-or': 'licença CCB', 'us-nyc': 'licença DCWP','es-cat': 'registo RASIC', 'no-brreg': 'registo Brønnøysund' };
 // email/site de grande grupo → fora (generalista); email do certificador ou da ordem → não é canal da empresa
 const GRUPO_DOM = /(^|\.|@)(vinci|vinci-construction|eiffage|bouygues|bouygues-construction|spie|engie|dalkia|bureauveritas|veritas|socotec|apave|dekra|edf|idex|fayat|colas|eurovia)\./;
 const EMAIL_CERT = /@(qualifelec|qualit-?enr|qualibat|opqibi|cnoa|certibat|cerqual|afnor)\./;
@@ -136,8 +144,9 @@ const FORA_MAO = new Set(fs.existsSync(D('mundo-fora.json')) ? JSON.parse(fs.rea
     // posição
     let pos = null;
     if (c.pais === 'fr') { pos = await ban(c); if (pos && c.lat != null && km(pos.lat, pos.lng, c.lat, c.lng) > 3) pos = null; if (!pos && c.lat != null) pos = { lat: c.lat, lng: c.lng, fonte: 'ademe' }; }
+    else if (c.pais === 'us' && c.fonte === 'us-nyc') pos = c.lat != null ? { lat: c.lat, lng: c.lng, fonte: 'nyc-registo' } : null;   // ponto do próprio registo da cidade (edifício)
     else if (c.pais === 'us') { pos = await census(c); if (!pos) pos = await photon(c, 'us', c.estado === 'OR' ? /Oregon/ : /Washington/); }
-    else if (c.pais === 'es') { pos = c.regiao === 'es-cat' ? await icgc(c) : null; if (!pos) pos = await cartociudad(c); if (pos) c.morada = pos.etiqueta ? pos.etiqueta.replace(/,\s*[^,]+$/, '') : moradaEs(c.morada).rua; }
+    else if (c.pais === 'es') { pos = (c.regiao === 'es-cat' || /CATALU/i.test(c.ccaa || '')) ? await icgc(c) : null; if (!pos) pos = await cartociudad(c); if (pos) c.morada = pos.etiqueta ? pos.etiqueta.replace(/,\s*[^,]+$/, '') : moradaEs(c.morada).rua; }
     else if (c.pais === 'no') pos = await geonorge(c);
     else if (c.pais === 'ca') { pos = await nrcan(c); if (!pos) pos = await photon(c, 'ca', /Qu[ée]bec/); if (pos) c.morada = ruaSemCidade(c); }
     await dorme(400);

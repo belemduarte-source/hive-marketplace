@@ -131,6 +131,32 @@ async function usOr() {
   return out.filter(c => c.tel && c.estadoOk !== false);
 }
 
+// ── Nova Iorque (cidade): licenças de Home Improvement Contractor do DCWP (data.cityofnewyork.us, "Issued Licenses") ──
+// Licença válida (Active ou Ready for Renewal, ainda dentro do prazo), só sociedades, com telefone; o ofício vem do nome
+// (por omissão construção geral); o pino é o do próprio registo da cidade (BIN do edifício).
+async function usNyc() {
+  const hoje = new Date().toISOString().slice(0, 10), out = []; let off = 0;
+  const onde = encodeURIComponent(`business_category='Home Improvement Contractor' AND license_status in ('Active','Ready for Renewal') AND lic_expir_dd >= '${hoje}'`);
+  for (;;) {
+    const L = await getJ(`https://data.cityofnewyork.us/resource/w7w3-xahh.json?$where=${onde}&$limit=20000&$offset=${off}&$order=license_nbr`, 120000);
+    for (const x of L) {
+      const nN = require('./ficha').N(x.business_name || ''), nD = require('./ficha').N(x.dba_trade_name || '');
+      if (!EMPRESA_US.test(nN) || x.address_state !== 'NY' || !x.latitude || /OUTSIDE/i.test(x.address_borough || '')) continue;
+      let ativs = [];
+      for (const [s, re] of Object.entries(M.OFICIO_NOME)) if (re.test(nN + ' ' + nD) && !['certificacao_energetica', 'arquitetura_projetos', 'jardineiros'].includes(s)) ativs.push(s);
+      ativs = [...new Set([...ativs.filter(s => s !== 'construcao_geral'), 'construcao_geral'])];
+      const desde = String(x.license_creation_date || '').slice(0, 10), ate = String(x.lic_expir_dd || '').slice(0, 10);
+      out.push({ fonte: 'us-nyc', pais: 'us', regiao: 'us-nyc', estado: 'NY', id: 'USNYC' + String(x.license_nbr || '').replace(/\D/g, ''), ids: [x.license_nbr], licenca: x.license_nbr,
+        nome: M.nomeBonito(x.dba_trade_name || x.business_name || ''), forma: 'empresa', morada: `${x.address_building || ''} ${x.address_street_name || ''}`.trim(), cp: String(x.address_zip || '').slice(0, 5),
+        cidade: M.nomeBonito(x.address_city || x.address_borough || ''), lat: +x.latitude, lng: +x.longitude, tel: M.telFormatar('us', x.contact_phone), email: '', site: '', ativs, primario: ativs[0], desde,
+        prova: `New York City Home Improvement Contractor license ${x.license_nbr} (Department of Consumer and Worker Protection), licensed since ${desde.slice(0, 4)}, valid until ${ate}`,
+        provaUrl: 'https://data.cityofnewyork.us/d/w7w3-xahh', servePart: true });
+    }
+    console.log(`[us-nyc] ${off + L.length} licenças lidas | candidatas ${out.length}`); if (L.length < 20000) break; off += 20000; await dorme(2000);
+  }
+  return out.filter(c => c.tel);
+}
+
 // ── Catalunha: RASIC, empresas instaladoras habilitadas (analisi.transparenciacatalunya.cat) ──
 // Só pessoas coletivas (CIF com letra de sociedade; fora associações, entes públicos e pessoas singulares) e não unipessoais (SLU/SAU).
 const CIF_SOC = /^[ABCDFJUV]\d{7}[0-9A-J]$/;
@@ -158,6 +184,39 @@ async function esCat() {
     console.log(`[es-cat] ${off + L.length} lidas | candidatas ${out.length}`); if (L.length < 20000) break; off += 20000; await dorme(2000);
   }
   return out.filter(c => c.tel);
+}
+
+// ── Espanha: empresas instaladoras de gás do Registro Integrado Industrial (Ministério da Indústria; ficheiro xlsx descarregado
+// com autorização do dono para ../downloads/es-gas e lido só como dados). A folha usa o prefixo "x:" e valores em linha.
+function esGas() {
+  const xml = fs.readFileSync(dados('../downloads/es-gas/x/xl/worksheets/sheet1.xml'), 'utf8');
+  const dec = s => String(s || '').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCharCode(+d))
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/\s+/g, ' ').trim();
+  const linhas = [];
+  for (const m of xml.matchAll(/<x:row\b[^>]*>([\s\S]*?)<\/x:row>/g)) {
+    const l = {};
+    for (const c of m[1].matchAll(/<x:c r="([A-Z]+)\d+"[^>]*>(?:<x:v>([\s\S]*?)<\/x:v>|<x:is><x:t>([\s\S]*?)<\/x:t><\/x:is>)?<\/x:c>/g)) l[c[1]] = dec(c[2] || c[3]);
+    linhas.push(l);
+  }
+  const out = [];
+  for (const x of linhas.slice(1)) {
+    const cif = String(x.B || '').toUpperCase().replace(/^NIF:/, '').replace(/[^A-Z0-9]/g, '');
+    if (!CIF_SOC.test(cif)) continue;
+    const nN = require('./ficha').N(x.A || '');
+    if (/\b(SLU|S L U|SAU|S A U|UNIPERSONAL)\b/.test(nN)) continue;
+    const ativs = ['gas'];
+    for (const [re, s] of [[/CLIMA|CALEFACC|CALOR|TERM/, 'climatizacao_avac'], [/FONTANER|PLUMB/, 'picheleiros'], [/ELECTRIC|ELECTRO/, 'eletricistas']]) if (re.test(nN)) ativs.push(s);
+    const cat = String(x.C || '').replace(/^Categor[ií]a\s*/i, '');
+    if (out.some(o => o.id === 'ES' + cif)) continue;   // a mesma empresa em várias categorias: fica a primeira
+    // vários números no mesmo campo ("948302662 / 600000000"): fica o primeiro número espanhol válido
+    const t1 = (String(x.D || '').replace(/[.\-()]/g, ' ').match(/(?:\+?34\s*)?([6-9]\d{2}\s?\d{3}\s?\d{3})/) || [])[1];
+    const email1 = (String(x.E || '').toLowerCase().match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/) || [''])[0];
+    out.push({ fonte: 'es-gas', pais: 'es', regiao: 'es', ccaa: x.F, id: 'ES' + cif, ids: [cif], nome: M.nomeBonito(x.A || ''), forma: cif[0], morada: x.H || '', cp: String(x.G || '').padStart(5, '0'),
+      cidade: M.nomeBonito(x.I || ''), provincia: x.J, lat: null, lng: null, tel: M.telFormatar('es', t1), email: email1, site: '', ativs, primario: 'gas',
+      prova: `Empresa instaladora de gas inscrita en el Registro Integrado Industrial (Ministerio de Industria), categoría ${cat}`, provaUrl: 'https://industria.gob.es/registros-industriales/RII/', servePart: true });
+  }
+  console.log(`[es-gas] linhas ${linhas.length - 1} | sociedades não unipessoais ${out.length}`);
+  return out.filter(c => c.tel || c.email);
 }
 
 // ── Noruega: Enhetsregisteret (Brønnøysund), por código de atividade NACE ──
@@ -198,7 +257,7 @@ async function noBrreg() {
 
 (async () => {
   const f = process.argv[2];
-  const L = f === 'fr-rge' ? frRge() : f === 'ca-rbq' ? await caRbq() : f === 'us-wa' ? await usWa() : f === 'us-or' ? await usOr() : f === 'es-cat' ? await esCat() : f === 'no-brreg' ? await noBrreg() : null;
+  const L = f === 'fr-rge' ? frRge() : f === 'ca-rbq' ? await caRbq() : f === 'us-wa' ? await usWa() : f === 'us-or' ? await usOr() : f === 'us-nyc' ? await usNyc() : f === 'es-gas' ? esGas() : f === 'es-cat' ? await esCat() : f === 'no-brreg' ? await noBrreg() : null;
   if (!L) { console.log('fonte? fr-rge | ca-rbq | us-wa | us-or | es-cat | no-brreg'); process.exit(1); }
   fs.writeFileSync(D(`mundo-cand-${f}.json`), JSON.stringify(L));
   const c = {}; for (const x of L) c[x.primario] = (c[x.primario] || 0) + 1;
