@@ -103,18 +103,32 @@ function vazias(lat, lng, ativs, raio = 10) {
   }
   return out;
 }
-// palavras do ofício no nome (EN/FR/ES/NO), para dar prioridade a quem o nome confirma
+// palavras do ofício no nome (EN/FR/ES/NO), para dar prioridade a quem o nome confirma. Em Oregon e Nova Iorque o ofício vem SÓ
+// do nome, por isso as palavras curtas vão com fronteira: PENINSULA não é INSUL, ENVIRONMENTAL não é IRON, RESTORATION não é STORE,
+// MURPHY não é MUR, AGGREGATE e GOLDEN/IRON GATE não são portões, HAGEN/HAGELBERGER são apelidos, POOLE não é POOL, LAWN SPRINKLERS
+// é rega e não incêndio, BULLETPROOF não é ROOF, DOUGLASS/HOURGLASS/FIBERGLASS não são vidro, IRON RIDGE/IRON BULL são marcas (só
+// IRONWORKS é serralharia), STEELHEAD é um peixe, SANITATION são sanitários portáteis, CERAMIC COATINGS é pintura de carros
 const OFICIO_NOME = {
   eletricistas: /ELECTRIC|ELECTRICITE|\bELEC\b|ELEKTRO|ELECTRICIDAD/, picheleiros: /PLUMB|PLOMB|FONTANER|\bROR\b|\bVVS\b/,
   climatizacao_avac: /HVAC|HEATING|COOLING|\bAIR\b|MECHANICAL|CLIMA|CHAUFFAGE|THERM|FROID|VARME/, pintores: /PAINT|PEINTURE|PEINTRE|PINTUR|MALER/,
-  pavimentos: /FLOOR|PLANCHER|PAVIMENT|GULV/, paisagismo_jardins: /LANDSCAP|GARDEN|JARDIN|PAYSAG|HAGE/, jardineiros: /LANDSCAP|GARDEN|JARDIN|PAYSAG/,
-  telhados_coberturas: /ROOF|TOITURE|COUVERT|COUVREUR|TEJAD|\bTAK\b/, betao_cimento: /CONCRETE|BETON|HORMIGON/, gesso_cartonado: /DRYWALL|GYPSE|PLACO|PLADUR/,
-  vidraceiros: /GLASS|GLAZ|VITR|VIDRI/, azulejos: /\bTILE|CERAMI|CARREL|AZULEJ|FLIS/, isolamento: /INSUL|ISOLATION|AISLAM|ISOLASJON/,
-  caixilharia: /WINDOW|FENETRE|MENUISERIE|VENTAN|STORE/, energias_renovaveis: /SOLAR|SOLAIRE|PHOTOVOLT|RENOUV|\bPV\b/,
+  pavimentos: /FLOOR|PLANCHER|PAVIMENT|GULV/, paisagismo_jardins: /LANDSCAP|GARDEN(?! HOME)|JARDIN|PAYSAG|\bHAGE\b|\bHAGE(SERVICE|ANLEGG|PLEIE|ARKITEKT|DESIGN|GARTNER|TJENEST|SPESIALIST)|\bLAWN|IRRIGAT/,
+  jardineiros: /LANDSCAP|GARDEN(?! HOME)|JARDIN|PAYSAG/,
+  telhados_coberturas: /(?<!P)ROOF|TOITURE|COUVERT|COUVREUR|TEJAD|\bTAK\b/, betao_cimento: /CONCRETE|BETON|HORMIGON/, gesso_cartonado: /DRYWALL|GYPSE|PLACO|PLADUR/,
+  vidraceiros: /(?<!DOUG|HOUR|FIBER)GLASS|\bGLAZ|VITR|VIDRI/, azulejos: /\bTILE|CERAMI(?!C COATING)|CARREL|AZULEJ|\bFLIS/, isolamento: /\bINSUL|ISOLATION|AISLAM|ISOLASJON/,
+  caixilharia: /WINDOW|FENETRE|MENUISERIE|VENTAN|\bSTORES?\b/, energias_renovaveis: /SOLAR|SOLAIRE|PHOTOVOLT|RENOUV|\bPV\b/,
   construcao_geral: /CONSTRUCT|BUILD|BATIMENT|CONSTRUC|BYGG|HOMES|REMODEL|RENOV/, carpinteiros: /CARPENT|CABINET|MILLWORK|MENUIS|CHARPENT|TOMRER|CARPINTER/,
-  pedreiros: /MASONRY|MACONN|ALBANIL|\bMUR/, portoes_vedacoes: /GARAGE DOOR|GATE|PORTAIL|DOOR/, seguranca_alarmes: /ALARM|SECURI|FIRE PROTECT|FIRE ALARM|FIRE SPRINKLER|INCEND|SPRINKLER|EXTINCT/,
-  canalizacao_saneamento: /SEWER|SEPTIC|SANIT|DRAIN|ASSAINISS/, arquitetura_projetos: /ARCHI/, certificacao_energetica: /AUDIT|DIAGNOS|ENERG|THERM|ETUDE/,
+  pedreiros: /MASONRY|MACONN|ALBANIL|\bMUR(S?\b|ER|MEST|SERVICE|ING|ARBEID|PUSS|ENTREPREN|BYGG|FORRETNING|SPESIALIST|FIRMA|TEKNIKK)/,
+  portoes_vedacoes: /GARAGE DOOR|(?<!GOLDEN |IRON )\bGATES?\b|(?<!AGGRE|DELE|NAVI|INVESTI)GATES\b|PORTAIL|(?<!NEXT )\bDOOR/,
+  seguranca_alarmes: /ALARM|SECURI|FIRE PROTECT|FIRE SPRINKLER|INCEND|EXTINCT/,
+  canalizacao_saneamento: /SEWER|SEPTIC|\bSANIT(?!ATION)|DRAIN|ASSAINISS/, arquitetura_projetos: /ARCHI/, certificacao_energetica: /AUDIT|DIAGNOS|ENERG|THERM|ETUDE/,
   chave_na_mao_remodelacao: /RENOV|REMODEL|REHABILIT/, gas: /\bGAZ\b|\bGAS\b|PROPANE/, fachadas: /SIDING|FACADE|BARDAGE|RAVALEMENT/,
-  escavacao: /EXCAVAT|TERRASS|EARTHWORK/, piscinas: /POOL|PISCINE|PISCINA/, estruturas_metalicas: /STEEL|METAL|ACIER/, serralharia: /METAL|WELD|IRON|FER\b/ };
+  escavacao: /EXCAVAT|TERRASS|EARTHWORK/, piscinas: /POOLS?\b|\bPOOL(?!E)|PISCINE|PISCINA/, estruturas_metalicas: /\bSTEEL(?!HEAD|E\b)|METAL|ACIER/,
+  serralharia: /METAL|WELD(?!ON)|\bIRON\b|IRON ?WORK|WROUGHT IRON|ORNAMENTAL IRON|\bFER\b/ };
+// Oregon e Nova Iorque (o ofício vem SÓ do nome, sem licença de especialidade): fora as palavras que lá são sobretudo marcas ou
+// apelidos (IRON RIDGE, IRON BULL, HAGE ELECTRIC); com licença (Califórnia, Washington, Noruega…) contam, porque só ordenam ofícios licenciados
+const OFICIO_SO_NOME = { ...OFICIO_NOME, paisagismo_jardins: /LANDSCAP|GARDEN(?! HOME)|JARDIN|PAYSAG|\bLAWN|IRRIGAT/, serralharia: /METAL|WELD(?!ON)|IRON ?WORK|WROUGHT IRON|ORNAMENTAL IRON/ };
 const ehPortal = dom => PORTAIS.test(String(dom || '').toLowerCase());
-module.exports = { OFICIO_NOME, TEL, telNacional, telFormatar, distintivas, marca, nomeBonito, siteDaEmpresa, dominioDe, ehPortal, vazias, UA };
+// correio de operadoras e gratuito fora de PT (o FREEMAIL da ficha.js é o português): orange.fr ou videotron.ca não são o domínio da empresa
+const CORREIO_GERAL = /^(orange|wanadoo|free|sfr|neuf|club-internet|bbox|numericable|aliceadsl|cegetel|noos|voila|laposte|outlook|live|hotmail|msn|yahoo|gmail|icloud)\.(fr|net|ca|es|no|co\.uk)$|^(videotron|bellnet|sympatico|cgocable|globetrotter|cooptel\.qc|bell|telus|shaw|rogers|cogeco|ebox|derytele|tlb\.sympatico)\.(ca|net)$|^(telefonica|terra|euskalnet|arrakis|ono|movistar|jazztel|ya|wanadoo|teleline|eresmas|mixmail|telecable|orange)\.(es|net|com)$|^(comcast|att|verizon|sbcglobal|frontier|charter|cox|earthlink|centurylink|bellsouth|q|embarqmail|windstream|ymail|rocketmail|optonline|juno|netzero|mac|me|aol|proton|protonmail|hushmail|mail|gmx|zoho|yandex)\.(net|com|me)$|^(online|getmail|broadpark|frisurf|start|c2i|altibox|lyse|hotmail|live|outlook|yahoo|gmail)\.no$/;
+const correioGeral = d => { d = String(d || '').toLowerCase(); return require('./ficha').FREEMAIL.has(d) || CORREIO_GERAL.test(d); };
+module.exports = { correioGeral, OFICIO_NOME, OFICIO_SO_NOME, TEL,telNacional, telFormatar, distintivas, marca, nomeBonito, siteDaEmpresa, dominioDe, ehPortal, vazias, UA };

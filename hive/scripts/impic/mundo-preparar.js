@@ -82,9 +82,15 @@ async function census(c) {
   const j = await getJ(u); const m = j && j.result && j.result.addressMatches && j.result.addressMatches[0]; if (!m) return null;
   return { lat: m.coordinates.y, lng: m.coordinates.x, fonte: 'census-rua', cidade: (m.addressComponents || {}).city || '' };
 }
-// Photon (Québec e o resto): só casa/rua no país e na cidade certos
+// Photon (Québec e o resto): só casa/rua no país e na cidade certos. É só recurso: se falhar 3 vezes seguidas (serviço em baixo),
+// deixa de se usar nesta corrida e essas moradas ficam sem pino (de fora), em vez de esperar 90 s por cada uma
+let photonFalhas = 0;
 async function photon(c, pais, estado) {
-  const j = await getJ('https://photon.komoot.io/api/?limit=3&q=' + encodeURIComponent(c.adrCompleta || `${c.morada}, ${c.cidade}`));
+  if (photonFalhas >= 3) return null;
+  let j = null;
+  try { const r = await fetch('https://photon.komoot.io/api/?limit=3&q=' + encodeURIComponent(c.adrCompleta || `${c.morada}, ${c.cidade}`), { headers: { 'User-Agent': 'hivex-fontes/1.0' }, signal: AbortSignal.timeout(12000) });
+    if (r.ok) { j = await r.json(); photonFalhas = 0; } else if (r.status >= 500) photonFalhas++; }
+  catch (_) { if (++photonFalhas === 3) console.log(`[${fonte}] Photon em baixo: sem recurso a ele nesta corrida`); }
   for (const f of (j && j.features) || []) {
     const p = f.properties; if ((p.countrycode || '').toLowerCase() !== pais || !/house|street/.test(p.type)) continue;
     if (estado && !estado.test(p.state || '')) continue;
@@ -122,22 +128,49 @@ function descricao(c, ex) {
   if (c.fonte === 'us-ca') return `${c.prova}. Source: California Contractors State License Board (CSLB) license master list. Based in ${c.cidade}, CA.`;
   if (c.fonte === 'es-cat') return `${c.prova}. CIF ${c.ids[0]}. Fuente: Registre d'Agents de la Seguretat Industrial de Catalunya (RASIC), Generalitat de Catalunya. Sede en ${c.cidade}.`;
   if (c.fonte === 'no-brreg') return `${c.prova}. Kilde: Enhetsregisteret (Brønnøysundregistrene). Forretningsadresse i ${c.cidade}.`;
-  return at;
+  if (c.fonte === 'es-gas') return `${c.prova}. CIF ${c.ids[0]}. Fuente: Registro Integrado Industrial, Ministerio de Industria y Turismo (empresas instaladoras de gas). Sede en ${c.cidade}.`;
+  throw new Error('sem descrição para a fonte ' + c.fonte + ' (' + at + ')');   // nunca a lista de ofícios em português no lugar da licença
 }
 const TAG = { 'fr-rge': 'registo RGE', 'ca-rbq': 'registo RBQ', 'us-wa': 'licença L&I', 'us-or': 'licença CCB', 'us-nyc': 'licença DCWP', 'us-ca': 'licença CSLB', 'es-gas': 'registo RII gás', 'es-cat': 'registo RASIC','no-brreg': 'registo Brønnøysund' };
 // email/site de grande grupo → fora (generalista); email do certificador ou da ordem → não é canal da empresa
 const GRUPO_DOM = /(^|\.|@)(vinci|vinci-construction|eiffage|bouygues|bouygues-construction|spie|engie|dalkia|bureauveritas|veritas|socotec|apave|dekra|edf|idex|fayat|colas|eurovia)\./;
 const EMAIL_CERT = /@(qualifelec|qualit-?enr|qualibat|opqibi|cnoa|certibat|cerqual|afnor)\./;
 const FORA_MAO = new Set(fs.existsSync(D('mundo-fora.json')) ? JSON.parse(fs.readFileSync(D('mundo-fora.json'), 'utf8')).map(x => x.id) : []);   // revisão à mão
-(async () => {
-  const out = [], fora = [];
-  for (const c of L) {
-    if (FORA_MAO.has(c.id)) { fora.push(`${c.nome}: revisão à mão`); continue; }
-    if (GRUPO_DOM.test(c.email || '') || GRUPO_DOM.test(M.dominioDe(c.site || ''))) { fora.push(`${c.nome}: grande grupo (${(c.email || '').split('@')[1] || M.dominioDe(c.site)})`); continue; }
+// o que já foi preparado para esta fonte (mundo-prep-<fonte>.json e a última mundo-final): a mesma ficha com os mesmos contactos
+// não volta aos geocodificadores; só o ofício e as lacunas vêm da escolha nova
+const CACHE = new Map();
+if (fs.existsSync(D(`mundo-prep-${fonte}.json`))) for (const [id, r] of Object.entries(JSON.parse(fs.readFileSync(D(`mundo-prep-${fonte}.json`), 'utf8')))) CACHE.set(id, r);
+if (fs.existsSync(D(`mundo-final-${fonte}.json`))) for (const r of JSON.parse(fs.readFileSync(D(`mundo-final-${fonte}.json`), 'utf8'))) if (!CACHE.has(r.idRegisto)) CACHE.set(r.idRegisto, { row: r });
+// ANTES=<escolha da passagem anterior>: o que lá estava e não chegou à mundo-final já foi tentado e ficou de fora (o motivo está no log dessa passagem)
+if (process.env.ANTES && fs.existsSync(D(process.env.ANTES))) for (const c of JSON.parse(fs.readFileSync(D(process.env.ANTES), 'utf8')))
+  if (!CACHE.has(c.id)) CACHE.set(c.id, { fora: `${c.nome}: já tentada, ficou de fora na passagem anterior`, k: 'fora na passagem anterior', contactos: `${c.tel}|${c.email || ''}`, chave: `${c.nome}|${c.cidade}|${c.cp || ''}` });
+// o mesmo número de registo pode ter vários estabelecimentos (FR: vários SIRET por SIREN; WA: várias licenças por UBI): a cache só
+// serve para a mesma ficha (nome, cidade e código postal), senão um pino de Toulouse ia parar a uma escolha de Nantes
+const chaveDe = c => `${c.nome}|${c.cidade}|${c.cp || ''}`;
+const daCache = c => {
+  const a = CACHE.get(c.id); if (!a) return null;
+  if (a.fora) return a.contactos === `${c.tel}|${c.email || ''}` && a.chave === chaveDe(c) ? a : null;
+  const r = a.row, e = EMAIL_CERT.test(c.email || '') ? '' : (c.email || '');
+  if (r.name !== c.nome || r.city !== c.cidade || (r.postal_code || '') !== (c.cp || '')) return null;
+  if ((r.phone || '') !== (c.tel || '') || (r.email || '') !== e) return null;   // contactos mudaram (ex.: email de terceiros tirado): prepara de novo
+  const sectors = c.ativs.slice(0, 3);
+  return { row: { ...r, sector: c.primario, sectors: sectors.includes(c.primario) ? sectors : [c.primario, ...sectors.slice(0, 2)], fecha: c.fecha, description: descricao(c, r.legal) }, cache: true };
+};
+// uma ficha: devolve { row } ou { fora: motivo }
+async function preparar(c) {
+    const ant = daCache(c); if (ant) return ant;
+    const chave = chaveDe(c), contactos = `${c.tel}|${c.email || ''}`;   // antes de prepararNova, que pode mudar c (morada, email)
+    const r = await prepararNova(c);
+    if (r.fora) Object.assign(r, { contactos, chave });
+    return r;
+}
+async function prepararNova(c) {
+    if (FORA_MAO.has(c.id)) return { fora: `${c.nome}: revisão à mão`, k: 'revisão à mão' };
+    if (GRUPO_DOM.test(c.email || '') || GRUPO_DOM.test(M.dominioDe(c.site || ''))) return { fora: `${c.nome}: grande grupo (${(c.email || '').split('@')[1] || M.dominioDe(c.site)})`, k: 'grande grupo' };
     if (EMAIL_CERT.test(c.email || '')) c.email = '';
     let leg = { ok: true };
     if (c.pais === 'fr') { leg = await sirene(c.siret.slice(0, 9)); await dorme(350); }
-    if (!leg.ok) { fora.push(`${c.nome}: ${leg.motivo}`); continue; }
+    if (!leg.ok) return { fora: `${c.nome}: ${leg.motivo}`, k: leg.motivo };
     // site: o declarado ou o do domínio próprio do email
     let website = '', siteMotivo = '';
     const dom = c.site ? M.dominioDe(c.site) : (c.email && !F.FREEMAIL.has(c.email.split('@')[1]) ? c.email.split('@')[1] : '');
@@ -146,21 +179,35 @@ const FORA_MAO = new Set(fs.existsSync(D('mundo-fora.json')) ? JSON.parse(fs.rea
     let pos = null;
     if (c.pais === 'fr') { pos = await ban(c); if (pos && c.lat != null && km(pos.lat, pos.lng, c.lat, c.lng) > 3) pos = null; if (!pos && c.lat != null) pos = { lat: c.lat, lng: c.lng, fonte: 'ademe' }; }
     else if (c.pais === 'us' && c.fonte === 'us-nyc') pos = c.lat != null ? { lat: c.lat, lng: c.lng, fonte: 'nyc-registo' } : null;   // ponto do próprio registo da cidade (edifício)
-    else if (c.pais === 'us') { pos = await census(c); if (!pos) pos = await photon(c, 'us', c.estado === 'OR' ? /Oregon/ : /Washington/); }
+    else if (c.pais === 'us') { pos = await census(c); if (!pos) pos = await photon(c, 'us', { WA: /Washington/, OR: /Oregon/, CA: /California/ }[c.estado || 'WA']); }
     else if (c.pais === 'es') { pos = (c.regiao === 'es-cat' || /CATALU/i.test(c.ccaa || '')) ? await icgc(c) : null; if (!pos) pos = await cartociudad(c); if (pos) c.morada = pos.etiqueta ? pos.etiqueta.replace(/,\s*[^,]+$/, '') : moradaEs(c.morada).rua; }
     else if (c.pais === 'no') pos = await geonorge(c);
     else if (c.pais === 'ca') { pos = await nrcan(c); if (!pos) pos = await photon(c, 'ca', /Qu[ée]bec/); if (pos) c.morada = ruaSemCidade(c); }
     await dorme(400);
-    if (!pos) { fora.push(`${c.nome}: morada sem posição fiável (${c.morada}, ${c.cidade})`); continue; }
+    if (!pos) return { fora: `${c.nome}: morada sem posição fiável (${c.morada}, ${c.cidade})`, k: 'morada sem posição fiável' };
     const emailProprio = c.email && !F.FREEMAIL.has(c.email.split('@')[1]);
     const conf = (website || emailProprio) ? 3 : 2;
     const sectors = c.ativs.slice(0, 3);
-    out.push({ fonte, pais: c.pais, idRegisto: c.id, name: c.nome, sector: c.primario, sectors: sectors.includes(c.primario) ? sectors : [c.primario, ...sectors.slice(0, 2)],
+    return { row: { fonte, pais: c.pais, idRegisto: c.id, name: c.nome, sector: c.primario, sectors: sectors.includes(c.primario) ? sectors : [c.primario, ...sectors.slice(0, 2)],
       nif: c.id, address: M.nomeBonito(c.morada), postal_code: c.cp, city: c.cidade, country: c.pais, email: c.email || '', phone: c.tel, website, siteMotivo,
-      tags: [TAG[fonte]], description: descricao(c, leg), lat: pos.lat, lng: pos.lng, geo: pos.fonte, confidence: conf, fecha: c.fecha, legal: leg, provaUrl: c.provaUrl });
-  }
+      tags: [TAG[fonte]], description: descricao(c, leg), lat: pos.lat, lng: pos.lng, geo: pos.fonte, confidence: conf, fecha: c.fecha, legal: leg, provaUrl: c.provaUrl } };
+}
+// CONC fichas em paralelo (cada uma com as suas pausas); uma falha numa ficha não pára as outras
+(async () => {
+  const CONC = +(process.env.CONC || 1), res = new Array(L.length);
+  let prox = 0, feitas = 0;
+  const trabalhador = async () => { for (;;) { const i = prox++; if (i >= L.length) return;
+    try { res[i] = await preparar(L[i]); } catch (e) { res[i] = { fora: `${L[i].nome}: erro ${e.message.slice(0, 60)}`, k: 'erro' }; }
+    if (++feitas % 100 === 0) console.log(`[${fonte}] ${feitas}/${L.length} ${new Date().toISOString().slice(11, 19)}`); } };
+  await Promise.all(Array.from({ length: CONC }, trabalhador));
+  const out = res.filter(r => r && r.row).map(r => r.row), fora = res.filter(r => r && r.fora);
   fs.writeFileSync(D(`mundo-final-${fonte}.json`), JSON.stringify(out, null, 1));
-  console.log(`[${fonte}] escolhidas ${L.length} | prontas ${out.length} | com site validado ${out.filter(x => x.website).length} | fora ${fora.length}`);
-  for (const s of fora) console.log('  FORA:', s);
-  for (const x of out) console.log('  ', x.name.slice(0, 36).padEnd(36), '|', x.sector.padEnd(18), '|', x.city.slice(0, 16).padEnd(16), '|', x.geo.padEnd(15), '|', x.website || '(' + (x.siteMotivo || 'sem domínio') + ')', '|', x.legal && x.legal.nj ? 'NJ ' + x.legal.nj + ' NAF ' + x.legal.naf : '');
+  const prep = Object.fromEntries(CACHE); L.forEach((c, i) => { if (res[i]) prep[c.id] = res[i].row ? { row: res[i].row } : res[i]; });
+  fs.writeFileSync(D(`mundo-prep-${fonte}.json`), JSON.stringify(prep));
+  const porMotivo = {}; for (const f of fora) porMotivo[f.k] = (porMotivo[f.k] || 0) + 1;
+  console.log(`[${fonte}] escolhidas ${L.length} | prontas ${out.length} (da cache ${res.filter(r => r && r.cache).length}) | com site validado ${out.filter(x => x.website).length} | fora ${fora.length} ${JSON.stringify(porMotivo)}`);
+  if (L.length <= 60) {
+    for (const f of fora) console.log('  FORA:', f.fora);
+    for (const x of out) console.log('  ', x.name.slice(0, 36).padEnd(36), '|', x.sector.padEnd(18), '|', x.city.slice(0, 16).padEnd(16), '|', x.geo.padEnd(15), '|', x.website || '(' + (x.siteMotivo || 'sem domínio') + ')', '|', x.legal && x.legal.nj ? 'NJ ' + x.legal.nj + ' NAF ' + x.legal.naf : '');
+  }
 })().catch(e => { console.error('ERRO', e.message.slice(0, 300)); process.exit(1); });

@@ -14,11 +14,13 @@ const C = JSON.parse(fs.readFileSync(D(`mundo-cand-${fonte}.json`), 'utf8'));
 const regiao = C[0].regiao;
 const CID = JSON.parse(fs.readFileSync(D(`mundo-cidades-${regiao}.json`), 'utf8'));
 const H = JSON.parse(fs.readFileSync(D('hierarquia.json'), 'utf8')); const nomeAtiv = {}; for (const v of Object.values(H)) Object.assign(nomeAtiv, v.subs);
+const JA_GRAVADAS = new Set(fs.existsSync(D('mundo-inseridas.jsonl')) ? fs.readFileSync(D('mundo-inseridas.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).idRegisto) : []);
 const FORA_MAO = new Set(fs.existsSync(D('mundo-fora.json')) ? JSON.parse(fs.readFileSync(D('mundo-fora.json'), 'utf8')).map(x => x.id) : []);   // revisão à mão
-// entidades que não são empresas de obras para o público
-const FORA = /\b(GRAVSTELL|GRAVSTEIN|BEGRAVELS|VILLE|MUNICIPALITE|COMMUNE|CITY OF|COUNTY|SCHOOL|UNIVERSIT|HOPITAL|HOSPITAL|SYNDICAT|ASSOCIATION|CENTRE DE SERVICES|GOUVERNEMENT|MINISTERE|COMMISSION|DISTRICT|AUTHORITY|STATE OF|FONDATION|EGLISE|CHURCH|HOLDING|IMMOBILI|REAL ESTATE|PROPERTY MANAGEMENT|INVEST)\b/;
+const ALHEIOS = require('./mundo-partilhados').alheios(C);   // telefones/emails do registo que são de um gestor ou associação, não da empresa
+// entidades que não são empresas de obras para o público (e as joint ventures/coentreprises de grandes empreiteiros, para obras públicas)
+const FORA = /\b(GRAVSTELL|GRAVSTEIN|BEGRAVELS|VILLE|MUNICIPALITE|COMMUNE|CITY OF|COUNTY|SCHOOL|UNIVERSIT|HOPITAL|HOSPITAL|SYNDICAT|ASSOCIATION|CENTRE DE SERVICES|GOUVERNEMENT|MINISTERE|COMMISSION|DISTRICT|AUTHORITY|STATE OF|FONDATION|EGLISE|CHURCH|HOLDING|IMMOBILI|REAL ESTATE|PROPERTY MANAGEMENT|INVEST|JOINT VENTURE|COENTREPRISE)\b|\bJV( LLC| INC)?$/;
 // grandes grupos e organismos de inspeção: generalistas que não são o que um particular procura (como a Mota-Engil no gás)
-const GRANDES = /\b(NATURGY|GAS NATURAL|REPSOL|ENDESA|IBERDROLA|CEPSA|NEDGIA|NORTEGAS|REDEXIS|MADRILENA RED DE GAS|GALP|EDP|NCC|ASSEMBLIN|BRAVIDA|CAVERION|PEAB|HENT|BACKE|OBOS|COOR|ISS|HEXAOM|MAISONS FRANCE CONFORT|EIFFAGE|VINCI|DUMEZ|BOUYGUES|RABOT DUTILLEUL|SPIE|ENGIE|DALKIA|VERITAS|SOCOTEC|APAVE|DEKRA|EDF|IDEX|COFELY|AXIMA|FAYAT|COLAS|EUROVIA|LEON GROSSE|DEMATHIEU|CBRE|JLL|SKANSKA|TURNER|KIEWIT|BECHTEL|PCL|EBC INC|POMERLEAU|VEIDEKKE|AF GRUPPEN|ACCIONA|FERROVIAL|SACYR|DRAGADOS)\b/;
+const GRANDES = /\b(NATURGY|GAS NATURAL|REPSOL|ENDESA|IBERDROLA|CEPSA|NEDGIA|NORTEGAS|REDEXIS|MADRILENA RED DE GAS|GALP|EDP|NCC|ASSEMBLIN|BRAVIDA|CAVERION|PEAB|HENT|BACKE|OBOS|COOR|ISS|HEXAOM|MAISONS FRANCE CONFORT|EIFFAGE|VINCI|DUMEZ|BOUYGUES|RABOT DUTILLEUL|SPIE|ENGIE|DALKIA|VERITAS|SOCOTEC|APAVE|DEKRA|EDF|IDEX|COFELY|AXIMA|FAYAT|COLAS|EUROVIA|LEON GROSSE|DEMATHIEU|CBRE|JLL|SKANSKA|TURNER|KIEWIT|BECHTEL|PCL|EBC INC|POMERLEAU|VEIDEKKE|AF GRUPPEN|ACCIONA|FERROVIAL|SACYR|DRAGADOS|NORTHWEST NATURAL|NW NATURAL|CASCADE NATURAL GAS|PUGET SOUND ENERGY|AVISTA|PACIFIC GAS AND ELECTRIC|SOUTHERN CALIFORNIA GAS|SOUTHERN CALIFORNIA EDISON|SAN DIEGO GAS|CON EDISON|CONSOLIDATED EDISON|NATIONAL GRID|PACIFICORP|PORTLAND GENERAL ELECTRIC)\b/;   // e as distribuidoras de gás/eletricidade dos EUA
 const { OFICIO_NOME } = M;   // palavras do ofício no nome (EN/FR/ES/NO), em mundo-lib.js
 const CIDADE_MAX = +(process.env.CIDADE_MAX || 2);   // no piloto, no máximo 2 por cidade
 const MAXP = +(process.env.MAXP || Math.max(3, Math.ceil(N / 6)));   // no piloto, no máximo MAXP por ofício principal (variedade)
@@ -39,6 +41,9 @@ for (const c of C) {
   if (FORA.test(F.N(c.nome))) { m('entidade pública ou não-obras'); continue; }
   if (GRANDES.test(F.N(c.nome))) { m('grande grupo'); continue; }
   if (FORA_MAO.has(c.id)) { m('revisão à mão'); continue; }
+  if (JA_GRAVADAS.has(c.id)) { m('já gravada'); continue; }
+  if (c.tel && ALHEIOS.tel.has(M.telNacional(c.pais, c.tel))) { m('telefone de terceiros'); continue; }
+  if (c.email && ALHEIOS.email.has(c.email.trim().toLowerCase())) c.email = '';   // não se publica; o resto da ficha pode ficar
   if (!c.tel) { m('sem telefone'); continue; }
   const nN = F.N(c.nome);
   // empresa numerada (9066-3006 Québec inc., 10545996 Canada Inc.): sem nome comercial para mostrar

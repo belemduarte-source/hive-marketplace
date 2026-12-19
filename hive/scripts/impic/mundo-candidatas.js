@@ -114,8 +114,10 @@ async function usOr() {
     for (const x of L) {
       const nN = require('./ficha').N(x.full_name || '');
       if (!EMPRESA_US.test(nN) || /^P ?O BOX|^PO BX|^BOX\b/.test(require('./ficha').N(x.address || ''))) continue;
+      // só moradas no Oregon: ~8% das licenças da CCB são de fora (WA, ID, CA, TX…) e o nome da cidade casava com uma do Oregon (Dallas, TX ≠ Dallas, OR)
+      if (String(x.state || '').toUpperCase() !== 'OR') continue;
       let ativs = [];
-      for (const [s, re] of Object.entries(M.OFICIO_NOME)) if (re.test(nN) && !['certificacao_energetica', 'arquitetura_projetos', 'chave_na_mao_remodelacao', 'jardineiros'].includes(s)) ativs.push(s);
+      for (const [s, re] of Object.entries(M.OFICIO_SO_NOME)) if (re.test(nN) && !['certificacao_energetica', 'arquitetura_projetos', 'chave_na_mao_remodelacao', 'jardineiros'].includes(s)) ativs.push(s);
       if (x.license_type === 'RGC') ativs = [...new Set([...ativs.filter(s => s !== 'construcao_geral'), 'construcao_geral'])];
       else ativs = ativs.filter(s => s !== 'construcao_geral');
       if (!ativs.length) continue;
@@ -143,7 +145,7 @@ async function usNyc() {
       const nN = require('./ficha').N(x.business_name || ''), nD = require('./ficha').N(x.dba_trade_name || '');
       if (!EMPRESA_US.test(nN) || x.address_state !== 'NY' || !x.latitude || /OUTSIDE/i.test(x.address_borough || '')) continue;
       let ativs = [];
-      for (const [s, re] of Object.entries(M.OFICIO_NOME)) if (re.test(nN + ' ' + nD) && !['certificacao_energetica', 'arquitetura_projetos', 'jardineiros'].includes(s)) ativs.push(s);
+      for (const [s, re] of Object.entries(M.OFICIO_SO_NOME)) if (re.test(nN + ' ' + nD) && !['certificacao_energetica', 'arquitetura_projetos', 'jardineiros'].includes(s)) ativs.push(s);
       ativs = [...new Set([...ativs.filter(s => s !== 'construcao_geral'), 'construcao_geral'])];
       const desde = String(x.license_creation_date || '').slice(0, 10), ate = String(x.lic_expir_dd || '').slice(0, 10);
       out.push({ fonte: 'us-nyc', pais: 'us', regiao: 'us-nyc', estado: 'NY', id: 'USNYC' + String(x.license_nbr || '').replace(/\D/g, ''), ids: [x.license_nbr], licenca: x.license_nbr,
@@ -172,7 +174,8 @@ function usCa() {
   const hoje = new Date().toISOString().slice(0, 10), out = [];
   const iso = d => { const m = String(d || '').match(/^(\d\d)\/(\d\d)\/(\d{4})$/); return m ? `${m[3]}-${m[1]}-${m[2]}` : ''; };
   for (const r of L.slice(1).map(linha)) {
-    if (r[ix('State')] !== 'CA' || r[ix('PrimaryStatus')] !== 'CLEAR' || !/Corporation|Limited Liability|Partnership|JointVenture/.test(r[ix('BusinessType')] || '')) continue;
+    // sociedades (fora "Sole Owner" e as joint ventures de grandes empreiteiros para obras públicas)
+    if (r[ix('State')] !== 'CA' || r[ix('PrimaryStatus')] !== 'CLEAR' || !/Corporation|Limited Liability|Partnership/.test(r[ix('BusinessType')] || '')) continue;
     if (iso(r[ix('ExpirationDate')]) < hoje || /^\s*P\.?\s*O\.?\s*BOX|^\s*BOX\b/i.test(r[ix('MailingAddress')] || '')) continue;
     const tel = M.telFormatar('us', r[ix('BusinessPhone')]); if (!tel) continue;
     const cls = String(r[ix('Classifications(s)')] || '').split('|').map(s => s.trim().toUpperCase().replace('-', '')).filter(Boolean);
