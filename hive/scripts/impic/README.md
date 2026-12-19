@@ -48,6 +48,19 @@ Só análise, salvo o piloto. `gap-query.js` faz UMA query agregada (sem `logo`)
 
 **Atividades pelas licenças:** `licencas-plano.js` → `licencas-filtro.js` (regras revistas à mão) → `licencas-gravar.js` (só acrescenta a `sectors`; ensaio por omissão, `--gravar`, `--reverter`). `licencas-amostra.js` e `licencas-validar.js` leem sites para validar cada ligação entre linha da licença e atividade. **Novas fichas dirigidas:** `alvo-selecionar.js` e `alvo-dgeg.js` escolhem só o que fecha lacunas (descontando o que as licenças e o gás DGEG já fecham), `alvo-frescos.js` confere as escolhidas com o detalhe do IMPIC pedido no próprio dia, `alvo-preparar.js` valida sites e pinos, `alvo-gravar.js` grava (ensaio por omissão), `alvo-verificar.js` confere. **Sites:** `site-valida.js` é a regra estrita, também usada por `sites.js`; `sites-suspeitos.js`, `sites-reverificar.js` e `sites-veredito.js` reveem os já gravados.
 
+## Fora de Portugal (dez/2026)
+
+Mesma barra: registo/licença oficial + pelo menos um contacto (≥ 2 canais), só pessoas coletivas (fora empresários em nome
+individual e sociedades unipessoais), morada com pino na cidade certa, atividade pela licença/certificado, duplicados em qualquer estado.
+`mundo-medir.js` (UMA query: fichas por país, canais, origem) e `mundo-grelha.js` (UMA query: quadrícula ~1 km × atividade) medem;
+`mundo-cidades.js` / `mundo-cidades-qc.js` dão as cidades com população e centro (Wikidata; diretório oficial do Québec + Photon).
+Fontes: `mundo-fr-rge.js` (França, lista RGE da ADEME, com SIRET, contactos, coordenadas e validade da qualificação) e
+`mundo-candidatas.js` (normaliza fr-rge, ca-rbq = licenças RBQ do Québec, us-wa = licenças L&I de Washington). Depois:
+`mundo-selecionar.js <fonte> [N] [K]` (só o que fecha lacuna; nome do ofício manda; fora grandes grupos, numeradas, entidades públicas)
+→ revisão à mão → `mundo-preparar.js <fonte>` (SIRENE em França; site pela regra estrita; pino pela BAN, Census ou Photon; descrição na
+língua do país) → `mundo-gravar.js <fonte> [--gravar]` (ensaio por omissão; log `mundo-inseridas.jsonl`). O número de registo vai para
+`nif` com o prefixo do país (FR+SIREN, CAQC+NEQ, USWA+UBI): o site mostra `alvara` como "Alvará IMPIC", por isso nunca se usa para licenças estrangeiras.
+
 ## Ordem
 
 ```bash

@@ -1,0 +1,99 @@
+// Piloto fora de Portugal: prepara as escolhidas (mundo-escolha-<fonte>.json) para gravar. Sem BD.
+// - forma jurídica e atividade no registo oficial (França: SIRENE; fora: empresário em nome individual e sociedades unipessoais, como em PT);
+// - site da própria empresa pela regra estrita (do campo site ou do domínio próprio do email);
+// - posição pela morada num geocodificador oficial (França: BAN; EUA: Census) ou no Photon, e só se cair na cidade certa;
+// - descrição curta e factual na língua do país, com a licença/certificado e o número de registo.
+// node mundo-preparar.js <fonte>  → mundo-final-<fonte>.json
+const dados = require('./dados');   // ficheiros de dados fora do repositório (IMPIC_DADOS)
+const fs = require('fs');
+const path = require('path');
+const F = require('./ficha');
+const M = require('./mundo-lib');
+const { km } = require('./geocode');
+const D = f => dados(f);
+const dorme = ms => new Promise(r => setTimeout(r, ms));
+const fonte = process.argv[2];
+const L = JSON.parse(fs.readFileSync(D(`mundo-escolha-${fonte}.json`), 'utf8'));
+const H = JSON.parse(fs.readFileSync(D('hierarquia.json'), 'utf8')); const nomeAtiv = {}; for (const v of Object.values(H)) Object.assign(nomeAtiv, v.subs);
+const getJ = async (u, h = {}) => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, { headers: { 'User-Agent': 'hivex-fontes/1.0', accept: 'application/json', ...h }, signal: AbortSignal.timeout(30000) }); if (r.status === 429) { await dorme(3000 * (i + 1)); continue; } if (r.ok) return await r.json(); return null; } catch (_) { await dorme(2000); } } return null; };
+const igual = (a, b) => { const x = F.N(a).toLowerCase().replace(/\b(st|saint)\b/g, 'saint').replace(/\bste\b/g, 'sainte'), y = F.N(b).toLowerCase().replace(/\b(st|saint)\b/g, 'saint').replace(/\bste\b/g, 'sainte'); return x && y && (x === y || x.startsWith(y + ' ') || y.startsWith(x + ' ')); };
+
+// França: SIRENE (recherche-entreprises.api.gouv.fr, sem chave)
+const FORA_NJ = { '1000': 'entrepreneur individuel', '5498': 'EURL (unipersonnelle)', '5720': 'SASU (associé unique)' };
+async function sirene(siren) {
+  const j = await getJ('https://recherche-entreprises.api.gouv.fr/search?q=' + siren + '&page=1&per_page=1');
+  const r = j && (j.results || []).find(x => x.siren === siren);
+  if (!r) return { ok: false, motivo: 'não está na SIRENE' };
+  if (r.etat_administratif !== 'A') return { ok: false, motivo: 'empresa cessada' };
+  if (FORA_NJ[r.nature_juridique]) return { ok: false, motivo: FORA_NJ[r.nature_juridique] };
+  if (r.complements && r.complements.est_entrepreneur_individuel) return { ok: false, motivo: 'entrepreneur individuel' };
+  return { ok: true, nj: r.nature_juridique, naf: r.activite_principale, efetivo: r.tranche_effectif_salarie, criada: r.date_creation, nome: r.nom_complet };
+}
+// França: BAN (api-adresse.data.gouv.fr)
+async function ban(c) {
+  const j = await getJ('https://api-adresse.data.gouv.fr/search/?limit=1&q=' + encodeURIComponent(`${c.morada} ${c.cp} ${c.cidade}`) + (c.cp ? '&postcode=' + c.cp : ''));
+  const f = j && j.features && j.features[0]; if (!f) return null;
+  const p = f.properties; if (p.score < 0.5 || !/housenumber|street/.test(p.type)) return null;
+  return { lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0], fonte: 'ban-' + p.type, cidade: p.city };
+}
+// EUA: Census geocoder (público, sem chave)
+async function census(c) {
+  const u = `https://geocoding.geo.census.gov/geocoder/locations/address?street=${encodeURIComponent(c.morada)}&city=${encodeURIComponent(c.cidade)}&state=WA&zip=${c.cp}&benchmark=Public_AR_Current&format=json`;
+  const j = await getJ(u); const m = j && j.result && j.result.addressMatches && j.result.addressMatches[0]; if (!m) return null;
+  return { lat: m.coordinates.y, lng: m.coordinates.x, fonte: 'census-rua', cidade: (m.addressComponents || {}).city || '' };
+}
+// Photon (Québec e o resto): só casa/rua no país e na cidade certos
+async function photon(c, pais, estado) {
+  const j = await getJ('https://photon.komoot.io/api/?limit=3&q=' + encodeURIComponent(c.adrCompleta || `${c.morada}, ${c.cidade}`));
+  for (const f of (j && j.features) || []) {
+    const p = f.properties; if ((p.countrycode || '').toLowerCase() !== pais || !/house|street/.test(p.type)) continue;
+    if (estado && !estado.test(p.state || '')) continue;
+    if (!igual(p.city || p.locality || p.district || '', c.cidade) && !(c.cp && p.postcode && p.postcode.replace(/\s/g, '') === c.cp.replace(/\s/g, ''))) continue;
+    return { lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0], fonte: 'photon-' + p.type, cidade: p.city || '' };
+  }
+  return null;
+}
+function descricao(c, ex) {
+  const at = c.ativs.map(s => nomeAtiv[s] || s).join(', ');
+  if (c.pais === 'fr') return `Entreprise certifiée RGE (Reconnu Garant de l'Environnement) : ${c.prova}. SIREN ${c.siret.slice(0, 9)}. Source : liste officielle des entreprises RGE (ADEME). Siège à ${c.cidade}.`;
+  if (c.fonte === 'ca-rbq') return `Entrepreneur titulaire de la licence RBQ ${c.licenca}, en vigueur (${c.prova.replace(/^Licence RBQ \S+ /, '')}). NEQ ${c.ids[1]}. Source : registre des licences de la Régie du bâtiment du Québec. Établi à ${c.cidade}.`;
+  if (c.fonte === 'us-wa') return `${c.prova}. UBI ${c.ids[1]}. Source: Washington State Department of Labor & Industries contractor register. Based in ${c.cidade}, WA.`;
+  return at;
+}
+const TAG = { 'fr-rge': 'registo RGE', 'ca-rbq': 'registo RBQ', 'us-wa': 'licença L&I' };
+// email/site de grande grupo → fora (generalista); email do certificador ou da ordem → não é canal da empresa
+const GRUPO_DOM = /(^|\.|@)(vinci|vinci-construction|eiffage|bouygues|bouygues-construction|spie|engie|dalkia|bureauveritas|veritas|socotec|apave|dekra|edf|idex|fayat|colas|eurovia)\./;
+const EMAIL_CERT = /@(qualifelec|qualit-?enr|qualibat|opqibi|cnoa|certibat|cerqual|afnor)\./;
+const FORA_MAO = new Set(fs.existsSync(D('mundo-fora.json')) ? JSON.parse(fs.readFileSync(D('mundo-fora.json'), 'utf8')).map(x => x.id) : []);   // revisão à mão
+(async () => {
+  const out = [], fora = [];
+  for (const c of L) {
+    if (FORA_MAO.has(c.id)) { fora.push(`${c.nome}: revisão à mão`); continue; }
+    if (GRUPO_DOM.test(c.email || '') || GRUPO_DOM.test(M.dominioDe(c.site || ''))) { fora.push(`${c.nome}: grande grupo (${(c.email || '').split('@')[1] || M.dominioDe(c.site)})`); continue; }
+    if (EMAIL_CERT.test(c.email || '')) c.email = '';
+    let leg = { ok: true };
+    if (c.pais === 'fr') { leg = await sirene(c.siret.slice(0, 9)); await dorme(350); }
+    if (!leg.ok) { fora.push(`${c.nome}: ${leg.motivo}`); continue; }
+    // site: o declarado ou o do domínio próprio do email
+    let website = '', siteMotivo = '';
+    const dom = c.site ? M.dominioDe(c.site) : (c.email && !F.FREEMAIL.has(c.email.split('@')[1]) ? c.email.split('@')[1] : '');
+    if (dom) { const s = await M.siteDaEmpresa(dom, c.nome, c.ids); if (s.ok) website = s.url; else siteMotivo = s.motivo; }
+    // posição
+    let pos = null;
+    if (c.pais === 'fr') { pos = await ban(c); if (pos && c.lat != null && km(pos.lat, pos.lng, c.lat, c.lng) > 3) pos = null; if (!pos && c.lat != null) pos = { lat: c.lat, lng: c.lng, fonte: 'ademe' }; }
+    else if (c.pais === 'us') { pos = await census(c); if (!pos) pos = await photon(c, 'us', /Washington/); }
+    else if (c.pais === 'ca') pos = await photon(c, 'ca', /Qu[ée]bec/);
+    await dorme(400);
+    if (!pos) { fora.push(`${c.nome}: morada sem posição fiável (${c.morada}, ${c.cidade})`); continue; }
+    const emailProprio = c.email && !F.FREEMAIL.has(c.email.split('@')[1]);
+    const conf = (website || emailProprio) ? 3 : 2;
+    const sectors = c.ativs.slice(0, 3);
+    out.push({ fonte, pais: c.pais, idRegisto: c.id, name: c.nome, sector: c.primario, sectors: sectors.includes(c.primario) ? sectors : [c.primario, ...sectors.slice(0, 2)],
+      nif: c.id, address: M.nomeBonito(c.morada), postal_code: c.cp, city: c.cidade, country: c.pais, email: c.email || '', phone: c.tel, website, siteMotivo,
+      tags: [TAG[fonte]], description: descricao(c, leg), lat: pos.lat, lng: pos.lng, geo: pos.fonte, confidence: conf, fecha: c.fecha, legal: leg, provaUrl: c.provaUrl });
+  }
+  fs.writeFileSync(D(`mundo-final-${fonte}.json`), JSON.stringify(out, null, 1));
+  console.log(`[${fonte}] escolhidas ${L.length} | prontas ${out.length} | com site validado ${out.filter(x => x.website).length} | fora ${fora.length}`);
+  for (const s of fora) console.log('  FORA:', s);
+  for (const x of out) console.log('  ', x.name.slice(0, 36).padEnd(36), '|', x.sector.padEnd(18), '|', x.city.slice(0, 16).padEnd(16), '|', x.geo.padEnd(15), '|', x.website || '(' + (x.siteMotivo || 'sem domínio') + ')', '|', x.legal && x.legal.nj ? 'NJ ' + x.legal.nj + ' NAF ' + x.legal.naf : '');
+})().catch(e => { console.error('ERRO', e.message.slice(0, 300)); process.exit(1); });
