@@ -7720,6 +7720,9 @@ function updateSectorActiveStates() {
   // Show/hide clear-all button
   const clearBtn = document.getElementById('sectorClearBtn');
   if (clearBtn) clearBtn.style.display = activeSectors.size > 0 ? '' : 'none';
+  // O ✕ e o separador ativo (a negrito) ocupam mais largura: volta a medir a
+  // barra, senão o ✕ ficava cortado na borda direita.
+  fitSectorBar();
   // Keep mobile chip bar in sync
   if (document.getElementById('mspChipBar')) mspUpdateChips();
 }
@@ -13822,12 +13825,13 @@ function fitSectorBar() {
       window.__fitRetry = setTimeout(fitSectorBar, 200);
       return;
     }
-    // UM tamanho para todos os separadores (sistema visual: 15px). Os separadores
-    // medem o próprio texto; só se a língua não couber na barra é que o tamanho
-    // desce, igual para todos, até 13px. (Antes cada etiqueta encolhia sozinha
-    // e a barra ficava com 5 tamanhos e nomes cortados com reticências.)
+    // UM tamanho para todos os separadores: 20px (eram 15px; o dono pediu +30%
+    // a 19/12/2026). Os separadores medem o próprio texto; só se a língua não
+    // couber na barra é que o tamanho desce, igual para todos, até 13px. (Antes
+    // cada etiqueta encolhia sozinha e a barra ficava com 5 tamanhos e nomes
+    // cortados com reticências.)
     labels.forEach(l => l.style.removeProperty('font-size'));
-    let fs = 15;
+    let fs = 20;
     for (; fs > 13; fs--) {
       ub.style.setProperty('--cat-fs', fs + 'px');
       // Mede a barra inteira: o botão "Todas" fica fora do .sector-filter-container,
