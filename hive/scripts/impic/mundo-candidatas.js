@@ -102,10 +102,104 @@ async function usWa() {
   return out.filter(c => c.estado === 'WA');
 }
 
+// ── Oregon: licenças ativas do Construction Contractors Board (data.oregon.gov) ──
+// Sem campo de forma jurídica: só nomes com sufixo de sociedade (fora empresários em nome individual). Só licenças residenciais
+// (geral RGC / especialidade RSC); a especialidade vem do nome. Caixas postais não dão pino: ficam de fora.
+const EMPRESA_US = /\b(LLC|L L C|INC|INCORPORATED|CORP|CORPORATION|CO|COMPANY|LTD|LLP|LP|PLLC|PC)\b/;
+async function usOr() {
+  const out = []; let off = 0;
+  const onde = encodeURIComponent("license_type in ('RGC','RSC')");
+  for (;;) {
+    const L = await getJ(`https://data.oregon.gov/resource/g77e-6bhs.json?$where=${onde}&$limit=20000&$offset=${off}&$order=license_number`, 120000);
+    for (const x of L) {
+      const nN = require('./ficha').N(x.full_name || '');
+      if (!EMPRESA_US.test(nN) || /^P ?O BOX|^PO BX|^BOX\b/.test(require('./ficha').N(x.address || ''))) continue;
+      let ativs = [];
+      for (const [s, re] of Object.entries(M.OFICIO_NOME)) if (re.test(nN) && !['certificacao_energetica', 'arquitetura_projetos', 'chave_na_mao_remodelacao', 'jardineiros'].includes(s)) ativs.push(s);
+      if (x.license_type === 'RGC') ativs = [...new Set([...ativs.filter(s => s !== 'construcao_geral'), 'construcao_geral'])];
+      else ativs = ativs.filter(s => s !== 'construcao_geral');
+      if (!ativs.length) continue;
+      const desde = (x.orig_regis_date || '').replace(/^(\d\d)\/(\d\d)\/(\d{4})$/, '$3-$1-$2');
+      out.push({ fonte: 'us-or', pais: 'us', regiao: 'us-or', estado: 'OR', id: 'USOR' + x.license_number, ids: [x.license_number], licenca: x.license_number,
+        nome: M.nomeBonito(x.full_name || ''), forma: 'empresa', morada: x.address || '', cp: String(x.zip_code || '').slice(0, 5), cidade: M.nomeBonito(x.city || ''),
+        lat: null, lng: null, tel: M.telFormatar('us', x.phone_number), email: '', site: '', ativs, primario: ativs[0], desde,
+        prova: `Oregon CCB ${x.license_type === 'RGC' ? 'Residential General Contractor' : 'Residential Specialty Contractor'} license ${x.license_number}, licensed since ${desde.slice(0, 4)}, bonded and insured, valid until ${String(x.lic_exp_date || '')}`,
+        provaUrl: 'https://search.ccb.state.or.us/search/', servePart: true });
+    }
+    console.log(`[us-or] ${off + L.length} licenças lidas | candidatas ${out.length}`); if (L.length < 20000) break; off += 20000; await dorme(2000);
+  }
+  return out.filter(c => c.tel && c.estadoOk !== false);
+}
+
+// ── Catalunha: RASIC, empresas instaladoras habilitadas (analisi.transparenciacatalunya.cat) ──
+// Só pessoas coletivas (CIF com letra de sociedade; fora associações, entes públicos e pessoas singulares) e não unipessoais (SLU/SAU).
+const CIF_SOC = /^[ABCDFJUV]\d{7}[0-9A-J]$/;
+const RASIC = [['bt_installacions', 'eletricistas'], ['gas', 'gas'], ['ite_installacions_term', 'climatizacao_avac'], ['ite_calefaccio_acs', 'climatizacao_avac'],
+  ['ite_climatitzacio', 'climatizacao_avac'], ['ite_installacions_termiques', 'climatizacao_avac'], ['pci_sist_deteccio_alarma', 'seguranca_alarmes']];
+async function esCat() {
+  const out = []; let off = 0;
+  for (;;) {
+    const L = await getJ(`https://analisi.transparenciacatalunya.cat/resource/qcrr-stew.json?$where=${encodeURIComponent("estat_registre='Alta'")}&$limit=20000&$offset=${off}&$order=n_mero_de_rasic`, 120000);
+    for (const x of L) {
+      const cif = String(x.document || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!CIF_SOC.test(cif)) continue;
+      const nN = require('./ficha').N(x.titular || '');
+      if (/\b(SLU|S L U|SAU|S A U|UNIPERSONAL)\b/.test(nN)) continue;
+      const ativs = [...new Set(RASIC.filter(([k]) => /^s/i.test(String(x[k] || ''))).map(([, s]) => s))];
+      if (!ativs.length) continue;
+      const tel = M.telFormatar('es', x.telefon_fix || x.telefon_mobil);
+      const areas = RASIC.filter(([k]) => /^s/i.test(String(x[k] || ''))).map(([k]) => ({ bt_installacions: 'instalaciones eléctricas de baja tensión', gas: 'gas' + (x.gas_categoria ? ' (' + x.gas_categoria.toLowerCase() + ')' : ''),
+        ite_installacions_term: 'instalaciones térmicas', ite_calefaccio_acs: 'calefacción y ACS', ite_climatitzacio: 'climatización', ite_installacions_termiques: 'instalaciones térmicas',
+        pci_sist_deteccio_alarma: 'sistemas de detección y alarma de incendios' }[k]));
+      out.push({ fonte: 'es-cat', pais: 'es', regiao: 'es-cat', id: 'ES' + cif, ids: [cif, x.n_mero_de_rasic], licenca: x.n_mero_de_rasic, nome: M.nomeBonito(x.titular || ''), forma: cif[0],
+        morada: x.adreca_agrupada || '', cp: x.codi_postal || '', cidade: x.municipi || '', lat: null, lng: null, tel, email: '', site: '', ativs, primario: ativs[0],
+        prova: `Empresa habilitada inscrita en el RASIC (${x.n_mero_de_rasic}): ${[...new Set(areas)].join(', ')}`, provaUrl: 'https://analisi.transparenciacatalunya.cat/d/qcrr-stew', servePart: true });
+    }
+    console.log(`[es-cat] ${off + L.length} lidas | candidatas ${out.length}`); if (L.length < 20000) break; off += 20000; await dorme(2000);
+  }
+  return out.filter(c => c.tel);
+}
+
+// ── Noruega: Enhetsregisteret (Brønnøysund), por código de atividade NACE ──
+// Só AS/ASA (fora ENK = empresário em nome individual), sem falência nem liquidação, e com pelo menos um contacto publicado.
+// códigos SN2025 (NACE 2.1), os que o registo usa desde 2025: 43.910 é alvenaria e o telhado passou a 43.410
+const NACE_NO = { '43.210': 'eletricistas', '43.221': 'picheleiros', '43.222': 'climatizacao_avac', '43.230': 'isolamento', '43.310': 'estucadores', '43.320': 'carpinteiros',
+  '43.330': 'pavimentos', '43.340': 'pintores', '43.410': 'telhados_coberturas', '43.910': 'pedreiros', '43.120': 'escavacao', '43.110': 'demolicao', '41.000': 'construcao_geral',
+  '81.300': 'paisagismo_jardins', '71.110': 'arquitetura_projetos', '43.990': 'betao_cimento' };
+async function noBrreg() {
+  const out = [];
+  for (const [kode, ativ] of Object.entries(NACE_NO)) {
+    for (let side = 0; side < 50; side++) {
+      const j = await getJ(`https://data.brreg.no/enhetsregisteret/api/enheter?naeringskode=${kode}&organisasjonsform=AS,ASA&konkurs=false&underAvvikling=false&underTvangsavviklingEllerTvangsopplosning=false&size=500&page=${side}`, 60000);
+      const E = (j._embedded || {}).enheter || [];
+      for (const e of E) {
+        const tel = M.telFormatar('no', e.telefon || e.mobil), email = String(e.epostadresse || '').trim().toLowerCase(), site = e.hjemmeside || '';
+        if (!tel && !email && !site) continue;
+        // 43.990 (outra construção especializada) é um saco de tudo: só conta se o nome disser betão
+        if (kode === '43.990' && !/BETONG/.test(require('./ficha').N(e.navn || ''))) continue;
+        // pintura e vidro partilham o código: o nome decide quem é vidraceiro
+        const at = kode === '43.340' && /\bGLASS/.test(require('./ficha').N(e.navn || '')) ? 'vidraceiros' : ativ;
+        const a = e.forretningsadresse || e.postadresse || {};
+        if (!a.postnummer || !(a.adresse || []).length) continue;
+        out.push({ fonte: 'no-brreg', pais: 'no', regiao: 'no', id: 'NO' + e.organisasjonsnummer, ids: [e.organisasjonsnummer], nome: M.nomeBonito(e.navn || ''), forma: e.organisasjonsform.kode,
+          morada: (a.adresse || []).join(', '), cp: a.postnummer, cidade: M.nomeBonito(a.kommune || a.poststed || ''), poststed: a.poststed, lat: null, lng: null, tel, email, site,
+          ativs: [at], primario: at, nace: `${kode} ${(e.naeringskode1 || {}).beskrivelse || ''}`, ansatte: e.antallAnsatte || 0, stiftet: e.stiftelsesdato || '',
+          prova: `Registrert i Enhetsregisteret, org.nr. ${e.organisasjonsnummer}, næringskode ${kode} (${(e.naeringskode1 || {}).beskrivelse || ''})`, provaUrl: 'https://w2.brreg.no/enhet/sok/detalj.jsp?orgnr=' + e.organisasjonsnummer, servePart: true });
+      }
+      if (E.length < 500 || (j.page && side + 1 >= j.page.totalPages) || (side + 2) * 500 > 10000) break;   // a API só serve os primeiros 10 000
+      await dorme(500);
+    }
+    console.log(`[no-brreg] ${kode} ${ativ} | candidatas ${out.length}`);
+  }
+  // a mesma empresa em dois códigos: junta as atividades
+  const por = new Map(); for (const c of out) { const o = por.get(c.id); if (o) { o.ativs = [...new Set([...o.ativs, ...c.ativs])]; } else por.set(c.id, c); }
+  return [...por.values()];
+}
+
 (async () => {
   const f = process.argv[2];
-  const L = f === 'fr-rge' ? frRge() : f === 'ca-rbq' ? await caRbq() : f === 'us-wa' ? await usWa() : null;
-  if (!L) { console.log('fonte? fr-rge | ca-rbq | us-wa'); process.exit(1); }
+  const L = f === 'fr-rge' ? frRge() : f === 'ca-rbq' ? await caRbq() : f === 'us-wa' ? await usWa() : f === 'us-or' ? await usOr() : f === 'es-cat' ? await esCat() : f === 'no-brreg' ? await noBrreg() : null;
+  if (!L) { console.log('fonte? fr-rge | ca-rbq | us-wa | us-or | es-cat | no-brreg'); process.exit(1); }
   fs.writeFileSync(D(`mundo-cand-${f}.json`), JSON.stringify(L));
   const c = {}; for (const x of L) c[x.primario] = (c[x.primario] || 0) + 1;
   console.log(`[${f}] candidatas ${L.length} | com telefone ${L.filter(x => x.tel).length} | com email ${L.filter(x => x.email).length} | com site ${L.filter(x => x.site).length}`);

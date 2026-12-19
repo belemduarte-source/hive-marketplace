@@ -14,23 +14,12 @@ const C = JSON.parse(fs.readFileSync(D(`mundo-cand-${fonte}.json`), 'utf8'));
 const regiao = C[0].regiao;
 const CID = JSON.parse(fs.readFileSync(D(`mundo-cidades-${regiao}.json`), 'utf8'));
 const H = JSON.parse(fs.readFileSync(D('hierarquia.json'), 'utf8')); const nomeAtiv = {}; for (const v of Object.values(H)) Object.assign(nomeAtiv, v.subs);
+const FORA_MAO = new Set(fs.existsSync(D('mundo-fora.json')) ? JSON.parse(fs.readFileSync(D('mundo-fora.json'), 'utf8')).map(x => x.id) : []);   // revisão à mão
 // entidades que não são empresas de obras para o público
-const FORA = /\b(VILLE|MUNICIPALITE|COMMUNE|CITY OF|COUNTY|SCHOOL|UNIVERSIT|HOPITAL|HOSPITAL|SYNDICAT|ASSOCIATION|CENTRE DE SERVICES|GOUVERNEMENT|MINISTERE|COMMISSION|DISTRICT|AUTHORITY|STATE OF|FONDATION|EGLISE|CHURCH|HOLDING|IMMOBILI|REAL ESTATE|PROPERTY MANAGEMENT|INVEST)\b/;
+const FORA = /\b(GRAVSTELL|GRAVSTEIN|BEGRAVELS|VILLE|MUNICIPALITE|COMMUNE|CITY OF|COUNTY|SCHOOL|UNIVERSIT|HOPITAL|HOSPITAL|SYNDICAT|ASSOCIATION|CENTRE DE SERVICES|GOUVERNEMENT|MINISTERE|COMMISSION|DISTRICT|AUTHORITY|STATE OF|FONDATION|EGLISE|CHURCH|HOLDING|IMMOBILI|REAL ESTATE|PROPERTY MANAGEMENT|INVEST)\b/;
 // grandes grupos e organismos de inspeção: generalistas que não são o que um particular procura (como a Mota-Engil no gás)
-const GRANDES = /\b(HEXAOM|MAISONS FRANCE CONFORT|EIFFAGE|VINCI|DUMEZ|BOUYGUES|RABOT DUTILLEUL|SPIE|ENGIE|DALKIA|VERITAS|SOCOTEC|APAVE|DEKRA|EDF|IDEX|COFELY|AXIMA|FAYAT|COLAS|EUROVIA|LEON GROSSE|DEMATHIEU|CBRE|JLL|SKANSKA|TURNER|KIEWIT|BECHTEL|PCL|EBC INC|POMERLEAU|VEIDEKKE|AF GRUPPEN|ACCIONA|FERROVIAL|SACYR|DRAGADOS)\b/;
-// palavras do ofício no nome (EN/FR/ES/NO), para dar prioridade a quem o nome confirma
-const OFICIO_NOME = {
-  eletricistas: /ELECTRIC|ELECTRICITE|\bELEC\b|ELEKTRO|ELECTRICIDAD/, picheleiros: /PLUMB|PLOMB|FONTANER|\bROR\b|\bVVS\b/,
-  climatizacao_avac: /HVAC|HEATING|COOLING|\bAIR\b|MECHANICAL|CLIMA|CHAUFFAGE|THERM|FROID|VARME/, pintores: /PAINT|PEINTURE|PEINTRE|PINTUR|MALER/,
-  pavimentos: /FLOOR|PLANCHER|PAVIMENT|GULV/, paisagismo_jardins: /LANDSCAP|GARDEN|JARDIN|PAYSAG|HAGE/, jardineiros: /LANDSCAP|GARDEN|JARDIN|PAYSAG/,
-  telhados_coberturas: /ROOF|TOITURE|COUVERT|COUVREUR|TEJAD|\bTAK\b/, betao_cimento: /CONCRETE|BETON|HORMIGON/, gesso_cartonado: /DRYWALL|GYPSE|PLACO|PLADUR/,
-  vidraceiros: /GLASS|GLAZ|VITR|VIDRI/, azulejos: /\bTILE|CERAMI|CARREL|AZULEJ|FLIS/, isolamento: /INSUL|ISOLATION|AISLAM|ISOLASJON/,
-  caixilharia: /WINDOW|FENETRE|MENUISERIE|VENTAN|STORE/, energias_renovaveis: /SOLAR|SOLAIRE|PHOTOVOLT|RENOUV|\bPV\b/,
-  construcao_geral: /CONSTRUCT|BUILD|BATIMENT|CONSTRUC|BYGG|HOMES|REMODEL|RENOV/, carpinteiros: /CARPENT|CABINET|MILLWORK|MENUIS|CHARPENT|TOMRER|CARPINTER/,
-  pedreiros: /MASONRY|MACONN|ALBANIL|\bMUR/, portoes_vedacoes: /GARAGE DOOR|GATE|PORTAIL|DOOR/, seguranca_alarmes: /ALARM|SECURI|FIRE|INCEND|SPRINKLER|EXTINCT/,
-  canalizacao_saneamento: /SEWER|SEPTIC|SANIT|DRAIN|ASSAINISS/, arquitetura_projetos: /ARCHI/, certificacao_energetica: /AUDIT|DIAGNOS|ENERG|THERM|ETUDE/,
-  chave_na_mao_remodelacao: /RENOV|REMODEL|REHABILIT/, gas: /\bGAZ\b|\bGAS\b|PROPANE/, fachadas: /SIDING|FACADE|BARDAGE|RAVALEMENT/,
-  escavacao: /EXCAVAT|TERRASS|EARTHWORK/, piscinas: /POOL|PISCINE|PISCINA/, estruturas_metalicas: /STEEL|METAL|ACIER/, serralharia: /METAL|WELD|IRON|FER\b/ };
+const GRANDES = /\b(NCC|ASSEMBLIN|BRAVIDA|CAVERION|PEAB|HENT|BACKE|OBOS|COOR|ISS|HEXAOM|MAISONS FRANCE CONFORT|EIFFAGE|VINCI|DUMEZ|BOUYGUES|RABOT DUTILLEUL|SPIE|ENGIE|DALKIA|VERITAS|SOCOTEC|APAVE|DEKRA|EDF|IDEX|COFELY|AXIMA|FAYAT|COLAS|EUROVIA|LEON GROSSE|DEMATHIEU|CBRE|JLL|SKANSKA|TURNER|KIEWIT|BECHTEL|PCL|EBC INC|POMERLEAU|VEIDEKKE|AF GRUPPEN|ACCIONA|FERROVIAL|SACYR|DRAGADOS)\b/;
+const { OFICIO_NOME } = M;   // palavras do ofício no nome (EN/FR/ES/NO), em mundo-lib.js
 const CIDADE_MAX = +(process.env.CIDADE_MAX || 2);   // no piloto, no máximo 2 por cidade
 const MAXP = +(process.env.MAXP || Math.max(3, Math.ceil(N / 6)));   // no piloto, no máximo MAXP por ofício principal (variedade)
 const normal = s =>F.N(s).toLowerCase().replace(/\b(saint|sainte)\b/g, s => s === 'saint' ? 'st' : 'ste').replace(/\s+/g, ' ').trim();
@@ -49,6 +38,7 @@ for (const c of C) {
   if (/personne physique|individual/i.test(c.forma || '')) { m('pessoa singular'); continue; }
   if (FORA.test(F.N(c.nome))) { m('entidade pública ou não-obras'); continue; }
   if (GRANDES.test(F.N(c.nome))) { m('grande grupo'); continue; }
+  if (FORA_MAO.has(c.id)) { m('revisão à mão'); continue; }
   if (!c.tel) { m('sem telefone'); continue; }
   const nN = F.N(c.nome);
   // empresa numerada (9066-3006 Québec inc., 10545996 Canada Inc.): sem nome comercial para mostrar
