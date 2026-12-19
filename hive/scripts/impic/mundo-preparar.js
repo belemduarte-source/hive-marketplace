@@ -53,10 +53,29 @@ async function photon(c, pais, estado) {
   }
   return null;
 }
+// Canadá: a morada da RBQ traz a cidade no fim ("8322 RUE DE L'AUNIS MONTRÉAL"); tira-se para guardar e para geocodificar
+function ruaSemCidade(c) {
+  const p = String(c.morada || '').trim().split(/\s+/), k = F.N(c.cidade).split(' ').filter(Boolean);
+  if (k.length && F.N(p.slice(-k.length).join(' ')) === k.join(' ')) return p.slice(0, -k.length).join(' ');
+  return c.morada;
+}
+// Canadá: geolocalização oficial do NRCan (geogratis.gc.ca, sem chave); só se o título repetir o número da porta e a cidade
+async function nrcan(c) {
+  const rua = ruaSemCidade(c), num = (rua.match(/^\s*(\d+)/) || [])[1];
+  const j = await getJ('https://geogratis.gc.ca/services/geolocation/en/locate?q=' + encodeURIComponent(`${rua}, ${c.cidade}, QC`));
+  for (const f of (Array.isArray(j) ? j : [])) {
+    if (!/Street|Address/.test(f.type || '')) continue;
+    const t = F.N(f.title || '');
+    if (num && !t.startsWith(num + ' ')) continue;
+    if (!t.includes(F.N(c.cidade))) continue;
+    return { lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0], fonte: 'nrcan-' + (f.qualifier || '').toLowerCase().replace(/_position/, ''), cidade: c.cidade };
+  }
+  return null;
+}
 function descricao(c, ex) {
   const at = c.ativs.map(s => nomeAtiv[s] || s).join(', ');
   if (c.pais === 'fr') return `Entreprise certifiée RGE (Reconnu Garant de l'Environnement) : ${c.prova}. SIREN ${c.siret.slice(0, 9)}. Source : liste officielle des entreprises RGE (ADEME). Siège à ${c.cidade}.`;
-  if (c.fonte === 'ca-rbq') return `Entrepreneur titulaire de la licence RBQ ${c.licenca}, en vigueur (${c.prova.replace(/^Licence RBQ \S+ /, '')}). NEQ ${c.ids[1]}. Source : registre des licences de la Régie du bâtiment du Québec. Établi à ${c.cidade}.`;
+  if (c.fonte === 'ca-rbq') return `Entrepreneur titulaire de la licence RBQ ${c.licenca}, en vigueur (sous-catégories ${c.prova.replace(/^Licence RBQ \S+ \(|\)$/g, '')}). NEQ ${c.ids[1]}. Source : registre des licences de la Régie du bâtiment du Québec. Établi à ${c.cidade}.`;
   if (c.fonte === 'us-wa') return `${c.prova}. UBI ${c.ids[1]}. Source: Washington State Department of Labor & Industries contractor register. Based in ${c.cidade}, WA.`;
   return at;
 }
@@ -82,7 +101,7 @@ const FORA_MAO = new Set(fs.existsSync(D('mundo-fora.json')) ? JSON.parse(fs.rea
     let pos = null;
     if (c.pais === 'fr') { pos = await ban(c); if (pos && c.lat != null && km(pos.lat, pos.lng, c.lat, c.lng) > 3) pos = null; if (!pos && c.lat != null) pos = { lat: c.lat, lng: c.lng, fonte: 'ademe' }; }
     else if (c.pais === 'us') { pos = await census(c); if (!pos) pos = await photon(c, 'us', /Washington/); }
-    else if (c.pais === 'ca') pos = await photon(c, 'ca', /Qu[ée]bec/);
+    else if (c.pais === 'ca') { pos = await nrcan(c); if (!pos) pos = await photon(c, 'ca', /Qu[ée]bec/); if (pos) c.morada = ruaSemCidade(c); }
     await dorme(400);
     if (!pos) { fora.push(`${c.nome}: morada sem posição fiável (${c.morada}, ${c.cidade})`); continue; }
     const emailProprio = c.email && !F.FREEMAIL.has(c.email.split('@')[1]);
