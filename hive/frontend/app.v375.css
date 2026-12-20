@@ -5578,7 +5578,7 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
   /* colunas estreitas: no hover, selos só com o ícone e Comparar/Ligar só com
      ícone (o texto fica para leitores de ecrã; title e aria-label dizem o resto);
      com as três ações à vista nas Próximas fica só a distância */
-  @media (max-width:1499px){#searchPane:not(.vista-lista) > .filter-sidebar .cc-card:is(:hover,:focus-within) .cc-chip-txt,#searchPane:not(.vista-lista) > .filter-sidebar .cc-foot:has(.cc-cmp.on) .cc-chip-txt,#searchPane:not(.vista-lista) > .filter-sidebar .cc-cmp:not(.on) .cc-act-txt,#searchPane:not(.vista-lista) > .filter-sidebar .cc-card:is(:hover,:focus-within) .cc-cmp .cc-act-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;padding:0 !important;border:0 !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}#searchPane:not(.vista-lista) > .filter-sidebar .cc-card:is(:hover,:focus-within) .cc-chip{padding:0 8px}#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:has(.cc-ligar):is(:hover,:focus-within) .cc-cid{display:none}#searchPane:not(.vista-lista) > .filter-sidebar .cc-card:is(:hover,:focus-within) .cc-cmp,#searchPane:not(.vista-lista) > .filter-sidebar .cc-cmp:not(.on){padding:0 10px}}
+  @media (max-width:1499px){#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:is(:hover,:focus-within) .cc-chip-txt,#searchPane:not(.vista-lista) > .filter-sidebar .cc-foot:has(.cc-cmp.on) .cc-chip-txt,#searchPane:not(.vista-lista) > .filter-sidebar .cc-cmp:not(.on) .cc-act-txt,#searchPane:not(.vista-lista) > .filter-sidebar .cc-card:is(:hover,:focus-within) .cc-cmp .cc-act-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;padding:0 !important;border:0 !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:is(:hover,:focus-within) .cc-chip{padding:0 8px}#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:has(.cc-ligar):is(:hover,:focus-within) .cc-cid{display:none}#searchPane:not(.vista-lista) > .filter-sidebar .cc-card:is(:hover,:focus-within) .cc-cmp,#searchPane:not(.vista-lista) > .filter-sidebar .cc-cmp:not(.on){padding:0 10px}}
   @media (max-width:1279px){#searchPane:not(.vista-lista) > .filter-sidebar .cc-ligar .cc-act-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;padding:0 !important;border:0 !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}#searchPane:not(.vista-lista) > .filter-sidebar .cc-ligar{padding:0 10px}#searchPane:not(.vista-lista) > .filter-sidebar .cc-acoes{gap:4px}#searchPane:not(.vista-lista) > .filter-sidebar .cc-act{padding:0 10px;font-size:14px}#searchPane:not(.vista-lista) > .filter-sidebar .cc-card:is(:hover,:focus-within) .cc-cmp,#searchPane:not(.vista-lista) > .filter-sidebar .cc-cmp:not(.on){padding:0 8px}}
   #searchPane:not(.vista-lista) > .filter-sidebar .cc-act:hover{border-color:var(--primary)}
   #searchPane:not(.vista-lista) > .filter-sidebar .cc-act:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
@@ -5610,4 +5610,115 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
   #searchPane:not(.vista-lista) > .filter-sidebar .cc-foot{flex-wrap:wrap}
   #searchPane:not(.vista-lista) > .filter-sidebar .cc-act{display:inline-flex}
   #searchPane:not(.vista-lista) > .filter-sidebar .cc-card .feat-ver{display:inline !important}
+}
+
+/* ── Coluna do mapa mais visual (pedido do dono, 20/12/2026) ──
+   Destacadas: logótipo grande, áreas em etiquetas na cor do grupo (as cores dos
+   mosaicos da barra das áreas), ícone da área em marca de água, texto em duas
+   linhas e botões sempre à vista (antes metade do cartão estava vazia). O
+   convite azul diz o que acontece ao clicar. Só a vista Mapa do computador. */
+.filter-recs-cta .frc-sub{display:none}
+@media (min-width:1025px){
+  #searchPane:not(.vista-lista) > .filter-sidebar [data-g="estrutura_fundacao"]{--g:#dc4a3d}
+  #searchPane:not(.vista-lista) > .filter-sidebar [data-g="instalacoes"]{--g:#c27c00}
+  #searchPane:not(.vista-lista) > .filter-sidebar [data-g="acabamentos"]{--g:#9b59b6}
+  #searchPane:not(.vista-lista) > .filter-sidebar [data-g="carpintaria"]{--g:#a8622f}
+  #searchPane:not(.vista-lista) > .filter-sidebar [data-g="serralharia_metal"]{--g:#607d8b}
+  #searchPane:not(.vista-lista) > .filter-sidebar [data-g="exterior_jardim"]{--g:#1f9d55}
+  #searchPane:not(.vista-lista) > .filter-sidebar [data-g="projeto_gestao"]{--g:#2f86d1}
+  #searchPane:not(.vista-lista) > .filter-sidebar [data-g="chave_na_mao"]{--g:#ea6a12}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta{padding:16px 18px !important;border-radius:16px !important;background:linear-gradient(120deg,#1d4ed8,#2563eb) !important;box-shadow:0 6px 18px rgba(37,99,235,.28) !important;gap:15px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta:hover{background:linear-gradient(120deg,#1e40af,#1d4ed8 60%,#2563eb) !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-title{font-size:19px !important;font-weight:700 !important;text-wrap:balance}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-sub{display:block;margin-top:3px;font-size:15px;font-weight:500;line-height:1.35;color:#fff}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-badge{width:46px !important;height:46px !important;background:rgba(255,255,255,.2) !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-badge svg{width:27px;height:27px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-arrow{width:38px !important;height:38px !important;font-size:19px !important;background:#fff !important;color:#1d4ed8 !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-fchip svg{color:var(--primary)}
+  /* etiquetas das áreas */
+  /* uma linha: a etiqueta que não cabe inteira passa para baixo e fica escondida */
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficios{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;height:28px;min-width:0;overflow:hidden}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficio{--g:#2563eb;flex:0 1 auto;min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 11px;border-radius:999px;font-size:14.5px;font-weight:600;line-height:1.35;background:color-mix(in srgb,var(--g) 13%,var(--surface));color:color-mix(in srgb,var(--g) 62%,#0f172a)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficio[data-g="estrutura_fundacao"]{--g:#dc4a3d}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficio[data-g="instalacoes"]{--g:#c27c00}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficio[data-g="acabamentos"]{--g:#9b59b6}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficio[data-g="carpintaria"]{--g:#a8622f}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficio[data-g="serralharia_metal"]{--g:#607d8b}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficio[data-g="exterior_jardim"]{--g:#1f9d55}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficio[data-g="projeto_gestao"]{--g:#2f86d1}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficio[data-g="chave_na_mao"]{--g:#ea6a12}
+  [data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficio{background:color-mix(in srgb,var(--g) 28%,var(--surface));color:color-mix(in srgb,var(--g) 40%,#fff)}
+  /* cartão das Destacadas */
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card{--g0:var(--g,#2563eb);overflow:hidden;padding:18px !important;border-left:1px solid var(--border);border-top:4px solid #f59e0b;background:linear-gradient(160deg,color-mix(in srgb,var(--g0) 9%,var(--surface)),var(--surface) 58%)}
+  [data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .feat-card{background:linear-gradient(160deg,color-mix(in srgb,var(--g0) 20%,var(--surface)),var(--surface) 58%)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-marca{position:absolute;top:-14px;right:-14px;width:118px;height:118px;color:var(--g0);opacity:.1;pointer-events:none}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-marca svg{width:100%;height:100%;stroke-width:1.5}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-top{position:relative;gap:16px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-logo{width:88px !important;height:88px !important;border-radius:16px !important;box-shadow:0 2px 8px rgba(15,23,42,.1)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-name{font-size:21px !important;line-height:1.25 !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-factos{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin-top:9px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-factos .feat-local{margin-top:0;font-size:16px;min-width:0;max-width:100%}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-texto{position:relative;margin-top:13px;font-size:16px;line-height:1.5;color:var(--text);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-servicos{position:relative;display:flex;flex-wrap:wrap;gap:6px 16px;margin:13px 0 0;padding:0;list-style:none;font-size:16px;line-height:1.5;color:var(--text)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-servicos li{font-weight:400}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-servicos li::before{content:"✓";margin-right:6px;font-weight:700;color:#15803d}
+  [data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .feat-servicos li::before{color:#6ee7b7}
+  /* botões sempre à vista: pedir orçamento, ligar, ver ficha; comparar no fim */
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot.cc-foot{margin-top:15px !important;padding-top:0 !important;border-top:0 !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-acoes{display:contents}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act{display:inline-flex !important;animation:none !important;height:42px;padding:0 16px;font-size:15.5px;border-radius:12px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-orc{order:1;display:inline-block !important;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-ligar{order:2}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card .feat-foot .feat-ver{order:3;display:inline-flex !important;align-items:center;height:42px;margin-left:0;padding:0 14px;border-radius:12px;font-size:15.5px;background:transparent;color:var(--primary-dark)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card:hover .feat-ver{background:var(--primary-light);color:var(--primary-dark)}
+  [data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .feat-card .feat-foot .feat-ver{color:#bfdbfe !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-cmp{order:4;margin-left:auto;padding:0 11px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act .cc-act-txt{position:static !important;width:auto !important;height:auto !important;margin:0 !important;clip:auto !important}
+  /* sem logótipo: o ícone na cor da área, como as etiquetas */
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-card[data-g]:not([data-g=""]) .cc-ico{--mc:var(--g) !important}
+  @media (max-width:1859px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-cmp .cc-act-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}
+    /* Comparar só com o ícone: a caixa fica invisível por cima e o estado vê-se na cor */
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-cmp{position:relative}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-cmp .cc-cmp-ico{width:19px;height:19px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-cmp:has(input:focus-visible){outline:2px solid var(--primary);outline-offset:2px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot.cc-foot{gap:6px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act{height:40px;padding:0 12px;font-size:15px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card .feat-foot .feat-ver{height:40px;padding:0 8px;font-size:15px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act.cc-cmp{padding:0 10px}
+  }
+  @media (max-width:1499px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta{padding:14px !important;gap:12px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-title{font-size:17px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-sub{font-size:14px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-badge{width:40px !important;height:40px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-arrow{width:34px !important;height:34px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card{padding:15px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-logo{width:76px !important;height:76px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-name{font-size:20px !important}
+  }
+  /* colunas mesmo estreitas: Ligar só com o ícone (o título e o leitor de ecrã dizem o resto) */
+  @media (max-width:1279px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-ligar .cc-act-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}
+  }
+  /* Próximas: a mesma linguagem, em cartões mais baixos */
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-logo{width:64px !important;height:64px !important;border-radius:14px !important}
+}
+/* Rodapé das Destacadas: o "Pedir orçamento" nunca fica cortado. Alemão e francês
+   têm botões mais compridos: perdem primeiro a palavra "Ligar" (fica o ícone). */
+@media (min-width:1025px) and (max-width:1499px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-ligar:is(:lang(de),:lang(fr)) .cc-act-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card .feat-foot .feat-ver{padding:0 4px}
+}
+@media (min-width:1860px) and (max-width:1999px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot.cc-foot{gap:6px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act{padding:0 12px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card .feat-foot .feat-ver{padding:0 8px}
+}
+@media (min-width:1025px) and (max-width:1199px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot.cc-foot{gap:4px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act{padding:0 8px;font-size:14px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act.cc-cmp{padding:0 7px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card .feat-foot .feat-ver{font-size:14px;padding:0 2px}
 }

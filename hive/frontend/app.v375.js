@@ -5895,6 +5895,12 @@ function _syncCompareCheckboxes() {
     const cb = card.querySelector('.nc-compare input[type="checkbox"]');
     if (cb) cb.checked = _compareIds.has(id);
   });
+  // Cartões da coluna do mapa (Destacadas e Próximas)
+  document.querySelectorAll('.cc-card .cc-cmp').forEach(l => {
+    const on = _compareIds.has(Number(l.closest('.cc-card').dataset.companyId));
+    l.classList.toggle('on', on);
+    l.querySelector('input').checked = on;
+  });
 }
 
 function _renderCompareBar() {
@@ -9634,6 +9640,7 @@ function _appendNearbyCards(listEl, upTo, sentinel) {
     const div = document.createElement('div');
     div.className = 'nearby-card cc-card';
     div.dataset.companyId = c.id;
+    div.dataset.g = _ccGrupo(c);   // cor da área (--g na CSS)
     // O cartão é clicável com o rato; para o teclado e leitores de ecrã o
     // controlo é o nome (ligação para a ficha) — um role="button" com botões
     // e uma caixa de seleção dentro esconderia as ações aos leitores de ecrã.
@@ -9643,7 +9650,7 @@ function _appendNearbyCards(listEl, upTo, sentinel) {
         ${_ccLogoHtml(c, 'nc-logo')}
         <div class="nc-main">
           <div class="nc-name">${_ccNomeHtml(c)}</div>
-          <div class="nc-sector"><span class="nc-dot" style="background:${escHtml(c.color || '')}"></span>${escHtml(sectorLabel)}</div>
+          ${_ccOficiosHtml(c, 1)}
           ${desc ? '<div class="cc-desc" title="' + escHtml(desc) + '">' + escHtml(desc) + '</div>' : ''}
         </div>
         ${c.featured ? '<div class="nc-side"><span class="nc-feat-badge">★ ' + escHtml(t('featuredBadge')) + '</span></div>' : ''}
@@ -9720,8 +9727,10 @@ function _ccNomeHtml(c) {
 }
 // "Belver · 3,6 km" com a distância em destaque (a ordem por omissão é a
 // distância); a localidade corta com reticências, a distância nunca.
-function _ccLocalHtml(c, cls) {
+function _ccLocalHtml(c, cls, maxKm) {
   const l = _ccLocal(c);
+  // maxKm: acima disto a distância não ajuda ("1268 km") — fica a localidade
+  if (maxKm && l && _nearbyLabelDist(c) > maxKm) return '<span class="' + cls + '"><span class="cc-cid">' + escHtml(l) + '</span></span>';
   return '<span class="' + cls + '">' + (l ? '<span class="cc-cid">' + escHtml(l) + ' ·</span>' : '') +
     '<strong class="cc-km">' + escHtml(_ccDist(c)) + '</strong></span>';
 }
@@ -9790,22 +9799,24 @@ function _ccConfiancaHtml(c) {
 // Comparar, Ligar (só com telefone) e Pedir orçamento (só com email — o mesmo
 // critério dos cartões da Lista; abre o formulário de pedido dessa empresa sem
 // passar pela ficha, via pedirOrcamento). Nenhum clique abre a ficha.
-function _ccAcoesHtml(c) {
+function _ccAcoesHtml(c, destacada) {
   const id = Number(c.id);
   const tel = String(c.phone || '').replace(/[^\d+]/g, '');
   const cmp = typeof _compareIds !== 'undefined' && _compareIds.has(id);
-  return '<div class="cc-acoes" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">' +
-    '<label class="cc-act cc-cmp' + (cmp ? ' on' : '') + '" title="' + escHtml(t('dpCompare')) + '">' +
+  const cmpHtml = '<label class="cc-act cc-cmp' + (cmp ? ' on' : '') + '" title="' + escHtml(t('dpCompare')) + '">' +
       '<input type="checkbox" aria-label="' + escHtml(t('dpCompare') + ' — ' + c.name) + '" ' + (cmp ? 'checked ' : '') + 'onchange="this.parentNode.classList.toggle(\x27on\x27,this.checked);toggleCompare(' + id + ')"/>' +
       // ícone "comparar" (lucide git-compare-arrows): reconhece-se o controlo
       // quando a coluna estreita esconde a palavra
       '<svg class="cc-cmp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></svg>' +
-      '<span class="cc-act-txt">' + escHtml(t('dpCompare')) + '</span></label>' +
-    (tel ? '<a class="cc-act cc-ligar" href="tel:' + escHtml(tel) + '" title="' + escHtml(String(c.phone)) + '" aria-label="' + escHtml(t('fcCall') + ' ' + c.phone) + '">' +
+      '<span class="cc-act-txt">' + escHtml(t('dpCompare')) + '</span></label>';
+  const telHtml = (tel ? '<a class="cc-act cc-ligar" href="tel:' + escHtml(tel) + '" title="' + escHtml(String(c.phone)) + '" aria-label="' + escHtml(t('fcCall') + ' ' + c.phone) + '">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
-      '<span class="cc-act-txt">' + escHtml(t('fcCall')) + '</span></a>' : '') +
-    (String(c.email || '').trim() ? '<button type="button" class="cc-act cc-orc" onclick="_ccPedirOrc(' + id + ')">' + escHtml(t('ccPedirOrc')) + '</button>' : '') +
-  '</div>';
+      '<span class="cc-act-txt">' + escHtml(t('fcCall')) + '</span></a>' : '');
+  const orcHtml = (String(c.email || '').trim() ? '<button type="button" class="cc-act cc-orc" onclick="_ccPedirOrc(' + id + ')">' + escHtml(t('ccPedirOrc')) + '</button>' : '');
+  // Pela ordem em que se veem (Tab e leitores de ecrã): nas Destacadas o pedido
+  // de orçamento vem primeiro; nas Próximas fica no fim do rodapé.
+  return '<div class="cc-acoes" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">' +
+    (destacada ? orcHtml + telHtml + cmpHtml : cmpHtml + telHtml + orcHtml) + '</div>';
 }
 // "Pedir orçamento" num cartão com a ficha de OUTRA empresa aberta: o
 // formulário usa o selectedId global, que a ficha aberta também usa (favorito,
@@ -9927,14 +9938,17 @@ function _ccRefazProximas() {
   _appendNearbyCards(listEl, n, listEl.firstChild || null);
 }
 function _ccNorm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); }
-function _ccDescricao(c, setorLbl) {
+function _ccTextoReal(c) {
   let d = c.description;
   if (!d && c.descricao_curta) {
     d = String(c.descricao_curta);
     // o resumo do catálogo vem cortado aos 240 carateres: corta na última palavra
     if (d.length >= 240) d = d.replace(/\s+\S*$/, '') + '…';
   }
-  return _ccDescReal(d) || _ccTagsUteis(c, setorLbl).join(' · ');
+  return _ccDescReal(d);
+}
+function _ccDescricao(c, setorLbl) {
+  return _ccTextoReal(c) || _ccTagsUteis(c, setorLbl).join(' · ');
 }
 // O catálogo (?compact=1) não traz descrições (só a ficha as usa); para as
 // Destacadas vem um resumo curto à parte (descricao_curta, só nas empresas com
@@ -10203,23 +10217,37 @@ function _featAlterna() {
 window._featAlterna = _featAlterna;
 window.renderFeaturedPanel = renderFeaturedPanel;
 
+// Áreas da empresa em etiquetas, já traduzidas e na cor do grupo (a mesma dos
+// mosaicos da barra das áreas). Sem setor reconhecido, nada.
+function _ccOficiosHtml(c, max) {
+  const sc = (translations[currentLang] || translations.pt).sectors || {};
+  const todos = [...new Set([c.sector, ...(c.sectors || [])].filter(Boolean))].filter(s => sc[s] || s === c.sector);
+  return '<div class="cc-oficios">' + todos.slice(0, max).map(s =>
+    '<span class="cc-oficio" data-g="' + escHtml(SUB_TO_SECTOR[s] || (SECTOR_COLORS[s] ? s : '')) + '" title="' + escHtml(sc[s] || s) + '">' + escHtml(sc[s] || s) + '</span>').join('') + '</div>';
+}
+
+// Cartão das Destacadas: logótipo grande, áreas a cores, o que a empresa faz
+// (texto real em duas linhas ou, sem ele, os serviços em etiquetas), onde fica
+// e os botões sempre à vista. A distância só aparece até 150 km.
+const _FEAT_MAX_KM = 150;
 function _featCardHtml(c) {
   const tr = translations[currentLang] || translations.pt;
   const setor = (tr.sectors && tr.sectors[c.sector]) || c.sector || '';
-  // Mesma linguagem das Próximas (ver _appendNearbyCards): ícone do ofício sem
-  // logótipo, uma linha de descrição real, "Localidade · N km", sinais de
-  // confiança e ações rápidas no hover.
-  const desc = _ccDescricao(c, setor);
+  const desc = _ccTextoReal(c);
+  const servicos = _ccTagsUteis(c, setor).slice(0, 3);
+  const g = _ccGrupo(c);
   // Clique no cartão com o rato; o controlo de teclado é o nome (_ccNomeHtml)
-  return '<div class="feat-card cc-card" data-company-id="' + c.id + '" onclick="_ev(\x27destacada\x27);openDetail(' + c.id + ')">' +
+  return '<div class="feat-card cc-card" data-company-id="' + c.id + '" data-g="' + g + '" onclick="_ev(\x27destacada\x27);openDetail(' + c.id + ')">' +
+    '<span class="feat-marca" aria-hidden="true">' + _ccIcoSvg(_iconesGrupos()[g] || 'hard-hat') + '</span>' +
     '<div class="feat-top">' + _ccLogoHtml(c, 'feat-logo') +
       '<div class="feat-main">' +
         '<div class="feat-name">' + _ccNomeHtml(c) + '</div>' +
-        '<div class="feat-sector"><span class="slc-dot" style="background:' + escHtml(c.color || '') + '"></span><span class="feat-sector-txt">' + escHtml(setor) + '</span></div>' +
-        (desc ? '<div class="cc-desc" title="' + escHtml(desc) + '">' + escHtml(desc) + '</div>' : '') +
-        _ccLocalHtml(c, 'feat-local') +
+        _ccOficiosHtml(c, 2) +
+        '<div class="feat-factos">' + _ccLocalHtml(c, 'feat-local', _FEAT_MAX_KM) + _ccConfiancaHtml(c) + '</div>' +
       '</div></div>' +
-    '<div class="feat-foot cc-foot">' + _ccConfiancaHtml(c) + _ccAcoesHtml(c) + '<span class="feat-ver">' + escHtml(t('recsSeeProfile')) + ' →</span></div>' +
+    (desc ? '<div class="feat-texto" title="' + escHtml(desc) + '">' + escHtml(desc) + '</div>'
+      : servicos.length ? '<ul class="feat-servicos">' + servicos.map(s => '<li>' + escHtml(s) + '</li>').join('') + '</ul>' : '') +
+    '<div class="feat-foot cc-foot">' + _ccAcoesHtml(c, true) + '<span class="feat-ver">' + escHtml(t('recsSeeProfile')) + ' →</span></div>' +
   '</div>';
 }
 
