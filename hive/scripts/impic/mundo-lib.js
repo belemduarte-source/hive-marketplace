@@ -67,27 +67,20 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 // portais, redes e organismos de certificação/ordens: nunca são o site da empresa (a lista RGE às vezes traz o site do certificador)
 const PORTAIS = /(^|\.)(facebook|instagram|linkedin|google|pagesjaunes|yelp|houzz|bbb|angi|homeadvisor|thumbtack|wix|wixsite|jimdo|business\.site|sites\.google|travaux|habitatpresto|quotatis|paginasamarillas|gulesider|1881|proff|yellowpages|canpages|411|mapquest|qualibat|qualit-enr|qualitenr|qualifelec|opqibi|architectes|cnoa|ordre-architectes|france-renov|faire\.gouv|ademe|certibat|cerqual|afnor|rbq\.gouv|cmeq|cmmtq|lni\.wa|ppf)\./;
 const dominioDe = u => { const s = String(u || '').trim().replace(/^(https?:\/\/)+(https?:\/\/)/i, '$2'); try { return new URL(/^https?:/i.test(s) ? s : 'http://' + s).hostname.replace(/^www\./, '').toLowerCase(); } catch (_) { return ''; } };
-async function siteDaEmpresa(url, nome, ids = []) {
+async function siteDaEmpresa(url, nome, ids = [], { cidade = '', tel = '' } = {}) {
   const dom = dominioDe(url); if (!dom) return { ok: false, motivo: 'sem-dominio' };
-  if (PORTAIS.test(dom)) return { ok: false, motivo: 'portal-ou-rede-social' };
-  const pal = distintivas(nome), rot = F.N(dom.split('.')[0]).replace(/\s/g, '');
-  for (const u of ['https://www.' + dom, 'https://' + dom, 'http://' + dom]) {
-    try {
-      const r = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(15000), headers: { 'User-Agent': UA, accept: 'text/html' } });
-      if (!r.ok || !/html/i.test(r.headers.get('content-type') || '')) continue;
-      const h = (await r.text()).slice(0, 500000), txt = F.N(h.replace(/<[^>]+>/g, ' '));
-      if (/domain is for sale|domaine (est )?a vendre|parked|this domain|coming soon|en construction|under construction/i.test(h.slice(0, 20000)) && txt.length < 3000) return { ok: false, motivo: 'estacionado-ou-em-construcao' };
-      if (txt.length < 80 && (h.match(/<script/gi) || []).length < 4) return { ok: false, motivo: 'sem-conteudo' };   // "Click here", página em branco
-      const viu = ids.filter(Boolean).some(id => String(id).replace(/\s/g, '').length >= 6 && h.replace(/\s/g, '').includes(String(id).replace(/\s/g, '')));
-      const palavra = pal.some(p => (' ' + txt + ' ').includes(' ' + p + ' '));   // palavra inteira: "INTER" não pode casar com "INTERVENTION"
-      // o domínio é o próprio nome (também quando o nome só tem palavras genéricas: storeazur.fr ← "Store Azur")
-      const colado = F.N(nome).split(' ').filter(p => !MAIUS.has(p)).join('');
-      const noDominio = pal.some(p => p.length >= 5 && rot.includes(p)) || (colado.length >= 6 && (rot === colado || rot.includes(colado)));
-      if (viu || palavra || noDominio) return { ok: true, url: u + '/', como: viu ? 'registo' : palavra ? 'nome' : 'dominio' };
-      return { ok: false, motivo: 'sem-nome-nem-registo' };
-    } catch (_) { /* tenta a próxima forma */ }
-  }
-  return { ok: false, motivo: 'sem-resposta' };
+  if (PORTAIS.test(dom) || correioGeral(dom)) return { ok: false, motivo: 'portal-ou-rede-social' };
+  // a terra e os números não distinguem a empresa: "Lofthus Bygg" em lofthus.no (correio da terra), "Structure Élite 2000" em videotron.ca
+  const terra = new Set(F.N(cidade).split(' ')), pal = distintivas(nome).filter(p => !/^\d+$/.test(p) && !terra.has(p)), rot = F.N(dom.split('.')[0]).replace(/\s/g, '');
+  const v = await require('./mundo-pagina').visitar('https://www.' + dom + '/'); if (v.estado) return { ok: false, motivo: v.estado === 'nao-abre' ? 'sem-resposta' : 'site-' + v.estado };
+  const p = v.p, N = t => ' ' + F.N(t) + ' ', cru = p.html.replace(/\s/g, ''), numeros = p.html.replace(/<[^>]+>/g, ' ').replace(/\D/g, '');
+  const viu = ids.filter(Boolean).some(id => String(id).replace(/\s/g, '').length >= 6 && cru.includes(String(id).replace(/\s/g, ''))), nt = String(tel).replace(/\D/g, '').slice(-8), telefone = nt.length === 8 && numeros.includes(nt);
+  const titulo = N(p.titulo + ' ' + p.meta), palavra = pal.some(x => titulo.includes(' ' + x + ' ')), noTexto = pal.some(x => N(p.texto).includes(' ' + x + ' '));
+  // o domínio é o próprio nome (também quando o nome só tem palavras genéricas: storeazur.fr ← "Store Azur")
+  const colado = F.N(nome).split(' ').filter(x => !MAIUS.has(x)).join(''), noDominio = pal.some(x => x.length >= 5 && rot.includes(x)) || (colado.length >= 6 && (rot === colado || rot.includes(colado)));
+  const como = viu ? 'registo' : telefone ? 'telefone' : noDominio ? 'dominio' : palavra ? 'nome' : '';
+  if (!como) return { ok: false, motivo: noTexto ? 'nome-so-no-texto' : 'sem-nome-nem-registo' };   // cliente ou parceiro citado numa página alheia
+  return { ok: true, url: v.url, como, pagina: { titulo: p.titulo, meta: p.meta, texto: p.texto } };
 }
 
 // ── lacunas pela grelha agregada (mundo-grelha.json) ─────────────────

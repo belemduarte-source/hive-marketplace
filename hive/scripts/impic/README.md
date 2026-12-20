@@ -61,6 +61,14 @@ Fontes: `mundo-fr-rge.js` (França, lista RGE da ADEME, com SIRET, contactos, co
 língua do país) → `mundo-gravar.js <fonte> [--gravar]` (ensaio por omissão; log `mundo-inseridas.jsonl`). O número de registo vai para
 `nif` com o prefixo do país (FR+SIREN, CAQC+NEQ, USWA+UBI): o site mostra `alvara` como "Alvará IMPIC", por isso nunca se usa para licenças estrangeiras.
 
+Antes de gravar uma corrida: `mundo-coerencia.js <fontes> [--limpar]` (fichas de teste que o dono recusou, pino longe da terra, sede virtual,
+licença caducada…) e `mundo-sites-auditar.js <fontes> [--limpar]` (o site é mesmo da empresa e fala do ofício publicado?). Depois de gravar,
+`mundo-sites-auditar.js [idMin idMax]` revê os sites já publicados (só leitura → `sites-auditoria.json`). As correções revistas à mão vão num
+plano JSON e aplicam-se com `mundo-corrigir.js <plano.json> [--gravar]` (ensaio por omissão; só muda se o valor na BD ainda for o antigo;
+guarda `<plano>-antes.json` para reverter). `mundo-pagina.js` diz o que uma página mostra: estacionada, ocupada por outros (apostas), "em
+breve", vazia (vista num Edge sem janela quando só escreve com JavaScript) e se fala do ofício. O validador `siteDaEmpresa` usa-o e pede
+prova forte: número de registo ou telefone na página, ou o domínio ser o nome; a terra e números não contam como nome.
+
 ## Ordem
 
 ```bash

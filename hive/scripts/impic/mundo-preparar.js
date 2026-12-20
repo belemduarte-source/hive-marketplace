@@ -208,7 +208,7 @@ async function prepararNova(c) {
     // site: o declarado ou o do domínio próprio do email
     let website = '', siteMotivo = '';
     const dom = c.site ? M.dominioDe(c.site) : (c.email && !F.FREEMAIL.has(c.email.split('@')[1]) ? c.email.split('@')[1] : '');
-    if (dom) { const s = await M.siteDaEmpresa(dom, c.nome, c.ids); if (s.ok) website = s.url; else siteMotivo = s.motivo; }
+    if (dom) { const s = await M.siteDaEmpresa(dom, c.nome, c.ids, { cidade: c.cidade, tel: c.tel }); if (s.ok) website = s.url; else siteMotivo = s.motivo; }
     // posição
     let pos = null;
     if (c.pais === 'fr') { pos = await ban(c); if (pos && c.lat != null && km(pos.lat, pos.lng, c.lat, c.lng) > 3) pos = null; if (!pos && c.lat != null) pos = { lat: c.lat, lng: c.lng, fonte: 'ademe' }; }
