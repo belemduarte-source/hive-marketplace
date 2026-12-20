@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <script>/* Apply saved theme before paint to avoid a flash of the wrong theme */try{document.documentElement.classList.add('hx-no-reviews');var _t=localStorage.getItem('hivex_theme');if(_t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
-  <script>/* Idioma: decide-se aqui, antes do título do ecrã de filtros, do registo de visitas (que cria o hivex_vid no fim do body) e do bundle, e fica em hive_lang — todos o leem de lá, por isso nunca discordam. 1.ª visita (sem hive_lang nem hivex_vid): idioma do browser, ou inglês se não for um dos 5. Quem já cá esteve fica como está: PT, se não tiver hive_lang. Robôs (sem estado e "en-US" por omissão: Googlebot, PageSpeed…) também ficam em PT, a língua do site, senão o Google indexava a versão inglesa. */(function(){try{var l=localStorage.getItem('hive_lang');if(!l&&!localStorage.getItem('hivex_vid')&&!/bot|crawl|spider|slurp|google|bingpreview|lighthouse/i.test(navigator.userAgent)){l=(navigator.language||'pt').slice(0,2).toLowerCase();if(['pt','en','fr','es','de'].indexOf(l)<0)l='en';localStorage.setItem('hive_lang',l);}if(l)document.documentElement.lang=l;}catch(e){}})();</script>
+  <script>/* Idioma: decide-se aqui, antes do título do ecrã de filtros e do bundle, e fica em hive_lang — todos o leem de lá, por isso nunca discordam. 1.ª visita (sem hive_lang nem o antigo hivex_vid): idioma do browser, ou inglês se não for um dos 5. Quem já cá esteve fica como está: PT, se não tiver hive_lang. Robôs (sem estado e "en-US" por omissão: Googlebot, PageSpeed…) também ficam em PT, a língua do site, senão o Google indexava a versão inglesa. */(function(){try{var l=localStorage.getItem('hive_lang');if(!l&&!localStorage.getItem('hivex_vid')&&!/bot|crawl|spider|slurp|google|bingpreview|lighthouse/i.test(navigator.userAgent)){l=(navigator.language||'pt').slice(0,2).toLowerCase();if(['pt','en','fr','es','de'].indexOf(l)<0)l='en';localStorage.setItem('hive_lang',l);}if(l)document.documentElement.lang=l;}catch(e){}})();</script>
   <script>/* Link pessoal de concurso (?concurso=TOKEN): guarda o token na sessão do separador e tira-o do endereço já, antes de qualquer script de terceiros (publicidade) poder ler o URL */try{var _k=/[?&]concurso=([A-Za-z0-9_-]{32})(?=&|$)/.exec(location.search);if(_k){window.__hxConcurso=_k[1];sessionStorage.setItem('hx_concurso',_k[1]);history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])concurso=[^&]*&?/,'$1').replace(/[?&]$/,'')+location.hash);}}catch(e){}</script>
   <script>/* Link "Avaliar" dos pedidos de avaliação (?prova=TOKEN, HMAC do email): guarda o token na sessão do separador e tira-o do endereço já, antes de a publicidade poder ler o URL; segue com a avaliação (submitReview) e prova que o email da conta é o que recebeu o pedido */try{var _v=/[?&]prova=([a-f0-9]{32})(?=&|$)/.exec(location.search);if(_v){window.__hxProva=_v[1];history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])prova=[^&]*&?/,'$1').replace(/[?&]$/,'')+location.hash);try{sessionStorage.setItem('hx_prova',_v[1]);}catch(e){}}}catch(e){}</script>
   <!-- ── Google AdSense (dormant until you add your IDs) ──────────────────────────
@@ -23,8 +23,8 @@
     // banner (EEA-safe). The AdSense script below respects this signal, so no
     // personalized-ad cookies are set before consent. The banner's Accept/Reject
     // updates this (see setCookieConsent). Returning visitors who already accepted
-    // start granted. The script still LOADS unconditionally so Google can verify
-    // the site for approval.
+    // start granted. The script itself only loads after "accept"; Google verifies
+    // the site through the google-adsense-account meta below.
     window.dataLayer = window.dataLayer || [];
     function gtag(){ dataLayer.push(arguments); }
     window.gtag = gtag;
@@ -39,14 +39,17 @@
     // pronta: no telemóvel competia com o mapa e o catálogo no arranque. A
     // verificação do site faz-se pela meta google-adsense-account (abaixo).
     if (window.ADSENSE_CLIENT) {
-      var _carregaAds = function () {
+      var _adsPedidos = false;
+      window._carregaAds = function () {
+        if (_adsPedidos) return;
+        _adsPedidos = true;
         var _as = document.createElement('script');
         _as.async = true;
         _as.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(window.ADSENSE_CLIENT);
         _as.crossOrigin = 'anonymous';
         document.head.appendChild(_as);
       };
-      window.addEventListener('load', function () {
+      if (_hivexConsent === 'accepted') window.addEventListener('load', function () {
         if (window.requestIdleCallback) requestIdleCallback(_carregaAds, { timeout: 4000 });
         else setTimeout(_carregaAds, 2500);
       });
@@ -70,7 +73,7 @@
 
   <!-- SEO -->
   <meta name="description" content="Encontre empresas de construção e serviços perto de si e peça orçamentos grátis. Milhares de empresas em 31 países."/>
-  <meta name="keywords" content="marketplace construção, empresas construção Portugal, orçamento construção, B2B construção, profissionais verificados, Hivex"/>
+  <meta name="keywords" content="marketplace construção, empresas construção Portugal, orçamento construção, B2B construção, Hivex"/>
   <meta name="author" content="Hivex"/>
   <meta name="robots" content="index,follow"/>
   <link rel="canonical" href="https://www.hivex.pt/"/>
@@ -184,7 +187,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v380.css"/>
+  <link rel="stylesheet" href="app.v381.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -547,7 +550,7 @@
     </div>
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;font-size:15px;color:var(--muted)">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      <span data-i18n="contactPrivacy">O email da empresa nunca é partilhado consigo — a Hivex entrega a mensagem de forma segura.</span>
+      <span data-i18n="contactPrivacy">A Hivex entrega a mensagem à empresa, que responde para o seu email.</span>
     </div>
     <div style="margin:-10px 0 18px;font-size:13px;color:var(--muted);line-height:1.45" data-i18n="contactReviewNote">Cerca de uma semana depois, poderemos enviar-lhe um único email a pedir que avalie esta empresa.</div>
     <button id="contactSubmit" onclick="submitContactForm()" style="width:100%;background:var(--primary);color:#fff;border:none;border-radius:10px;padding:16px;font-size:20px;font-weight:700;cursor:pointer;font-family:inherit" data-i18n="contactTitle">
@@ -748,7 +751,7 @@
       <button type="button" class="cc-fchip" id="ccChipPais" aria-controls="countryPills" aria-expanded="false" onclick="ccChipPais(event)">
         <span class="cc-pais-lbl" id="ccPaisLbl"><span data-i18n="ccPais">País</span></span><span class="cc-seta" aria-hidden="true">▾</span>
       </button>
-      <button type="button" class="cc-fchip" id="ccChipAlvara" aria-pressed="false" onclick="ccChipAlvara()" data-i18n-title="ccComAlvaraTip" title="Mostrar só empresas com alvará ou licença verificados">
+      <button type="button" class="cc-fchip" id="ccChipAlvara" aria-pressed="false" onclick="ccChipAlvara()" data-i18n-title="ccComAlvaraTip" title="Mostrar só empresas com alvará ou licença de um registo oficial">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
         <span data-i18n="ccComAlvara">Com alvará</span>
       </button>
@@ -1569,7 +1572,7 @@
 <div class="overlay" id="emailOverlay" onclick="closeEmailIfBg(event)" role="dialog" aria-modal="true" aria-label="Pedido de orçamento por email">
   <div class="modal modal-sm">
     <div class="modal-title"><i data-lucide="mail"></i><span data-i18n="emailTitle">Pedido de Orçamento</span></div>
-    <div class="modal-sub" data-i18n="emailSub">Enviado diretamente para o fornecedor via e-mail verificado.</div>
+    <div class="modal-sub" data-i18n="emailSub">Enviado para o email da empresa.</div>
     <div class="form-row">
       <label data-i18n="emailSubject">Assunto</label>
       <input type="text" id="emailSubjectInput" data-i18n-val="emailSubjectVal"/>
@@ -1734,7 +1737,7 @@
   <div class="welcome-card">
     <button class="welcome-close" onclick="closeWelcome()" aria-label="Explorar o mapa">×</button>
     <h1 class="welcome-title" data-i18n-html="lpHeroTitle">Encontre os melhores<br><span class="hero-accent">profissionais</span> de construção</h1>
-    <p class="welcome-sub" data-i18n="lpHeroSub">Compare avaliações e peça orçamentos em minutos.</p>
+    <p class="welcome-sub" data-i18n="lpHeroSub">Peça orçamentos grátis a várias empresas, em minutos.</p>
     <div class="welcome-proof">
       <span><b id="wProofCompanies">55 526</b> <span data-i18n="trustCompanies">empresas</span></span><span class="wp-dot">·</span>
       <span><b id="wProofCountries">31</b> <span data-i18n="proofCountries">países</span></span><span class="wp-dot">·</span>
@@ -1759,7 +1762,7 @@
       <button class="welcome-register" onclick="welcomeRegister()" data-i18n="lpHeroRegisterCta">Criar conta grátis</button>
     </div>
     <div class="welcome-owner"><span data-i18n="authOwnerHint">Tem uma empresa?</span> <button type="button" class="auth-link" onclick="closeWelcome();startCompanyFlow()" data-i18n="welcomeOwnerCta">Apareça no mapa — registe ou reclame a sua ficha →</button></div>
-    <div class="welcome-trust"><span><i data-lucide="shield-check" class="wc-ico" aria-hidden="true"></i><span data-i18n="welcomeTrustMod">Empresas moderadas (NIF + Certidão)</span></span><span><i data-lucide="lock" class="wc-ico" aria-hidden="true"></i>SSL</span><span><i data-lucide="server" class="wc-ico" aria-hidden="true"></i><span data-i18n="welcomeTrustEu">Dados na Europa</span></span></div>
+    <div class="welcome-trust"><span><i data-lucide="shield-check" class="wc-ico" aria-hidden="true"></i><span data-i18n="welcomeTrustMod">Alvará ou licença à vista na ficha</span></span><span><i data-lucide="lock" class="wc-ico" aria-hidden="true"></i>SSL</span><span><i data-lucide="send" class="wc-ico" aria-hidden="true"></i><span data-i18n="welcomeTrustEu">Pedir orçamentos é grátis</span></span></div>
     <div class="welcome-links">
       <a href="#legal/terms" onclick="openLegal('terms');return false" data-i18n="footerTerms">Termos de Serviço</a> ·
       <a href="#legal/privacy" onclick="openLegal('privacy');return false" data-i18n="footerPrivacy">Política de Privacidade</a> ·
@@ -1861,7 +1864,7 @@
   <div class="modal" style="width:620px">
     <button class="modal-close" onclick="closeRfqModal()" aria-label="Fechar">×</button>
     <h2 id="rfqTitle" class="legal-title" data-i18n="rfqTitle">Pedir orçamentos</h2>
-    <p style="font-size:16px;color:var(--text-secondary);line-height:1.55;margin-top:0" data-i18n="rfqIntro">Descreva o trabalho — enviamos o pedido às empresas certas da sua zona e as propostas chegam diretamente ao seu email.</p>
+    <p style="font-size:16px;color:var(--text-secondary);line-height:1.55;margin-top:0" data-i18n="rfqIntro">Descreva o trabalho. Enviamos o pedido a um máximo de 10 empresas perto da obra, que respondem para o seu email.</p>
     <div class="form-row">
       <label data-i18n="rfqSector">Área de atividade <span class="req">*</span></label>
       <select id="rfqSector" class="contact-input"></select>
@@ -2133,7 +2136,7 @@
      vetoriais OpenFreeMap sem chave, clustering nativo e 3D) entra nesta fila
      pelo <head>, e só nos computadores (ver hx-sem-mapa). -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v380.js"></script>
+<script defer src="app.v381.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->
@@ -2200,18 +2203,22 @@
 })();
 </script>
 
-<!-- Site visit tracking — one count per browser session (feeds the admin dashboard) -->
+<!-- Site visit tracking — one anonymous count per browser session, no identifier -->
 <script>
 (function(){
   try{
+    // o identificador que existia até 2026-12-20 apaga-se; quem já cá tinha estado sem
+    // idioma escolhido continua em português (o script do <head> decidia por ele)
+    if (localStorage.getItem('hivex_vid')) {
+      if (!localStorage.getItem('hive_lang')) localStorage.setItem('hive_lang','pt');
+      localStorage.removeItem('hivex_vid');
+    }
     if (sessionStorage.getItem('hivex_visit_logged')) return;
     sessionStorage.setItem('hivex_visit_logged','1');
-    var vid = localStorage.getItem('hivex_vid');
-    if (!vid) { vid = Date.now().toString(36) + Math.random().toString(36).slice(2,8); localStorage.setItem('hivex_vid', vid); }
     fetch('/api/visits', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ visitor: vid, path: location.pathname }),
+      body: JSON.stringify({ path: location.pathname }),
       keepalive: true
     }).catch(function(){});
   }catch(_){}

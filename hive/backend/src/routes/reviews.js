@@ -190,7 +190,7 @@ router.post('/', requireAuth, async (req, res, next) => {
       await client.query('COMMIT');
 
       // Notify the company by email (best-effort, after the response).
-      pool.query(`SELECT name, email FROM companies WHERE id = $1`, [req.params.id])
+      require('../adiar').adiar(() => pool.query(`SELECT name, email FROM companies WHERE id = $1`, [req.params.id])
         .then(({ rows: co2 }) => {
           if (!co2[0] || !co2[0].email) return;
           const stars = '★'.repeat(overall) + '☆'.repeat(5 - overall);
@@ -202,8 +202,7 @@ router.post('/', requireAuth, async (req, res, next) => {
               (comment ? `<div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px 18px"><p style="margin:0;white-space:pre-wrap">${esc(comment)}</p></div>` : '') +
               `<p style="margin-top:16px">Pode responder à avaliação na sua página Hivex — as respostas do proprietário ficam visíveis para todos.</p>`,
           });
-        })
-        .catch(err => console.error('[email] review notification failed:', err && err.message));
+        }), 'aviso de avaliação nova');
 
       res.status(201).json(rows[0]);
     } catch (e) {

@@ -228,7 +228,8 @@ app.get('/api/geo', (req, res) => {
 });
 
 app.use('/api/', generalLimiter);
-app.use('/api/auth/', authLimiter);
+// Ler a sessão e a configuração acontece em cada página aberta: não são tentativas
+app.use('/api/auth/', (req, res, next) => (req.method === 'GET' && (req.path === '/me' || req.path === '/config') ? next() : authLimiter(req, res, next)));
 
 // ── Observability: log slow / failing requests ───────────────────────────────
 // Cheap structured log line on >= 1.5 s requests or any 5xx response. Keeps
@@ -484,10 +485,9 @@ const MIGRATIONS = [
      updated_at TIMESTAMPTZ DEFAULT NOW()
    )`,
   `CREATE INDEX IF NOT EXISTS idx_device_tokens_user ON device_tokens(user_id)`,
-  // Owner account: grant admin if it already exists (idempotent). New or
+  // Owner account: grant admin if it already exists AND proved the address (idempotent). New or
   // not-yet-registered accounts are promoted at login via BUILTIN_ADMINS in
   // routes/auth.js — this covers the "already registered" case immediately.
-  `UPDATE users SET is_admin = TRUE WHERE LOWER(email) = 'geral.hivex@gmail.com' AND is_admin IS DISTINCT FROM TRUE`,
 
   // ── Marketplace v2: claims, quote requests, inbox, feature requests ─────────
   // Claim a listing: 6-digit code sent to the company's public email; a
@@ -883,6 +883,18 @@ const MIGRATIONS = [
   // repetir isto em cada bump não mexe em nada.
   `UPDATE claims SET status = 'aprovado' WHERE verified_at IS NOT NULL AND status = 'codigo'`,
   `CREATE INDEX IF NOT EXISTS idx_claims_pendente ON claims(status) WHERE status = 'pendente'`,
+  `ALTER TABLE email_codes ADD COLUMN IF NOT EXISTS attempts INT NOT NULL DEFAULT 0`,
+  // Conta do dono: administradora se já existir e tiver provado o email (no fim: precisa de email_proven_at)
+  `UPDATE users SET is_admin = TRUE WHERE LOWER(email) = 'geral.hivex@gmail.com' AND email_proven_at IS NOT NULL AND is_admin IS DISTINCT FROM TRUE`,
+  // Envio e tentativas do código de confirmação da conta, contados à parte do prazo do código
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS verify_sent_at TIMESTAMPTZ`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS verify_sends INT NOT NULL DEFAULT 0`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS verify_fails INT NOT NULL DEFAULT 0`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS verify_window TIMESTAMPTZ`,
+  // v19: alvará escrito pela própria empresa (não veio do IMPIC nem foi confirmado pela Hivex)
+  `ALTER TABLE companies ADD COLUMN IF NOT EXISTS alvara_declarado BOOLEAN NOT NULL DEFAULT false`,
+  // O registo de visitas deixou de guardar um identificador do browser; os antigos apagam-se
+  `UPDATE site_visits SET visitor = NULL WHERE visitor IS NOT NULL`,
 ];
 
 // Version sentinel: bump this integer WHENEVER a statement is added to
@@ -891,7 +903,7 @@ const MIGRATIONS = [
 // on mismatch (or missing table) they run everything and store the new
 // version. Unlike the old column-existence sentinel this can never skip DROP
 // migrations, because the version is written only after a full run.
-const SCHEMA_VERSION = 18; // v18: claims.status e pedidos de gestão aprovados pelo administrador
+const SCHEMA_VERSION = 19; // v19: companies.alvara_declarado; visitas sem identificador
 
 async function ensureSchema() {
   if (_migrated) return;
@@ -1176,7 +1188,7 @@ app.get('/s/:sector/:city', async (req, res, next) => {
     const { rows } = await require('./db').query(
       `SELECT id, name, city, country, rating, reviews, phone, website
          FROM companies
-        WHERE status = 'approved' AND sector = $1 AND lower(city) = lower($2)
+        WHERE status = 'approved' AND sector = $1 AND replace(lower(city), '-', ' ') = lower($2)
         ORDER BY featured DESC NULLS LAST, rating DESC NULLS LAST, reviews DESC NULLS LAST
         LIMIT 50`, [sector, cidade]);
     if (!rows.length) return res.redirect(302, '/');
@@ -1208,7 +1220,7 @@ app.get('/s/:sector/:city', async (req, res, next) => {
 <meta property="og:url" content="${BASE}/s/${esc(sector)}/${esc(req.params.city)}">
 <meta property="og:image" content="${OG_COVER}">
 <link rel="canonical" href="${BASE}/s/${esc(sector)}/${esc(req.params.city)}">
-<script type="application/ld+json">${JSON.stringify(itemList)}</script>
+<script type="application/ld+json">${JSON.stringify(itemList).replace(/</g, '\\u003c')}</script>
 <style>body{font-family:system-ui;max-width:720px;margin:0 auto;padding:28px 18px;background:#0f172a;color:#e2e8f0}a{color:#93c5fd}li{margin:9px 0}h1{font-size:26px}.cta{display:inline-block;margin:18px 0;background:#f97316;color:#fff;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none}</style>
 </head><body>
 <h1>${esc(label)} em ${esc(cityTitle)}</h1>
@@ -1218,6 +1230,7 @@ app.get('/s/:sector/:city', async (req, res, next) => {
 ${linhas}
 </ol>
 <p><a href="/">Hivex — encontre empresas de construção e serviços</a></p>
+<p style="font-size:13px"><a href="/#legal/terms">Termos de Serviço</a> · <a href="/#legal/privacy">Política de Privacidade</a></p>
 </body></html>`);
   } catch (e) { next(e); }
 });
@@ -1236,7 +1249,7 @@ app.get('/c/:idslug', async (req, res, next) => {
     if (!Number.isFinite(id) || id <= 0) return res.status(404).set('Cache-Control', 'public, max-age=0, s-maxage=600').type('html').send('<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Empresa não disponível | Hivex</title></head><body style="font-family:system-ui;padding:40px;text-align:center;background:#0f172a;color:#e2e8f0"><h1>Esta empresa já não está disponível na Hivex</h1><p><a style="color:#93c5fd" href="/">Encontrar outras empresas →</a></p></body></html>');
     const { rows } = await require('./db').query(
       `SELECT id, name, sector, city, zone, address, postal_code, country,
-              lat, lng, phone, email, website, rating, reviews, description, sectors, alvara,
+              lat, lng, phone, email, website, rating, reviews, description, sectors, alvara, alvara_declarado,
               (logo IS NOT NULL AND logo LIKE 'data:image%') AS has_logo,
               CASE WHEN logo IS NOT NULL THEN extract(epoch from updated_at)::bigint::text END AS logo_v
          FROM companies WHERE id = $1 AND status = 'approved'`, [id]);
@@ -1273,7 +1286,7 @@ app.get('/c/:idslug', async (req, res, next) => {
       ? (String(c.alvara).match(/\d+/) || [''])[0] : '';
     const autoDesc = c.description ? '' :
       `${c.name} é uma empresa de ${_listaPt}${c.city ? ' em ' + c.city : ''}.` +
-      (_alvPt ? ` Está registada no IMPIC, o regulador da construção em Portugal, com o alvará n.º ${_alvPt}.` : '') +
+      (_alvPt && !c.alvara_declarado ? ` Está registada no IMPIC, o regulador da construção em Portugal, com o alvará n.º ${_alvPt}.` : '') +
       (c.email ? ' Pode pedir-lhe um orçamento diretamente pela Hivex.' : '');
     const desc = cortaFrase((c.description
         ? cortaFrase(c.description, 100) + ' · '
@@ -1336,6 +1349,7 @@ ${contactos ? `<p>${esc(contactos)} — disponíveis na ficha completa.</p>` : '
 <a class="cta" href="${esc(spaUrl)}">Ver no mapa, contactar e pedir orçamento →</a>
 ${sCity ? `<p>Mais ${esc(label.toLowerCase())} em ${esc(c.city)}: <a href="${esc(sCity)}">ver lista completa</a></p>` : ''}
 <p><a href="/">Hivex — encontre empresas de construção e serviços</a></p>
+<p style="font-size:13px"><a href="/#legal/terms">Termos de Serviço</a> · <a href="/#legal/privacy">Política de Privacidade</a></p>
 </body></html>`);
   } catch (e) { next(e); }
 });
@@ -1397,8 +1411,9 @@ app.post('/api/visits', async (req, res) => {
     const pool = require('./db');
     const clip = v => (typeof v === 'string' && v ? v.slice(0, 200) : null);
     await pool.query(
-      'INSERT INTO site_visits (visitor, path) VALUES ($1, $2)',
-      [clip(req.body && req.body.visitor), clip(req.body && req.body.path)]
+      // sem identificador nenhum: conta-se a visita, não a pessoa
+      'INSERT INTO site_visits (path) VALUES ($1)',
+      [clip(req.body && req.body.path)]
     );
   } catch (_) { /* swallow — tracking is best-effort */ }
   res.json({ ok: true });

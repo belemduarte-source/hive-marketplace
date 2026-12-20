@@ -4141,6 +4141,15 @@
    está sempre visível e a pílula desenhava-se POR CIMA do login, contacto e
    claim no telemóvel. Toasts continuam por cima dos modais. */
 .overlay{z-index:2500}
+/* o código de confirmação abre por cima da janela que o pediu (mensagens, orçamentos) */
+#verifyOverlay{z-index:2600}
+/* pedido enviado: a lista das empresas no lugar do formulário */
+#rfqOverlay.rfq-ok .modal>:not(.modal-close):not(.rfq-ok-box){display:none!important}
+.rfq-ok-box p{font-size:17px;line-height:1.5;color:var(--text-secondary);margin:0 0 14px}
+.rfq-ok-box ul{list-style:none;margin:0 0 18px;padding:0}
+.rfq-ok-box li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:11px 2px;border-bottom:1px solid var(--border);font-size:16px;color:var(--text)}
+.rfq-ok-box li span{flex:none;max-width:45%;text-align:right;color:var(--text-secondary);font-size:15px}
+.rfq-ok-box .btn-submit{width:100%}
 .toast{z-index:12500}
 
 /* ═══════════════════════════════════════════════════════════════════════════

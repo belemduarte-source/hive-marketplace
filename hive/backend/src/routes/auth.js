@@ -5,7 +5,9 @@ const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const { OAuth2Client } = require('google-auth-library');
 const pool = require('../db');
-const { requireAuth } = require('../middleware/auth');
+const { requireAuth, esquecerConta } = require('../middleware/auth');
+const { adiar } = require('../adiar');
+const { nomePessoa } = require('../limpa');
 const { sendPasswordResetEmail, sendBrandedEmail, sendWelcomeEmail, esc } = require('../email');
 
 const COOKIE_OPTS = {
@@ -31,8 +33,8 @@ function googleClient() {
 
 function signToken(user) {
   return jwt.sign(
-    // ep: emitido com o email já provado (o middleware não precisa de ver se a
-    // sessão foi revogada: ver sessaoRevogada em middleware/auth.js).
+    // ep: emitido com o email já provado (o middleware verifica a sessão com uma
+    // resposta guardada 60 s: ver sessaoRevogada em middleware/auth.js).
     { id: user.id, email: user.email, name: user.name, is_admin: user.is_admin, ep: !!user.email_proven_at },
     process.env.JWT_SECRET,
     { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
@@ -63,6 +65,8 @@ function authBody(req, user, token) {
 const BUILTIN_ADMINS = ['geral.hivex@gmail.com'];
 async function maybeBootstrapAdmin(user) {
   if (!user || user.is_admin) return user;
+  // Só com o email provado: o registo com palavra-passe aceita qualquer endereço
+  if (!user.email_proven_at) return user;
   const list = (process.env.ADMIN_USERS || '')
     .split(',')
     .concat(BUILTIN_ADMINS)
@@ -74,6 +78,7 @@ async function maybeBootstrapAdmin(user) {
       'UPDATE users SET is_admin = TRUE WHERE id = $1 RETURNING *',
       [user.id]
     );
+    esquecerConta(user.id);
     console.log('[auth] promoted to admin via ADMIN_USERS:', user.email);
     return rows[0] || user;
   } catch (e) {
@@ -88,6 +93,7 @@ function safeUser(user) {
     is_admin: user.is_admin,
     picture: user.picture || null,
     email_verified: !!user.email_verified,
+    email_proven: !!user.email_proven_at,
   };
 }
 
@@ -124,6 +130,13 @@ async function sendUserVerifyCode(user) {
 // sessões abertas até aqui terminam (decisão do dono, 2026-11-02). Quem usa a sua
 // própria palavra-passe volta com o código por email ou define outra em
 // "Esqueceu a palavra-passe?", e fica avisado por email.
+// Quando as outras sessões de uma conta terminam, os avisos no telemóvel que elas
+// ativaram também: senão quem lá estava continuava a receber o que chega à conta.
+async function _semAvisos(id) {
+  esquecerConta(id);
+  await pool.query('DELETE FROM push_subscriptions WHERE user_id = $1', [id]).catch(() => {});
+  await pool.query('DELETE FROM device_tokens WHERE user_id = $1', [id]).catch(() => {});
+}
 async function provarEmail(user) {
   if (user.email_verified && user.email_proven_at) return user;
   const perdeSenha = !user.email_proven_at && !!user.password_hash;
@@ -134,6 +147,7 @@ async function provarEmail(user) {
                       sessions_valid_from = CASE WHEN email_proven_at IS NULL THEN NOW() ELSE sessions_valid_from END
       WHERE id = $1 RETURNING *`, [user.id]);
   const provado = rows[0] || user;
+  if (!user.email_proven_at) await _semAvisos(user.id);
   if (perdeSenha) {
     try {
       await sendBrandedEmail({
@@ -220,11 +234,12 @@ async function verifyTurnstile(token, ip) {
 // POST /api/auth/register
 router.post('/register', async (req, res, next) => {
   try {
-    const { name, password, turnstileToken } = req.body;
+    const { password, turnstileToken } = req.body;
+    const name = nomePessoa(req.body && req.body.name);
     const email = normalizeEmail(req.body && req.body.email);
     if (!name || !email || !password) return res.status(400).json({ error: 'name, email e password são obrigatórios' });
     if (!isValidEmail(email)) return res.status(400).json({ error: 'Email inválido' });
-    if (password.length < 8 || !/[a-zA-Z]/.test(password) || !/[0-9]/.test(password)) return res.status(400).json({ error: 'A palavra-passe deve ter pelo menos 8 caracteres, incluindo letras e números' });
+    if (typeof password !== 'string' || password.length < 8 || !/[a-zA-Z]/.test(password) || !/[0-9]/.test(password)) return res.status(400).json({ error: 'A palavra-passe deve ter pelo menos 8 caracteres, incluindo letras e números' });
     if (passwordTooWeak(password)) return res.status(400).json({ error: 'Esta palavra-passe é demasiado comum. Escolha outra.' });
 
     if (!(await verifyTurnstile(turnstileToken, req.ip))) {
@@ -248,8 +263,7 @@ router.post('/register', async (req, res, next) => {
     );
     const user = rows[0];
 
-    sendWelcomeEmail(user).catch(err =>
-      console.error('[auth] welcome email send failed for', user.email, err.message));
+    adiar(() => sendWelcomeEmail(user), 'email de boas-vindas');
 
     const token = signToken(user);
     res.cookie('hive_token', token, COOKIE_OPTS);
@@ -270,11 +284,17 @@ router.post('/send-verify', requireAuth, async (req, res, next) => {
     const { rows } = await pool.query('SELECT * FROM users WHERE id = $1', [req.user.id]);
     const user = rows[0];
     if (!user) return res.status(401).json({ error: 'Utilizador não encontrado' });
-    if (user.email_verified) return res.json({ ok: true, already: true });
-    // Throttle: at most 1 code per minute per account (codes last 30 min anyway).
-    if (user.verify_expires && new Date(user.verify_expires).getTime() - Date.now() > 29 * 60 * 1000) {
-      return res.status(429).json({ error: 'Aguarde um minuto antes de pedir novo código.' });
-    }
+    // email_verified é TRUE para todas as contas; a prova é email_proven_at
+    if (user.email_proven_at) return res.json({ ok: true, already: true });
+    // No máximo 1 código por minuto e 5 por hora (cada um é um email para esse endereço)
+    const { rows: lim } = await pool.query(
+      `UPDATE users SET verify_sent_at = NOW(),
+              verify_sends = CASE WHEN verify_window > NOW() - INTERVAL '1 hour' THEN verify_sends + 1 ELSE 1 END,
+              verify_window = CASE WHEN verify_window > NOW() - INTERVAL '1 hour' THEN verify_window ELSE NOW() END
+        WHERE id = $1 AND (verify_sent_at IS NULL OR verify_sent_at < NOW() - INTERVAL '60 seconds')
+          AND NOT (verify_window > NOW() - INTERVAL '1 hour' AND verify_sends >= 5)
+        RETURNING id`, [user.id]);
+    if (!lim.length) return res.status(429).json({ error: 'Já enviámos um código há pouco. Use esse ou peça outro mais tarde.' });
     await sendUserVerifyCode(user);
     res.json({ ok: true });
   } catch (e) { next(e); }
@@ -288,16 +308,26 @@ router.post('/verify-email', requireAuth, async (req, res, next) => {
     const { rows } = await pool.query('SELECT * FROM users WHERE id = $1', [req.user.id]);
     const user = rows[0];
     if (!user) return res.status(401).json({ error: 'Utilizador não encontrado' });
-    if (user.email_verified) return res.json({ ok: true, user: safeUser(user) });
+    if (user.email_proven_at) return res.json({ ok: true, user: safeUser(user) });
+    // 10 códigos errados em 24 h fecham a confirmação até ao dia seguinte
+    if (user.verify_fails >= 10 && user.verify_window && Date.now() - new Date(user.verify_window).getTime() < 24 * 3600e3) {
+      return res.status(429).json({ error: 'Demasiadas tentativas. Tente novamente amanhã.' });
+    }
     if (!user.verify_code || user.verify_code !== code ||
         !user.verify_expires || new Date(user.verify_expires).getTime() < Date.now()) {
+      // cada tentativa errada tira 6 dos 30 minutos: cinco, e é preciso outro código
+      await pool.query(
+        `UPDATE users SET verify_expires = verify_expires - INTERVAL '6 minutes',
+                verify_fails = CASE WHEN verify_window > NOW() - INTERVAL '24 hours' THEN verify_fails + 1 ELSE 1 END,
+                verify_window = CASE WHEN verify_window > NOW() - INTERVAL '24 hours' THEN verify_window ELSE NOW() END
+          WHERE id = $1`, [user.id]);
       return res.status(400).json({ error: 'Código errado ou expirado. Peça um novo código.' });
     }
     const { rows: upd } = await pool.query(
       `UPDATE users SET email_verified = TRUE, email_proven_at = COALESCE(email_proven_at, NOW()),
                         verify_code = NULL, verify_expires = NULL
         WHERE id = $1 RETURNING *`, [user.id]);
-    res.json({ ok: true, user: safeUser(upd[0]) });
+    res.json({ ok: true, ...(await issueSession(req, res, upd[0])) });
   } catch (e) { next(e); }
 });
 
@@ -429,8 +459,7 @@ router.post('/code/verify', async (req, res, next) => {
 
     // O código chegou a este email: fica provado (selo «contacto verificado»).
     const { user, isNew } = await contaDoEmailProvado(email, _nameFromEmail(email));
-    if (isNew) sendWelcomeEmail(user).catch(err =>
-      console.error('[auth] welcome email send failed for', user.email, err.message));
+    if (isNew) adiar(() => sendWelcomeEmail(user), 'email de boas-vindas');
     res.json({ ...(await issueSession(req, res, user)), isNew });
   } catch (e) { next(e); }
 });
@@ -439,7 +468,7 @@ router.post('/code/verify', async (req, res, next) => {
 // provisório tirado do email; o utilizador corrige-o num passo).
 router.patch('/me', requireAuth, async (req, res, next) => {
   try {
-    const name = String((req.body && req.body.name) || '').replace(/\s+/g, ' ').trim();
+    const name = nomePessoa(req.body && req.body.name);
     if (name.length < 2 || name.length > 80) {
       return res.status(400).json({ error: 'Indique um nome com 2 a 80 caracteres.' });
     }
@@ -469,7 +498,7 @@ router.get('/me', requireAuth, async (req, res, next) => {
     const user = rows[0];
     let token = null;
     // Com o email provado, o token novo leva `ep` e o middleware deixa de consultar
-    // a BD em cada pedido desta sessão (tokens anteriores a isto ou à prova).
+    // a BD em cada pedido desta sessão (só uma vez por minuto).
     const adminMudou = !!user.is_admin !== !!req.user.is_admin;
     if (adminMudou || (user.email_proven_at && !req.user.ep)) {
       token = signToken(user);
@@ -528,7 +557,7 @@ router.post('/google', async (req, res, next) => {
 
     const googleId = payload.sub;
     const email    = String(payload.email).toLowerCase();
-    const name     = payload.name || payload.given_name || email.split('@')[0];
+    const name     = nomePessoa(payload.name || payload.given_name) || email.split('@')[0];
     const picture  = payload.picture || null;
 
     // 1. Try google_id
@@ -606,9 +635,7 @@ router.post('/forgot-password', async (req, res, next) => {
 
     const appUrl = (process.env.APP_URL || '').replace(/\/$/, '');
     const resetUrl = `${appUrl}/#reset-password/${token}`;
-    sendPasswordResetEmail(user, resetUrl)
-      .then(() => console.log('[email] password reset sent to', user.email))
-      .catch(err => console.error('[email] password reset failed:', err && (err.stack || err.message || err)));
+    adiar(() => sendPasswordResetEmail(user, resetUrl), 'email de recuperação da palavra-passe');
 
     res.json(generic);
   } catch (e) {
@@ -630,15 +657,17 @@ router.post('/reset-password', async (req, res, next) => {
     if (!rows[0]) return res.status(400).json({ error: 'Hiperligação inválida ou expirada. Peça uma nova.' });
 
     // O link chegou ao email da conta: fica provado (selo «contacto verificado»).
-    // Se foi a primeira prova, as sessões abertas até aqui terminam (provarEmail).
+    // As sessões abertas até aqui terminam: quem recupera a palavra-passe pode estar
+    // a tirar outra pessoa da conta.
     const passwordHash = await bcrypt.hash(password, 10);
     await pool.query(
       `UPDATE users SET password_hash = $1, password_reset_token = NULL, password_reset_expires_at = NULL,
-                        sessions_valid_from = CASE WHEN email_proven_at IS NULL THEN NOW() ELSE sessions_valid_from END,
+                        sessions_valid_from = NOW(),
                         email_proven_at = COALESCE(email_proven_at, NOW())
         WHERE id = $2`,
       [passwordHash, rows[0].id]
     );
+    await _semAvisos(rows[0].id);
     res.json({ ok: true });
   } catch (e) {
     next(e);
@@ -670,8 +699,12 @@ router.post('/change-password', requireAuth, async (req, res, next) => {
     }
 
     const hash = await bcrypt.hash(newPassword, 10);
-    await pool.query('UPDATE users SET password_hash = $1 WHERE id = $2', [hash, user.id]);
-    res.json({ ok: true });
+    // As outras sessões terminam; esta continua, com um token novo. A hora é a
+    // deste servidor, a mesma do token: a da BD podia ir um segundo à frente.
+    const { rows: nova } = await pool.query(
+      'UPDATE users SET password_hash = $1, sessions_valid_from = $3 WHERE id = $2 RETURNING *', [hash, user.id, new Date()]);
+    await _semAvisos(user.id);
+    res.json({ ok: true, ...(await issueSession(req, res, nova[0])) });
   } catch (e) {
     next(e);
   }
@@ -705,6 +738,7 @@ router.delete('/me', requireAuth, async (req, res, next) => {
       if (fs.length) await require('./tenders')._paraLixo(fs.map(f => f.pathname));
     } catch (e) { console.error('[auth] anexos dos concursos por apagar:', e.message); }
     await pool.query('DELETE FROM users WHERE id = $1', [user.id]);
+    esquecerConta(user.id);
     // O email sai também dos códigos de acesso: a política promete apagar os
     // dados da conta e um código ainda válido voltaria a criá-la. Se isto
     // falhar, a limpeza diária apanha a linha (routes/marketplace.js).

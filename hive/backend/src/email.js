@@ -391,7 +391,8 @@ async function sendPasswordResetEmail(user, resetUrl) {
 // content inside it must be escaped by the caller via esc(). `headers` segue
 // para o deliver() (ex.: List-Unsubscribe nos convites de concursos).
 async function sendBrandedEmail({ to, replyTo, subject, title, bodyHtml, headers }) {
-  if (!emailConfigured() || !to) return;
+  // null = não saiu (sem fornecedor): quem precisa de saber se foi enviado compara com null
+  if (!emailConfigured() || !to) return null;
   const html = `
 <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden">
   <div style="background:#f97316;padding:24px 32px">
@@ -403,7 +404,7 @@ async function sendBrandedEmail({ to, replyTo, subject, title, bodyHtml, headers
     <p style="color:#6b7280;font-size:13px;margin:0">Equipa Hivex Marketplace · <a href="https://www.hivex.pt" style="color:#f97316">hivex.pt</a></p>
   </div>
 </div>`;
-  await deliver({ to, replyTo, subject, html, headers });
+  return deliver({ to, replyTo, subject, html, headers });
 }
 
 /**

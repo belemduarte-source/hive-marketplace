@@ -93,12 +93,12 @@ async function webhookHandler(req, res) {
             WHERE id = $1`, [companyId, String(months)]);
         const adminEmail = process.env.ADMIN_EMAIL || process.env.SMTP_USER;
         if (adminEmail) {
-          sendBrandedEmail({
+          require('../adiar').adiar(() => sendBrandedEmail({
             to: adminEmail,
             subject: `[Hivex] 💰 Destaque pago — empresa ${companyId} (${months}m)`,
             title: 'Hivex — destaque pago',
             bodyHtml: `<p>Pagamento Stripe confirmado para a empresa <strong>${esc(String(companyId))}</strong> (${months} mês/meses). Destaque ativado automaticamente.</p>`,
-          }).catch(() => {});
+          }), 'aviso de destaque pago');
         }
       }
     }
@@ -111,10 +111,7 @@ async function webhookHandler(req, res) {
 
 // Cron diário: expira destaques vencidos (só os geridos por featured_until).
 router.get('/billing/expire-features', async (req, res) => {
-  const secret = process.env.CRON_SECRET;
-  const fromCron = !!req.headers['x-vercel-cron'];
-  const authed = secret && req.headers.authorization === `Bearer ${secret}`;
-  if (!fromCron && !authed) return res.status(401).json({ error: 'unauthorized' });
+  if (!require('../adiar').eCron(req)) return res.status(401).json({ error: 'unauthorized' });
   const { rowCount } = await pool.query(
     `UPDATE companies SET featured = FALSE, updated_at = NOW()
       WHERE featured = TRUE AND featured_until IS NOT NULL AND featured_until < NOW()`);

@@ -243,6 +243,7 @@ const translations = {
     rqEmailNote:'Cada pedido novo chega também por email, ao endereço da ficha da empresa.',
     rqReplyHint:'Escreva a sua resposta a {c}. A mensagem fica guardada aqui e chega-lhe por email.',
     rqMore:'Ver mais',
+    rfqCityUnknown:"Não reconhecemos esta localidade. Escreva a cidade, vila ou freguesia (ex.: Braga).", rfqOkTitle:"Pedido enviado", rfqOkText:"Enviámos o seu pedido a {n}. As respostas chegam ao seu email.", rfqOk1:"1 empresa", rfqOkN:"{n} empresas", rfqOkClose:"Fechar", emailProvaMsgs:"Para ver as suas mensagens, confirme que este email é seu. Enviámos um código para {e}.", emailProvaOrc:"Para ver também os pedidos que fez sem entrar, confirme que este email é seu. Enviámos um código para {e}.", alvaraDeclarado:"indicado pela empresa", siteTitle:"Hivex — Empresas de construção e serviços: orçamentos grátis",
     rfqNone:'Não encontrámos empresas desta área, perto de si, que possam receber pedidos por email. Escolha outra área ou veja a lista de empresas e contacte-as diretamente.',
     tnMenu:'Concursos',
     tnRfqLink:'Tem um projeto ou caderno de encargos? Lance um concurso com anexos →',
@@ -442,7 +443,7 @@ const translations = {
     profileTitle:"O Meu Perfil",
     contactTitle:"Enviar Mensagem", contactSub:"A sua mensagem será entregue directamente à empresa",
     contactMsgLabel:"Mensagem", contactMsgPh:"Olá! Gostaria de solicitar informações sobre os vossos serviços...",
-    contactPrivacy:"O email da empresa nunca é partilhado consigo — a Hivex entrega a mensagem de forma segura.",
+    contactPrivacy:"A Hivex entrega a mensagem à empresa, que responde para o seu email.",
     adminTitle:"Painel de Administração", adminTabStats:"Estatísticas", adminTabPending:"Pendentes", adminTabAll:"Todas", adminTabReports:"Reportes",
     loadingGeneric:"A carregar...",
     statusTitle:"Estado do Registo", statusPrompt:"Introduza o email com que registou a sua empresa para verificar o estado.", statusVerify:"Verificar",
@@ -482,7 +483,7 @@ const translations = {
     sortBy:'Ordenar Por', sortRating:'Melhor Avaliação', sortReviews:'Mais Avaliados', sortName:'Nome A–Z',
     sectorArea:'Área de Atividade', minRating:'Avaliação',
     ratingAny:'Qualquer avaliação', ratingOrMore:'ou mais',
-    searchRadius:'Raio de Pesquisa', radiusAll:'Todo', featured:'Destaque', ignoreRadius:'Não Usar Raio de Pesquisa', nearbyTitle:'Empresas Próximas', nearbyRefCentro:'Distâncias ao centro do mapa', nearbySoDestacadas:'As empresas nesta zona estão nas Destacadas acima', contactYourName:'O seu nome', contactYourEmail:'O seu email (para a empresa responder)', contactNameReq:'Indique o seu nome', contactEmailReq:'Indique um email válido', retryBtn:'Tentar novamente', clearFiltersBtn:'Limpar filtros', resultsCount:'empresas encontradas', chatToday:'Hoje', chatYesterday:'Ontem', alertSaveBtn:'Avisar-me de novas', alertSaved:'Alerta criado! Receberá um email quando houver novas empresas.', alertsTitle:'Os meus alertas', alertDeleted:'Alerta removido', pushBtn:'Ativar notificações', pushOn:'Notificações ativas neste dispositivo', rvVerified:'contacto verificado', navHow:'Como funciona', dpCompare:'Comparar', dpMission:'Missão', dpVision:'Visão', allCountries:'Todos os países', profFilterPh:'Filtrar por nome ou cidade…', profShowMore:'Mostrar mais', profShowing:'A mostrar', dpStreetTitle:'Vista de Rua (Street View)', svOpenExternal:'Abrir no Google Maps ↗', svFallback:'Se a vista não carregar, ', svFallbackLink:'abra no Google Maps', claimLink:'É a sua empresa? Reclame esta ficha', claimTitle:'Reclamar ficha da empresa', claimIntro:'Para provar que gere esta empresa, enviamos um código de 6 dígitos para o email público da ficha. Com a ficha reclamada pode editar os dados, responder a avaliações e ver estatísticas.', claimSendBtn:'Enviar código para o email da ficha', claimSentTo:'Código enviado para', claimVerifyBtn:'Confirmar código', claimSuccess:'Ficha reclamada! Já pode editar os dados e ver as mensagens.', claimNeedLogin:'Inicie sessão para reclamar a ficha', claimCodeInvalid:'Introduza o código de 6 dígitos', rfqCta:'Pedir Orçamentos Grátis', rfqTitle:'Pedir orçamentos', rfqIntro:'Descreva o trabalho — enviamos o pedido às empresas certas da sua zona e as propostas chegam diretamente ao seu email.', rfqSector:'Área de atividade', rfqDesc:'Descrição do trabalho', rfqDescPh:'Ex.: Remodelação completa de casa de banho (~4 m²): substituição de loiças, azulejos e canalização.', rfqCity:'Localidade', rfqTimeline:'Prazo desejado', rfqBudget:'Orçamento indicativo', rfqPhone:'Telefone (opcional)', rfqEmail:'O seu email', rfqSend:'Enviar pedido às empresas', rfqSentA:'Pedido enviado a', rfqSentB:'empresas! As propostas chegarão ao seu email.', rfqDescShort:'Descreva o trabalho com mais detalhe (mínimo 20 caracteres)', rfqCityReq:'Indique a localidade', tlFlex:'Flexível', tlUrgent:'Urgente', tl1m:'No próximo mês', tl3m:'Nos próximos 3 meses', budNS:'Ainda não sei', inboxBtn:'Mensagens de clientes', inboxTitle:'Mensagens de clientes', inboxEmpty:'Ainda não há mensagens.', inboxReplyPh:'Escreva a sua resposta…', inboxReplySend:'Responder', inboxReplySent:'Resposta enviada ao cliente', inboxYou:'Você', featureBtn:'Pedir destaque', featureSent:'Pedido de destaque enviado ao administrador',
+    searchRadius:'Raio de Pesquisa', radiusAll:'Todo', featured:'Destaque', ignoreRadius:'Não Usar Raio de Pesquisa', nearbyTitle:'Empresas Próximas', nearbyRefCentro:'Distâncias ao centro do mapa', nearbySoDestacadas:'As empresas nesta zona estão nas Destacadas acima', contactYourName:'O seu nome', contactYourEmail:'O seu email (para a empresa responder)', contactNameReq:'Indique o seu nome', contactEmailReq:'Indique um email válido', retryBtn:'Tentar novamente', clearFiltersBtn:'Limpar filtros', resultsCount:'empresas encontradas', chatToday:'Hoje', chatYesterday:'Ontem', alertSaveBtn:'Avisar-me de novas', alertSaved:'Alerta criado! Receberá um email quando houver novas empresas.', alertsTitle:'Os meus alertas', alertDeleted:'Alerta removido', pushBtn:'Ativar notificações', pushOn:'Notificações ativas neste dispositivo', rvVerified:'contacto verificado', navHow:'Como funciona', dpCompare:'Comparar', dpMission:'Missão', dpVision:'Visão', allCountries:'Todos os países', profFilterPh:'Filtrar por nome ou cidade…', profShowMore:'Mostrar mais', profShowing:'A mostrar', dpStreetTitle:'Vista de Rua (Street View)', svOpenExternal:'Abrir no Google Maps ↗', svFallback:'Se a vista não carregar, ', svFallbackLink:'abra no Google Maps', claimLink:'É a sua empresa? Reclame esta ficha', claimTitle:'Reclamar ficha da empresa', claimIntro:'Para provar que gere esta empresa, enviamos um código de 6 dígitos para o email público da ficha. Com a ficha reclamada pode editar os dados, responder a avaliações e ver estatísticas.', claimSendBtn:'Enviar código para o email da ficha', claimSentTo:'Código enviado para', claimVerifyBtn:'Confirmar código', claimSuccess:'Ficha reclamada! Já pode editar os dados e ver as mensagens.', claimNeedLogin:'Inicie sessão para reclamar a ficha', claimCodeInvalid:'Introduza o código de 6 dígitos', rfqCta:'Pedir Orçamentos Grátis', rfqTitle:'Pedir orçamentos', rfqIntro:"Descreva o trabalho. Enviamos o pedido a um máximo de 10 empresas perto da obra, que respondem para o seu email.", rfqSector:'Área de atividade', rfqDesc:'Descrição do trabalho', rfqDescPh:'Ex.: Remodelação completa de casa de banho (~4 m²): substituição de loiças, azulejos e canalização.', rfqCity:'Localidade', rfqTimeline:'Prazo desejado', rfqBudget:'Orçamento indicativo', rfqPhone:'Telefone (opcional)', rfqEmail:'O seu email', rfqSend:'Enviar pedido às empresas', rfqSentA:'Pedido enviado a', rfqSentB:'empresas! As propostas chegarão ao seu email.', rfqDescShort:'Descreva o trabalho com mais detalhe (mínimo 20 caracteres)', rfqCityReq:'Indique a localidade', tlFlex:'Flexível', tlUrgent:'Urgente', tl1m:'No próximo mês', tl3m:'Nos próximos 3 meses', budNS:'Ainda não sei', inboxBtn:'Mensagens de clientes', inboxTitle:'Mensagens de clientes', inboxEmpty:'Ainda não há mensagens.', inboxReplyPh:'Escreva a sua resposta…', inboxReplySend:'Responder', inboxReplySent:'Resposta enviada ao cliente', inboxYou:'Você', featureBtn:'Pedir destaque', featureSent:'Pedido de destaque enviado ao administrador',
     topRated:'Top Rated', verified:'Verificado', newEntry:'Novo Registo',
     specialties:'Especialidades',
     mapLive:'Mapa em tempo real', mapCity:'Lisboa, Portugal',
@@ -500,7 +501,7 @@ const translations = {
     alvaraImpic:'Alvará IMPIC', alvaraImpicTip:'Empresa com alvará de construção registado no IMPIC, a autoridade pública portuguesa da construção.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licença {x} confirmada no registo oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de empreiteiro de obras particulares registado no IMPIC (não é um alvará).', ccFeatSemFiltro:'Nenhuma empresa destacada com estes filtros.',
-    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Nenhuma empresa com estes filtros.", ccMinhaLoc:"Usar a minha localização", ssOficioEm:"{o} em {l}", ccDistDe:"Distâncias a partir de {x}", ctEnviarPedido:"Enviar pedido", ctOrcTexto:"Olá! Gostaria de pedir um orçamento.\n\nServiço: {setor}\nO que preciso: \nLocal da obra: {local}\n\nObrigado.", ctOrcFalta:"Escreva primeiro o que precisa, para a empresa poder responder.", ccDistancia:'Distância', ccAteKm:'Até {x}', recsBtnCurto:'Responda a 3 perguntas', ccPais:'País', ccComAlvara:'Com alvará', ccComAlvaraTip:'Mostrar só empresas com alvará ou licença verificados', ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
+    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Nenhuma empresa com estes filtros.", ccMinhaLoc:"Usar a minha localização", ssOficioEm:"{o} em {l}", ccDistDe:"Distâncias a partir de {x}", ctEnviarPedido:"Enviar pedido", ctOrcTexto:"Olá! Gostaria de pedir um orçamento.\n\nServiço: {setor}\nO que preciso: \nLocal da obra: {local}\n\nObrigado.", ctOrcFalta:"Escreva primeiro o que precisa, para a empresa poder responder.", ccDistancia:'Distância', ccAteKm:'Até {x}', recsBtnCurto:'Responda a 3 perguntas', ccPais:'País', ccComAlvara:'Com alvará', ccComAlvaraTip:"Mostrar só empresas com alvará ou licença de um registo oficial", ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
     detailNoActivities:'Sem áreas de atividade indicadas',
     credRequired:'Obrigatória', credOptional:'Opcional',
     credLoginToView:'Inicie sessão para ver',
@@ -597,7 +598,7 @@ const translations = {
       setubal:'Setúbal', porto:'Porto', braga:'Braga'
     },
     emailTitle:'Pedido de Orçamento',
-    emailSub:'Enviado diretamente para o fornecedor via e-mail verificado.',
+    emailSub:"Enviado para o email da empresa.",
     emailSubject:'Assunto', emailSubjectVal:'Pedido de Orçamento – Hivex Marketplace',
     emailType:'Tipo de Pedido',
     emailTypes:['Pedido de Orçamento','Pedido de Informação','Proposta de Parceria'],
@@ -625,7 +626,7 @@ const translations = {
     heroSub:'A Hivex une empresas e particulares aos melhores fornecedores de serviços — de forma rápida, transparente e com total controlo.',
     heroBtnSearch:'Explorar Empresas', heroBtnRegister:'Registar a minha Empresa',
     whatLabel:'O que é a Hivex', whatTitle:'Uma plataforma para todos',
-    whatSub:'A Hivex foi criada para simplificar a forma como clientes e fornecedores se encontram. Seja uma empresa à procura de parceiros estratégicos, seja um particular que precisa de um serviço rápido — a Hivex liga-os a especialistas de confiança, com avaliações verificadas e contacto direto.',
+    whatSub:"A Hivex simplifica a forma como clientes e fornecedores se encontram: empresas à procura de parceiros e particulares que precisam de um serviço, com contacto direto.",
     uc1Title:'Empresa para Empresa (B2B)', uc1Desc:'Empresas que procuram fornecedores, subcontratados ou parceiros estratégicos. Ideal para projetos de maior dimensão, contratos de longo prazo e relações comerciais continuadas.',
     uc2Title:'Particular para Empresa (B2C)', uc2Desc:'Particulares que precisam de um serviço profissional para uso pessoal ou doméstico — renovação, obra, instalação ou manutenção. Simples, rápido e sem intermediários.',
     houseLabel:'Exemplo prático', houseTitle:'Construir uma casa? Encontre todos os especialistas',
@@ -660,13 +661,13 @@ const translations = {
     helpMissionTitle:'Missão', helpMissionDesc:'Simplificar e democratizar o acesso a serviços profissionais de qualidade, criando um ecossistema transparente onde empresas e profissionais podem crescer juntos, sem intermediários desnecessários.',
     helpVisionTitle:'Visão', helpVisionDesc:'Ser a plataforma de referência em Portugal para ligar empresas e profissionais, promovendo crescimento económico e criando oportunidades para todos.',
     navLogin:'Entrar / Registar', navHelp:'Ajuda',
-    welcomeExplore:'Explorar o mapa', authOneDoorSub:"Entre ou crie conta em segundos — sem palavras-passe.", authSendCode:"Receber código por email", authSendNote:"Enviamos um código de 6 dígitos. Se ainda não tem conta, é criada na hora.", authUsePassword:"Prefiro entrar com palavra-passe", authUseCode:"Entrar com código por email", authCodeSentTo:"Enviámos um código de 6 dígitos para", authNoCode:"Não recebeu? Veja o spam ou", authResend:"reenviar", authChangeEmail:"mudar email", authNameAsk:"Conta criada! Como gostaria de ser tratado?", authContinue:"Continuar", authOwnerHint:"Tem uma empresa?", authOwnerCta:"Registe-a ou reclame a sua ficha →", authEmailInvalid:"Indique um email válido.", authCodeResent:"Enviámos um novo código.", claimTargetLbl:"Enviaremos o código para", claimGuestNote:"Não precisa de criar conta: ao confirmar o código, entra na Hivex com este email e a ficha fica sua.", claimNoEmailMsg:"Esta ficha não tem email público. Escreva-nos para geral.hivex@gmail.com e tratamos do pedido.", claimNoAccess:"Não tem acesso a este email? Escreva-nos para <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"A sua empresa na Hivex", cfIntro:"Muitas empresas já estão no mapa. Procure a sua — se já existir, basta reclamá-la, sem preencher nada.", cfPh:"Nome ou NIF da empresa", cfNotFound:"Não encontro a minha empresa — registar nova →", cfNoResults:"Nenhuma empresa encontrada com esse nome.", cfClaimBtn:"É a minha — reclamar", cfAlreadyOwned:"Já tem gestor", cfEdit:"Editar a minha ficha", regDupClaim:"Esta empresa já está na Hivex — reclame a ficha existente.", welcomeOwnerCta:"Apareça no mapa — registe ou reclame a sua ficha →", listShowMore:'Mostrar mais empresas', listShownOf:'{a} de {b}', aboutTitle:'Sobre', aboutAutoNote:'Resumo automático, com base nos dados públicos da empresa.', claimIncomplete:'Esta ficha está incompleta. É a sua empresa? Reclame-a e acrescente descrição, logótipo e fotos.', contactReviewNote:'Cerca de uma semana depois, poderemos enviar-lhe um único email a pedir que avalie esta empresa.', reviewLoginNeeded:'Inicie sessão para escrever uma avaliação.', welcomeTrustMod:'Empresas moderadas (NIF + Certidão)', welcomeTrustEu:'Dados na Europa',
+    welcomeExplore:'Explorar o mapa', authOneDoorSub:"Entre ou crie conta em segundos — sem palavras-passe.", authSendCode:"Receber código por email", authSendNote:"Enviamos um código de 6 dígitos. Se ainda não tem conta, é criada na hora.", authUsePassword:"Prefiro entrar com palavra-passe", authUseCode:"Entrar com código por email", authCodeSentTo:"Enviámos um código de 6 dígitos para", authNoCode:"Não recebeu? Veja o spam ou", authResend:"reenviar", authChangeEmail:"mudar email", authNameAsk:"Conta criada! Como gostaria de ser tratado?", authContinue:"Continuar", authOwnerHint:"Tem uma empresa?", authOwnerCta:"Registe-a ou reclame a sua ficha →", authEmailInvalid:"Indique um email válido.", authCodeResent:"Enviámos um novo código.", claimTargetLbl:"Enviaremos o código para", claimGuestNote:"Não precisa de criar conta: ao confirmar o código, entra na Hivex com este email e a ficha fica sua.", claimNoEmailMsg:"Esta ficha não tem email público. Escreva-nos para geral.hivex@gmail.com e tratamos do pedido.", claimNoAccess:"Não tem acesso a este email? Escreva-nos para <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"A sua empresa na Hivex", cfIntro:"Muitas empresas já estão no mapa. Procure a sua — se já existir, basta reclamá-la, sem preencher nada.", cfPh:"Nome ou NIF da empresa", cfNotFound:"Não encontro a minha empresa — registar nova →", cfNoResults:"Nenhuma empresa encontrada com esse nome.", cfClaimBtn:"É a minha — reclamar", cfAlreadyOwned:"Já tem gestor", cfEdit:"Editar a minha ficha", regDupClaim:"Esta empresa já está na Hivex — reclame a ficha existente.", welcomeOwnerCta:"Apareça no mapa — registe ou reclame a sua ficha →", listShowMore:'Mostrar mais empresas', listShownOf:'{a} de {b}', aboutTitle:'Sobre', aboutAutoNote:'Resumo automático, com base nos dados públicos da empresa.', claimIncomplete:'Esta ficha está incompleta. É a sua empresa? Reclame-a e acrescente descrição, logótipo e fotos.', contactReviewNote:'Cerca de uma semana depois, poderemos enviar-lhe um único email a pedir que avalie esta empresa.', reviewLoginNeeded:'Inicie sessão para escrever uma avaliação.', welcomeTrustMod:"Alvará ou licença à vista na ficha", welcomeTrustEu:"Pedir orçamentos é grátis",
     themeToDark:'Escuro', themeToLight:'Claro', themeModeDark:'Modo escuro', themeModeLight:'Modo claro',
     navFavourites:'Favoritos', navFaq:'FAQ', navPrivacy:'Privacidade', avatarLogout:'Terminar Sessão', avatarFaqHelp:'FAQ & Ajuda',
     lpHeroRegisterCta:'Criar conta grátis', lpHeroRegisterHint:'Peça orçamentos, guarde favoritos e registe a sua empresa.',
     lpHeroLoginHint:'Já tem conta?', lpHeroLoginLink:'Entrar',
     lpHeroTitle:'Encontre os melhores<br><span class="hero-accent">profissionais</span> de construção',
-    lpHeroSub:'Compare avaliações e peça orçamentos em minutos.',
+    lpHeroSub:"Peça orçamentos grátis a várias empresas, em minutos.",
     lpEarlyAccessText:'Plataforma nova — registe a sua empresa em minutos.',
     lpTabLocation:'Por Localização', lpTabActivity:'Por Atividade',
     lpLocationLabel:'Localização', lpLocationPh:'Lisboa, Porto, Braga...',
@@ -684,7 +685,7 @@ const translations = {
     lpB2bDesc:'Encontre fornecedores, parceiros estratégicos e subcontratados especializados. Ideal para projetos exigentes e contratos a longo prazo.',
     lpB2bBtn:'Explorar como empresa →',
     lpB2cBadge:'B2C · Para Particulares', lpB2cTitle:'Particular para Empresa',
-    lpB2cDesc:'Precisa de reparações, renovações ou instalações? Compare profissionais verificados e peça orçamentos sem complicações.',
+    lpB2cDesc:"Precisa de reparações, renovações ou instalações? Compare profissionais e peça orçamentos sem complicações.",
     lpB2cBtn:'Encontrar profissional →',
     // ── Missing i18n keys ──
     toastEmailUnavailable:'Email não disponível — utilize o WhatsApp ou Chat interno',
@@ -803,16 +804,16 @@ const translations = {
     testimonial1Name:'A sua empresa aqui',
     testimonial1Sector:'Registe-se na HIVE',
     testimonial1Quote:'Junte-se à plataforma e conecte-se com novos clientes em toda Portugal.',
-    testimonial2Name:'Profissionais verificados',
-    testimonial2Sector:'Qualidade garantida',
-    testimonial2Quote:'Todas as empresas são avaliadas pelos clientes para garantir o melhor serviço.',
+    testimonial2Name:"Empresas de construção",
+    testimonial2Sector:"Em Portugal e no estrangeiro",
+    testimonial2Quote:"Os clientes podem avaliar as empresas que contrataram.",
     testimonial3Name:'Orçamentos gratuitos',
     testimonial3Sector:'Sem compromisso',
     testimonial3Quote:'Peça orçamentos a vários profissionais e compare preços facilmente.',
     testimonial4Name:'Chave na mão',
     testimonial4Sector:'Projetos completos',
     testimonial4Quote:'Encontre todos os profissionais para o seu projeto numa só plataforma.',
-    footerDesc:'Marketplace de construção em Portugal. Conectamos empresas e particulares com profissionais verificados.',
+    footerDesc:"Marketplace de construção em Portugal. Ligamos empresas e particulares a profissionais.",
     footerNav:'Navegação',
     footerLegal:'Legal',
     footerContact:'Contacto',
@@ -1099,6 +1100,7 @@ const translations = {
     rqEmailNote:'Every new request also arrives by email, at the address on the company listing.',
     rqReplyHint:'Write your reply to {c}. The message is kept here and reaches them by email.',
     rqMore:'Show more',
+    rfqCityUnknown:"We don’t recognise this place. Enter a city, town or parish (e.g. Braga).", rfqOkTitle:"Request sent", rfqOkText:"We sent your request to {n}. Replies will come to your email.", rfqOk1:"1 company", rfqOkN:"{n} companies", rfqOkClose:"Close", emailProvaMsgs:"To see your messages, confirm this email is yours. We sent a code to {e}.", emailProvaOrc:"To also see requests you made without signing in, confirm this email is yours. We sent a code to {e}.", alvaraDeclarado:"stated by the company", siteTitle:"Hivex — Construction and service companies: free quotes",
     rfqNone:'We couldn’t find companies in this trade near you that can receive requests by email. Choose another trade, or browse the list and contact companies directly.',
     tnMenu:'Tenders',
     tnRfqLink:'Have a project or a specification? Run a tender with attachments →',
@@ -1298,7 +1300,7 @@ const translations = {
     profileTitle:"My Profile",
     contactTitle:"Send Message", contactSub:"Your message will be delivered directly to the company",
     contactMsgLabel:"Message", contactMsgPh:"Hello! I'd like to request information about your services...",
-    contactPrivacy:"The company's email is never shared with you — Hivex delivers your message securely.",
+    contactPrivacy:"Hivex delivers your message to the company, which replies to your email.",
     adminTitle:"Admin Panel", adminTabStats:"Statistics", adminTabPending:"Pending", adminTabAll:"All", adminTabReports:"Reports",
     loadingGeneric:"Loading...",
     statusTitle:"Registration Status", statusPrompt:"Enter the email you registered your company with to check its status.", statusVerify:"Check",
@@ -1339,7 +1341,7 @@ const translations = {
     sortBy:'Sort By', sortRating:'Best Rating', sortReviews:'Most Reviewed', sortName:'Name A–Z',
     sectorArea:'Activity Area', minRating:'Rating',
     ratingAny:'Any rating', ratingOrMore:'or more',
-    searchRadius:'Search Radius', radiusAll:'All', featured:'Featured', ignoreRadius:'Don\'t Use Search Radius', nearbyTitle:'Nearby Companies', nearbyRefCentro:'Distances from the map centre', nearbySoDestacadas:'The companies in this area are in Featured above', contactYourName:'Your name', contactYourEmail:'Your email (so the company can reply)', contactNameReq:'Enter your name', contactEmailReq:'Enter a valid email', retryBtn:'Try again', clearFiltersBtn:'Clear filters', resultsCount:'companies found', chatToday:'Today', chatYesterday:'Yesterday', alertSaveBtn:'Alert me to new ones', alertSaved:'Alert created! You will get an email when new companies appear.', alertsTitle:'My alerts', alertDeleted:'Alert removed', pushBtn:'Enable notifications', pushOn:'Notifications active on this device', rvVerified:'verified contact', navHow:'How it works', dpCompare:'Compare', dpMission:'Mission', dpVision:'Vision', allCountries:'All countries', profFilterPh:'Filter by name or city…', profShowMore:'Show more', profShowing:'Showing', dpStreetTitle:'Street View', svOpenExternal:'Open in Google Maps ↗', svFallback:'If the view does not load, ', svFallbackLink:'open it in Google Maps', claimLink:'Is this your business? Claim this listing', claimTitle:'Claim this listing', claimIntro:'To prove you manage this business we send a 6-digit code to the listing\u2019s public email. Once claimed, you can edit the details, reply to reviews and see analytics.', claimSendBtn:'Send code to the listing email', claimSentTo:'Code sent to', claimVerifyBtn:'Confirm code', claimSuccess:'Listing claimed! You can now edit it and see messages.', claimNeedLogin:'Sign in to claim this listing', claimCodeInvalid:'Enter the 6-digit code', rfqCta:'Get Free Quotes', rfqTitle:'Request quotes', rfqIntro:'Describe the job — we send it to the right companies in your area and proposals arrive in your email.', rfqSector:'Activity area', rfqDesc:'Job description', rfqDescPh:'E.g.: Full bathroom renovation (~4 m²): new fixtures, tiles and plumbing.', rfqCity:'Town/City', rfqTimeline:'Desired timeline', rfqBudget:'Indicative budget', rfqPhone:'Phone (optional)', rfqEmail:'Your email', rfqSend:'Send request to companies', rfqSentA:'Request sent to', rfqSentB:'companies! Proposals will arrive by email.', rfqDescShort:'Describe the job in more detail (min. 20 characters)', rfqCityReq:'Enter the town/city', tlFlex:'Flexible', tlUrgent:'Urgent', tl1m:'Next month', tl3m:'Within 3 months', budNS:'Not sure yet', inboxBtn:'Client messages', inboxTitle:'Client messages', inboxEmpty:'No messages yet.', inboxReplyPh:'Write your reply…', inboxReplySend:'Reply', inboxReplySent:'Reply sent to the client', inboxYou:'You', featureBtn:'Request featuring', featureSent:'Feature request sent to the admin',
+    searchRadius:'Search Radius', radiusAll:'All', featured:'Featured', ignoreRadius:'Don\'t Use Search Radius', nearbyTitle:'Nearby Companies', nearbyRefCentro:'Distances from the map centre', nearbySoDestacadas:'The companies in this area are in Featured above', contactYourName:'Your name', contactYourEmail:'Your email (so the company can reply)', contactNameReq:'Enter your name', contactEmailReq:'Enter a valid email', retryBtn:'Try again', clearFiltersBtn:'Clear filters', resultsCount:'companies found', chatToday:'Today', chatYesterday:'Yesterday', alertSaveBtn:'Alert me to new ones', alertSaved:'Alert created! You will get an email when new companies appear.', alertsTitle:'My alerts', alertDeleted:'Alert removed', pushBtn:'Enable notifications', pushOn:'Notifications active on this device', rvVerified:'verified contact', navHow:'How it works', dpCompare:'Compare', dpMission:'Mission', dpVision:'Vision', allCountries:'All countries', profFilterPh:'Filter by name or city…', profShowMore:'Show more', profShowing:'Showing', dpStreetTitle:'Street View', svOpenExternal:'Open in Google Maps ↗', svFallback:'If the view does not load, ', svFallbackLink:'open it in Google Maps', claimLink:'Is this your business? Claim this listing', claimTitle:'Claim this listing', claimIntro:'To prove you manage this business we send a 6-digit code to the listing\u2019s public email. Once claimed, you can edit the details, reply to reviews and see analytics.', claimSendBtn:'Send code to the listing email', claimSentTo:'Code sent to', claimVerifyBtn:'Confirm code', claimSuccess:'Listing claimed! You can now edit it and see messages.', claimNeedLogin:'Sign in to claim this listing', claimCodeInvalid:'Enter the 6-digit code', rfqCta:'Get Free Quotes', rfqTitle:'Request quotes', rfqIntro:"Describe the job. We send it to up to 10 companies near the site, and they reply to your email.", rfqSector:'Activity area', rfqDesc:'Job description', rfqDescPh:'E.g.: Full bathroom renovation (~4 m²): new fixtures, tiles and plumbing.', rfqCity:'Town/City', rfqTimeline:'Desired timeline', rfqBudget:'Indicative budget', rfqPhone:'Phone (optional)', rfqEmail:'Your email', rfqSend:'Send request to companies', rfqSentA:'Request sent to', rfqSentB:'companies! Proposals will arrive by email.', rfqDescShort:'Describe the job in more detail (min. 20 characters)', rfqCityReq:'Enter the town/city', tlFlex:'Flexible', tlUrgent:'Urgent', tl1m:'Next month', tl3m:'Within 3 months', budNS:'Not sure yet', inboxBtn:'Client messages', inboxTitle:'Client messages', inboxEmpty:'No messages yet.', inboxReplyPh:'Write your reply…', inboxReplySend:'Reply', inboxReplySent:'Reply sent to the client', inboxYou:'You', featureBtn:'Request featuring', featureSent:'Feature request sent to the admin',
     topRated:'Top Rated', verified:'Verified', newEntry:'New Entry',
     specialties:'Specialties',
     mapLive:'Live map', mapCity:'Lisbon, Portugal',
@@ -1357,7 +1359,7 @@ const translations = {
     alvaraImpic:'IMPIC Licence', alvaraImpicTip:'Holds a construction licence registered with IMPIC, the Portuguese public construction authority.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licence {x} confirmed in the official register', ccCertImpic:'IMPIC certificate', ccCertImpicTip:'Private-works contractor certificate registered with IMPIC (not a full licence).', ccFeatSemFiltro:'No featured companies match these filters.',
-    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccCopiar:'Copy', ccNumCopiado:'Number copied', ccVazia:"No companies match these filters.", ccMinhaLoc:"Use my location", ssOficioEm:"{o} in {l}", ccDistDe:"Distances from {x}", ctEnviarPedido:"Send request", ctOrcTexto:"Hello! I would like a quote.\n\nService: {setor}\nWhat I need: \nLocation of the work: {local}\n\nThank you.", ctOrcFalta:"Please describe what you need first, so the company can reply.", ccDistancia:'Distance', ccAteKm:'Within {x}', recsBtnCurto:'Answer 3 questions', ccPais:'Country', ccComAlvara:'Licensed', ccComAlvaraTip:'Show only companies with a verified licence', ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
+    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccCopiar:'Copy', ccNumCopiado:'Number copied', ccVazia:"No companies match these filters.", ccMinhaLoc:"Use my location", ssOficioEm:"{o} in {l}", ccDistDe:"Distances from {x}", ctEnviarPedido:"Send request", ctOrcTexto:"Hello! I would like a quote.\n\nService: {setor}\nWhat I need: \nLocation of the work: {local}\n\nThank you.", ctOrcFalta:"Please describe what you need first, so the company can reply.", ccDistancia:'Distance', ccAteKm:'Within {x}', recsBtnCurto:'Answer 3 questions', ccPais:'Country', ccComAlvara:'Licensed', ccComAlvaraTip:"Show only companies with a licence from an official register", ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
     detailNoActivities:'No areas of activity listed',
     credRequired:'Required', credOptional:'Optional',
     credLoginToView:'Sign in to view',
@@ -1454,7 +1456,7 @@ const translations = {
       setubal:'Setúbal', porto:'Porto', braga:'Braga'
     },
     emailTitle:'Quote Request',
-    emailSub:'Sent directly to the supplier via verified email.',
+    emailSub:"Sent to the company’s email.",
     emailSubject:'Subject', emailSubjectVal:'Quote Request – Hivex Marketplace',
     emailType:'Request Type',
     emailTypes:['Quote Request','Information Request','Partnership Proposal'],
@@ -1482,7 +1484,7 @@ const translations = {
     heroSub:'Hivex connects companies and individuals to the best service providers — quickly, transparently and with full control.',
     heroBtnSearch:'Explore Companies', heroBtnRegister:'Register my Company',
     whatLabel:'What is Hivex', whatTitle:'A platform for everyone',
-    whatSub:'Hivex was built to simplify the way clients and suppliers find each other. Whether you\'re a company looking for strategic partners, or an individual who needs a quick service — Hivex connects you to trusted experts, with verified ratings and direct contact.',
+    whatSub:"Hivex makes it simpler for clients and suppliers to find each other: companies looking for partners and individuals who need a service, with direct contact.",
     uc1Title:'Business to Business (B2B)', uc1Desc:'Companies looking for suppliers, subcontractors or strategic partners. Ideal for larger projects, long-term contracts and ongoing business relationships.',
     uc2Title:'Individual to Business (B2C)', uc2Desc:'Individuals who need a professional service for personal or domestic use — renovation, construction, installation or maintenance. Simple, fast and without intermediaries.',
     houseLabel:'Practical example', houseTitle:'Building a house? Find all the specialists',
@@ -1517,13 +1519,13 @@ const translations = {
     helpMissionTitle:'Mission', helpMissionDesc:'To simplify and democratise access to quality professional services, creating a transparent ecosystem where companies and professionals can grow together, without unnecessary intermediaries.',
     helpVisionTitle:'Vision', helpVisionDesc:'To be the reference platform in Portugal for connecting companies and professionals, promoting economic growth and creating opportunities for all.',
     navLogin:'Login / Sign up', navHelp:'Help',
-    welcomeExplore:'Explore the map', authOneDoorSub:"Sign in or create an account in seconds — no passwords.", authSendCode:"Email me a code", authSendNote:"We'll send a 6-digit code. If you don't have an account yet, it's created on the spot.", authUsePassword:"I'd rather sign in with a password", authUseCode:"Sign in with an email code", authCodeSentTo:"We sent a 6-digit code to", authNoCode:"Didn't get it? Check spam or", authResend:"resend", authChangeEmail:"change email", authNameAsk:"Account created! What should we call you?", authContinue:"Continue", authOwnerHint:"Own a business?", authOwnerCta:"Register it or claim your listing →", authEmailInvalid:"Enter a valid email.", authCodeResent:"We sent you a new code.", claimTargetLbl:"We'll send the code to", claimGuestNote:"No account needed: once you confirm the code, you're signed in to Hivex with this email and the listing is yours.", claimNoEmailMsg:"This listing has no public email. Write to geral.hivex@gmail.com and we will handle it.", claimNoAccess:"No access to this email? Write to <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Your business on Hivex", cfIntro:"Many businesses are already on the map. Search for yours — if it's there, just claim it, no forms.", cfPh:"Business name or tax ID (NIF)", cfNotFound:"I can't find my business — register a new one →", cfNoResults:"No business found with that name.", cfClaimBtn:"It's mine — claim it", cfAlreadyOwned:"Already managed", cfEdit:"Edit my listing", regDupClaim:"This business is already on Hivex — claim the existing listing.", welcomeOwnerCta:"Get on the map — register or claim your listing →", listShowMore:'Show more companies', listShownOf:'{a} of {b}', aboutTitle:'About', aboutAutoNote:"Automatic summary based on the company's public data.", claimIncomplete:'This listing is incomplete. Is it your business? Claim it and add a description, logo and photos.', contactReviewNote:'About a week later, we may send you a single email asking you to review this company.', reviewLoginNeeded:'Log in to write a review.', welcomeTrustMod:'Moderated companies (tax ID + registry)', welcomeTrustEu:'Data hosted in Europe',
+    welcomeExplore:'Explore the map', authOneDoorSub:"Sign in or create an account in seconds — no passwords.", authSendCode:"Email me a code", authSendNote:"We'll send a 6-digit code. If you don't have an account yet, it's created on the spot.", authUsePassword:"I'd rather sign in with a password", authUseCode:"Sign in with an email code", authCodeSentTo:"We sent a 6-digit code to", authNoCode:"Didn't get it? Check spam or", authResend:"resend", authChangeEmail:"change email", authNameAsk:"Account created! What should we call you?", authContinue:"Continue", authOwnerHint:"Own a business?", authOwnerCta:"Register it or claim your listing →", authEmailInvalid:"Enter a valid email.", authCodeResent:"We sent you a new code.", claimTargetLbl:"We'll send the code to", claimGuestNote:"No account needed: once you confirm the code, you're signed in to Hivex with this email and the listing is yours.", claimNoEmailMsg:"This listing has no public email. Write to geral.hivex@gmail.com and we will handle it.", claimNoAccess:"No access to this email? Write to <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Your business on Hivex", cfIntro:"Many businesses are already on the map. Search for yours — if it's there, just claim it, no forms.", cfPh:"Business name or tax ID (NIF)", cfNotFound:"I can't find my business — register a new one →", cfNoResults:"No business found with that name.", cfClaimBtn:"It's mine — claim it", cfAlreadyOwned:"Already managed", cfEdit:"Edit my listing", regDupClaim:"This business is already on Hivex — claim the existing listing.", welcomeOwnerCta:"Get on the map — register or claim your listing →", listShowMore:'Show more companies', listShownOf:'{a} of {b}', aboutTitle:'About', aboutAutoNote:"Automatic summary based on the company's public data.", claimIncomplete:'This listing is incomplete. Is it your business? Claim it and add a description, logo and photos.', contactReviewNote:'About a week later, we may send you a single email asking you to review this company.', reviewLoginNeeded:'Log in to write a review.', welcomeTrustMod:"Licence number shown on the listing", welcomeTrustEu:"Requesting quotes is free",
     themeToDark:'Dark', themeToLight:'Light', themeModeDark:'Dark mode', themeModeLight:'Light mode',
     navFavourites:'Favourites', navFaq:'FAQ', navPrivacy:'Privacy', avatarLogout:'Sign out', avatarFaqHelp:'FAQ & Help',
     lpHeroRegisterCta:'Create free account', lpHeroRegisterHint:'Request quotes, save favourites and register your company.',
     lpHeroLoginHint:'Already have an account?', lpHeroLoginLink:'Sign in',
     lpHeroTitle:'Find the best<br><span class="hero-accent">construction</span> professionals',
-    lpHeroSub:'Compare reviews and request quotes in minutes.',
+    lpHeroSub:"Request free quotes from several companies, in minutes.",
     lpEarlyAccessText:'New platform — register your company in minutes.',
     lpTabLocation:'By Location', lpTabActivity:'By Activity',
     lpLocationLabel:'Location', lpLocationPh:'Lisbon, Porto, Braga...',
@@ -1541,7 +1543,7 @@ const translations = {
     lpB2bDesc:'Find suppliers, strategic partners and specialised subcontractors. Ideal for demanding projects and long-term contracts.',
     lpB2bBtn:'Explore as a company →',
     lpB2cBadge:'B2C · For Individuals', lpB2cTitle:'Individual to Business',
-    lpB2cDesc:'Need repairs, renovations or installations? Compare verified professionals and request quotes hassle-free.',
+    lpB2cDesc:"Need repairs, renovations or installations? Compare professionals and request quotes hassle-free.",
     lpB2cBtn:'Find a professional →',
     // ── Missing i18n keys ──
     toastEmailUnavailable:'Email not available — use WhatsApp or internal Chat',
@@ -1650,16 +1652,16 @@ const translations = {
     testimonial1Name:'Your company here',
     testimonial1Sector:'Register on HIVE',
     testimonial1Quote:'Join the platform and connect with new clients across Portugal.',
-    testimonial2Name:'Verified professionals',
-    testimonial2Sector:'Quality guaranteed',
-    testimonial2Quote:'All companies are rated by clients to ensure the best service.',
+    testimonial2Name:"Construction companies",
+    testimonial2Sector:"In Portugal and abroad",
+    testimonial2Quote:"Customers can review the companies they hired.",
     testimonial3Name:'Free quotes',
     testimonial3Sector:'No commitment',
     testimonial3Quote:'Request quotes from multiple professionals and compare prices easily.',
     testimonial4Name:'Turnkey',
     testimonial4Sector:'Complete projects',
     testimonial4Quote:'Find all the professionals for your project on one platform.',
-    footerDesc:'Construction marketplace in Portugal. We connect businesses and individuals with verified professionals.',
+    footerDesc:"Construction marketplace in Portugal. We connect businesses and individuals with professionals.",
     footerNav:'Navigation',
     footerLegal:'Legal',
     footerContact:'Contact',
@@ -1946,6 +1948,7 @@ const translations = {
     rqEmailNote:'Chaque nouvelle demande arrive aussi par e-mail, à l’adresse de la fiche de l’entreprise.',
     rqReplyHint:'Écrivez votre réponse à {c}. Le message est conservé ici et lui parvient par e-mail.',
     rqMore:'Voir plus',
+    rfqCityUnknown:"Nous ne reconnaissons pas cette localité. Indiquez une ville ou une commune (ex. : Braga).", rfqOkTitle:"Demande envoyée", rfqOkText:"Nous avons envoyé votre demande à {n}. Les réponses arriveront par e-mail.", rfqOk1:"1 entreprise", rfqOkN:"{n} entreprises", rfqOkClose:"Fermer", emailProvaMsgs:"Pour voir vos messages, confirmez que cette adresse est la vôtre. Nous avons envoyé un code à {e}.", emailProvaOrc:"Pour voir aussi les demandes faites sans vous connecter, confirmez que cette adresse est la vôtre. Nous avons envoyé un code à {e}.", alvaraDeclarado:"indiqué par l’entreprise", siteTitle:"Hivex — Entreprises de construction et services : devis gratuits",
     rfqNone:'Nous n’avons trouvé aucune entreprise de ce métier près de chez vous pouvant recevoir des demandes par e-mail. Choisissez un autre métier ou parcourez la liste et contactez les entreprises directement.',
     tnMenu:'Appels d’offres',
     tnRfqLink:'Vous avez un projet ou un cahier des charges ? Lancez un appel d’offres avec pièces jointes →',
@@ -2145,7 +2148,7 @@ const translations = {
     profileTitle:"Mon profil",
     contactTitle:"Envoyer un message", contactSub:"Votre message sera transmis directement à l'entreprise",
     contactMsgLabel:"Message", contactMsgPh:"Bonjour ! Je souhaiterais obtenir des informations sur vos services...",
-    contactPrivacy:"L'e-mail de l'entreprise ne vous est jamais communiqué — Hivex transmet votre message en toute sécurité.",
+    contactPrivacy:"Hivex transmet votre message à l’entreprise, qui vous répond par e-mail.",
     adminTitle:"Panneau d'administration", adminTabStats:"Statistiques", adminTabPending:"En attente", adminTabAll:"Toutes", adminTabReports:"Signalements",
     loadingGeneric:"Chargement...",
     statusTitle:"Statut de l'inscription", statusPrompt:"Saisissez l'e-mail utilisé pour enregistrer votre entreprise afin de vérifier le statut.", statusVerify:"Vérifier",
@@ -2186,7 +2189,7 @@ const translations = {
     sortBy:'Trier Par', sortRating:'Meilleure Évaluation', sortReviews:'Plus Évalués', sortName:'Nom A–Z',
     sectorArea:"Secteur d'Activité", minRating:'Évaluation',
     ratingAny:'Toute évaluation', ratingOrMore:'ou plus',
-    searchRadius:'Rayon de Recherche', radiusAll:'Tout', featured:'En Vedette', ignoreRadius:'Ne pas utiliser le rayon', nearbyTitle:'Entreprises à Proximité', nearbyRefCentro:'Distances depuis le centre de la carte', nearbySoDestacadas:'Les entreprises de cette zone sont dans les Mises en avant ci-dessus', contactYourName:'Votre nom', contactYourEmail:'Votre email (pour la réponse de l\'entreprise)', contactNameReq:'Indiquez votre nom', contactEmailReq:'Indiquez un email valide', retryBtn:'Réessayer', clearFiltersBtn:'Effacer les filtres', resultsCount:'entreprises trouvées', chatToday:"Aujourd'hui", chatYesterday:'Hier', alertSaveBtn:'M’alerter des nouveautés', alertSaved:'Alerte créée !', alertsTitle:'Mes alertes', alertDeleted:'Alerte supprimée', pushBtn:'Activer les notifications', pushOn:'Notifications actives', rvVerified:'contact vérifié', navHow:'Comment ça marche', dpCompare:'Comparer', dpMission:'Mission', dpVision:'Vision', allCountries:'Tous les pays', profFilterPh:'Filtrer par nom ou ville…', profShowMore:'Afficher plus', profShowing:'Affichage de', dpStreetTitle:'Vue de la rue (Street View)', svOpenExternal:'Ouvrir dans Google Maps ↗', svFallback:'Si la vue ne se charge pas, ', svFallbackLink:'ouvrez-la dans Google Maps', claimLink:'C\u2019est votre entreprise ? Revendiquez cette fiche', claimTitle:'Revendiquer la fiche', claimIntro:'Pour prouver que vous gérez cette entreprise, nous envoyons un code à 6 chiffres à l\u2019email public de la fiche. Une fois revendiquée, vous pouvez la modifier, répondre aux avis et voir les statistiques.', claimSendBtn:'Envoyer le code à l\u2019email de la fiche', claimSentTo:'Code envoyé à', claimVerifyBtn:'Confirmer le code', claimSuccess:'Fiche revendiquée !', claimNeedLogin:'Connectez-vous pour revendiquer la fiche', claimCodeInvalid:'Saisissez le code à 6 chiffres', rfqCta:'Devis Gratuits', rfqTitle:'Demander des devis', rfqIntro:'Décrivez les travaux — nous envoyons la demande aux bonnes entreprises de votre zone et les propositions arrivent par email.', rfqSector:'Domaine d\u2019activité', rfqDesc:'Description des travaux', rfqDescPh:'Ex. : Rénovation complète de salle de bain (~4 m²).', rfqCity:'Localité', rfqTimeline:'Délai souhaité', rfqBudget:'Budget indicatif', rfqPhone:'Téléphone (optionnel)', rfqEmail:'Votre email', rfqSend:'Envoyer la demande', rfqSentA:'Demande envoyée à', rfqSentB:'entreprises ! Les propositions arriveront par email.', rfqDescShort:'Décrivez les travaux plus en détail (min. 20 caractères)', rfqCityReq:'Indiquez la localité', tlFlex:'Flexible', tlUrgent:'Urgent', tl1m:'Le mois prochain', tl3m:'Sous 3 mois', budNS:'Je ne sais pas encore', inboxBtn:'Messages clients', inboxTitle:'Messages clients', inboxEmpty:'Pas encore de messages.', inboxReplyPh:'Écrivez votre réponse…', inboxReplySend:'Répondre', inboxReplySent:'Réponse envoyée', inboxYou:'Vous', featureBtn:'Demander la mise en avant', featureSent:'Demande envoyée à l\u2019administrateur',
+    searchRadius:'Rayon de Recherche', radiusAll:'Tout', featured:'En Vedette', ignoreRadius:'Ne pas utiliser le rayon', nearbyTitle:'Entreprises à Proximité', nearbyRefCentro:'Distances depuis le centre de la carte', nearbySoDestacadas:'Les entreprises de cette zone sont dans les Mises en avant ci-dessus', contactYourName:'Votre nom', contactYourEmail:'Votre email (pour la réponse de l\'entreprise)', contactNameReq:'Indiquez votre nom', contactEmailReq:'Indiquez un email valide', retryBtn:'Réessayer', clearFiltersBtn:'Effacer les filtres', resultsCount:'entreprises trouvées', chatToday:"Aujourd'hui", chatYesterday:'Hier', alertSaveBtn:'M’alerter des nouveautés', alertSaved:'Alerte créée !', alertsTitle:'Mes alertes', alertDeleted:'Alerte supprimée', pushBtn:'Activer les notifications', pushOn:'Notifications actives', rvVerified:'contact vérifié', navHow:'Comment ça marche', dpCompare:'Comparer', dpMission:'Mission', dpVision:'Vision', allCountries:'Tous les pays', profFilterPh:'Filtrer par nom ou ville…', profShowMore:'Afficher plus', profShowing:'Affichage de', dpStreetTitle:'Vue de la rue (Street View)', svOpenExternal:'Ouvrir dans Google Maps ↗', svFallback:'Si la vue ne se charge pas, ', svFallbackLink:'ouvrez-la dans Google Maps', claimLink:'C\u2019est votre entreprise ? Revendiquez cette fiche', claimTitle:'Revendiquer la fiche', claimIntro:'Pour prouver que vous gérez cette entreprise, nous envoyons un code à 6 chiffres à l\u2019email public de la fiche. Une fois revendiquée, vous pouvez la modifier, répondre aux avis et voir les statistiques.', claimSendBtn:'Envoyer le code à l\u2019email de la fiche', claimSentTo:'Code envoyé à', claimVerifyBtn:'Confirmer le code', claimSuccess:'Fiche revendiquée !', claimNeedLogin:'Connectez-vous pour revendiquer la fiche', claimCodeInvalid:'Saisissez le code à 6 chiffres', rfqCta:'Devis Gratuits', rfqTitle:'Demander des devis', rfqIntro:"Décrivez les travaux. Nous envoyons la demande à 10 entreprises au plus, près du chantier, qui vous répondent par e-mail.", rfqSector:'Domaine d\u2019activité', rfqDesc:'Description des travaux', rfqDescPh:'Ex. : Rénovation complète de salle de bain (~4 m²).', rfqCity:'Localité', rfqTimeline:'Délai souhaité', rfqBudget:'Budget indicatif', rfqPhone:'Téléphone (optionnel)', rfqEmail:'Votre email', rfqSend:'Envoyer la demande', rfqSentA:'Demande envoyée à', rfqSentB:'entreprises ! Les propositions arriveront par email.', rfqDescShort:'Décrivez les travaux plus en détail (min. 20 caractères)', rfqCityReq:'Indiquez la localité', tlFlex:'Flexible', tlUrgent:'Urgent', tl1m:'Le mois prochain', tl3m:'Sous 3 mois', budNS:'Je ne sais pas encore', inboxBtn:'Messages clients', inboxTitle:'Messages clients', inboxEmpty:'Pas encore de messages.', inboxReplyPh:'Écrivez votre réponse…', inboxReplySend:'Répondre', inboxReplySent:'Réponse envoyée', inboxYou:'Vous', featureBtn:'Demander la mise en avant', featureSent:'Demande envoyée à l\u2019administrateur',
     topRated:'Mieux Noté', verified:'Vérifié', newEntry:'Nouveau Enregistrement',
     specialties:'Spécialités',
     mapLive:'Carte en direct', mapCity:'Lisbonne, Portugal',
@@ -2204,7 +2207,7 @@ const translations = {
     alvaraImpic:'Licence IMPIC', alvaraImpicTip:'Licence de construction enregistrée auprès de IMPIC, autorité publique portugaise de la construction.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licence {x} confirmée dans le registre officiel', ccCertImpic:'Certificat IMPIC', ccCertImpicTip:'Certificat d\'entrepreneur de travaux privés enregistré auprès de l\'IMPIC (pas une licence complète).', ccFeatSemFiltro:'Aucune entreprise mise en avant avec ces filtres.',
-    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccCopiar:'Copier', ccNumCopiado:'Numéro copié', ccVazia:"Aucune entreprise avec ces filtres.", ccMinhaLoc:"Utiliser ma position", ssOficioEm:"{o} à {l}", ccDistDe:"Distances depuis {x}", ctEnviarPedido:"Envoyer la demande", ctOrcTexto:"Bonjour ! Je souhaite recevoir un devis.\n\nService : {setor}\nCe dont j’ai besoin : \nLieu des travaux : {local}\n\nMerci.", ctOrcFalta:"Décrivez d’abord votre besoin, pour que l’entreprise puisse répondre.", ccDistancia:'Distance', ccAteKm:'Jusqu’à {x}', recsBtnCurto:'Répondez à 3 questions', ccPais:'Pays', ccComAlvara:'Avec licence', ccComAlvaraTip:'Afficher seulement les entreprises avec une licence vérifiée', ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
+    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccCopiar:'Copier', ccNumCopiado:'Numéro copié', ccVazia:"Aucune entreprise avec ces filtres.", ccMinhaLoc:"Utiliser ma position", ssOficioEm:"{o} à {l}", ccDistDe:"Distances depuis {x}", ctEnviarPedido:"Envoyer la demande", ctOrcTexto:"Bonjour ! Je souhaite recevoir un devis.\n\nService : {setor}\nCe dont j’ai besoin : \nLieu des travaux : {local}\n\nMerci.", ctOrcFalta:"Décrivez d’abord votre besoin, pour que l’entreprise puisse répondre.", ccDistancia:'Distance', ccAteKm:'Jusqu’à {x}', recsBtnCurto:'Répondez à 3 questions', ccPais:'Pays', ccComAlvara:'Avec licence', ccComAlvaraTip:"Afficher seulement les entreprises avec une licence d’un registre officiel", ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
     detailNoActivities:'Aucun domaine d\'activité indiqué',
     credRequired:'Obligatoire', credOptional:'Facultatif',
     credLoginToView:'Connectez-vous pour voir',
@@ -2304,7 +2307,7 @@ const translations = {
       setubal:'Setúbal', porto:'Porto', braga:'Braga'
     },
     emailTitle:'Demande de Devis',
-    emailSub:'Envoyé directement au fournisseur via e-mail vérifié.',
+    emailSub:"Envoyé à l’e-mail de l’entreprise.",
     emailSubject:'Objet', emailSubjectVal:'Demande de Devis – Hivex Marketplace',
     emailType:'Type de Demande',
     emailTypes:["Demande de Devis","Demande d'Information","Proposition de Partenariat"],
@@ -2332,7 +2335,7 @@ const translations = {
     heroSub:'Hivex unit entreprises et particuliers avec les meilleurs prestataires de services — rapidement, en toute transparence et avec un contrôle total.',
     heroBtnSearch:'Explorer les Entreprises', heroBtnRegister:'Enregistrer mon Entreprise',
     whatLabel:"Qu'est-ce que Hivex", whatTitle:'Une plateforme pour tous',
-    whatSub:"Hivex a été créée pour simplifier la façon dont les clients et les fournisseurs se trouvent. Que vous soyez une entreprise à la recherche de partenaires stratégiques, ou un particulier ayant besoin d'un service rapide — Hivex vous connecte à des experts de confiance, avec des évaluations vérifiées et un contact direct.",
+    whatSub:"Hivex simplifie la rencontre entre clients et fournisseurs : entreprises en quête de partenaires et particuliers ayant besoin d’un service, en contact direct.",
     uc1Title:'Entreprise à Entreprise (B2B)', uc1Desc:"Entreprises à la recherche de fournisseurs, sous-traitants ou partenaires stratégiques. Idéal pour des projets de grande envergure, des contrats à long terme et des relations commerciales continues.",
     uc2Title:'Particulier à Entreprise (B2C)', uc2Desc:"Particuliers ayant besoin d'un service professionnel à usage personnel ou domestique — rénovation, construction, installation ou maintenance. Simple, rapide et sans intermédiaires.",
     houseLabel:'Exemple pratique', houseTitle:'Construire une maison ? Trouvez tous les spécialistes',
@@ -2367,13 +2370,13 @@ const translations = {
     helpMissionTitle:'Mission', helpMissionDesc:"Simplifier et démocratiser l'accès à des services professionnels de qualité, en créant un écosystème transparent où entreprises et professionnels peuvent grandir ensemble, sans intermédiaires inutiles.",
     helpVisionTitle:'Vision', helpVisionDesc:'Être la plateforme de référence au Portugal pour connecter entreprises et professionnels, en favorisant la croissance économique et en créant des opportunités pour tous.',
     navLogin:'Connexion / Inscription', navHelp:'Aide',
-    welcomeExplore:'Explorer la carte', authOneDoorSub:"Connectez-vous ou créez un compte en quelques secondes — sans mot de passe.", authSendCode:"Recevoir un code par e-mail", authSendNote:"Nous envoyons un code à 6 chiffres. Si vous n'avez pas encore de compte, il est créé aussitôt.", authUsePassword:"Je préfère me connecter avec un mot de passe", authUseCode:"Se connecter avec un code par e-mail", authCodeSentTo:"Nous avons envoyé un code à 6 chiffres à", authNoCode:"Rien reçu ? Vérifiez les spams ou", authResend:"renvoyer", authChangeEmail:"changer d'e-mail", authNameAsk:"Compte créé ! Comment souhaitez-vous être appelé ?", authContinue:"Continuer", authOwnerHint:"Vous avez une entreprise ?", authOwnerCta:"Inscrivez-la ou revendiquez votre fiche →", authEmailInvalid:"Indiquez un e-mail valide.", authCodeResent:"Nous vous avons envoyé un nouveau code.", claimTargetLbl:"Nous enverrons le code à", claimGuestNote:"Pas besoin de créer de compte : en confirmant le code, vous êtes connecté à Hivex avec cet e-mail et la fiche est à vous.", claimNoEmailMsg:"Cette fiche n'a pas d'e-mail public. Écrivez-nous à geral.hivex@gmail.com et nous nous en occupons.", claimNoAccess:"Pas d'accès à cet e-mail ? Écrivez-nous à <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Votre entreprise sur Hivex", cfIntro:"Beaucoup d'entreprises sont déjà sur la carte. Cherchez la vôtre — si elle existe, il suffit de la revendiquer.", cfPh:"Nom ou NIF de l'entreprise", cfNotFound:"Je ne trouve pas mon entreprise — en inscrire une nouvelle →", cfNoResults:"Aucune entreprise trouvée avec ce nom.", cfClaimBtn:"C'est la mienne — revendiquer", cfAlreadyOwned:"Déjà gérée", cfEdit:"Modifier ma fiche", regDupClaim:"Cette entreprise est déjà sur Hivex — revendiquez la fiche existante.", welcomeOwnerCta:"Apparaissez sur la carte — inscrivez ou revendiquez votre fiche →", listShowMore:"Afficher plus d'entreprises", listShownOf:'{a} sur {b}', aboutTitle:'À propos', aboutAutoNote:"Résumé automatique basé sur les données publiques de l'entreprise.", claimIncomplete:"Cette fiche est incomplète. C'est votre entreprise ? Revendiquez-la et ajoutez une description, un logo et des photos.", contactReviewNote:"Environ une semaine plus tard, nous pourrons vous envoyer un seul e-mail pour vous demander d'évaluer cette entreprise.", reviewLoginNeeded:'Connectez-vous pour écrire un avis.', welcomeTrustMod:'Entreprises modérées (NIF + registre)', welcomeTrustEu:'Données hébergées en Europe',
+    welcomeExplore:'Explorer la carte', authOneDoorSub:"Connectez-vous ou créez un compte en quelques secondes — sans mot de passe.", authSendCode:"Recevoir un code par e-mail", authSendNote:"Nous envoyons un code à 6 chiffres. Si vous n'avez pas encore de compte, il est créé aussitôt.", authUsePassword:"Je préfère me connecter avec un mot de passe", authUseCode:"Se connecter avec un code par e-mail", authCodeSentTo:"Nous avons envoyé un code à 6 chiffres à", authNoCode:"Rien reçu ? Vérifiez les spams ou", authResend:"renvoyer", authChangeEmail:"changer d'e-mail", authNameAsk:"Compte créé ! Comment souhaitez-vous être appelé ?", authContinue:"Continuer", authOwnerHint:"Vous avez une entreprise ?", authOwnerCta:"Inscrivez-la ou revendiquez votre fiche →", authEmailInvalid:"Indiquez un e-mail valide.", authCodeResent:"Nous vous avons envoyé un nouveau code.", claimTargetLbl:"Nous enverrons le code à", claimGuestNote:"Pas besoin de créer de compte : en confirmant le code, vous êtes connecté à Hivex avec cet e-mail et la fiche est à vous.", claimNoEmailMsg:"Cette fiche n'a pas d'e-mail public. Écrivez-nous à geral.hivex@gmail.com et nous nous en occupons.", claimNoAccess:"Pas d'accès à cet e-mail ? Écrivez-nous à <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Votre entreprise sur Hivex", cfIntro:"Beaucoup d'entreprises sont déjà sur la carte. Cherchez la vôtre — si elle existe, il suffit de la revendiquer.", cfPh:"Nom ou NIF de l'entreprise", cfNotFound:"Je ne trouve pas mon entreprise — en inscrire une nouvelle →", cfNoResults:"Aucune entreprise trouvée avec ce nom.", cfClaimBtn:"C'est la mienne — revendiquer", cfAlreadyOwned:"Déjà gérée", cfEdit:"Modifier ma fiche", regDupClaim:"Cette entreprise est déjà sur Hivex — revendiquez la fiche existante.", welcomeOwnerCta:"Apparaissez sur la carte — inscrivez ou revendiquez votre fiche →", listShowMore:"Afficher plus d'entreprises", listShownOf:'{a} sur {b}', aboutTitle:'À propos', aboutAutoNote:"Résumé automatique basé sur les données publiques de l'entreprise.", claimIncomplete:"Cette fiche est incomplète. C'est votre entreprise ? Revendiquez-la et ajoutez une description, un logo et des photos.", contactReviewNote:"Environ une semaine plus tard, nous pourrons vous envoyer un seul e-mail pour vous demander d'évaluer cette entreprise.", reviewLoginNeeded:'Connectez-vous pour écrire un avis.', welcomeTrustMod:"Licence affichée sur la fiche", welcomeTrustEu:"Demander un devis est gratuit",
     themeToDark:'Sombre', themeToLight:'Clair', themeModeDark:'Mode sombre', themeModeLight:'Mode clair',
     navFavourites:'Favoris', navFaq:'FAQ', navPrivacy:'Confidentialité', avatarLogout:'Se déconnecter', avatarFaqHelp:'FAQ & Aide',
     lpHeroRegisterCta:'Créer un compte gratuit', lpHeroRegisterHint:"Demandez des devis, enregistrez des favoris et inscrivez votre entreprise.",
     lpHeroLoginHint:'Vous avez déjà un compte ?', lpHeroLoginLink:'Connexion',
     lpHeroTitle:'Trouvez les meilleurs<br><span class="hero-accent">professionnels</span> du bâtiment',
-    lpHeroSub:'Comparez les avis et demandez des devis en quelques minutes.',
+    lpHeroSub:"Demandez des devis gratuits à plusieurs entreprises, en quelques minutes.",
     lpEarlyAccessText:"Plateforme récente — inscrivez votre entreprise en quelques minutes.",
     lpTabLocation:'Par Lieu', lpTabActivity:'Par Activité',
     lpLocationLabel:'Localisation', lpLocationPh:'Lisbonne, Porto, Braga...',
@@ -2391,7 +2394,7 @@ const translations = {
     lpB2bDesc:'Trouvez des fournisseurs, des partenaires stratégiques et des sous-traitants spécialisés. Idéal pour des projets exigeants et des contrats à long terme.',
     lpB2bBtn:'Explorer comme entreprise →',
     lpB2cBadge:'B2C · Pour Particuliers', lpB2cTitle:'Particulier à Entreprise',
-    lpB2cDesc:"Besoin de réparations, de rénovations ou d'installations? Comparez des professionnels vérifiés et demandez des devis sans complications.",
+    lpB2cDesc:"Besoin de réparations, de rénovations ou d’installations ? Comparez des professionnels et demandez des devis simplement.",
     lpB2cBtn:'Trouver un professionnel →',
     // ── Missing i18n keys ──
     toastEmailUnavailable:"E-mail non disponible — utilisez WhatsApp ou le Chat interne",
@@ -2500,16 +2503,16 @@ const translations = {
     testimonial1Name:'Votre entreprise ici',
     testimonial1Sector:'Inscrivez-vous sur HIVE',
     testimonial1Quote:'Rejoignez la plateforme et connectez-vous avec de nouveaux clients à travers le Portugal.',
-    testimonial2Name:'Professionnels vérifiés',
-    testimonial2Sector:'Qualité garantie',
-    testimonial2Quote:'Toutes les entreprises sont évaluées par les clients pour garantir le meilleur service.',
+    testimonial2Name:"Entreprises de construction",
+    testimonial2Sector:"Au Portugal et à l’étranger",
+    testimonial2Quote:"Les clients peuvent évaluer les entreprises qu’ils ont engagées.",
     testimonial3Name:'Devis gratuits',
     testimonial3Sector:'Sans engagement',
     testimonial3Quote:'Demandez des devis à plusieurs professionnels et comparez les prix facilement.',
     testimonial4Name:'Clé en main',
     testimonial4Sector:'Projets complets',
     testimonial4Quote:'Trouvez tous les professionnels pour votre projet sur une seule plateforme.',
-    footerDesc:'Marketplace de construction au Portugal. Nous connectons entreprises et particuliers avec des professionnels vérifiés.',
+    footerDesc:"Marketplace de la construction au Portugal. Nous relions entreprises et particuliers à des professionnels.",
     footerNav:'Navigation',
     footerLegal:'Juridique',
     footerContact:'Contact',
@@ -2797,6 +2800,7 @@ const translations = {
     rqEmailNote:'Cada nueva solicitud llega también por email, a la dirección de la ficha de la empresa.',
     rqReplyHint:'Escriba su respuesta a {c}. El mensaje queda guardado aquí y le llega por email.',
     rqMore:'Ver más',
+    rfqCityUnknown:"No reconocemos esta localidad. Escriba la ciudad o el pueblo (ej.: Braga).", rfqOkTitle:"Solicitud enviada", rfqOkText:"Hemos enviado su solicitud a {n}. Las respuestas llegarán a su email.", rfqOk1:"1 empresa", rfqOkN:"{n} empresas", rfqOkClose:"Cerrar", emailProvaMsgs:"Para ver sus mensajes, confirme que este email es suyo. Hemos enviado un código a {e}.", emailProvaOrc:"Para ver también las solicitudes hechas sin iniciar sesión, confirme que este email es suyo. Hemos enviado un código a {e}.", alvaraDeclarado:"indicado por la empresa", siteTitle:"Hivex — Empresas de construcción y servicios: presupuestos gratis",
     rfqNone:'No encontramos empresas de esta actividad cerca de usted que puedan recibir solicitudes por email. Elija otra actividad o consulte la lista y contacte directamente con las empresas.',
     tnMenu:'Concursos',
     tnRfqLink:'¿Tiene un proyecto o un pliego de condiciones? Lance un concurso con adjuntos →',
@@ -2996,7 +3000,7 @@ const translations = {
     profileTitle:"Mi perfil",
     contactTitle:"Enviar mensaje", contactSub:"Tu mensaje se entregará directamente a la empresa",
     contactMsgLabel:"Mensaje", contactMsgPh:"¡Hola! Me gustaría solicitar información sobre vuestros servicios...",
-    contactPrivacy:"El correo de la empresa nunca se comparte contigo — Hivex entrega tu mensaje de forma segura.",
+    contactPrivacy:"Hivex entrega su mensaje a la empresa, que responde a su email.",
     adminTitle:"Panel de administración", adminTabStats:"Estadísticas", adminTabPending:"Pendientes", adminTabAll:"Todas", adminTabReports:"Reportes",
     loadingGeneric:"Cargando...",
     statusTitle:"Estado del registro", statusPrompt:"Introduce el correo con el que registraste tu empresa para verificar el estado.", statusVerify:"Verificar",
@@ -3035,7 +3039,7 @@ const translations = {
     sortBy:'Ordenar Por', sortRating:'Mejor Valoradas', sortReviews:'Más Valoradas', sortName:'Nombre A–Z',
     sectorArea:'Área de Actividad', minRating:'Valoración',
     ratingAny:'Cualquier valoración', ratingOrMore:'o más',
-    searchRadius:'Radio de Búsqueda', radiusAll:'Todo', featured:'Destacados', ignoreRadius:'No Usar Radio de Búsqueda', nearbyTitle:'Empresas Cercanas', nearbyRefCentro:'Distancias al centro del mapa', nearbySoDestacadas:'Las empresas de esta zona están en Destacadas arriba', contactYourName:'Su nombre', contactYourEmail:'Su email (para que la empresa responda)', contactNameReq:'Indique su nombre', contactEmailReq:'Indique un email válido', retryBtn:'Intentar de nuevo', clearFiltersBtn:'Borrar filtros', resultsCount:'empresas encontradas', chatToday:'Hoy', chatYesterday:'Ayer', alertSaveBtn:'Avisarme de nuevas', alertSaved:'¡Alerta creada!', alertsTitle:'Mis alertas', alertDeleted:'Alerta eliminada', pushBtn:'Activar notificaciones', pushOn:'Notificaciones activas', rvVerified:'contacto verificado', navHow:'Cómo funciona', dpCompare:'Comparar', dpMission:'Misión', dpVision:'Visión', allCountries:'Todos los países', profFilterPh:'Filtrar por nombre o ciudad…', profShowMore:'Mostrar más', profShowing:'Mostrando', dpStreetTitle:'Vista de calle (Street View)', svOpenExternal:'Abrir en Google Maps ↗', svFallback:'Si la vista no carga, ', svFallbackLink:'ábrala en Google Maps', claimLink:'¿Es su empresa? Reclame esta ficha', claimTitle:'Reclamar ficha de la empresa', claimIntro:'Para demostrar que gestiona esta empresa, enviamos un código de 6 dígitos al email público de la ficha. Una vez reclamada, puede editar los datos, responder a reseñas y ver estadísticas.', claimSendBtn:'Enviar código al email de la ficha', claimSentTo:'Código enviado a', claimVerifyBtn:'Confirmar código', claimSuccess:'¡Ficha reclamada!', claimNeedLogin:'Inicie sesión para reclamar la ficha', claimCodeInvalid:'Introduzca el código de 6 dígitos', rfqCta:'Pedir Presupuestos Gratis', rfqTitle:'Pedir presupuestos', rfqIntro:'Describa el trabajo — lo enviamos a las empresas adecuadas de su zona y las propuestas llegan a su email.', rfqSector:'Área de actividad', rfqDesc:'Descripción del trabajo', rfqDescPh:'Ej.: Reforma completa de baño (~4 m²).', rfqCity:'Localidad', rfqTimeline:'Plazo deseado', rfqBudget:'Presupuesto indicativo', rfqPhone:'Teléfono (opcional)', rfqEmail:'Su email', rfqSend:'Enviar solicitud', rfqSentA:'Solicitud enviada a', rfqSentB:'empresas. Las propuestas llegarán por email.', rfqDescShort:'Describa el trabajo con más detalle (mín. 20 caracteres)', rfqCityReq:'Indique la localidad', tlFlex:'Flexible', tlUrgent:'Urgente', tl1m:'El próximo mes', tl3m:'En 3 meses', budNS:'Aún no lo sé', inboxBtn:'Mensajes de clientes', inboxTitle:'Mensajes de clientes', inboxEmpty:'Aún no hay mensajes.', inboxReplyPh:'Escriba su respuesta…', inboxReplySend:'Responder', inboxReplySent:'Respuesta enviada', inboxYou:'Usted', featureBtn:'Pedir destacado', featureSent:'Solicitud enviada al administrador',
+    searchRadius:'Radio de Búsqueda', radiusAll:'Todo', featured:'Destacados', ignoreRadius:'No Usar Radio de Búsqueda', nearbyTitle:'Empresas Cercanas', nearbyRefCentro:'Distancias al centro del mapa', nearbySoDestacadas:'Las empresas de esta zona están en Destacadas arriba', contactYourName:'Su nombre', contactYourEmail:'Su email (para que la empresa responda)', contactNameReq:'Indique su nombre', contactEmailReq:'Indique un email válido', retryBtn:'Intentar de nuevo', clearFiltersBtn:'Borrar filtros', resultsCount:'empresas encontradas', chatToday:'Hoy', chatYesterday:'Ayer', alertSaveBtn:'Avisarme de nuevas', alertSaved:'¡Alerta creada!', alertsTitle:'Mis alertas', alertDeleted:'Alerta eliminada', pushBtn:'Activar notificaciones', pushOn:'Notificaciones activas', rvVerified:'contacto verificado', navHow:'Cómo funciona', dpCompare:'Comparar', dpMission:'Misión', dpVision:'Visión', allCountries:'Todos los países', profFilterPh:'Filtrar por nombre o ciudad…', profShowMore:'Mostrar más', profShowing:'Mostrando', dpStreetTitle:'Vista de calle (Street View)', svOpenExternal:'Abrir en Google Maps ↗', svFallback:'Si la vista no carga, ', svFallbackLink:'ábrala en Google Maps', claimLink:'¿Es su empresa? Reclame esta ficha', claimTitle:'Reclamar ficha de la empresa', claimIntro:'Para demostrar que gestiona esta empresa, enviamos un código de 6 dígitos al email público de la ficha. Una vez reclamada, puede editar los datos, responder a reseñas y ver estadísticas.', claimSendBtn:'Enviar código al email de la ficha', claimSentTo:'Código enviado a', claimVerifyBtn:'Confirmar código', claimSuccess:'¡Ficha reclamada!', claimNeedLogin:'Inicie sesión para reclamar la ficha', claimCodeInvalid:'Introduzca el código de 6 dígitos', rfqCta:'Pedir Presupuestos Gratis', rfqTitle:'Pedir presupuestos', rfqIntro:"Describa el trabajo. Lo enviamos a un máximo de 10 empresas cerca de la obra, que responden a su email.", rfqSector:'Área de actividad', rfqDesc:'Descripción del trabajo', rfqDescPh:'Ej.: Reforma completa de baño (~4 m²).', rfqCity:'Localidad', rfqTimeline:'Plazo deseado', rfqBudget:'Presupuesto indicativo', rfqPhone:'Teléfono (opcional)', rfqEmail:'Su email', rfqSend:'Enviar solicitud', rfqSentA:'Solicitud enviada a', rfqSentB:'empresas. Las propuestas llegarán por email.', rfqDescShort:'Describa el trabajo con más detalle (mín. 20 caracteres)', rfqCityReq:'Indique la localidad', tlFlex:'Flexible', tlUrgent:'Urgente', tl1m:'El próximo mes', tl3m:'En 3 meses', budNS:'Aún no lo sé', inboxBtn:'Mensajes de clientes', inboxTitle:'Mensajes de clientes', inboxEmpty:'Aún no hay mensajes.', inboxReplyPh:'Escriba su respuesta…', inboxReplySend:'Responder', inboxReplySent:'Respuesta enviada', inboxYou:'Usted', featureBtn:'Pedir destacado', featureSent:'Solicitud enviada al administrador',
     topRated:'Top Rated', verified:'Verificado', newEntry:'Nuevo Registro',
     specialties:'Especialidades',
     mapLive:'Mapa en tiempo real', mapCity:'Lisboa, Portugal',
@@ -3053,7 +3057,7 @@ const translations = {
     alvaraImpic:'Licencia IMPIC', alvaraImpicTip:'Licencia de construcción registrada en el IMPIC, autoridad pública portuguesa de la construcción.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licencia {x} confirmada en el registro oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de contratista de obras particulares registrado en el IMPIC (no es una licencia completa).', ccFeatSemFiltro:'Ninguna empresa destacada con estos filtros.',
-    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Ninguna empresa con estos filtros.", ccMinhaLoc:"Usar mi ubicación", ssOficioEm:"{o} en {l}", ccDistDe:"Distancias desde {x}", ctEnviarPedido:"Enviar solicitud", ctOrcTexto:"¡Hola! Quisiera pedir un presupuesto.\n\nServicio: {setor}\nLo que necesito: \nLugar de la obra: {local}\n\nGracias.", ctOrcFalta:"Describa primero lo que necesita, para que la empresa pueda responder.", ccDistancia:'Distancia', ccAteKm:'Hasta {x}', recsBtnCurto:'Responde a 3 preguntas', ccPais:'País', ccComAlvara:'Con licencia', ccComAlvaraTip:'Mostrar solo empresas con licencia verificada', ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
+    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Ninguna empresa con estos filtros.", ccMinhaLoc:"Usar mi ubicación", ssOficioEm:"{o} en {l}", ccDistDe:"Distancias desde {x}", ctEnviarPedido:"Enviar solicitud", ctOrcTexto:"¡Hola! Quisiera pedir un presupuesto.\n\nServicio: {setor}\nLo que necesito: \nLugar de la obra: {local}\n\nGracias.", ctOrcFalta:"Describa primero lo que necesita, para que la empresa pueda responder.", ccDistancia:'Distancia', ccAteKm:'Hasta {x}', recsBtnCurto:'Responde a 3 preguntas', ccPais:'País', ccComAlvara:'Con licencia', ccComAlvaraTip:"Mostrar solo empresas con licencia de un registro oficial", ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
     detailNoActivities:'Sin áreas de actividad indicadas',
     credRequired:'Obligatorio', credOptional:'Opcional',
     credLoginToView:'Inicia sesión para ver',
@@ -3150,7 +3154,7 @@ const translations = {
       setubal:'Setúbal', porto:'Porto', braga:'Braga'
     },
     emailTitle:'Solicitud de Presupuesto',
-    emailSub:'Enviado directamente al proveedor por correo verificado.',
+    emailSub:"Enviado al email de la empresa.",
     emailSubject:'Asunto', emailSubjectVal:'Solicitud de Presupuesto – Hivex Marketplace',
     emailType:'Tipo de Solicitud',
     emailTypes:['Solicitud de Presupuesto','Solicitud de Información','Propuesta de Asociación'],
@@ -3178,7 +3182,7 @@ const translations = {
     heroSub:'Hivex une empresas y particulares con los mejores proveedores de servicios — de forma rápida, transparente y con total control.',
     heroBtnSearch:'Explorar Empresas', heroBtnRegister:'Registrar mi Empresa',
     whatLabel:'¿Qué es Hivex?', whatTitle:'Una plataforma para todos',
-    whatSub:'Hivex fue creada para simplificar la forma en que clientes y proveedores se encuentran. Ya sea una empresa buscando socios estratégicos o un particular que necesita un servicio rápido — Hivex los conecta con especialistas de confianza.',
+    whatSub:"Hivex simplifica cómo se encuentran clientes y proveedores: empresas que buscan socios y particulares que necesitan un servicio, con contacto directo.",
     uc1Title:'Empresa a Empresa (B2B)', uc1Desc:'Empresas que buscan proveedores, subcontratados o socios estratégicos. Ideal para proyectos de gran envergadura y contratos a largo plazo.',
     uc2Title:'Particular a Empresa (B2C)', uc2Desc:'Particulares que necesitan un servicio profesional — renovación, obra, instalación o mantenimiento. Simple, rápido y sin intermediarios.',
     houseLabel:'Ejemplo práctico', houseTitle:'¿Construir una casa? Encuentre todos los especialistas',
@@ -3213,13 +3217,13 @@ const translations = {
     helpMissionTitle:'Misión', helpMissionDesc:'Simplificar y democratizar el acceso a servicios profesionales de calidad, creando un ecosistema transparente donde empresas y profesionales puedan crecer juntos.',
     helpVisionTitle:'Visión', helpVisionDesc:'Ser la plataforma de referencia en Portugal para conectar empresas y profesionales, fomentando el crecimiento económico y creando oportunidades para todos.',
     navLogin:'Entrar / Registrarse', navHelp:'Ayuda',
-    welcomeExplore:'Explorar el mapa', authOneDoorSub:"Entre o cree una cuenta en segundos — sin contraseñas.", authSendCode:"Recibir código por email", authSendNote:"Enviamos un código de 6 dígitos. Si aún no tiene cuenta, se crea al momento.", authUsePassword:"Prefiero entrar con contraseña", authUseCode:"Entrar con código por email", authCodeSentTo:"Enviamos un código de 6 dígitos a", authNoCode:"¿No lo recibió? Mire el spam o", authResend:"reenviar", authChangeEmail:"cambiar email", authNameAsk:"¡Cuenta creada! ¿Cómo quiere que le llamemos?", authContinue:"Continuar", authOwnerHint:"¿Tiene una empresa?", authOwnerCta:"Regístrela o reclame su ficha →", authEmailInvalid:"Indique un email válido.", authCodeResent:"Le enviamos un código nuevo.", claimTargetLbl:"Enviaremos el código a", claimGuestNote:"No necesita crear cuenta: al confirmar el código, entra en Hivex con este email y la ficha es suya.", claimNoEmailMsg:"Esta ficha no tiene email público. Escríbanos a geral.hivex@gmail.com y lo gestionamos.", claimNoAccess:"¿No tiene acceso a este email? Escríbanos a <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Su empresa en Hivex", cfIntro:"Muchas empresas ya están en el mapa. Busque la suya — si existe, basta con reclamarla.", cfPh:"Nombre o NIF de la empresa", cfNotFound:"No encuentro mi empresa — registrar una nueva →", cfNoResults:"No se encontró ninguna empresa con ese nombre.", cfClaimBtn:"Es la mía — reclamar", cfAlreadyOwned:"Ya tiene gestor", cfEdit:"Editar mi ficha", regDupClaim:"Esta empresa ya está en Hivex — reclame la ficha existente.", welcomeOwnerCta:"Aparezca en el mapa — registre o reclame su ficha →", listShowMore:'Mostrar más empresas', listShownOf:'{a} de {b}', aboutTitle:'Acerca de', aboutAutoNote:'Resumen automático basado en los datos públicos de la empresa.', claimIncomplete:'Esta ficha está incompleta. ¿Es su empresa? Reclámela y añada descripción, logotipo y fotos.', contactReviewNote:'Aproximadamente una semana después, podremos enviarle un único correo para pedirle que valore esta empresa.', reviewLoginNeeded:'Inicie sesión para escribir una reseña.', welcomeTrustMod:'Empresas moderadas (NIF + registro)', welcomeTrustEu:'Datos alojados en Europa',
+    welcomeExplore:'Explorar el mapa', authOneDoorSub:"Entre o cree una cuenta en segundos — sin contraseñas.", authSendCode:"Recibir código por email", authSendNote:"Enviamos un código de 6 dígitos. Si aún no tiene cuenta, se crea al momento.", authUsePassword:"Prefiero entrar con contraseña", authUseCode:"Entrar con código por email", authCodeSentTo:"Enviamos un código de 6 dígitos a", authNoCode:"¿No lo recibió? Mire el spam o", authResend:"reenviar", authChangeEmail:"cambiar email", authNameAsk:"¡Cuenta creada! ¿Cómo quiere que le llamemos?", authContinue:"Continuar", authOwnerHint:"¿Tiene una empresa?", authOwnerCta:"Regístrela o reclame su ficha →", authEmailInvalid:"Indique un email válido.", authCodeResent:"Le enviamos un código nuevo.", claimTargetLbl:"Enviaremos el código a", claimGuestNote:"No necesita crear cuenta: al confirmar el código, entra en Hivex con este email y la ficha es suya.", claimNoEmailMsg:"Esta ficha no tiene email público. Escríbanos a geral.hivex@gmail.com y lo gestionamos.", claimNoAccess:"¿No tiene acceso a este email? Escríbanos a <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Su empresa en Hivex", cfIntro:"Muchas empresas ya están en el mapa. Busque la suya — si existe, basta con reclamarla.", cfPh:"Nombre o NIF de la empresa", cfNotFound:"No encuentro mi empresa — registrar una nueva →", cfNoResults:"No se encontró ninguna empresa con ese nombre.", cfClaimBtn:"Es la mía — reclamar", cfAlreadyOwned:"Ya tiene gestor", cfEdit:"Editar mi ficha", regDupClaim:"Esta empresa ya está en Hivex — reclame la ficha existente.", welcomeOwnerCta:"Aparezca en el mapa — registre o reclame su ficha →", listShowMore:'Mostrar más empresas', listShownOf:'{a} de {b}', aboutTitle:'Acerca de', aboutAutoNote:'Resumen automático basado en los datos públicos de la empresa.', claimIncomplete:'Esta ficha está incompleta. ¿Es su empresa? Reclámela y añada descripción, logotipo y fotos.', contactReviewNote:'Aproximadamente una semana después, podremos enviarle un único correo para pedirle que valore esta empresa.', reviewLoginNeeded:'Inicie sesión para escribir una reseña.', welcomeTrustMod:"Licencia a la vista en la ficha", welcomeTrustEu:"Pedir presupuestos es gratis",
     themeToDark:'Oscuro', themeToLight:'Claro', themeModeDark:'Modo oscuro', themeModeLight:'Modo claro',
     navFavourites:'Favoritos', navFaq:'FAQ', navPrivacy:'Privacidad', avatarLogout:'Cerrar sesión', avatarFaqHelp:'FAQ y Ayuda',
     lpHeroRegisterCta:'Crear cuenta gratis', lpHeroRegisterHint:'Pida presupuestos, guarde favoritos y registre su empresa.',
     lpHeroLoginHint:'¿Ya tiene cuenta?', lpHeroLoginLink:'Entrar',
     lpHeroTitle:'Encuentre los mejores<br><span class="hero-accent">profesionales</span> de la construcción',
-    lpHeroSub:'Compare valoraciones y solicite presupuestos en minutos.',
+    lpHeroSub:"Pida presupuestos gratis a varias empresas, en minutos.",
     lpEarlyAccessText:'Plataforma nueva — registre su empresa en minutos.',
     lpTabLocation:'Por Ubicación', lpTabActivity:'Por Actividad',
     lpLocationLabel:'Ubicación', lpLocationPh:'Lisboa, Porto, Braga...',
@@ -3237,7 +3241,7 @@ const translations = {
     lpB2bDesc:'Encuentre proveedores, socios estratégicos y subcontratados especializados. Ideal para proyectos exigentes y contratos a largo plazo.',
     lpB2bBtn:'Explorar como empresa →',
     lpB2cBadge:'B2C · Para Particulares', lpB2cTitle:'Particular a Empresa',
-    lpB2cDesc:'¿Necesita reparaciones, reformas o instalaciones? Compare profesionales verificados y solicite presupuestos fácilmente.',
+    lpB2cDesc:"¿Necesita reparaciones, reformas o instalaciones? Compare profesionales y solicite presupuestos fácilmente.",
     lpB2cBtn:'Encontrar profesional →',
     toastEmailUnavailable:'Email no disponible — use WhatsApp o el Chat interno',
     toastPhoneUnavailable:'Teléfono no disponible',
@@ -3345,16 +3349,16 @@ const translations = {
     testimonial1Name:'Su empresa aquí',
     testimonial1Sector:'Regístrese en HIVE',
     testimonial1Quote:'Únase a la plataforma y conéctese con nuevos clientes en todo Portugal.',
-    testimonial2Name:'Profesionales verificados',
-    testimonial2Sector:'Calidad garantizada',
-    testimonial2Quote:'Todas las empresas son evaluadas por los clientes para garantizar el mejor servicio.',
+    testimonial2Name:"Empresas de construcción",
+    testimonial2Sector:"En Portugal y en el extranjero",
+    testimonial2Quote:"Los clientes pueden valorar a las empresas que contrataron.",
     testimonial3Name:'Presupuestos gratuitos',
     testimonial3Sector:'Sin compromiso',
     testimonial3Quote:'Solicite presupuestos a varios profesionales y compare los precios fácilmente.',
     testimonial4Name:'Llave en Mano',
     testimonial4Sector:'Proyectos completos',
     testimonial4Quote:'Encuentre todos los profesionales para su proyecto en una sola plataforma.',
-    footerDesc:'Marketplace de construcción en Portugal. Conectamos empresas y particulares con profesionales verificados.',
+    footerDesc:"Marketplace de construcción en Portugal. Conectamos empresas y particulares con profesionales.",
     footerNav:'Navegación',
     footerLegal:'Legal',
     footerContact:'Contacto',
@@ -3640,6 +3644,7 @@ const translations = {
     rqEmailNote:'Jede neue Anfrage kommt auch per E-Mail an die Adresse im Unternehmenseintrag.',
     rqReplyHint:'Schreiben Sie Ihre Antwort an {c}. Die Nachricht bleibt hier gespeichert und erreicht die Person per E-Mail.',
     rqMore:'Mehr anzeigen',
+    rfqCityUnknown:"Diesen Ort kennen wir nicht. Geben Sie eine Stadt oder Gemeinde ein (z. B. Braga).", rfqOkTitle:"Anfrage gesendet", rfqOkText:"Wir haben Ihre Anfrage an {n} gesendet. Antworten kommen per E-Mail.", rfqOk1:"1 Unternehmen", rfqOkN:"{n} Unternehmen", rfqOkClose:"Schließen", emailProvaMsgs:"Um Ihre Nachrichten zu sehen, bestätigen Sie, dass diese E-Mail Ihnen gehört. Wir haben einen Code an {e} gesendet.", emailProvaOrc:"Um auch Anfragen zu sehen, die Sie ohne Anmeldung gestellt haben, bestätigen Sie diese E-Mail. Wir haben einen Code an {e} gesendet.", alvaraDeclarado:"Angabe des Unternehmens", siteTitle:"Hivex — Bau- und Handwerksfirmen: kostenlose Angebote",
     rfqNone:'Wir haben in Ihrer Nähe keine Unternehmen dieses Gewerks gefunden, die Anfragen per E-Mail erhalten können. Wählen Sie ein anderes Gewerk oder kontaktieren Sie Unternehmen direkt über die Liste.',
     tnMenu:'Ausschreibungen',
     tnRfqLink:'Sie haben ein Projekt oder ein Leistungsverzeichnis? Starten Sie eine Ausschreibung mit Anhängen →',
@@ -3839,7 +3844,7 @@ const translations = {
     profileTitle:"Mein Profil",
     contactTitle:"Nachricht senden", contactSub:"Ihre Nachricht wird direkt an das Unternehmen übermittelt",
     contactMsgLabel:"Nachricht", contactMsgPh:"Hallo! Ich hätte gerne Informationen zu Ihren Leistungen...",
-    contactPrivacy:"Die E-Mail-Adresse des Unternehmens wird nie an Sie weitergegeben — Hivex übermittelt Ihre Nachricht sicher.",
+    contactPrivacy:"Hivex leitet Ihre Nachricht an das Unternehmen weiter, das Ihnen per E-Mail antwortet.",
     adminTitle:"Admin-Bereich", adminTabStats:"Statistiken", adminTabPending:"Ausstehend", adminTabAll:"Alle", adminTabReports:"Meldungen",
     loadingGeneric:"Wird geladen...",
     statusTitle:"Registrierungsstatus", statusPrompt:"Geben Sie die E-Mail-Adresse ein, mit der Sie Ihr Unternehmen registriert haben, um den Status zu prüfen.", statusVerify:"Prüfen",
@@ -3878,7 +3883,7 @@ const translations = {
     sortBy:'Sortieren nach', sortRating:'Beste Bewertung', sortReviews:'Meiste Bewertungen', sortName:'Name A–Z',
     sectorArea:'Tätigkeitsbereich', minRating:'Bewertung',
     ratingAny:'Beliebige Bewertung', ratingOrMore:'oder mehr',
-    searchRadius:'Suchradius', radiusAll:'Alle', featured:'Empfohlen', ignoreRadius:'Suchradius nicht verwenden', nearbyTitle:'Unternehmen in der Nähe', nearbyRefCentro:'Entfernungen zur Kartenmitte', nearbySoDestacadas:'Die Firmen in diesem Bereich stehen oben bei den Hervorgehobenen', contactYourName:'Ihr Name', contactYourEmail:'Ihre E-Mail (für die Antwort der Firma)', contactNameReq:'Geben Sie Ihren Namen an', contactEmailReq:'Geben Sie eine gültige E-Mail an', retryBtn:'Erneut versuchen', clearFiltersBtn:'Filter zurücksetzen', resultsCount:'Unternehmen gefunden', chatToday:'Heute', chatYesterday:'Gestern', alertSaveBtn:'Bei neuen benachrichtigen', alertSaved:'Alarm erstellt!', alertsTitle:'Meine Alarme', alertDeleted:'Alarm entfernt', pushBtn:'Benachrichtigungen aktivieren', pushOn:'Benachrichtigungen aktiv', rvVerified:'verifizierter Kontakt', navHow:'So funktioniert es', dpCompare:'Vergleichen', dpMission:'Mission', dpVision:'Vision', allCountries:'Alle Länder', profFilterPh:'Nach Name oder Stadt filtern…', profShowMore:'Mehr anzeigen', profShowing:'Zeige', dpStreetTitle:'Straßenansicht (Street View)', svOpenExternal:'In Google Maps öffnen ↗', svFallback:'Wenn die Ansicht nicht lädt, ', svFallbackLink:'in Google Maps öffnen', claimLink:'Ist das Ihr Unternehmen? Eintrag übernehmen', claimTitle:'Eintrag übernehmen', claimIntro:'Zum Nachweis senden wir einen 6-stelligen Code an die öffentliche E-Mail des Eintrags. Danach können Sie Daten bearbeiten, auf Bewertungen antworten und Statistiken sehen.', claimSendBtn:'Code an die Eintrags-E-Mail senden', claimSentTo:'Code gesendet an', claimVerifyBtn:'Code bestätigen', claimSuccess:'Eintrag übernommen!', claimNeedLogin:'Zum Übernehmen bitte anmelden', claimCodeInvalid:'6-stelligen Code eingeben', rfqCta:'Kostenlose Angebote', rfqTitle:'Angebote anfragen', rfqIntro:'Beschreiben Sie die Arbeit — wir senden die Anfrage an passende Firmen in Ihrer Region; Angebote kommen per E-Mail.', rfqSector:'Tätigkeitsbereich', rfqDesc:'Beschreibung der Arbeit', rfqDescPh:'z. B.: Komplette Badsanierung (~4 m²).', rfqCity:'Ort', rfqTimeline:'Gewünschter Zeitrahmen', rfqBudget:'Ungefähres Budget', rfqPhone:'Telefon (optional)', rfqEmail:'Ihre E-Mail', rfqSend:'Anfrage senden', rfqSentA:'Anfrage gesendet an', rfqSentB:'Firmen! Angebote kommen per E-Mail.', rfqDescShort:'Bitte ausführlicher beschreiben (mind. 20 Zeichen)', rfqCityReq:'Ort angeben', tlFlex:'Flexibel', tlUrgent:'Dringend', tl1m:'Im nächsten Monat', tl3m:'In 3 Monaten', budNS:'Weiß noch nicht', inboxBtn:'Kundennachrichten', inboxTitle:'Kundennachrichten', inboxEmpty:'Noch keine Nachrichten.', inboxReplyPh:'Antwort schreiben…', inboxReplySend:'Antworten', inboxReplySent:'Antwort gesendet', inboxYou:'Sie', featureBtn:'Hervorhebung anfragen', featureSent:'Anfrage an den Administrator gesendet',
+    searchRadius:'Suchradius', radiusAll:'Alle', featured:'Empfohlen', ignoreRadius:'Suchradius nicht verwenden', nearbyTitle:'Unternehmen in der Nähe', nearbyRefCentro:'Entfernungen zur Kartenmitte', nearbySoDestacadas:'Die Firmen in diesem Bereich stehen oben bei den Hervorgehobenen', contactYourName:'Ihr Name', contactYourEmail:'Ihre E-Mail (für die Antwort der Firma)', contactNameReq:'Geben Sie Ihren Namen an', contactEmailReq:'Geben Sie eine gültige E-Mail an', retryBtn:'Erneut versuchen', clearFiltersBtn:'Filter zurücksetzen', resultsCount:'Unternehmen gefunden', chatToday:'Heute', chatYesterday:'Gestern', alertSaveBtn:'Bei neuen benachrichtigen', alertSaved:'Alarm erstellt!', alertsTitle:'Meine Alarme', alertDeleted:'Alarm entfernt', pushBtn:'Benachrichtigungen aktivieren', pushOn:'Benachrichtigungen aktiv', rvVerified:'verifizierter Kontakt', navHow:'So funktioniert es', dpCompare:'Vergleichen', dpMission:'Mission', dpVision:'Vision', allCountries:'Alle Länder', profFilterPh:'Nach Name oder Stadt filtern…', profShowMore:'Mehr anzeigen', profShowing:'Zeige', dpStreetTitle:'Straßenansicht (Street View)', svOpenExternal:'In Google Maps öffnen ↗', svFallback:'Wenn die Ansicht nicht lädt, ', svFallbackLink:'in Google Maps öffnen', claimLink:'Ist das Ihr Unternehmen? Eintrag übernehmen', claimTitle:'Eintrag übernehmen', claimIntro:'Zum Nachweis senden wir einen 6-stelligen Code an die öffentliche E-Mail des Eintrags. Danach können Sie Daten bearbeiten, auf Bewertungen antworten und Statistiken sehen.', claimSendBtn:'Code an die Eintrags-E-Mail senden', claimSentTo:'Code gesendet an', claimVerifyBtn:'Code bestätigen', claimSuccess:'Eintrag übernommen!', claimNeedLogin:'Zum Übernehmen bitte anmelden', claimCodeInvalid:'6-stelligen Code eingeben', rfqCta:'Kostenlose Angebote', rfqTitle:'Angebote anfragen', rfqIntro:"Beschreiben Sie die Arbeit. Wir senden die Anfrage an bis zu 10 Firmen in der Nähe, die Ihnen per E-Mail antworten.", rfqSector:'Tätigkeitsbereich', rfqDesc:'Beschreibung der Arbeit', rfqDescPh:'z. B.: Komplette Badsanierung (~4 m²).', rfqCity:'Ort', rfqTimeline:'Gewünschter Zeitrahmen', rfqBudget:'Ungefähres Budget', rfqPhone:'Telefon (optional)', rfqEmail:'Ihre E-Mail', rfqSend:'Anfrage senden', rfqSentA:'Anfrage gesendet an', rfqSentB:'Firmen! Angebote kommen per E-Mail.', rfqDescShort:'Bitte ausführlicher beschreiben (mind. 20 Zeichen)', rfqCityReq:'Ort angeben', tlFlex:'Flexibel', tlUrgent:'Dringend', tl1m:'Im nächsten Monat', tl3m:'In 3 Monaten', budNS:'Weiß noch nicht', inboxBtn:'Kundennachrichten', inboxTitle:'Kundennachrichten', inboxEmpty:'Noch keine Nachrichten.', inboxReplyPh:'Antwort schreiben…', inboxReplySend:'Antworten', inboxReplySent:'Antwort gesendet', inboxYou:'Sie', featureBtn:'Hervorhebung anfragen', featureSent:'Anfrage an den Administrator gesendet',
     topRated:'Top-Bewertet', verified:'Verifiziert', newEntry:'Neu eingetragen',
     specialties:'Fachbereiche',
     mapLive:'Live-Karte', mapCity:'Lissabon, Portugal',
@@ -3896,7 +3901,7 @@ const translations = {
     alvaraImpic:'IMPIC-Lizenz', alvaraImpicTip:'Bei IMPIC registrierte Baugenehmigung (portugiesische Baubehörde).',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Lizenz {x} im amtlichen Register bestätigt', ccCertImpic:'IMPIC-Zertifikat', ccCertImpicTip:'Bei IMPIC registriertes Zertifikat für private Bauarbeiten (keine volle Lizenz).', ccFeatSemFiltro:'Keine hervorgehobenen Unternehmen mit diesen Filtern.',
-    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccCopiar:'Kopieren', ccNumCopiado:'Nummer kopiert', ccVazia:"Keine Unternehmen mit diesen Filtern.", ccMinhaLoc:"Meinen Standort verwenden", ssOficioEm:"{o} in {l}", ccDistDe:"Entfernungen ab {x}", ctEnviarPedido:"Anfrage senden", ctOrcTexto:"Hallo! Ich möchte ein Angebot anfragen.\n\nLeistung: {setor}\nWas ich brauche: \nOrt der Arbeiten: {local}\n\nVielen Dank.", ctOrcFalta:"Bitte beschreiben Sie zuerst, was Sie brauchen, damit das Unternehmen antworten kann.", ccDistancia:'Entfernung', ccAteKm:'Bis {x}', recsBtnCurto:'Beantworten Sie 3 Fragen', ccPais:'Land', ccComAlvara:'Mit Lizenz', ccComAlvaraTip:'Nur Unternehmen mit geprüfter Lizenz anzeigen', ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
+    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccCopiar:'Kopieren', ccNumCopiado:'Nummer kopiert', ccVazia:"Keine Unternehmen mit diesen Filtern.", ccMinhaLoc:"Meinen Standort verwenden", ssOficioEm:"{o} in {l}", ccDistDe:"Entfernungen ab {x}", ctEnviarPedido:"Anfrage senden", ctOrcTexto:"Hallo! Ich möchte ein Angebot anfragen.\n\nLeistung: {setor}\nWas ich brauche: \nOrt der Arbeiten: {local}\n\nVielen Dank.", ctOrcFalta:"Bitte beschreiben Sie zuerst, was Sie brauchen, damit das Unternehmen antworten kann.", ccDistancia:'Entfernung', ccAteKm:'Bis {x}', recsBtnCurto:'Beantworten Sie 3 Fragen', ccPais:'Land', ccComAlvara:'Mit Lizenz', ccComAlvaraTip:"Nur Unternehmen mit Lizenz aus einem amtlichen Register anzeigen", ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
     detailNoActivities:'Keine Tätigkeitsbereiche angegeben',
     credRequired:'Erforderlich', credOptional:'Optional',
     credLoginToView:'Zum Anzeigen anmelden',
@@ -3993,7 +3998,7 @@ const translations = {
       setubal:'Setúbal', porto:'Porto', braga:'Braga'
     },
     emailTitle:'Angebotsanfrage',
-    emailSub:'Direkt an den Anbieter per verifizierter E-Mail senden.',
+    emailSub:"Wird an die E-Mail des Unternehmens gesendet.",
     emailSubject:'Betreff', emailSubjectVal:'Angebotsanfrage – Hivex Marketplace',
     emailType:'Anfragetyp',
     emailTypes:['Angebotsanfrage','Informationsanfrage','Kooperationsvorschlag'],
@@ -4021,7 +4026,7 @@ const translations = {
     heroSub:'Hivex verbindet Unternehmen und Privatpersonen mit den besten Dienstleistern – schnell, transparent und vollständig in Ihrer Hand.',
     heroBtnSearch:'Unternehmen entdecken', heroBtnRegister:'Mein Unternehmen registrieren',
     whatLabel:'Was ist Hivex', whatTitle:'Die Plattform für alle',
-    whatSub:'Hivex vereinfacht die Verbindung zwischen Auftraggebern und Anbietern. Ob Unternehmen, das strategische Partner sucht, oder Privatperson mit Bedarf an schneller Unterstützung – Hivex bringt sie mit vertrauenswürdigen Fachleuten zusammen.',
+    whatSub:"Hivex bringt Auftraggeber und Anbieter einfacher zusammen: Unternehmen auf Partnersuche und Privatpersonen mit einem Anliegen, mit direktem Kontakt.",
     uc1Title:'Business-to-Business (B2B)', uc1Desc:'Für Unternehmen auf der Suche nach Lieferanten, Nachunternehmern oder strategischen Partnern. Ideal für Großprojekte und Rahmenverträge.',
     uc2Title:'Privat-zu-Unternehmen (B2C)', uc2Desc:'Für Privatpersonen, die professionelle Leistungen benötigen – Sanierung, Bau, Installation oder Wartung. Einfach, schnell, ohne Zwischenhändler.',
     houseLabel:'Praxisbeispiel', houseTitle:'Ein Haus bauen? Finden Sie alle Fachleute',
@@ -4056,13 +4061,13 @@ const translations = {
     helpMissionTitle:'Mission', helpMissionDesc:'Den Zugang zu hochwertigen Fachleistungen vereinfachen und demokratisieren – ein transparentes Ökosystem schaffen, in dem Unternehmen und Fachleute gemeinsam wachsen können, ohne unnötige Zwischenhändler.',
     helpVisionTitle:'Vision', helpVisionDesc:'Die führende Plattform in Portugal zur Vernetzung von Unternehmen und Fachleuten werden, Wirtschaftswachstum fördern und Chancen für alle schaffen.',
     navLogin:'Anmelden / Registrieren', navHelp:'Hilfe',
-    welcomeExplore:'Karte erkunden', authOneDoorSub:"In Sekunden anmelden oder registrieren — ohne Passwort.", authSendCode:"Code per E-Mail erhalten", authSendNote:"Wir senden einen 6-stelligen Code. Ohne Konto wird es sofort angelegt.", authUsePassword:"Lieber mit Passwort anmelden", authUseCode:"Mit E-Mail-Code anmelden", authCodeSentTo:"Wir haben einen 6-stelligen Code gesendet an", authNoCode:"Nichts erhalten? Spam prüfen oder", authResend:"erneut senden", authChangeEmail:"E-Mail ändern", authNameAsk:"Konto erstellt! Wie dürfen wir Sie nennen?", authContinue:"Weiter", authOwnerHint:"Haben Sie ein Unternehmen?", authOwnerCta:"Registrieren oder Eintrag übernehmen →", authEmailInvalid:"Bitte eine gültige E-Mail angeben.", authCodeResent:"Wir haben Ihnen einen neuen Code gesendet.", claimTargetLbl:"Wir senden den Code an", claimGuestNote:"Kein Konto nötig: Nach Bestätigung des Codes sind Sie mit dieser E-Mail bei Hivex angemeldet und der Eintrag gehört Ihnen.", claimNoEmailMsg:"Dieser Eintrag hat keine öffentliche E-Mail. Schreiben Sie an geral.hivex@gmail.com, wir kümmern uns darum.", claimNoAccess:"Kein Zugriff auf diese E-Mail? Schreiben Sie an <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Ihr Unternehmen auf Hivex", cfIntro:"Viele Unternehmen sind bereits auf der Karte. Suchen Sie Ihres — wenn es existiert, einfach übernehmen.", cfPh:"Firmenname oder Steuernummer (NIF)", cfNotFound:"Ich finde mein Unternehmen nicht — neu registrieren →", cfNoResults:"Kein Unternehmen mit diesem Namen gefunden.", cfClaimBtn:"Das ist meins — übernehmen", cfAlreadyOwned:"Bereits verwaltet", cfEdit:"Meinen Eintrag bearbeiten", regDupClaim:"Dieses Unternehmen ist bereits auf Hivex — übernehmen Sie den bestehenden Eintrag.", welcomeOwnerCta:"Auf die Karte kommen — Eintrag registrieren oder übernehmen →", listShowMore:'Mehr Unternehmen anzeigen', listShownOf:'{a} von {b}', aboutTitle:'Über uns', aboutAutoNote:'Automatische Zusammenfassung auf Basis öffentlicher Unternehmensdaten.', claimIncomplete:'Dieser Eintrag ist unvollständig. Ist das Ihr Unternehmen? Beanspruchen Sie ihn und ergänzen Sie Beschreibung, Logo und Fotos.', contactReviewNote:'Etwa eine Woche später senden wir Ihnen eventuell eine einzige E-Mail mit der Bitte, dieses Unternehmen zu bewerten.', reviewLoginNeeded:'Melden Sie sich an, um eine Bewertung zu schreiben.', welcomeTrustMod:'Geprüfte Unternehmen (NIF + Register)', welcomeTrustEu:'Daten in Europa gehostet',
+    welcomeExplore:'Karte erkunden', authOneDoorSub:"In Sekunden anmelden oder registrieren — ohne Passwort.", authSendCode:"Code per E-Mail erhalten", authSendNote:"Wir senden einen 6-stelligen Code. Ohne Konto wird es sofort angelegt.", authUsePassword:"Lieber mit Passwort anmelden", authUseCode:"Mit E-Mail-Code anmelden", authCodeSentTo:"Wir haben einen 6-stelligen Code gesendet an", authNoCode:"Nichts erhalten? Spam prüfen oder", authResend:"erneut senden", authChangeEmail:"E-Mail ändern", authNameAsk:"Konto erstellt! Wie dürfen wir Sie nennen?", authContinue:"Weiter", authOwnerHint:"Haben Sie ein Unternehmen?", authOwnerCta:"Registrieren oder Eintrag übernehmen →", authEmailInvalid:"Bitte eine gültige E-Mail angeben.", authCodeResent:"Wir haben Ihnen einen neuen Code gesendet.", claimTargetLbl:"Wir senden den Code an", claimGuestNote:"Kein Konto nötig: Nach Bestätigung des Codes sind Sie mit dieser E-Mail bei Hivex angemeldet und der Eintrag gehört Ihnen.", claimNoEmailMsg:"Dieser Eintrag hat keine öffentliche E-Mail. Schreiben Sie an geral.hivex@gmail.com, wir kümmern uns darum.", claimNoAccess:"Kein Zugriff auf diese E-Mail? Schreiben Sie an <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Ihr Unternehmen auf Hivex", cfIntro:"Viele Unternehmen sind bereits auf der Karte. Suchen Sie Ihres — wenn es existiert, einfach übernehmen.", cfPh:"Firmenname oder Steuernummer (NIF)", cfNotFound:"Ich finde mein Unternehmen nicht — neu registrieren →", cfNoResults:"Kein Unternehmen mit diesem Namen gefunden.", cfClaimBtn:"Das ist meins — übernehmen", cfAlreadyOwned:"Bereits verwaltet", cfEdit:"Meinen Eintrag bearbeiten", regDupClaim:"Dieses Unternehmen ist bereits auf Hivex — übernehmen Sie den bestehenden Eintrag.", welcomeOwnerCta:"Auf die Karte kommen — Eintrag registrieren oder übernehmen →", listShowMore:'Mehr Unternehmen anzeigen', listShownOf:'{a} von {b}', aboutTitle:'Über uns', aboutAutoNote:'Automatische Zusammenfassung auf Basis öffentlicher Unternehmensdaten.', claimIncomplete:'Dieser Eintrag ist unvollständig. Ist das Ihr Unternehmen? Beanspruchen Sie ihn und ergänzen Sie Beschreibung, Logo und Fotos.', contactReviewNote:'Etwa eine Woche später senden wir Ihnen eventuell eine einzige E-Mail mit der Bitte, dieses Unternehmen zu bewerten.', reviewLoginNeeded:'Melden Sie sich an, um eine Bewertung zu schreiben.', welcomeTrustMod:"Lizenz im Eintrag sichtbar", welcomeTrustEu:"Angebote anfragen ist kostenlos",
     themeToDark:'Dunkel', themeToLight:'Hell', themeModeDark:'Dunkelmodus', themeModeLight:'Heller Modus',
     navFavourites:'Favoriten', navFaq:'FAQ', navPrivacy:'Datenschutz', avatarLogout:'Abmelden', avatarFaqHelp:'FAQ & Hilfe',
     lpHeroRegisterCta:'Kostenloses Konto erstellen', lpHeroRegisterHint:'Angebote anfragen, Favoriten speichern und Ihren Betrieb registrieren.',
     lpHeroLoginHint:'Schon ein Konto?', lpHeroLoginLink:'Anmelden',
     lpHeroTitle:'Die besten<br><span class="hero-accent">Baufachleute</span> finden',
-    lpHeroSub:'Bewertungen vergleichen und Angebote in Minuten anfragen.',
+    lpHeroSub:"Holen Sie in wenigen Minuten kostenlose Angebote mehrerer Firmen ein.",
     lpEarlyAccessText:'Neue Plattform – registrieren Sie Ihr Unternehmen in Minuten.',
     lpTabLocation:'Nach Standort', lpTabActivity:'Nach Tätigkeit',
     lpLocationLabel:'Standort', lpLocationPh:'Lissabon, Porto, Braga...',
@@ -4080,7 +4085,7 @@ const translations = {
     lpB2bDesc:'Auf der Suche nach Fachanbieter, strategischen Partnern oder Nachunternehmern. Ideal für anspruchsvolle Projekte und Rahmenverträge.',
     lpB2bBtn:'Als Unternehmen entdecken →',
     lpB2cBadge:'B2C · Für Privatpersonen', lpB2cTitle:'Privat-zu-Unternehmen',
-    lpB2cDesc:'Sie benötigen eine Reparatur, Sanierung oder Installation? Vergleichen Sie zertifizierte Fachleute und fordern Sie einfach Angebote an.',
+    lpB2cDesc:"Sie benötigen eine Reparatur, Sanierung oder Installation? Vergleichen Sie Fachleute und fordern Sie einfach Angebote an.",
     lpB2cBtn:'Fachleute finden →',
     toastEmailUnavailable:'E-Mail nicht verfügbar — bitte WhatsApp oder Chat nutzen',
     toastPhoneUnavailable:'Telefon nicht verfügbar',
@@ -4188,16 +4193,16 @@ const translations = {
     testimonial1Name:'Ihr Unternehmen hier',
     testimonial1Sector:'Auf HIVE registrieren',
     testimonial1Quote:'Der Plattform beitreten und neue Kunden in ganz Portugal gewinnen.',
-    testimonial2Name:'Zertifizierte Fachleute',
-    testimonial2Sector:'Qualität garantiert',
-    testimonial2Quote:'Alle Unternehmen werden von Kunden bewertet, um höchste Servicequalität sicherzustellen.',
+    testimonial2Name:"Bauunternehmen",
+    testimonial2Sector:"In Portugal und im Ausland",
+    testimonial2Quote:"Kunden können beauftragte Unternehmen bewerten.",
     testimonial3Name:'Kostenlose Angebote',
     testimonial3Sector:'Ohne Verpflichtung',
     testimonial3Quote:'Bei mehreren Fachleuten Angebote anfragen und Preise einfach vergleichen.',
     testimonial4Name:'Schlüsselfertig',
     testimonial4Sector:'Komplettlösungen',
     testimonial4Quote:'Alle Fachleute für Ihr Projekt auf einer einzigen Plattform finden.',
-    footerDesc:'Portugiesischer Baumarktplatz. Vernetzt Unternehmen und Privatpersonen mit zertifizierten Fachleuten.',
+    footerDesc:"Bau-Marktplatz in Portugal. Wir verbinden Unternehmen und Privatpersonen mit Fachleuten.",
     footerNav:'Navigation',
     footerLegal:'Rechtliches',
     footerContact:'Kontakt',
@@ -4244,8 +4249,7 @@ for (const _L of Object.values(translations)) {
 
 // ── LANGUAGE STATE ─────────────────────────────────────────────────────────────
 // O idioma da 1.ª visita decide-se antes, no script de idioma do <head> do
-// index.html, e fica em hive_lang. Aqui já não dava: o registo de visitas cria
-// o hivex_vid antes de o bundle correr. Sem hive_lang (quem já cá esteve, robôs,
+// index.html, e fica em hive_lang. Sem hive_lang (quem já cá esteve, robôs,
 // localStorage indisponível) fica o PT de sempre.
 let currentLang = (function() {
   try { return localStorage.getItem('hive_lang') || 'pt'; } catch (_) { return 'pt'; }
@@ -5025,15 +5029,15 @@ function renderFeaturedCompanies() {
   grid.innerHTML = featured.map(c => {
     const filled = Math.round(c.rating);
     const stars  = '★'.repeat(filled) + '☆'.repeat(5 - filled);
-    const tags   = (c.tags || []).slice(0, 3).map(t => `<span class="lp-cc-tag">${t}</span>`).join('');
+    const tags   = (c.tags || []).slice(0, 3).map(t => `<span class="lp-cc-tag">${escHtml(t)}</span>`).join('');
     const sectorLabel = sc[c.sector] || c.sector || '';
     return `
       <div class="lp-company-card" style="--cc:${(typeof getSectorColor === 'function' ? getSectorColor(c) : (c.color || '#2563eb'))}" onclick="lpOpenCompany(${c.id})">
         <div class="lp-cc-header">
           <div class="lp-cc-emoji${c.logo ? '' : ' logo-mono'}" style="${c.logo ? `background:url('${c.logo}') center/cover no-repeat` : `--mc:${(typeof getSectorColor === 'function' ? getSectorColor(c) : (c.color || '#2563eb'))}`}">${c.logo ? '' : companyMonogram(c)}</div>
           <div class="lp-cc-info">
-            <div class="lp-cc-name" title="${c.name}">${c.name}</div>
-            <div class="lp-cc-sector">${sectorLabel}</div>
+            <div class="lp-cc-name" title="${escHtml(c.name)}">${escHtml(c.name)}</div>
+            <div class="lp-cc-sector">${escHtml(sectorLabel)}</div>
           </div>
           ${c.verified ? `<div class="lp-cc-badge-verified" title="${(tr.verifiedTooltip || 'Empresa cuja certidão permanente foi confirmada pela equipa Hivex.')}" tabindex="0" aria-label="${(tr.verifiedTooltip || 'Empresa cuja certidão permanente foi confirmada pela equipa Hivex.')}">${tr.featuredVerified || '✓ Verificado'}</div>` : ''}
         </div>
@@ -5043,7 +5047,7 @@ function renderFeaturedCompanies() {
           <span class="lp-cc-reviews">(${c.reviews || 0} ${tr.featuredReviews || 'avaliações'})</span>
         </div>` : `<div class="lp-cc-rating"><span class="badge-new">${tr.newOnHivex || 'Novo na Hivex'}</span></div>`}
         ${tags ? `<div class="lp-cc-tags">${tags}</div>` : ''}
-        <div class="lp-cc-address">${c.address || 'Portugal'}</div>
+        <div class="lp-cc-address">${escHtml(c.address || 'Portugal')}</div>
       </div>`;
   }).join('');
 }
@@ -5293,7 +5297,7 @@ function applyI18n() {
   renderEmailTypeSelect();
   refreshSectorFilterLabels();
   renderTagCloud();
-  document.title = 'Hivex – B2B Marketplace';
+  document.title = t('siteTitle');
   applyFilters.now();
 
   // Skip home-page-only renders when the user isn't looking at the home tab.
@@ -5440,13 +5444,24 @@ function _moradaLegivel(morada) {
 }
 window._moradaLegivel = _moradaLegivel;
 
+// Todas as fichas entram por aqui: cor, logótipo, ligações e etiquetas vêm de
+// formulários e vão parar a estilos, atributos e HTML, por isso só passam nas
+// formas esperadas (o servidor também as limpa antes de guardar).
+const _semMarcas = s => String(s == null ? '' : s).replace(/[<>]/g, '');
+const _corSegura = s => (/^#[0-9a-f]{3,8}$/i.test(String(s || '').trim()) ? String(s).trim() : '#2563eb');
+// só se olha para o princípio e para os caracteres perigosos: há logótipos de 400 KB
+const _logoSeguro = s => { const u = String(s || ''); return /^(?:data:image\/|https?:\/\/|\/)/i.test(u) && !/[\s'"()<>\\]/.test(u) ? u : ''; };
+const _ligacaoSegura = s => { const u = String(s || '').trim(); return /["'<>]/.test(u) || (/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(u) && !/^https?:\/\//i.test(u)) ? '' : u; };
 function dbRowToCompany(row) {
   const o = {
     id:        Number(row.id),
-    name:      _nomeLegivel(row.name, row.country),
+    name:      _semMarcas(_nomeLegivel(row.name, row.country)),
     nif:       row.nif       || '',
     cae:       row.cae       || '',
-    alvara:    row.alvara    || '',
+    // número escrito pela própria empresa: mostra-se na ficha, mas não conta como
+    // alvará de um registo oficial (selos, filtros, comparação)
+    alvara:    (!row.alvara_declarado && row.alvara) || '',
+    alvaraDeclarado: (row.alvara_declarado && row.alvara) || '',
     certidao_permanente: row.certidao_permanente || '',
     sector:    row.sector    || (row.sectors || [])[0] || '',
     sectors:   row.sectors   || [],
@@ -5456,20 +5471,20 @@ function dbRowToCompany(row) {
     verified:  row.verified  || false,
     featured:  row.featured  || false,
     isNew:     row.is_new    !== undefined ? row.is_new : true,
-    tags:      row.tags      || [],
+    tags:      (row.tags || []).map(_semMarcas),
     email:     row.email     || '',
     phone:     row.phone     || '',
-    website:   row.website   || '',
-    facebook:  row.facebook  || '',
-    instagram: row.instagram || '',
-    linkedin:  row.linkedin  || '',
-    logo:      row.logo      || '',
+    website:   _ligacaoSegura(row.website),
+    facebook:  _ligacaoSegura(row.facebook),
+    instagram: _ligacaoSegura(row.instagram),
+    linkedin:  _ligacaoSegura(row.linkedin),
+    logo:      _logoSeguro(row.logo),
     description: row.description || '',
     founded_year:     row.founded_year     || null,
     business_hours:   row.business_hours   || '',
     portfolio_images: row.portfolio_images || [],
-    emoji:     row.emoji     || '🏢',
-    color:     row.color     || '#2563eb',
+    emoji:     _semMarcas(row.emoji) || '🏢',
+    color:     _corSegura(row.color),
     pinType:   row.pin_type  || 'std',
     lat:       row.lat,
     lng:       row.lng,
@@ -5957,7 +5972,7 @@ async function openCompareModal() {
   const bestScore   = Math.max(...cos.map(c => c.rating || 0));
   const bestReviews = Math.max(...cos.map(c => c.reviews || 0));
   const bestDist    = Math.min(...cos.map(c => dist.get(c.id)));
-  const docCount    = c => (c.alvara ? 1 : 0) + (c.certidao_permanente ? 1 : 0);
+  const docCount    = c => (c.alvara ? 1 : 0);
   const bestDocs    = Math.max(...cos.map(docCount));
 
 
@@ -5984,13 +5999,11 @@ async function openCompareModal() {
       val: c => String(c.city || c.address || ''),
       render: c => c.city || c.address ? escHtml(c.city || c.address) : null },
     { label:'Documentação', mode:'max',
-      // Alvará público para todos; a certidão só vem com sessão (backend).
-      val: c => (c.alvara ? 'A' : '') + (c.certidao_permanente ? 'C' : ''),
+      val: c => (c.alvara ? 'A' : ''),
       bestVal: c => docCount(c),
       render: c => {
         const b = [];
         if (c.alvara) b.push(`<span class="compare-doc-badge">📜 Alvará ${escHtml(String(c.alvara).split(' ')[0])}</span>`);
-        if (c.certidao_permanente) b.push('<span class="compare-doc-badge">✓ Certidão</span>');
         return b.join(' ') || null;
       } },
     { label:'Verificada', mode:'max',
@@ -9790,9 +9803,12 @@ let _listCurrentData = [];
 function _waNumber(c) {
   if (!c || !c.phone) return null;
   const raw = String(c.phone).trim();
-  const digits = raw.replace(/\D/g, '');
+  const digits = raw.replace(/\D/g, '').replace(/^00/, '');
+  // Portugal: só os números começados por 9 são de telemóvel; um fixo abria uma
+  // conversa que não existe
+  const pt = digits.match(/^(?:351)?([2-9]\d{8})$/);
+  if (pt && (digits.length === 12 || (c.country || 'pt') === 'pt')) return pt[1][0] === '9' ? '351' + pt[1] : null;
   if (raw.startsWith('+') && digits.length >= 10) return digits;
-  if ((c.country || 'pt') === 'pt' && digits.length === 9) return '351' + digits;
   if (digits.length >= 10) return digits;
   return null;
 }
@@ -9912,7 +9928,7 @@ function _appendListCards(frag, data, start, end) {
     const c = data[i];
     const sectorLabel = (tr.sectors && tr.sectors[c.sector]) || c.sector || '';
     const stars = c.rating > 0 ? '★'.repeat(Math.round(c.rating)) + ` ${c.rating.toFixed(1)}` : `<span class="badge-new">${t('newOnHivex')}</span>`;
-    const tags = (c.tags || []).slice(0, 3).map(tag => `<span class="slc-tag">${tag}</span>`).join('');
+    const tags = (c.tags || []).slice(0, 3).map(tag => `<span class="slc-tag">${escHtml(tag)}</span>`).join('');
     const phoneFrag = c.phone ? `<a class="slc-phone" href="${escHtml(_telHref(c.phone))}" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${c.phone}</a>` : '';
     // WhatsApp: em PT converte 9 dígitos para +351; noutros países exige indicativo no número
     const waNum = _waNumber(c);
@@ -11223,7 +11239,8 @@ function submitRegister() {
       const editId = window._editingCompanyId;
       if (editId) {
         // PUT — update existing company
-        await api.updateCompany(editId, {
+        const gravada = await api.updateCompany(editId, {
+          email_code: window._companyEmailCode || null,   // só preciso quando o email muda
           name, sectors, sector: sectors[0] || '', nif: nif || null,
           cae: cae || null,
           alvara: alvara || null, certidao_permanente: certidao || null,
@@ -11237,10 +11254,12 @@ function submitRegister() {
           business_hours:   businessHours || null,
           portfolio_images: portfolioImgs,
         });
+        window._companyEmailCode = null;
+        const _g = dbRowToCompany(gravada || {});
         // Refresh local companies list + move the marker to the new position
         const idx2 = companies.findIndex(x => x.id === editId);
         if (idx2 >= 0) {
-          Object.assign(companies[idx2], { name, sectors, sector: sectors[0] || '', nif, cae, alvara,
+          Object.assign(companies[idx2], { name, sectors, sector: sectors[0] || '', nif, cae, alvara: _g.alvara, alvaraDeclarado: _g.alvaraDeclarado,
             certidao_permanente: certidao,
             address, postal_code: postalCode, city, country, lat, lng, email, phone, website, facebook, instagram, linkedin, tags,
             description: document.getElementById('regDesc')?.value.trim() || '',
@@ -11313,7 +11332,7 @@ function submitRegister() {
         openVerifyModal('user', '', 'Confirme o email da sua conta para concluir o registo. Enviámos-lhe um código.', () => submitRegister());
       } else if (srvCode === 'COMPANY_EMAIL_NOT_VERIFIED') {
         window._companyEmailCode = null;
-        apiFetch('/companies/send-email-code', { method: 'POST', body: { email } }).catch(() => {});
+        apiFetch('/companies/send-email-code', { method: 'POST', body: { email } }).catch(er => _verifyShowErr(er.message || ''));
         openVerifyModal('company', email, 'Confirme o email de contacto da empresa com o código que enviámos para ' + email + '.', () => submitRegister());
       } else {
         // Surface the server's actual message — it's already translated and
@@ -11807,9 +11826,18 @@ function _renderDetailPanel(c) {
       el.textContent = emptyText;
     }
   };
-  _fillCredential(document.getElementById('dpCertidao'), c.certidao_permanente,
-    (tr && tr.certidaoPending) || 'Em verificação', true);
-  _fillCredential(document.getElementById('dpAlvara'), c.alvara,
+  // O código da certidão só vem para quem gere a ficha e para a Hivex: aos outros
+  // a linha não aparece
+  const _cert = document.getElementById('dpCertidao');
+  if (_cert) {
+    _fillCredential(_cert, c.certidao_permanente, '');
+    let eu = null;
+    try { eu = JSON.parse(localStorage.getItem('hive_user') || 'null'); } catch (_) {}
+    const gere = !!eu && (eu.is_admin === true || (c.created_by != null && Number(c.created_by) === Number(eu.id)));
+    const doc = _cert.closest('.dp-cred-doc');
+    if (doc) doc.style.display = c.certidao_permanente && gere ? '' : 'none';
+  }
+  _fillCredential(document.getElementById('dpAlvara'), c.alvara || (c.alvaraDeclarado ? c.alvaraDeclarado + ' (' + t('alvaraDeclarado') + ')' : ''),
     (tr && tr.alvaraNotApplicable) || 'Não aplicável');
 
   document.getElementById('chatName').textContent = c.name;
@@ -12477,7 +12505,27 @@ function openRfqModal(prefSector) {
   document.getElementById('rfqOverlay').classList.add('open');
   setTimeout(() => document.getElementById('rfqDesc')?.focus(), 150);
 }
-function closeRfqModal() { document.getElementById('rfqOverlay').classList.remove('open'); }
+function closeRfqModal() {
+  document.getElementById('rfqOverlay').classList.remove('open', 'rfq-ok');
+  document.getElementById('rfqOk')?.remove();
+}
+// Depois de enviar: a que empresas foi e a que distância, em vez de um aviso que some
+function _rfqMostrarEnviado(r) {
+  const modal = document.querySelector('#rfqOverlay .modal');
+  if (!modal) return;
+  document.getElementById('rfqOk')?.remove();
+  const quantas = r.notified === 1 ? t('rfqOk1') : t('rfqOkN').replace('{n}', r.notified);
+  const div = document.createElement('div');
+  div.id = 'rfqOk';
+  div.className = 'rfq-ok-box';
+  div.setAttribute('role', 'status');
+  div.innerHTML = '<h2 class="legal-title">' + escHtml(t('rfqOkTitle')) + '</h2><p>' + escHtml(t('rfqOkText').replace('{n}', quantas)) + '</p><ul>'
+    + (r.empresas || []).map(e => '<li><strong>' + escHtml(e.name) + '</strong><span>' + escHtml([e.city, e.km + ' km'].filter(Boolean).join(' · ')) + '</span></li>').join('')
+    + '</ul><button type="button" class="btn-submit" onclick="closeRfqModal()">' + escHtml(t('rfqOkClose')) + '</button>';
+  modal.appendChild(div);
+  document.getElementById('rfqOverlay').classList.add('rfq-ok');
+  modal.scrollTop = 0;
+}
 async function submitRfq(btn) {
   const me = JSON.parse(localStorage.getItem('hive_user') || 'null');
   const desc = (document.getElementById('rfqDesc')?.value || '').trim();
@@ -12502,25 +12550,33 @@ async function submitRfq(btn) {
   if (btn) { btn.disabled = true; btn.textContent = t('sendingBtn'); }
   const aviso = document.getElementById('rfqNoneMsg');
   if (aviso) aviso.remove();
-  // Localidade → coordenadas (best-effort), para o backend escolher as empresas
-  // mais próximas: primeiro o catálogo (empresas dessa localidade), depois o
-  // geocodificador — o mesmo dos concursos.
-  try {
-    const g = await _tnGeocodificar(city);
-    if (g) { body.lat = g.lat; body.lng = g.lng; }
-  } catch (_) {}
+  const avisar = (txt) => {
+    if (btn) btn.insertAdjacentHTML('beforebegin', '<p class="tn-note" id="rfqNoneMsg" role="alert"><i data-lucide="info"></i>' + escHtml(txt) + '</p>');
+    refreshLucide();
+  };
+  // Localidade → coordenadas, para o servidor escolher as empresas mais próximas:
+  // primeiro o catálogo (empresas dessa localidade), depois o geocodificador, o
+  // mesmo dos concursos. Sem coordenadas não se envia: pede-se outra localidade.
+  let g = null;
+  try { g = await _tnGeocodificar(city); } catch (_) {}
+  if (!g || !Number.isFinite(+g.lat) || !Number.isFinite(+g.lng)) {
+    avisar(t('rfqCityUnknown'));
+    document.getElementById('rfqCity')?.focus();
+    if (btn) { btn.disabled = false; btn.textContent = t('rfqSend'); }
+    return;
+  }
+  body.lat = +g.lat; body.lng = +g.lng;
+  if (g.cc) body.country = g.cc;
   try {
     const r = await api.createQuoteRequest(body);
     _ev('orcamento_pedido');
     if (!r.notified) {
       // Nenhuma empresa da área pode receber pedidos por email: o aviso fica
       // no formulário (o cliente pode mudar a área) em vez de um toast curto.
-      if (btn) btn.insertAdjacentHTML('beforebegin', '<p class="tn-note" id="rfqNoneMsg" role="alert"><i data-lucide="info"></i>' + escHtml(t('rfqNone')) + '</p>');
-      refreshLucide();
+      avisar(t('rfqNone'));
       return;
     }
-    closeRfqModal();
-    showToast(t('rfqSentA') + ' ' + r.notified + ' ' + t('rfqSentB'));
+    _rfqMostrarEnviado(r);
     const d = document.getElementById('rfqDesc'); if (d) d.value = '';
   } catch (e) {
     showToast(e.message || 'Erro ao enviar pedido');
@@ -12647,6 +12703,20 @@ function _chatMarcarLida(th) {
     .catch(() => {});
 }
 
+// O servidor só mostra conversas a quem provou que o email da conta é seu (o registo
+// com palavra-passe não o confirma). Pede o código e, confirmado, volta a tentar.
+function _emailPorProvar(e, depois, texto) {
+  let cod = null;
+  try { cod = JSON.parse((e && e.body) || '{}').code; } catch (_) {}
+  if (cod !== 'EMAIL_NOT_PROVEN') return false;
+  let eu = null;
+  try { eu = JSON.parse(localStorage.getItem('hive_user') || 'null'); } catch (_) {}
+  const email = (eu && eu.email) || '';
+  apiFetch('/auth/send-verify', { method: 'POST', body: {} }).catch(() => {});   // 429 = o último código ainda serve
+  openVerifyModal('user', email, t(texto || 'emailProvaMsgs').replace('{e}', email), depois);
+  return true;
+}
+
 // foco: a empresa cuja conversa abre logo ("Ver resposta" em "Os meus orçamentos")
 async function _loadClientThreads(foco) {
   try {
@@ -12660,7 +12730,10 @@ async function _loadClientThreads(foco) {
     if (foco && rows.some(r => Number(r.company_id) === Number(foco))) _selectClientThread(Number(foco));
     else if (rows.length && !_chatIsMobile()) _selectClientThread(rows[0].company_id);
     else if (!rows.length) _chatEmpty();
-  } catch (e) { _chatError(e); }
+  } catch (e) {
+    _chatError(e);
+    _emailPorProvar(e, () => _loadClientThreads(foco));
+  }
 }
 function openMyChatsCom(companyId) {
   if (!_isLoggedIn()) { openLogin(); return; }
@@ -13032,13 +13105,13 @@ const FAQ_DOCS = {
     { q:'Quanto tempo demora a aprovação do registo da minha empresa?',
       a:'Em média <strong>até 24h úteis</strong>. Verificamos o código da Certidão Permanente e os dados básicos. Receberá um email assim que estiver aprovada.' },
     { q:'Como funciona a verificação de empresas?',
-      a:'Toda empresa registada submete o código de acesso à Certidão Permanente do Registo Comercial. A nossa equipa confirma se o código é válido e se os dados (nome, NIPC, atividade) coincidem. Empresas verificadas exibem um selo verde ✓ Verificado.' },
+      a:'A maior parte das fichas foi criada a partir de registos públicos, como o do IMPIC; nessas, o número de alvará ou de certificado vem do registo oficial. Quem regista a própria empresa envia o código da Certidão Permanente e a ficha só é publicada depois de a vermos. O selo ✓ Verificada aparece apenas quando a nossa equipa confirmou a certidão. Confirme sempre as credenciais antes de contratar.' },
     { q:'Os meus dados são seguros?',
       a:'Sim. As palavras-passe são guardadas com bcrypt, a sessão usa um cookie HttpOnly assinado, e o código da Certidão Permanente nunca é exibido publicamente — apenas o próprio dono da empresa e administradores Hivex têm acesso. Cumprimos integralmente o RGPD. <a href="#legal/privacy" onclick="closeFaq();openLegal(\'privacy\');return false">Ver Política de Privacidade</a>.' },
     { q:'Posso editar a minha empresa depois de registada?',
       a:'Sim. Inicie sessão, abra o menu do avatar e clique em <strong>"O Meu Perfil"</strong>. Encontrará a sua empresa com um botão ✏️ para editar. Algumas alterações podem requerer nova aprovação.' },
     { q:'Como contacto uma empresa?',
-      a:'Abra o perfil da empresa no mapa ou na pesquisa. Os utilizadores autenticados vêem três opções: <strong>Pedir Orçamento por Email</strong>, <strong>WhatsApp</strong> e <strong>Mensagem direta</strong>. A Hivex nunca expõe publicamente o contacto direto da empresa antes de o utilizador iniciar sessão.' },
+      a:'Abra o perfil da empresa no mapa ou na pesquisa. Pode <strong>ligar</strong>, usar o <strong>WhatsApp</strong> quando há telemóvel, abrir o site ou <strong>enviar mensagem</strong>, com ou sem conta. Os contactos mostrados são os que a empresa tem públicos. Para falar com várias de uma vez, use <strong>Pedir orçamentos</strong>.' },
     { q:'A minha empresa não aparece no mapa, o que faço?',
       a:'<ul><li>Verifique se o registo está aprovado (avatar → "Estado do registo").</li><li>Confirme se o raio de pesquisa cobre a localização da empresa.</li><li>Confirme se o sector escolhido na pesquisa corresponde ao da empresa.</li><li>Se nada disto resolver, contacte <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a>.</li></ul>' },
     { q:'Como deixo uma avaliação?',
@@ -13052,10 +13125,10 @@ const FAQ_DOCS = {
 FAQ_DOCS.en = [
   { q:`Is Hivex free?`, a:`Yes. Searching companies, requesting quotes and contacting professionals is completely free for individuals and businesses. Companies may opt for premium plans for featured placement (coming soon).` },
   { q:`How long does my company registration take to be approved?`, a:`On average <strong>up to 24 business hours</strong>. We verify the Permanent Certificate code and the basic details. You'll receive an email as soon as it's approved.` },
-  { q:`How does company verification work?`, a:`Every registered company submits the access code to its Permanent Commercial Registry Certificate. Our team confirms the code is valid and that the details (name, tax number, activity) match. Verified companies display a green ✓ Verified badge.` },
+  { q:`How does company verification work?`, a:`Most listings were created from public registers, such as IMPIC in Portugal; on those, the licence or certificate number comes from the official register. Companies that register themselves send their Permanent Certificate code, and the listing is only published after we have looked at it. The ✓ Verified badge appears only when our team has confirmed the certificate. Always check credentials before hiring.` },
   { q:`Is my data safe?`, a:`Yes. Passwords are stored with bcrypt, the session uses a signed HttpOnly cookie, and the Permanent Certificate code is never shown publicly — only the company owner and Hivex administrators have access. We fully comply with the GDPR. <a href="#legal/privacy" onclick="closeFaq();openLegal('privacy');return false">View Privacy Policy</a>.` },
   { q:`Can I edit my company after registering?`, a:`Yes. Sign in, open the avatar menu and click <strong>"My Profile"</strong>. You'll find your company with a ✏️ button to edit it. Some changes may require re-approval.` },
-  { q:`How do I contact a company?`, a:`Open the company profile on the map or in search. Logged-in users see three options: <strong>Request a Quote by Email</strong>, <strong>WhatsApp</strong> and <strong>Direct message</strong>. Hivex never publicly exposes a company's direct contact before the user signs in.` },
+  { q:`How do I contact a company?`, a:`Open the company profile on the map or in search. You can <strong>call</strong>, use <strong>WhatsApp</strong> when there is a mobile number, open the website or <strong>send a message</strong>, with or without an account. The contacts shown are the company's public ones. To reach several at once, use <strong>Request quotes</strong>.` },
   { q:`My company doesn't appear on the map, what do I do?`, a:`<ul><li>Check that the registration is approved (avatar → "Registration status").</li><li>Make sure the search radius covers the company's location.</li><li>Make sure the sector selected in the search matches the company's.</li><li>If none of this helps, contact <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a>.</li></ul>` },
   { q:`How do I leave a review?`, a:`Sign in, open the company profile, and click <strong>"+ Write Review"</strong>. You can give 1 to 5 stars and a short comment. Each user can review a company once (the next review replaces the previous one).` },
   { q:`What does "Top Rated" mean?`, a:`Companies with an average rating of 4.5 stars or higher and at least 5 reviews. It's an automatic signal that appears on cards and filters.` },
@@ -13064,10 +13137,10 @@ FAQ_DOCS.en = [
 FAQ_DOCS.fr = [
   { q:`Hivex est-il gratuit ?`, a:`Oui. Rechercher des entreprises, demander des devis et contacter des professionnels est entièrement gratuit pour les particuliers et les entreprises. Les entreprises peuvent opter pour des forfaits premium pour une mise en avant (bientôt disponible).` },
   { q:`Combien de temps prend l'approbation de l'inscription de mon entreprise ?`, a:`En moyenne <strong>jusqu'à 24 heures ouvrables</strong>. Nous vérifions le code du Certificat Permanent et les informations de base. Vous recevrez un e-mail dès qu'elle sera approuvée.` },
-  { q:`Comment fonctionne la vérification des entreprises ?`, a:`Chaque entreprise inscrite soumet le code d'accès à son Certificat Permanent du Registre du Commerce. Notre équipe confirme que le code est valide et que les informations (nom, numéro fiscal, activité) correspondent. Les entreprises vérifiées affichent un badge vert ✓ Vérifié.` },
+  { q:`Comment fonctionne la vérification des entreprises ?`, a:`La plupart des fiches proviennent de registres publics, comme l'IMPIC au Portugal ; le numéro de licence ou de certificat y vient du registre officiel. Les entreprises qui s'inscrivent elles-mêmes envoient le code de leur Certificat Permanent et la fiche n'est publiée qu'après notre examen. Le badge ✓ Vérifiée n'apparaît que lorsque notre équipe a confirmé le certificat. Vérifiez toujours les références avant d'engager.` },
   { q:`Mes données sont-elles en sécurité ?`, a:`Oui. Les mots de passe sont stockés avec bcrypt, la session utilise un cookie HttpOnly signé, et le code du Certificat Permanent n'est jamais affiché publiquement — seuls le propriétaire de l'entreprise et les administrateurs Hivex y ont accès. Nous respectons pleinement le RGPD. <a href="#legal/privacy" onclick="closeFaq();openLegal('privacy');return false">Voir la Politique de Confidentialité</a>.` },
   { q:`Puis-je modifier mon entreprise après l'inscription ?`, a:`Oui. Connectez-vous, ouvrez le menu de l'avatar et cliquez sur <strong>« Mon profil »</strong>. Vous y trouverez votre entreprise avec un bouton ✏️ pour la modifier. Certaines modifications peuvent nécessiter une nouvelle approbation.` },
-  { q:`Comment contacter une entreprise ?`, a:`Ouvrez le profil de l'entreprise sur la carte ou dans la recherche. Les utilisateurs connectés voient trois options : <strong>Demander un devis par e-mail</strong>, <strong>WhatsApp</strong> et <strong>Message direct</strong>. Hivex n'expose jamais publiquement le contact direct d'une entreprise avant que l'utilisateur ne se connecte.` },
+  { q:`Comment contacter une entreprise ?`, a:`Ouvrez le profil de l'entreprise sur la carte ou dans la recherche. Vous pouvez <strong>appeler</strong>, utiliser <strong>WhatsApp</strong> s'il y a un mobile, ouvrir le site ou <strong>envoyer un message</strong>, avec ou sans compte. Les contacts affichés sont ceux que l'entreprise a rendus publics. Pour en joindre plusieurs à la fois, utilisez <strong>Demander des devis</strong>.` },
   { q:`Mon entreprise n'apparaît pas sur la carte, que faire ?`, a:`<ul><li>Vérifiez que l'inscription est approuvée (avatar → « Statut de l'inscription »).</li><li>Assurez-vous que le rayon de recherche couvre l'emplacement de l'entreprise.</li><li>Assurez-vous que le secteur sélectionné dans la recherche correspond à celui de l'entreprise.</li><li>Si rien de tout cela ne fonctionne, contactez <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a>.</li></ul>` },
   { q:`Comment laisser un avis ?`, a:`Connectez-vous, ouvrez le profil de l'entreprise et cliquez sur <strong>« + Écrire un avis »</strong>. Vous pouvez attribuer de 1 à 5 étoiles et un court commentaire. Chaque utilisateur peut évaluer une entreprise une fois (l'avis suivant remplace le précédent).` },
   { q:`Que signifie « Top Rated » ?`, a:`Les entreprises ayant une note moyenne égale ou supérieure à 4,5 étoiles avec au moins 5 avis. C'est un signal automatique qui apparaît sur les fiches et les filtres.` },
@@ -13076,10 +13149,10 @@ FAQ_DOCS.fr = [
 FAQ_DOCS.es = [
   { q:`¿Hivex es gratis?`, a:`Sí. Buscar empresas, solicitar presupuestos y contactar profesionales es totalmente gratuito para particulares y empresas. Las empresas pueden optar por planes premium para destacar (próximamente).` },
   { q:`¿Cuánto tarda la aprobación del registro de mi empresa?`, a:`De media <strong>hasta 24 horas hábiles</strong>. Verificamos el código del Certificado Permanente y los datos básicos. Recibirás un correo en cuanto esté aprobada.` },
-  { q:`¿Cómo funciona la verificación de empresas?`, a:`Cada empresa registrada envía el código de acceso a su Certificado Permanente del Registro Mercantil. Nuestro equipo confirma que el código es válido y que los datos (nombre, NIF, actividad) coinciden. Las empresas verificadas muestran un sello verde ✓ Verificado.` },
+  { q:`¿Cómo funciona la verificación de empresas?`, a:`La mayoría de las fichas se crearon a partir de registros públicos, como el IMPIC en Portugal; en ellas, el número de licencia o certificado procede del registro oficial. Las empresas que se registran envían el código de su Certificado Permanente y la ficha solo se publica después de que la veamos. El sello ✓ Verificada aparece solo cuando nuestro equipo ha confirmado el certificado. Compruebe siempre las credenciales antes de contratar.` },
   { q:`¿Mis datos están seguros?`, a:`Sí. Las contraseñas se guardan con bcrypt, la sesión usa una cookie HttpOnly firmada, y el código del Certificado Permanente nunca se muestra públicamente — solo el propietario de la empresa y los administradores de Hivex tienen acceso. Cumplimos plenamente el RGPD. <a href="#legal/privacy" onclick="closeFaq();openLegal('privacy');return false">Ver Política de Privacidad</a>.` },
   { q:`¿Puedo editar mi empresa después de registrarla?`, a:`Sí. Inicia sesión, abre el menú del avatar y haz clic en <strong>«Mi perfil»</strong>. Encontrarás tu empresa con un botón ✏️ para editarla. Algunos cambios pueden requerir nueva aprobación.` },
-  { q:`¿Cómo contacto con una empresa?`, a:`Abre el perfil de la empresa en el mapa o en la búsqueda. Los usuarios autenticados ven tres opciones: <strong>Solicitar presupuesto por correo</strong>, <strong>WhatsApp</strong> y <strong>Mensaje directo</strong>. Hivex nunca expone públicamente el contacto directo de una empresa antes de que el usuario inicie sesión.` },
+  { q:`¿Cómo contacto con una empresa?`, a:`Abre el perfil de la empresa en el mapa o en la búsqueda. Puede <strong>llamar</strong>, usar <strong>WhatsApp</strong> si hay un móvil, abrir la web o <strong>enviar un mensaje</strong>, con o sin cuenta. Los contactos mostrados son los que la empresa tiene públicos. Para contactar con varias a la vez, use <strong>Pedir presupuestos</strong>.` },
   { q:`Mi empresa no aparece en el mapa, ¿qué hago?`, a:`<ul><li>Comprueba que el registro esté aprobado (avatar → «Estado del registro»).</li><li>Asegúrate de que el radio de búsqueda cubra la ubicación de la empresa.</li><li>Asegúrate de que el sector seleccionado en la búsqueda coincida con el de la empresa.</li><li>Si nada de esto lo resuelve, contacta con <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a>.</li></ul>` },
   { q:`¿Cómo dejo una valoración?`, a:`Inicia sesión, abre el perfil de la empresa y haz clic en <strong>«+ Escribir valoración»</strong>. Puedes dar de 1 a 5 estrellas y un comentario breve. Cada usuario puede valorar una empresa una vez (la siguiente valoración sustituye a la anterior).` },
   { q:`¿Qué significa «Top Rated»?`, a:`Empresas con una valoración media igual o superior a 4,5 estrellas y al menos 5 reseñas. Es una señal automática que aparece en las tarjetas y los filtros.` },
@@ -13088,10 +13161,10 @@ FAQ_DOCS.es = [
 FAQ_DOCS.de = [
   { q:`Ist Hivex kostenlos?`, a:`Ja. Die Suche nach Unternehmen, das Anfordern von Angeboten und die Kontaktaufnahme mit Fachleuten ist für Privatpersonen und Unternehmen völlig kostenlos. Unternehmen können sich für Premium-Pläne für eine hervorgehobene Platzierung entscheiden (in Kürze).` },
   { q:`Wie lange dauert die Genehmigung der Registrierung meines Unternehmens?`, a:`Im Durchschnitt <strong>bis zu 24 Werkstunden</strong>. Wir überprüfen den Code des Permanenten Zertifikats und die Basisdaten. Sie erhalten eine E-Mail, sobald es genehmigt ist.` },
-  { q:`Wie funktioniert die Unternehmensverifizierung?`, a:`Jedes registrierte Unternehmen übermittelt den Zugangscode zu seinem Permanenten Handelsregister-Zertifikat. Unser Team bestätigt, dass der Code gültig ist und die Daten (Name, Steuernummer, Tätigkeit) übereinstimmen. Verifizierte Unternehmen zeigen ein grünes ✓ Verifiziert-Abzeichen.` },
+  { q:`Wie funktioniert die Unternehmensverifizierung?`, a:`Die meisten Einträge stammen aus öffentlichen Registern wie dem IMPIC in Portugal; dort kommt die Lizenz- oder Zertifikatsnummer aus dem amtlichen Register. Unternehmen, die sich selbst registrieren, senden den Code ihres Handelsregister-Zertifikats, und der Eintrag wird erst nach unserer Durchsicht veröffentlicht. Das Abzeichen ✓ Verifiziert erscheint nur, wenn unser Team das Zertifikat bestätigt hat. Prüfen Sie die Nachweise vor einer Beauftragung immer selbst.` },
   { q:`Sind meine Daten sicher?`, a:`Ja. Passwörter werden mit bcrypt gespeichert, die Sitzung verwendet ein signiertes HttpOnly-Cookie, und der Code des Permanenten Zertifikats wird nie öffentlich angezeigt — nur der Unternehmensinhaber und Hivex-Administratoren haben Zugriff. Wir erfüllen die DSGVO vollständig. <a href="#legal/privacy" onclick="closeFaq();openLegal('privacy');return false">Datenschutzrichtlinie ansehen</a>.` },
   { q:`Kann ich mein Unternehmen nach der Registrierung bearbeiten?`, a:`Ja. Melden Sie sich an, öffnen Sie das Avatar-Menü und klicken Sie auf <strong>„Mein Profil“</strong>. Dort finden Sie Ihr Unternehmen mit einer ✏️-Schaltfläche zum Bearbeiten. Einige Änderungen erfordern möglicherweise eine erneute Genehmigung.` },
-  { q:`Wie kontaktiere ich ein Unternehmen?`, a:`Öffnen Sie das Unternehmensprofil auf der Karte oder in der Suche. Angemeldete Nutzer sehen drei Optionen: <strong>Angebot per E-Mail anfordern</strong>, <strong>WhatsApp</strong> und <strong>Direktnachricht</strong>. Hivex gibt den direkten Kontakt eines Unternehmens niemals öffentlich preis, bevor sich der Nutzer anmeldet.` },
+  { q:`Wie kontaktiere ich ein Unternehmen?`, a:`Öffnen Sie das Unternehmensprofil auf der Karte oder in der Suche. Sie können <strong>anrufen</strong>, bei einer Mobilnummer <strong>WhatsApp</strong> nutzen, die Website öffnen oder <strong>eine Nachricht senden</strong>, mit oder ohne Konto. Angezeigt werden die öffentlichen Kontaktdaten des Unternehmens. Um mehrere auf einmal zu erreichen, nutzen Sie <strong>Angebote anfordern</strong>.` },
   { q:`Mein Unternehmen erscheint nicht auf der Karte, was tun?`, a:`<ul><li>Prüfen Sie, ob die Registrierung genehmigt ist (Avatar → „Registrierungsstatus“).</li><li>Stellen Sie sicher, dass der Suchradius den Standort des Unternehmens abdeckt.</li><li>Stellen Sie sicher, dass der in der Suche gewählte Bereich dem des Unternehmens entspricht.</li><li>Wenn nichts davon hilft, kontaktieren Sie <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a>.</li></ul>` },
   { q:`Wie hinterlasse ich eine Bewertung?`, a:`Melden Sie sich an, öffnen Sie das Unternehmensprofil und klicken Sie auf <strong>„+ Bewertung schreiben“</strong>. Sie können 1 bis 5 Sterne und einen kurzen Kommentar vergeben. Jeder Nutzer kann ein Unternehmen einmal bewerten (die nächste Bewertung ersetzt die vorherige).` },
   { q:`Was bedeutet „Top Rated“?`, a:`Unternehmen mit einer Durchschnittsbewertung von 4,5 Sternen oder höher und mindestens 5 Bewertungen. Es ist ein automatisches Signal, das auf den Karten und in den Filtern erscheint.` },
@@ -13157,7 +13230,7 @@ const LEGAL_DOCS = {
     },
     privacy: {
       title: 'Política de Privacidade',
-      meta:  'Última atualização: 2 de Novembro de 2026 · Conformidade RGPD',
+      meta:  'Última atualização: 20 de Dezembro de 2026 · Conformidade RGPD',
       html: `
         <p>A Hivex respeita a sua privacidade e cumpre o <strong>Regulamento (UE) 2016/679 (RGPD)</strong> e a Lei n.º 58/2019 de Portugal.</p>
         <h3>1. Responsável pelo tratamento</h3>
@@ -13180,7 +13253,7 @@ const LEGAL_DOCS = {
         <h3>4. Base legal</h3>
         <p>Execução do contrato (Art. 6.º, n.º 1, alínea b)) para conta e perfil; consentimento (alínea a)) para cookies de publicidade (ver ponto 5.1); interesse legítimo (alínea f)) para contadores de utilização anónimos e prevenção de fraude.</p>
         <h3>5. Partilha com terceiros</h3>
-        <p>Não vendemos dados. Partilhamos apenas com sub-processadores estritamente necessários: <strong>Vercel</strong> (hospedagem), <strong>Neon/Postgres</strong> (base de dados), <strong>Google</strong> (Sign-in opcional e publicidade — ver ponto 5.1), <strong>OpenStreetMap</strong> (tiles do mapa). Todos cumprem o RGPD.</p>
+        <p>Não vendemos dados. Partilhamos apenas com sub-processadores estritamente necessários: <strong>Vercel</strong> (hospedagem), <strong>Neon/Postgres</strong> (base de dados), <strong>Google</strong> (Sign-in opcional e publicidade — ver ponto 5.1), <strong>OpenFreeMap</strong> e <strong>OpenStreetMap</strong> (mapa), <strong>Photon/Nominatim</strong> e <strong>OSRM</strong> (procura de localidades e percursos que pedir), <strong>Cloudflare</strong> (proteção contra robôs) e o fornecedor que entrega os nossos emails. Se usar o assistente, as perguntas são tratadas por um serviço de inteligência artificial. Alguns destes serviços tratam dados fora da União Europeia: o site corre em servidores da Vercel nos Estados Unidos.</p>
         <h3>5.0 Pedido de avaliação</h3>
         <p>Depois de uma interação real com uma empresa através da Hivex, poderemos enviar-lhe <strong>um único email</strong> a convidá-lo a avaliar essa empresa: cerca de uma semana depois de a contactar com sessão iniciada e o email da conta confirmado, cerca de 10 dias depois de a empresa responder pela Hivex ao seu pedido de orçamento, ou cerca de três semanas depois de aceitar a proposta dessa empresa num concurso. Nunca mais do que um pedido por empresa, e nenhum se já a avaliou (interesse legítimo em manter avaliações verificadas). As avaliações de quem tratou com a empresa através da Hivex e confirmou o email da conta mostram a indicação «contacto verificado». Pode recusar estes pedidos através do link incluído no próprio email; a recusa fica registada e é respeitada em todos os contactos futuros.</p>
         <h3>5.1 Publicidade (Google AdSense)</h3>
@@ -13280,7 +13353,7 @@ LEGAL_DOCS.en = {
     <h3>6. Contact</h3>
     <p>Questions: <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a>.</p>
   ` },
-  privacy: { title:'Privacy Policy', meta:'Last updated: 2 November 2026 · GDPR compliant', html:`${_legalNote.en}
+  privacy: { title:'Privacy Policy', meta:'Last updated: 20 December 2026 · GDPR compliant', html:`${_legalNote.en}
     <p>Hivex respects your privacy and complies with <strong>Regulation (EU) 2016/679 (GDPR)</strong> and Portugal's Law No. 58/2019.</p>
     <h3>1. Data controller</h3>
     <p>Hivex — <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a></p>
@@ -13302,7 +13375,7 @@ LEGAL_DOCS.en = {
     <h3>4. Legal basis</h3>
     <p>Performance of the contract (Art. 6(1)(b)) for account and profile; consent ((a)) for advertising cookies (see section 5.1); legitimate interest ((f)) for anonymous usage counters and fraud prevention.</p>
     <h3>5. Sharing with third parties</h3>
-    <p>We do not sell data. We share only with strictly necessary sub-processors: <strong>Vercel</strong> (hosting), <strong>Neon/Postgres</strong> (database), <strong>Google</strong> (optional Sign-in and advertising — see section 5.1), <strong>OpenStreetMap</strong> (map tiles). All are GDPR compliant.</p>
+    <p>We do not sell data. We share only with strictly necessary sub-processors: <strong>Vercel</strong> (hosting), <strong>Neon/Postgres</strong> (database), <strong>Google</strong> (optional Sign-in and advertising — see section 5.1), <strong>OpenFreeMap</strong> and <strong>OpenStreetMap</strong> (map), <strong>Photon/Nominatim</strong> and <strong>OSRM</strong> (place searches and routes you ask for), <strong>Cloudflare</strong> (bot protection) and the provider that delivers our emails. If you use the assistant, your questions are processed by an artificial intelligence service. Some of these services process data outside the European Union: the site runs on Vercel servers in the United States.</p>
     <h3>5.0 Review requests</h3>
     <p>After a real interaction with a company through Hivex, we may send you <strong>a single email</strong> inviting you to review that company: about a week after you contact it while signed in with a confirmed email, about 10 days after the company answers your quote request on Hivex, or about three weeks after you accept that company’s proposal in a tender. Never more than one request per company, and none if you have already reviewed it (legitimate interest in keeping reviews verified). Reviews by people who dealt with the company through Hivex and confirmed their account email show a “verified contact” label. You can opt out using the link in that email; your choice is recorded and respected for all future contacts.</p>
     <h3>5.1 Advertising (Google AdSense)</h3>
@@ -13383,7 +13456,7 @@ LEGAL_DOCS.fr = {
     <h3>6. Contact</h3>
     <p>Questions : <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a>.</p>
   ` },
-  privacy: { title:'Politique de confidentialité', meta:'Dernière mise à jour : 2 novembre 2026 · Conforme au RGPD', html:`${_legalNote.fr}
+  privacy: { title:'Politique de confidentialité', meta:'Dernière mise à jour : 20 décembre 2026 · Conforme au RGPD', html:`${_legalNote.fr}
     <p>Hivex respecte votre vie privée et se conforme au <strong>Règlement (UE) 2016/679 (RGPD)</strong> et à la loi portugaise n° 58/2019.</p>
     <h3>1. Responsable du traitement</h3>
     <p>Hivex — <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a></p>
@@ -13405,7 +13478,7 @@ LEGAL_DOCS.fr = {
     <h3>4. Base légale</h3>
     <p>Exécution du contrat (art. 6, §1, b)) pour le compte et le profil ; consentement (a)) pour les cookies publicitaires (voir point 5.1) ; intérêt légitime (f)) pour les compteurs d'usage anonymes et la prévention de la fraude.</p>
     <h3>5. Partage avec des tiers</h3>
-    <p>Nous ne vendons pas de données. Nous les partageons uniquement avec les sous-traitants strictement nécessaires : <strong>Vercel</strong> (hébergement), <strong>Neon/Postgres</strong> (base de données), <strong>Google</strong> (connexion facultative et publicité — voir point 5.1), <strong>OpenStreetMap</strong> (tuiles de la carte). Tous sont conformes au RGPD.</p>
+    <p>Nous ne vendons pas de données. Nous les partageons uniquement avec les sous-traitants strictement nécessaires : <strong>Vercel</strong> (hébergement), <strong>Neon/Postgres</strong> (base de données), <strong>Google</strong> (connexion facultative et publicité — voir point 5.1), <strong>OpenFreeMap</strong> et <strong>OpenStreetMap</strong> (carte), <strong>Photon/Nominatim</strong> et <strong>OSRM</strong> (recherche de lieux et itinéraires demandés), <strong>Cloudflare</strong> (protection contre les robots) et le prestataire qui achemine nos e-mails. Si vous utilisez l'assistant, vos questions sont traitées par un service d'intelligence artificielle. Certains de ces services traitent des données hors de l'Union européenne : le site fonctionne sur des serveurs de Vercel aux États-Unis.</p>
     <h3>5.0 Demande d’avis</h3>
     <p>Après une interaction réelle avec une entreprise via Hivex, nous pourrons vous envoyer <strong>un seul e-mail</strong> vous invitant à évaluer cette entreprise : environ une semaine après l’avoir contactée en étant connecté avec un e-mail confirmé, environ 10 jours après que l’entreprise a répondu sur Hivex à votre demande de devis, ou environ trois semaines après que vous avez accepté l’offre de cette entreprise dans un appel d’offres. Jamais plus d’une demande par entreprise, et aucune si vous l’avez déjà évaluée (intérêt légitime à maintenir des avis vérifiés). Les avis des personnes qui ont traité avec l’entreprise via Hivex et confirmé l’e-mail de leur compte portent la mention « contact vérifié ». Vous pouvez refuser via le lien inclus dans cet e-mail ; votre choix est enregistré et respecté pour tous les contacts futurs.</p>
     <h3>5.1 Publicité (Google AdSense)</h3>
@@ -13486,7 +13559,7 @@ LEGAL_DOCS.es = {
     <h3>6. Contacto</h3>
     <p>Dudas: <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a>.</p>
   ` },
-  privacy: { title:'Política de Privacidad', meta:'Última actualización: 2 de noviembre de 2026 · Conforme al RGPD', html:`${_legalNote.es}
+  privacy: { title:'Política de Privacidad', meta:'Última actualización: 20 de diciembre de 2026 · Conforme al RGPD', html:`${_legalNote.es}
     <p>Hivex respeta tu privacidad y cumple el <strong>Reglamento (UE) 2016/679 (RGPD)</strong> y la Ley n.º 58/2019 de Portugal.</p>
     <h3>1. Responsable del tratamiento</h3>
     <p>Hivex — <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a></p>
@@ -13508,7 +13581,7 @@ LEGAL_DOCS.es = {
     <h3>4. Base legal</h3>
     <p>Ejecución del contrato (art. 6, ap. 1, letra b)) para la cuenta y el perfil; consentimiento (letra a)) para las cookies publicitarias (ver punto 5.1); interés legítimo (letra f)) para los contadores de uso anónimos y la prevención del fraude.</p>
     <h3>5. Compartición con terceros</h3>
-    <p>No vendemos datos. Solo los compartimos con los encargados estrictamente necesarios: <strong>Vercel</strong> (alojamiento), <strong>Neon/Postgres</strong> (base de datos), <strong>Google</strong> (inicio de sesión opcional y publicidad; ver punto 5.1), <strong>OpenStreetMap</strong> (teselas del mapa). Todos cumplen el RGPD.</p>
+    <p>No vendemos datos. Solo los compartimos con los encargados estrictamente necesarios: <strong>Vercel</strong> (alojamiento), <strong>Neon/Postgres</strong> (base de datos), <strong>Google</strong> (inicio de sesión opcional y publicidad; ver punto 5.1), <strong>OpenFreeMap</strong> y <strong>OpenStreetMap</strong> (mapa), <strong>Photon/Nominatim</strong> y <strong>OSRM</strong> (búsqueda de lugares y rutas que pida), <strong>Cloudflare</strong> (protección contra robots) y el proveedor que entrega nuestros emails. Si usa el asistente, sus preguntas las trata un servicio de inteligencia artificial. Algunos de estos servicios tratan datos fuera de la Unión Europea: el sitio funciona en servidores de Vercel en Estados Unidos.</p>
     <h3>5.0 Solicitud de valoración</h3>
     <p>Tras una interacción real con una empresa a través de Hivex, podremos enviarle <strong>un único correo</strong> invitándole a valorar esa empresa: aproximadamente una semana después de contactarla con la sesión iniciada y el email confirmado, unos 10 días después de que la empresa responda en Hivex a su solicitud de presupuesto, o unas tres semanas después de aceptar la propuesta de esa empresa en un concurso. Nunca más de una solicitud por empresa, y ninguna si ya la ha valorado (interés legítimo en mantener valoraciones verificadas). Las valoraciones de quienes trataron con la empresa a través de Hivex y confirmaron el email de su cuenta muestran la indicación «contacto verificado». Puede rechazarlo mediante el enlace incluido en ese correo; su elección queda registrada y se respeta en todos los contactos futuros.</p>
     <h3>5.1 Publicidad (Google AdSense)</h3>
@@ -13589,7 +13662,7 @@ LEGAL_DOCS.de = {
     <h3>6. Kontakt</h3>
     <p>Fragen: <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a>.</p>
   ` },
-  privacy: { title:'Datenschutzrichtlinie', meta:'Zuletzt aktualisiert: 2. November 2026 · DSGVO-konform', html:`${_legalNote.de}
+  privacy: { title:'Datenschutzrichtlinie', meta:'Zuletzt aktualisiert: 20. Dezember 2026 · DSGVO-konform', html:`${_legalNote.de}
     <p>Hivex respektiert Ihre Privatsphäre und erfüllt die <strong>Verordnung (EU) 2016/679 (DSGVO)</strong> sowie das portugiesische Gesetz Nr. 58/2019.</p>
     <h3>1. Verantwortlicher</h3>
     <p>Hivex — <a href="mailto:geral.hivex@gmail.com">geral.hivex@gmail.com</a></p>
@@ -13611,7 +13684,7 @@ LEGAL_DOCS.de = {
     <h3>4. Rechtsgrundlage</h3>
     <p>Vertragserfüllung (Art. 6 Abs. 1 lit. b) für Konto und Profil; Einwilligung (lit. a) für Werbe-Cookies (siehe Abschnitt 5.1); berechtigtes Interesse (lit. f) für anonyme Nutzungszähler und die Betrugsprävention.</p>
     <h3>5. Weitergabe an Dritte</h3>
-    <p>Wir verkaufen keine Daten. Wir geben sie nur an die unbedingt notwendigen Auftragsverarbeiter weiter: <strong>Vercel</strong> (Hosting), <strong>Neon/Postgres</strong> (Datenbank), <strong>Google</strong> (optionale Anmeldung und Werbung — siehe Abschnitt 5.1), <strong>OpenStreetMap</strong> (Kartenkacheln). Alle sind DSGVO-konform.</p>
+    <p>Wir verkaufen keine Daten. Wir geben sie nur an die unbedingt notwendigen Auftragsverarbeiter weiter: <strong>Vercel</strong> (Hosting), <strong>Neon/Postgres</strong> (Datenbank), <strong>Google</strong> (optionale Anmeldung und Werbung — siehe Abschnitt 5.1), <strong>OpenFreeMap</strong> und <strong>OpenStreetMap</strong> (Karte), <strong>Photon/Nominatim</strong> und <strong>OSRM</strong> (Ortssuche und angefragte Routen), <strong>Cloudflare</strong> (Schutz vor Bots) und der Dienst, der unsere E-Mails zustellt. Wenn Sie den Assistenten nutzen, werden Ihre Fragen von einem KI-Dienst verarbeitet. Einige dieser Dienste verarbeiten Daten außerhalb der Europäischen Union: Die Website läuft auf Servern von Vercel in den USA.</p>
     <h3>5.0 Bewertungsanfrage</h3>
     <p>Nach einer echten Interaktion mit einem Unternehmen über Hivex senden wir Ihnen eventuell <strong>eine einzige E-Mail</strong> mit der Einladung, dieses Unternehmen zu bewerten: etwa eine Woche, nachdem Sie es angemeldet und mit bestätigter E-Mail kontaktiert haben, etwa 10 Tage, nachdem das Unternehmen Ihre Angebotsanfrage über Hivex beantwortet hat, oder etwa drei Wochen, nachdem Sie das Angebot dieses Unternehmens in einer Ausschreibung angenommen haben. Nie mehr als eine Anfrage pro Unternehmen und keine, wenn Sie es bereits bewertet haben (berechtigtes Interesse an verifizierten Bewertungen). Bewertungen von Personen, die über Hivex mit dem Unternehmen zu tun hatten und die E-Mail ihres Kontos bestätigt haben, tragen den Hinweis „verifizierter Kontakt“. Sie können dies über den Link in dieser E-Mail ablehnen; Ihre Entscheidung wird gespeichert und bei allen künftigen Kontakten respektiert.</p>
     <h3>5.1 Werbung (Google AdSense)</h3>
@@ -13716,6 +13789,8 @@ function setCookieConsent(value) {
       ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g,
     });
   }
+  // O script dos anúncios só se pede depois de um "Aceitar"
+  if (value === 'accepted' && typeof window._carregaAds === 'function') window._carregaAds();
 }
 function showCookieBannerIfNeeded() {
   if (getCookieConsent()) return; // already decided
@@ -14827,11 +14902,11 @@ function updateNavAuth() {
       : '';
     if (area) area.innerHTML = `
       <div class="avatar-wrap" onclick="toggleAvatarMenu(event)">
-        <div class="avatar">${initials}</div>
+        <div class="avatar">${escHtml(initials)}</div>
         <div class="avatar-menu" id="avatarMenu">
           <div class="avatar-menu-header">
-            <div class="avatar-menu-name">${user.name}</div>
-            <div class="avatar-menu-email">${user.email}</div>
+            <div class="avatar-menu-name">${escHtml(user.name)}</div>
+            <div class="avatar-menu-email">${escHtml(user.email)}</div>
             ${badgeHtml}
           </div>
           <div class="avatar-menu-item" onclick="startCompanyFlow();closeAvatarMenu()"><i data-lucide="building-2"></i>${t('avatarRegisterCompany')}</div>
@@ -14847,8 +14922,8 @@ function updateNavAuth() {
           <div class="avatar-menu-item danger" onclick="doLogout()"><i data-lucide="log-out"></i>${t('avatarLogout')}</div>
         </div>
       </div>`;
-    if (mobileArea) mobileArea.innerHTML = `<button class="mobile-nav-link" onclick="openProfilePanel();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>${user.name}</span></button><button class="mobile-nav-link" onclick="openMyChats();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>As minhas mensagens</span></button><button class="mobile-nav-link" onclick="openMyTenders(null,'meus');closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>${t('tnMenu')}</span></button><button class="mobile-nav-link" id="mobPedidos" onclick="openClientRequests();closeMobileNavPanel()"${_rqDono() ? '' : ' hidden'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>${t('rqMenu')}</span><span class="avatar-menu-badge" id="mobPedidosN" hidden></span></button><button class="mobile-nav-link" onclick="closeMobileNavPanel();startCompanyFlow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>${t('avatarRegisterCompany') || 'Anunciar Empresa'}</span></button><button class="mobile-nav-link" onclick="openMyFavourites();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="navFavourites">Favoritos</span></button><button class="mobile-nav-link" style="color:#ef4444" onclick="doLogout();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>${t('avatarLogout')}</span></button>`;
-    if (mobileTopAuth) mobileTopAuth.innerHTML = `<button class="mobile-top-avatar" onclick="toggleMobileNav()" title="${user.name}">${initials}</button>`;
+    if (mobileArea) mobileArea.innerHTML = `<button class="mobile-nav-link" onclick="openProfilePanel();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>${escHtml(user.name)}</span></button><button class="mobile-nav-link" onclick="openMyChats();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>As minhas mensagens</span></button><button class="mobile-nav-link" onclick="openMyTenders(null,'meus');closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>${t('tnMenu')}</span></button><button class="mobile-nav-link" id="mobPedidos" onclick="openClientRequests();closeMobileNavPanel()"${_rqDono() ? '' : ' hidden'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>${t('rqMenu')}</span><span class="avatar-menu-badge" id="mobPedidosN" hidden></span></button><button class="mobile-nav-link" onclick="closeMobileNavPanel();startCompanyFlow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>${t('avatarRegisterCompany') || 'Anunciar Empresa'}</span></button><button class="mobile-nav-link" onclick="openMyFavourites();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="navFavourites">Favoritos</span></button><button class="mobile-nav-link" style="color:#ef4444" onclick="doLogout();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>${t('avatarLogout')}</span></button>`;
+    if (mobileTopAuth) mobileTopAuth.innerHTML = `<button class="mobile-top-avatar" onclick="toggleMobileNav()" title="${escHtml(user.name)}">${escHtml(initials)}</button>`;
     if (heroCta) {
       heroCta.hidden = false;
       const firstName = (user.name || '').split(' ')[0];
@@ -15526,10 +15601,10 @@ function openProfilePanel() {
 
   document.getElementById('profilePanelBody').innerHTML = `
     <div class="profile-info-row">
-      <div class="profile-avatar-big">${initials}</div>
+      <div class="profile-avatar-big">${escHtml(initials)}</div>
       <div class="profile-user-info">
-        <div class="profile-user-name">${user.name}</div>
-        <div class="profile-user-email">${user.email}</div>
+        <div class="profile-user-name">${escHtml(user.name)}</div>
+        <div class="profile-user-email">${escHtml(user.email)}</div>
       </div>
     </div>
 
@@ -16081,10 +16156,10 @@ window.addEventListener('hashchange', _handleHashRoute);
 // routing) — we deliberately do NOT push a competing hash here.
 _addOpenDetailHook((id) => {
   const c = companies.find(x => x.id === id);
-  if (c) document.title = c.name + ' — Hivex B2B Marketplace';
+  if (c) document.title = c.name + ' — Hivex';
 });
 _addCloseDetailHook(() => {
-  document.title = 'Hivex – B2B Marketplace';
+  document.title = t('siteTitle');
   try {
     const link = document.querySelector('link[rel="canonical"]');
     if (link) link.setAttribute('href', 'https://www.hivex.pt/');
@@ -16108,7 +16183,7 @@ function openSectorLanding(sector) {
   activeSectors.add(sector);
   applyFilters.now();
   history.replaceState(null, '', '#setor/' + encodeURIComponent(sector));
-  document.title = sector + ' — Hivex B2B Marketplace';
+  document.title = sector + ' — Hivex';
   showToast(t('showingPrefix') + ' ' + sectorCompanies.length + ' ' + t('showingMid') + ' ' + sector);
 }
 
@@ -16893,10 +16968,8 @@ async function adminLoadStats() {
       <div style="font-size:13px;font-weight:800;color:var(--text);margin:0 0 10px">Visitas ao site</div>
       <div class="admin-stat-grid avg-5">
         <div class="admin-stat-card"><div class="admin-stat-value" style="color:var(--text)">${v.today}</div><div class="admin-stat-label">Hoje</div></div>
-        <div class="admin-stat-card"><div class="admin-stat-value" style="color:var(--primary)">${v.uniqueToday != null ? v.uniqueToday : '—'}</div><div class="admin-stat-label">Únicos hoje</div></div>
         <div class="admin-stat-card"><div class="admin-stat-value">${v.last7}</div><div class="admin-stat-label">Últimos 7 dias</div></div>
         <div class="admin-stat-card"><div class="admin-stat-value">${v.last30}</div><div class="admin-stat-label">Últimos 30 dias</div></div>
-        <div class="admin-stat-card"><div class="admin-stat-value">${v.unique30}</div><div class="admin-stat-label">Únicos (30 dias)</div></div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;margin:10px 0 6px">
         <span style="font-size:11px;font-weight:700;color:var(--muted);margin-right:auto">Visitas ao longo do tempo</span>
@@ -18424,8 +18497,6 @@ window.profCoShowMore = profCoShowMore;
 /* ══ Recorrentes aterram no mapa; a Início fica como porta de entrada ══ */
 // 1.ª visita: fica na Início (contexto+confiança). A partir da 2.ª, salta
 // direto para a pesquisa — o mapa reabre na posição guardada da última vez.
-// Marcador próprio (hivex_seen) porque o hivex_vid é criado pelo logger de
-// visitas ANTES deste script correr — no 1.º load já existiria sempre.
 (function () {
   try {
     const viu = localStorage.getItem('hivex_seen');
@@ -19211,7 +19282,13 @@ function _tnGeoCatalogo(q, minimo) {
   const norm = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   const alvo = norm(String(q).split(',')[0]);
   if (!alvo || typeof companies === 'undefined') return null;
-  const hits = companies.filter(c => norm(c.city) === alvo && Number.isFinite(+c.lat) && Number.isFinite(+c.lng));
+  let hits = companies.filter(c => norm(c.city) === alvo && Number.isFinite(+c.lat) && Number.isFinite(+c.lng));
+  // Homónimos noutros países: primeiro Portugal, senão o país com mais empresas
+  const pais = c => String(c.country || 'pt').toLowerCase();
+  const n = {};
+  hits.forEach(c => { n[pais(c)] = (n[pais(c)] || 0) + 1; });
+  const cc = n.pt ? 'pt' : Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+  hits = hits.filter(c => pais(c) === cc);
   if (hits.length < (minimo || 1)) return null;
   const med = (arr) => arr.slice().sort((x, y) => x - y)[Math.floor(arr.length / 2)];
   return { lat: med(hits.map(c => +c.lat)), lng: med(hits.map(c => +c.lng)), cc: String(hits[0].country || 'pt').toLowerCase() };
@@ -19219,8 +19296,12 @@ function _tnGeoCatalogo(q, minimo) {
 // Catálogo (cidade com várias empresas) → Photon/Nominatim (máx. 7 s) → catálogo (qualquer correspondência)
 async function _tnGeocodificar(q) {
   let g = _tnGeoCatalogo(q, 3);
-  if (!g) g = await Promise.race([_geocodePlaceWorldwide(q).catch(() => null), new Promise(r => setTimeout(() => r(null), 7000))]);
-  return g || _tnGeoCatalogo(q, 1);
+  if (g) return g;
+  const cat = _tnGeoCatalogo(q, 1);
+  g = await Promise.race([_geocodePlaceWorldwide(q).catch(() => null), new Promise(r => setTimeout(() => r(null), 7000))]);
+  // uma terra pequena com empresas no catálogo vence um homónimo noutro país
+  if (cat && (!g || (g.cc && g.cc !== cat.cc))) return cat;
+  return g || cat;
 }
 // Guarda o rascunho (cria-o na 1.ª vez). Geocodifica a localidade quando muda.
 async function _tnGuardar(silencioso) {
@@ -19396,6 +19477,12 @@ async function openMyTenders(id, separador) {
   // "Os meus orçamentos" aparece a quem pediu algum (ou veio do link do email)
   if (!Array.isArray(_tnOrc)) _tnOrc = [];
   _tnMostrarOrc = _tnOrc.length > 0 || _tnSeparador === 'orcamentos';
+  // Veio do email do pedido, mas a conta ainda não provou esse endereço
+  if (_tnSeparador === 'orcamentos' && !_tnOrc.length) {
+    let eu = null;
+    try { eu = JSON.parse(localStorage.getItem('hive_user') || 'null'); } catch (_) {}
+    if (eu && eu.email_proven === false) _emailPorProvar({ body: '{"code":"EMAIL_NOT_PROVEN"}' }, () => openMyTenders(null, 'orcamentos'), 'emailProvaOrc');
+  }
   if (!_tnDonoEmpresas && _tnSeparador === 'clientes') _tnSeparador = 'meus';
   _rq = null;
   _tnRenderLista();

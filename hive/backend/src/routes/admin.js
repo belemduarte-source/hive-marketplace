@@ -4,7 +4,7 @@ const pool = require('../db');
 const { requireAdmin } = require('../middleware/auth');
 const { pushToUser } = require('../push');
 const { saudeMarketplace } = require('../saude-marketplace');
-const { sendBrandedEmail, esc } = require('../email');
+const { sendBrandedEmail, sendCompanyApprovalEmail, sendCompanyRejectionEmail, esc } = require('../email');
 const { deferEmail } = require('./marketplace');
 const { nomeLegivel } = require('../texto-legivel');
 
@@ -101,6 +101,7 @@ router.get('/companies', async (req, res, next) => {
 router.put('/companies/:id/status', async (req, res, next) => {
   try {
     const { status } = req.body;
+    const { rows: antes } = await pool.query('SELECT status FROM companies WHERE id = $1', [req.params.id]);
     if (!['approved', 'pending', 'rejected', 'removed'].includes(status)) {
       return res.status(400).json({ error: 'status inválido' });
     }
@@ -122,6 +123,13 @@ router.put('/companies/:id/status', async (req, res, next) => {
         `${rows[0].name} já está visível na plataforma.`,
         { companyId: rows[0].id }
       ).catch(() => {});
+    }
+    // O ecrã do registo promete um email com a decisão: só quando ela muda mesmo,
+    // e só para fichas registadas por uma empresa (as importadas não pediram nada).
+    const deEmpresa = rows[0].created_by != null && String(rows[0].created_by) !== '7';
+    if (deEmpresa && antes[0] && antes[0].status === 'pending' && (status === 'approved' || status === 'rejected')) {
+      deferEmail(() => (status === 'approved' ? sendCompanyApprovalEmail : sendCompanyRejectionEmail)(rows[0]),
+        `${status} email (company ${rows[0].id})`);
     }
     res.json(rows[0]);
   } catch (e) {
@@ -246,11 +254,9 @@ router.get('/visits', async (req, res, next) => {
       pool.query(`
         SELECT
           (SELECT COUNT(*) FROM site_visits WHERE created_at >= date_trunc('day', now()))::int          AS today,
-          (SELECT COUNT(DISTINCT visitor) FROM site_visits WHERE created_at >= date_trunc('day', now()))::int AS "uniqueToday",
           (SELECT COUNT(*) FROM site_visits WHERE created_at > now() - interval '7 days')::int           AS last7,
           (SELECT COUNT(*) FROM site_visits WHERE created_at > now() - interval '30 days')::int          AS last30,
-          (SELECT COUNT(*) FROM site_visits)::int                                                        AS total,
-          (SELECT COUNT(DISTINCT visitor) FROM site_visits WHERE created_at > now() - interval '30 days')::int AS unique30
+          (SELECT COUNT(*) FROM site_visits)::int                                                        AS total
       `),
       pool.query(`
         SELECT to_char(date_trunc('${cfg.trunc}', created_at), '${cfg.fmt}') AS label, COUNT(*)::int AS visits
@@ -419,6 +425,8 @@ router.post('/claims/:id/aprovar', async (req, res, next) => {
       if (us[0] && !us[0].email_proven_at) {
         await client.query(
           `UPDATE users SET password_hash = NULL, sessions_valid_from = NOW() WHERE id = $1 AND email_proven_at IS NULL`, [userId]);
+        await client.query('DELETE FROM push_subscriptions WHERE user_id = $1', [userId]);
+        await client.query('DELETE FROM device_tokens WHERE user_id = $1', [userId]);
         porCodigo = true;
       }
     }

@@ -4,8 +4,9 @@ const pool = require('../db');
 const { requireAuth, requireAdmin, optionalAuth, ensureAdminFlag } = require('../middleware/auth');
 const reviewsRouter = require('./reviews');
 const { OG_COVER, LOGO_DATA_URI, desenhaOgEmpresa } = require('../og-empresa');
+const limpa = require('../limpa');
 // Item de portfólio aceitável: URL http(s) curto OU imagem inline até ~300KB
-const _pfOk = u => typeof u === 'string' && (/^https?:\/\//.test(u) ? u.length < 2048 : (/^data:image\//.test(u) && u.length < 400000));
+const _pfOk = u => limpa.urlHttp(u) || limpa.imagemInline(u, 400000);
 // Portfólio → Vercel Blob quando BLOB_READ_WRITE_TOKEN existe: as fotos saem
 // da BD (base64) para object storage com URL público. Sem token, mantém-se o
 // base64 inline — o renderer do frontend aceita ambos os formatos.
@@ -90,7 +91,7 @@ function isValidPortugueseNIF(input) {
 // cartões da coluna do mapa (~10 linhas); nas outras é NULL e o compactRow
 // tira-o. A descrição completa continua só na ficha (GET /:id).
 const LIST_COLS = `
-  id, name, sectors, sector, nif, cae, alvara, certidao_permanente,
+  id, name, sectors, sector, nif, cae, alvara, alvara_declarado,
   address, postal_code, city, country, zone,
   email, phone, website, facebook, instagram, linkedin, tags,
   lat, lng, rating, reviews, top_rated, verified, is_new, featured,
@@ -192,8 +193,18 @@ router.get('/:id(\\d+)/logo', async (req, res, next) => {
     const logo = rows[0] && rows[0].logo;
     const m = logo && LOGO_DATA_URI.exec(logo);
     if (!m) return res.status(404).end();
-    let tipo = m[1];
+    let tipo = m[1].toLowerCase();
     let buf = Buffer.from(m[2], 'base64');
+    // Só imagens a sério: um SVG é um documento (pode trazer scripts) e, aberto
+    // neste endereço, corria como página do site. Sai convertido em PNG.
+    if (!/^image\/(?:png|jpe?g|webp|gif|avif|bmp|x-icon|vnd\.microsoft\.icon)$/.test(tipo)) {
+      const s = _getSharp();
+      if (!s) return res.status(404).end();
+      try {
+        buf = await s(buf, { failOn: 'none' }).resize({ width: 512, height: 512, fit: 'inside', withoutEnlargement: true }).png().toBuffer();
+        tipo = 'image/png';
+      } catch (_) { return res.status(404).end(); }
+    }
     const w = Math.min(512, Math.max(64, parseInt(req.query.w, 10) || 0));
     const sharp = req.query.w && !/svg|icon|gif/i.test(tipo) ? _getSharp() : null;
     if (sharp) {
@@ -299,19 +310,14 @@ router.get('/', optionalAuth, async (req, res, next) => {
       }
     }
 
-    // Certidão permanente is a private credential (the code unlocks the full
-    // commercial-registry record) — redacted for anonymous traffic, and only
-    // that redacted response is ever edge-cached. The alvará NUMBER is public
-    // information (openly searchable on impic.pt) and stays visible as a
-    // trust signal.
+    // O código da certidão permanente é privado (abre o registo comercial todo):
+    // não sai em nenhuma lista, só na ficha e só para quem a gere ou administra.
+    // O número do alvará é público (pesquisável em impic.pt).
     if (req.user) {
       // Logged-in users (especially owners who just edited their listing) bypass
-      // the edge cache entirely and always see fresh, credential-bearing data.
+      // the edge cache entirely and always see fresh data.
       res.set('Cache-Control', 'private, max-age=0, no-store');
     } else {
-      for (const row of rows) {
-        delete row.certidao_permanente;
-      }
       res.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
     }
     res.json(req.query.compact === '1' ? rows.map(compactRow) : rows);
@@ -498,8 +504,15 @@ router.get('/:id', optionalAuth, async (req, res, next) => {
         return res.status(404).json({ error: 'Empresa não encontrada' });
       }
     }
-    if (!req.user) {
-      delete company.certidao_permanente;
+    // Só quem gere a ficha ou a administra vê o código da certidão; os outros
+    // nem sabem se existe (é o que a política de privacidade promete).
+    if (company.certidao_permanente) {
+      let pode = false;
+      if (req.user) {
+        pode = String(company.created_by) === String(req.user.id);
+        if (!pode) { await ensureAdminFlag(req); pode = req.user.is_admin === true; }
+      }
+      if (!pode) delete company.certidao_permanente;
     }
     // Sinal de capacidade de resposta: mediana (min) entre a mensagem de um
     // cliente e a resposta seguinte da empresa nos últimos 90 dias. Só é
@@ -569,6 +582,25 @@ router.post('/send-email-code', requireAuth, async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
+// O email da empresa recebe os pedidos dos clientes (com nome e telefone), por isso
+// tem de estar provado: ou é o da conta e a conta já o provou, ou vem o código
+// enviado para ele. Vale no registo e ao mudar o email numa edição.
+async function _emailEmpresaConfirmado(conta, emailEmpresa, codigo) {
+  if (conta.email_proven_at && emailEmpresa === String(conta.email || '').toLowerCase()) return true;
+  const c = String(codigo || '').trim();
+  if (!/^\d{6}$/.test(c)) return false;
+  const { rows } = await pool.query(
+    `SELECT id FROM email_codes
+      WHERE lower(email) = $1 AND code = $2 AND purpose = 'company_email' AND expires_at > NOW() AND attempts < 5`, [emailEmpresa, c]);
+  if (!rows.length) {
+    // 6 dígitos não podem ser adivinhados às tentativas: cinco erros gastam o código
+    await pool.query(`UPDATE email_codes SET attempts = attempts + 1 WHERE lower(email) = $1 AND purpose = 'company_email'`, [emailEmpresa]);
+    return false;
+  }
+  await pool.query(`DELETE FROM email_codes WHERE lower(email) = $1`, [emailEmpresa]);   // serve uma só vez
+  return true;
+}
+
 router.post('/', requireAuth, async (req, res, next) => {
   try {
     const {
@@ -578,7 +610,7 @@ router.post('/', requireAuth, async (req, res, next) => {
       emoji, color, pin_type, logo,
       founded_year, business_hours, portfolio_images,
       email_code,
-    } = req.body;
+    } = limpa.ficha(req.body);
 
     if (!name || lat == null || lng == null || isNaN(Number(lat)) || isNaN(Number(lng))) {
       return res.status(400).json({ error: 'name, lat e lng são obrigatórios' });
@@ -588,7 +620,7 @@ router.post('/', requireAuth, async (req, res, next) => {
     // company's own contact email needs a one-time code when it differs from
     // the (already confirmed) account email. Admins skip both.
     const { rows: meRows } = await pool.query(
-      'SELECT email, email_verified, is_admin FROM users WHERE id = $1', [req.user.id]);
+      'SELECT email, email_verified, email_proven_at, is_admin FROM users WHERE id = $1', [req.user.id]);
     const me = meRows[0] || {};
     if (!me.is_admin) {
       if (!me.email_verified) {
@@ -598,20 +630,11 @@ router.post('/', requireAuth, async (req, res, next) => {
         });
       }
       const companyEmail = String(email || '').trim().toLowerCase();
-      if (companyEmail && companyEmail !== String(me.email || '').toLowerCase()) {
-        const codeStr = String(email_code || '').trim();
-        const okCode = /^\d{6}$/.test(codeStr) && (await pool.query(
-          `SELECT id FROM email_codes
-            WHERE lower(email) = $1 AND code = $2 AND purpose = 'company_email'
-              AND expires_at > NOW()`, [companyEmail, codeStr])).rows.length > 0;
-        if (!okCode) {
-          return res.status(403).json({
-            error: 'Confirme o email de contacto da empresa com o código enviado.',
-            code: 'COMPANY_EMAIL_NOT_VERIFIED',
-          });
-        }
-        // Single-use: burn every outstanding code for this address.
-        await pool.query(`DELETE FROM email_codes WHERE lower(email) = $1`, [companyEmail]);
+      if (companyEmail && !(await _emailEmpresaConfirmado(me, companyEmail, email_code))) {
+        return res.status(403).json({
+          error: 'Confirme o email de contacto da empresa com o código enviado.',
+          code: 'COMPANY_EMAIL_NOT_VERIFIED',
+        });
       }
     }
     // NIF (Portuguese tax ID) is mandatory for PT companies and is checksum-
@@ -650,7 +673,7 @@ router.post('/', requireAuth, async (req, res, next) => {
     const yr = founded_year != null ? parseInt(founded_year, 10) : null;
     const foundedSafe = (yr && yr >= 1800 && yr <= new Date().getFullYear()) ? yr : null;
     // Company logo — accept only a reasonably-sized inline image data URL.
-    const logoSafe = (typeof logo === 'string' && /^data:image\//i.test(logo) && logo.length < 400000) ? logo : null;
+    const logoSafe = limpa.imagemInline(logo, 400000) ? logo : null;
 
     const { rows } = await pool.query(
       `INSERT INTO companies
@@ -659,8 +682,8 @@ router.post('/', requireAuth, async (req, res, next) => {
          email, phone, website, facebook, instagram, linkedin, tags, description,
          founded_year, business_hours, portfolio_images,
          lat, lng, emoji, color, pin_type, logo,
-         status, created_by)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,'pending',$30)
+         status, created_by, alvara_declarado)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,'pending',$30,$6::text IS NOT NULL)
        RETURNING *`,
       [
         name,
@@ -673,7 +696,7 @@ router.post('/', requireAuth, async (req, res, next) => {
         address || null,
         postal_code || null,
         city || null,
-        country || 'pt',
+        cc,
         zone || null,
         email || '',
         phone || '',
@@ -727,9 +750,27 @@ router.put('/:id', requireAuth, async (req, res, next) => {
       name, sectors, sector, cae, alvara, certidao_permanente,
       address, postal_code, city, country,
       zone, email, phone, website, facebook, instagram, linkedin, tags, description, lat, lng,
-      emoji, color, pin_type, status, logo,
-      founded_year, business_hours, portfolio_images,
-    } = req.body;
+      emoji, color, pin_type, logo,
+      founded_year, business_hours, portfolio_images, email_code,
+    } = limpa.ficha(req.body);
+    // O estado da ficha só o administrador o muda (aprovar, recusar, retirar).
+    await ensureAdminFlag(req);
+    const admin = req.user.is_admin === true;
+    const status = admin && ['approved', 'pending', 'rejected', 'removed'].includes(req.body.status) ? req.body.status : null;
+    if (name === '') return res.status(400).json({ error: 'Indique o nome da empresa.' });
+    if ((lat != null && !Number.isFinite(Number(lat))) || (lng != null && !Number.isFinite(Number(lng)))) {
+      return res.status(400).json({ error: 'Localização inválida.' });
+    }
+    const emailNovo = email == null ? null : String(email).trim().toLowerCase();
+    if (!admin && emailNovo && emailNovo !== String(existing[0].email || '').trim().toLowerCase()) {
+      const { rows: eu } = await pool.query('SELECT email, email_proven_at FROM users WHERE id = $1', [req.user.id]);
+      if (!(await _emailEmpresaConfirmado(eu[0] || {}, emailNovo, email_code))) {
+        return res.status(403).json({
+          error: 'Confirme o novo email da empresa com o código enviado.',
+          code: 'COMPANY_EMAIL_NOT_VERIFIED',
+        });
+      }
+    }
 
     const yr = founded_year != null ? parseInt(founded_year, 10) : null;
     const foundedSafe = (yr && yr >= 1800 && yr <= new Date().getFullYear()) ? yr
@@ -738,7 +779,7 @@ router.put('/:id', requireAuth, async (req, res, next) => {
     // Logo semantics: valid data URL → replace; '' → remove; null/absent/invalid → keep.
     // (This was missing entirely — editing a company silently dropped the
     // uploaded logo, so pre-existing companies could never gain one.)
-    const logoSafe = (typeof logo === 'string' && (logo === '' || (/^data:image\//i.test(logo) && logo.length < 400000)))
+    const logoSafe = (logo === '' || limpa.imagemInline(logo, 400000))
       ? logo : null;
 
     const { rows } = await pool.query(
@@ -748,6 +789,8 @@ router.put('/:id', requireAuth, async (req, res, next) => {
         sector = COALESCE($3, sector),
         cae = COALESCE($4, cae),
         alvara = COALESCE($5, alvara),
+        alvara_declarado = CASE WHEN $31::boolean OR $5::text IS NULL OR trim($5::text) = trim(coalesce(alvara, ''))
+                                THEN alvara_declarado ELSE TRUE END,
         certidao_permanente = COALESCE($6, certidao_permanente),
         address = COALESCE($7, address),
         postal_code = COALESCE($8, postal_code),
@@ -782,7 +825,7 @@ router.put('/:id', requireAuth, async (req, res, next) => {
        foundedSafe, business_hours, photosSafe,
        facebook, instagram, linkedin,
        logoSafe,
-       req.params.id]
+       req.params.id, admin]
     );
     res.json(rows[0]);
   } catch (e) {

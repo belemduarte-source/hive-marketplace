@@ -4,10 +4,12 @@ const express = require('express');
 const router = express.Router();
 const crypto = require('crypto');
 const pool = require('../db');
-const { requireAuth, optionalAuth, ensureAdminFlag } = require('../middleware/auth');
+const { requireAuth, optionalAuth, ensureAdminFlag, emailProvado, requireEmailProvado } = require('../middleware/auth');
+const { eCron } = require('../adiar');
 const { sendBrandedEmail, esc, companyReplyCtaHtml } = require('../email');
 const { pushToUser, getVapid } = require('../push');
 const { nomeLegivel } = require('../texto-legivel');
+const { nomePessoa } = require('../limpa');
 
 // Same "respond first, email after" pattern used by the contact relay.
 function deferEmail(makePromise, label) {
@@ -343,6 +345,10 @@ router.get('/claims/mine', requireAuth, async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
+// Áreas que são o mesmo ofício com dois nomes no catálogo: um pedido vai às duas
+// (é também o que a pesquisa faz com "canalizador").
+const AREAS_IRMAS = [['picheleiros', 'canalizacao_saneamento']];
+
 // ── QUOTE REQUESTS (RFQ) ──────────────────────────────────────────────────────
 // POST /api/quote-requests — guest-friendly (name+email) or logged in.
 // Broadcasts to the nearest matching companies (same sector, ≤10 companies).
@@ -350,13 +356,15 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
   try {
     const b = req.body || {};
     if (b.website) return res.json({ ok: true, notified: 0 }); // honeypot
-    const name  = (req.user ? req.user.name  : (b.name  || '')).trim().slice(0, 120);
-    const email = (req.user ? req.user.email : (b.email || '')).trim().slice(0, 254);
-    const phone = (b.phone || '').trim().slice(0, 40) || null;
+    const name  = nomePessoa(req.user ? req.user.name : b.name);
+    const email = String((req.user ? req.user.email : b.email) || '').trim().slice(0, 254);
+    const phone = String(b.phone || '').trim().slice(0, 40) || null;
     const sector = String(b.sector || '').slice(0, 60);
     const description = (b.description || '').trim().slice(0, 2000);
     const city = (b.city || '').trim().slice(0, 120) || null;
-    const lat = Number(b.lat), lng = Number(b.lng);
+    const lat = b.lat == null ? NaN : Number(b.lat), lng = b.lng == null ? NaN : Number(b.lng);
+    let pais = /^[a-z]{2}$/i.test(String(b.country || '')) ? String(b.country).toLowerCase() : null;
+    if (pais === 'gb') pais = 'uk';
     const timeline = (b.timeline || '').slice(0, 40) || null;
     const budget = (b.budget_range || '').slice(0, 40) || null;
 
@@ -364,42 +372,63 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
     if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'Indique um email válido' });
     if (!sector) return res.status(400).json({ error: 'Escolha a área de atividade' });
     if (description.length < 20) return res.status(400).json({ error: 'Descreva o trabalho com mais detalhe (mínimo 20 caracteres)' });
+    // Sem saber onde é a obra não há "empresas da zona": antes o pedido seguia para
+    // as fichas mais antigas, de qualquer sítio. Pede-se a localidade outra vez.
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+      return res.status(422).json({ error: 'Não reconhecemos a localidade. Escreva a cidade, vila ou freguesia.', code: 'LOCAL_DESCONHECIDO' });
+    }
+    // Limites na BD (os de IP contam-se em cada instância): cada pedido envia até 11 emails
+    const { rows: hoje } = await pool.query(
+      `SELECT COUNT(*) FILTER (WHERE lower(client_email) = lower($1))::int AS meus,
+              COUNT(*) FILTER (WHERE client_user_id IS NULL OR client_user_id NOT IN (SELECT id FROM users WHERE email_proven_at IS NOT NULL))::int AS todos
+         FROM quote_requests WHERE created_at > NOW() - INTERVAL '24 hours' AND notified_count > 0`, [email]);
+    const provada = req.user ? await emailProvado(req.user.id) : false;
+    if (hoje[0].meus >= 8) return res.status(429).json({ error: 'Já fez vários pedidos hoje. Tente novamente amanhã.' });
+    if (!provada && hoje[0].todos >= 300) return res.status(429).json({ error: 'Estamos a receber demasiados pedidos. Tente novamente mais tarde.' });
 
     const { rows: reqRows } = await pool.query(
       `INSERT INTO quote_requests (client_user_id, client_name, client_email, client_phone, sector, description, city, lat, lng, timeline, budget_range)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`,
       [req.user ? req.user.id : null, name, email, phone, sector, description, city,
-       Number.isFinite(lat) ? lat : null, Number.isFinite(lng) ? lng : null, timeline, budget]
+       lat, lng, timeline, budget]
     );
     const requestId = reqRows[0].id;
 
     // Destinatários: a mesma regra dos convites dos concursos (decisão do dono,
     // 2026-10-30) — fichas geridas pela própria empresa ou empresas PT com NIF
     // de pessoa coletiva, nunca quem recusou emails (email_optouts). As 10 mais
-    // próximas quando há coordenadas; um só email por endereço.
+    // próximas; um só email por endereço.
+    // Distância (2026-12-20): até 50 km e no mesmo país; se houver menos de 3, até
+    // 100 km. Nas ilhas fica nos 50 km (mais do que isso é outra ilha). Antes não
+    // havia limite e o pedido podia ir para empresas a centenas de km.
     const { SQL_CONVIDAVEL } = require('./tenders');
-    const temPonto = Number.isFinite(lat) && Number.isFinite(lng);
+    const areas = AREAS_IRMAS.find(g => g.includes(sector)) || [sector];
+    const ilhas = lng < -15 && lng > -32 && lat > 32 && lat < 40.5;
     const { rows: matches } = await pool.query(
-      `SELECT c.id, c.name, lower(trim(c.email)) AS email, c.created_by
+      `SELECT * FROM (
+        SELECT c.id, c.name, c.city, c.country, lower(trim(c.email)) AS email, c.created_by,
+               6371 * acos(least(1, greatest(-1, sin(radians($2::float8)) * sin(radians(c.lat::float8))
+                 + cos(radians($2::float8)) * cos(radians(c.lat::float8)) * cos(radians(c.lng::float8 - $3::float8))))) AS km
          FROM companies c
         WHERE c.status = 'approved' AND coalesce(trim(c.email), '') <> ''
-          AND ($1 = c.sector OR $1 = ANY(c.sectors))
+          AND c.lat BETWEEN $2::float8 - 1 AND $2::float8 + 1 AND c.lng IS NOT NULL
+          AND ($4::text IS NULL OR lower(coalesce(c.country, 'pt')) = $4)
+          AND (c.sector = ANY($1::text[]) OR c.sectors && $1::text[])
           AND NOT EXISTS (SELECT 1 FROM email_optouts o WHERE o.email = lower(trim(c.email)))
           AND ${SQL_CONVIDAVEL}
-        ORDER BY (c.lat IS NULL OR c.lng IS NULL),
-                 power(c.lat - $2::float8, 2) + power((c.lng - $3::float8) * cos(radians($2::float8)), 2),
-                 c.id
-        LIMIT 40`,
-      [sector, temPonto ? lat : null, temPonto ? lng : null]
+        ) p WHERE p.km <= $5 ORDER BY p.km, p.id LIMIT 40`,
+      [areas, lat, lng, pais, ilhas ? 50 : 100]
     );
     const vistos = new Set();
     const picked = [];
     for (const c of matches) {
       if (!EMAIL_RE.test(c.email) || vistos.has(c.email)) continue;
       vistos.add(c.email);
+      if (c.km > 50 && picked.length >= 3) break;
       picked.push(c);
       if (picked.length >= 10) break;
     }
+    const maxKm = picked.length ? Math.max(1, Math.round(picked[picked.length - 1].km)) : null;
     if (picked.length) {
       await pool.query(
         `INSERT INTO quote_request_recipients (request_id, company_id, email)
@@ -414,7 +443,7 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
       const optout = `https://www.hivex.pt/api/quote-requests/optout?e=${encodeURIComponent(co.email)}&t=${_optoutToken(co.email)}`;
       deferEmail(async () => {
         try {
-          await sendBrandedEmail({
+          const envio = await sendBrandedEmail({
             to: co.email,
             replyTo: email,
             subject: `[Hivex] Novo pedido de orçamento${city ? ' em ' + city : ''} — ${name}`,
@@ -439,6 +468,7 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
               ${companyReplyCtaHtml(co)}`}
               <p style="color:#9ca3af;font-size:12px;margin-bottom:0">Recebeu este pedido porque a ${esc(co.name)} está na Hivex na área pedida por este cliente. É um pedido do cliente, não publicidade. <a href="${optout}" style="color:#9ca3af">Não quero receber pedidos de orçamento por email</a>.</p>`,
           });
+          if (envio === null) throw new Error('nenhum fornecedor de email configurado');
           await pool.query(
             `UPDATE quote_request_recipients SET status = 'sent', sent_at = NOW() WHERE request_id = $1 AND company_id = $2`,
             [requestId, co.id]);
@@ -468,14 +498,17 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
         title: 'Hivex — Pedido de orçamento enviado',
         bodyHtml: `
           <p>Olá ${esc(name)},</p>
-          <p>O seu pedido de orçamento foi enviado a <strong>${picked.length} empresa${picked.length === 1 ? '' : 's'}</strong> da área ${city ? 'de ' + esc(city) : 'indicada'}. As empresas respondem para o seu email ou por mensagem na Hivex (em «As minhas mensagens», se tiver conta com este email).</p>
+          <p>O seu pedido de orçamento foi enviado a <strong>${picked.length} empresa${picked.length === 1 ? '' : 's'}</strong> até ${maxKm} km ${city ? 'de ' + esc(city) : 'do local indicado'}. As empresas respondem para o seu email ou por mensagem na Hivex (em «As minhas mensagens», se tiver conta com este email).</p>
           <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px 18px"><p style="margin:0;white-space:pre-wrap">${esc(description)}</p></div>
           <p style="text-align:center;margin:24px 0 8px"><a href="https://www.hivex.pt/?pedidos=orcamentos" style="display:inline-block;background:#2563eb;color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:700">Ver a que empresas foi e quem já respondeu</a></p>
           <p style="color:#6b7280;font-size:13px;margin:0;text-align:center">Entre na Hivex com este email; o pedido aparece em «Os meus orçamentos».</p>`,
       }), `RFQ ${requestId} confirmation`);
     }
 
-    res.status(201).json({ ok: true, notified: picked.length });
+    res.status(201).json({
+      ok: true, notified: picked.length, maxKm,
+      empresas: picked.map(c => ({ id: Number(c.id), name: nomeLegivel(c.name, c.country), city: c.city || null, km: Math.max(1, Math.round(c.km)) })),
+    });
   } catch (e) { next(e); }
 });
 
@@ -490,15 +523,15 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
 router.get('/quote-requests/mine', requireAuth, async (req, res, next) => {
   try {
     res.set('Cache-Control', 'private, no-store');
-    const { rows: me } = await pool.query(`SELECT email FROM users WHERE id = $1`, [req.user.id]);
+    const { rows: me } = await pool.query(`SELECT email, email_proven_at IS NOT NULL AS provado FROM users WHERE id = $1`, [req.user.id]);
     if (!me[0]) return res.status(401).json({ error: 'Sessão inválida' });
     const { rows: pedidos } = await pool.query(
       `SELECT id, sector, description, city, timeline, budget_range, notified_count, created_at,
               lower(client_email) = lower($2) AS no_chat
          FROM quote_requests
-        WHERE (client_user_id = $1 OR lower(client_email) = lower($2))
+        WHERE (client_user_id = $1 OR ($3 AND lower(client_email) = lower($2)))
           AND created_at > NOW() - INTERVAL '12 months'
-        ORDER BY created_at DESC LIMIT 50`, [req.user.id, me[0].email]);
+        ORDER BY created_at DESC LIMIT 50`, [req.user.id, me[0].email, me[0].provado]);
     if (!pedidos.length) return res.json([]);
     const { rows: dest } = await pool.query(
       `SELECT r.request_id, r.company_id, c.name, c.city, c.country,
@@ -590,11 +623,39 @@ router.post('/messages/company/:companyId/reply', requireAuth, async (req, res, 
     const nome = String(clientName || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 120) || null;
     if (!EMAIL_RE.test(clientEmail || '')) return res.status(400).json({ error: 'Cliente inválido' });
     if (text.length < 2 && !files.length) return res.status(400).json({ error: 'Mensagem vazia' });
-    const { rows: co } = await pool.query(`SELECT id, name, email, created_by FROM companies WHERE id = $1`, [req.params.companyId]);
+    const { rows: co } = await pool.query(`SELECT id, name, email, created_by, status FROM companies WHERE id = $1`, [req.params.companyId]);
     if (!co[0]) return res.status(404).json({ error: 'Empresa não encontrada' });
     if (co[0].created_by !== req.user.id) await ensureAdminFlag(req);
     if (!req.user.is_admin && co[0].created_by !== req.user.id) {
       return res.status(403).json({ error: 'Sem permissão' });
+    }
+    if (co[0].status !== 'approved') return res.status(403).json({ error: 'A ficha ainda não está publicada.' });
+    // Só se responde a quem falou primeiro com esta empresa (mensagem ou pedido de
+    // orçamento): senão isto enviava emails em nome da Hivex para qualquer endereço.
+    const { rows: conhece } = await pool.query(
+      `SELECT EXISTS (SELECT 1 FROM messages WHERE company_id = $1 AND sender = 'client' AND lower(client_email) = lower($2))
+           OR EXISTS (SELECT 1 FROM quote_request_recipients r JOIN quote_requests q ON q.id = r.request_id
+                       WHERE r.company_id = $1 AND lower(q.client_email) = lower($2)) AS sim,
+              (SELECT COUNT(*) FROM messages WHERE company_id = $1 AND sender = 'company'
+                  AND created_at > NOW() - INTERVAL '24 hours')::int AS hoje,
+              (SELECT COUNT(DISTINCT lower(client_email)) FROM messages WHERE company_id = $1 AND sender = 'company'
+                  AND created_at > NOW() - INTERVAL '24 hours' AND lower(client_email) <> lower($2))::int AS pessoas,
+              EXISTS (SELECT 1 FROM users WHERE lower(email) = lower($2) AND email_proven_at IS NOT NULL) AS provado,
+              (SELECT COUNT(*) FROM messages m WHERE m.company_id = $1 AND m.sender = 'company' AND lower(m.client_email) = lower($2)
+                  AND m.created_at > coalesce((SELECT max(created_at) FROM messages WHERE company_id = $1 AND sender = 'client'
+                                                AND lower(client_email) = lower($2)), 'epoch'))::int AS seguidas`, [co[0].id, clientEmail]);
+    if (!conhece[0].sim) return res.status(403).json({ error: 'Só pode responder a clientes que contactaram esta empresa pela Hivex.' });
+    if (conhece[0].hoje >= 200) return res.status(429).json({ error: 'Limite diário de mensagens atingido.' });
+    // Um "cliente" pode ser a própria empresa a escrever-se com o email de outra
+    // pessoa: sem email provado, as respostas esperam que o cliente volte a escrever.
+    if (!conhece[0].provado && conhece[0].seguidas >= 3) {
+      return res.status(429).json({ error: 'Já enviou 3 mensagens seguidas. Aguarde a resposta do cliente.' });
+    }
+    if (conhece[0].pessoas >= 30 && !conhece[0].seguidas) {
+      const { rows: ja } = await pool.query(
+        `SELECT 1 FROM messages WHERE company_id = $1 AND sender = 'company' AND lower(client_email) = lower($2)
+            AND created_at > NOW() - INTERVAL '24 hours' LIMIT 1`, [co[0].id, clientEmail]);
+      if (!ja.length) return res.status(429).json({ error: 'Limite diário de clientes atingido.' });
     }
     const { rows: ins } = await pool.query(
       `INSERT INTO messages (company_id, sender, client_email, client_name, body) VALUES ($1, 'company', $2, $3, $4) RETURNING id`,
@@ -610,7 +671,7 @@ router.post('/messages/company/:companyId/reply', requireAuth, async (req, res, 
           AND lower(q.client_email) = lower($2)`,
       [co[0].id, clientEmail]).catch(e => console.error('[rfq] resposta:', e.message));
     // push web/nativo para o cliente (se tiver conta e subscrições)
-    pool.query(`SELECT id FROM users WHERE lower(email) = lower($1)`, [clientEmail])
+    pool.query(`SELECT id FROM users WHERE lower(email) = lower($1) AND email_proven_at IS NOT NULL`, [clientEmail])
       .then(r => { if (r.rows[0]) pushToUser(r.rows[0].id, co[0].name, text.slice(0, 120) || '📎 Documento', { url: '/' }); })
       .catch(() => {});
     deferEmail(() => sendBrandedEmail({
@@ -671,7 +732,7 @@ router.post('/messages/company/:companyId/client', requireAuth, async (req, res,
 });
 
 // GET /api/messages/mine — conversas do CLIENTE com sessão iniciada.
-router.get('/messages/mine', requireAuth, async (req, res, next) => {
+router.get('/messages/mine', requireAuth, requireEmailProvado, async (req, res, next) => {
   try {
     purgeExpiredMessages();
     const { rows: me } = await pool.query(`SELECT email FROM users WHERE id = $1`, [req.user.id]);
@@ -693,7 +754,7 @@ router.get('/messages/mine', requireAuth, async (req, res, next) => {
 });
 
 // GET /api/messages/thread/:companyId — a conversa do cliente com uma empresa.
-router.get('/messages/thread/:companyId', requireAuth, async (req, res, next) => {
+router.get('/messages/thread/:companyId', requireAuth, requireEmailProvado, async (req, res, next) => {
   try {
     purgeExpiredMessages();
     const { rows: me } = await pool.query(`SELECT email FROM users WHERE id = $1`, [req.user.id]);
@@ -725,8 +786,8 @@ router.get('/messages/file/:fileId', requireAuth, async (req, res, next) => {
         WHERE mf.id = $1`, [req.params.fileId]);
     const f = rows[0];
     if (!f) return res.status(404).json({ error: 'Documento não encontrado (a retenção é de 90 dias).' });
-    const { rows: me } = await pool.query(`SELECT email, is_admin FROM users WHERE id = $1`, [req.user.id]);
-    const isClient = me[0] && me[0].email && f.client_email &&
+    const { rows: me } = await pool.query(`SELECT email, is_admin, email_proven_at FROM users WHERE id = $1`, [req.user.id]);
+    const isClient = me[0] && me[0].email_proven_at && me[0].email && f.client_email &&
       me[0].email.toLowerCase() === f.client_email.toLowerCase();
     const isOwner = String(f.created_by) === String(req.user.id);
     if (!isClient && !isOwner && !(me[0] && me[0].is_admin)) {
@@ -739,10 +800,7 @@ router.get('/messages/file/:fileId', requireAuth, async (req, res, next) => {
 // GET /api/messages/purge — alvo do cron diário do Vercel (retenção 90 dias).
 // Aceita apenas invocações do próprio cron (header) ou com o CRON_SECRET.
 router.get('/messages/purge', async (req, res) => {
-  const secret = process.env.CRON_SECRET;
-  const fromCron = !!req.headers['x-vercel-cron'];
-  const authed = secret && req.headers.authorization === `Bearer ${secret}`;
-  if (!fromCron && !authed) return res.status(401).json({ error: 'unauthorized' });
+  if (!eCron(req)) return res.status(401).json({ error: 'unauthorized' });
   await purgeExpiredMessages();
   // O mesmo cron diário envia os pedidos de avaliação (sem um cron novo no
   // vercel.json — não mexe no limite de crons do plano).
@@ -932,10 +990,7 @@ async function sendReviewRequests() {
 
 // GET /api/reviews/request-digest — corrida manual (mesma proteção do cron).
 router.get('/reviews/request-digest', async (req, res) => {
-  const secret = process.env.CRON_SECRET;
-  const fromCron = !!req.headers['x-vercel-cron'];
-  const authed = secret && req.headers.authorization === `Bearer ${secret}`;
-  if (!fromCron && !authed) return res.status(401).json({ error: 'unauthorized' });
+  if (!eCron(req)) return res.status(401).json({ error: 'unauthorized' });
   try { res.json({ ok: true, ...(await sendReviewRequests()) }); }
   catch (e) { res.status(500).json({ error: e.message }); }
 });
@@ -1057,7 +1112,7 @@ router.get('/messages/unread-count', requireAuth, async (req, res, next) => {
 // utilizador como CLIENTE + o inbox de todas as empresas de que é DONO.
 router.get('/messages/unread-total', requireAuth, async (req, res, next) => {
   try {
-    const { rows: me } = await pool.query(`SELECT email FROM users WHERE id = $1`, [req.user.id]);
+    const { rows: me } = await pool.query(`SELECT email FROM users WHERE id = $1 AND email_proven_at IS NOT NULL`, [req.user.id]);
     const email = me[0] ? me[0].email : '';
     const { rows } = await pool.query(
       `SELECT
@@ -1184,10 +1239,7 @@ router.delete('/saved-searches/:id(\\d+)', requireAuth, async (req, res, next) =
 });
 // Cron semanal (segunda 08:00 UTC) — envia só quando há empresas novas.
 router.get('/saved-searches/digest', async (req, res) => {
-  const secret = process.env.CRON_SECRET;
-  const fromCron = !!req.headers['x-vercel-cron'];
-  const authed = secret && req.headers.authorization === `Bearer ${secret}`;
-  if (!fromCron && !authed) return res.status(401).json({ error: 'unauthorized' });
+  if (!eCron(req)) return res.status(401).json({ error: 'unauthorized' });
   const { rows: searches } = await pool.query(`SELECT * FROM saved_searches ORDER BY id LIMIT 500`);
   let sent = 0;
   for (const s of searches) {
