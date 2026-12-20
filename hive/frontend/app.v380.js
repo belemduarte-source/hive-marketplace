@@ -500,7 +500,7 @@ const translations = {
     alvaraImpic:'Alvará IMPIC', alvaraImpicTip:'Empresa com alvará de construção registado no IMPIC, a autoridade pública portuguesa da construção.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licença {x} confirmada no registo oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de empreiteiro de obras particulares registado no IMPIC (não é um alvará).', ccFeatSemFiltro:'Nenhuma empresa destacada com estes filtros.',
-    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Nenhuma empresa com estes filtros.", ccMinhaLoc:"Usar a minha localização", ccDistDe:"Distâncias a partir de {x}", ctEnviarPedido:"Enviar pedido", ctOrcTexto:"Olá! Gostaria de pedir um orçamento.\n\nServiço: {setor}\nO que preciso: \nLocal da obra: {local}\n\nObrigado.", ctOrcFalta:"Escreva primeiro o que precisa, para a empresa poder responder.", ccDistancia:'Distância', ccAteKm:'Até {x}', recsBtnCurto:'Responda a 3 perguntas', ccPais:'País', ccComAlvara:'Com alvará', ccComAlvaraTip:'Mostrar só empresas com alvará ou licença verificados', ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
+    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Nenhuma empresa com estes filtros.", ccMinhaLoc:"Usar a minha localização", ssOficioEm:"{o} em {l}", ccDistDe:"Distâncias a partir de {x}", ctEnviarPedido:"Enviar pedido", ctOrcTexto:"Olá! Gostaria de pedir um orçamento.\n\nServiço: {setor}\nO que preciso: \nLocal da obra: {local}\n\nObrigado.", ctOrcFalta:"Escreva primeiro o que precisa, para a empresa poder responder.", ccDistancia:'Distância', ccAteKm:'Até {x}', recsBtnCurto:'Responda a 3 perguntas', ccPais:'País', ccComAlvara:'Com alvará', ccComAlvaraTip:'Mostrar só empresas com alvará ou licença verificados', ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
     detailNoActivities:'Sem áreas de atividade indicadas',
     credRequired:'Obrigatória', credOptional:'Opcional',
     credLoginToView:'Inicie sessão para ver',
@@ -1357,7 +1357,7 @@ const translations = {
     alvaraImpic:'IMPIC Licence', alvaraImpicTip:'Holds a construction licence registered with IMPIC, the Portuguese public construction authority.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licence {x} confirmed in the official register', ccCertImpic:'IMPIC certificate', ccCertImpicTip:'Private-works contractor certificate registered with IMPIC (not a full licence).', ccFeatSemFiltro:'No featured companies match these filters.',
-    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccCopiar:'Copy', ccNumCopiado:'Number copied', ccVazia:"No companies match these filters.", ccMinhaLoc:"Use my location", ccDistDe:"Distances from {x}", ctEnviarPedido:"Send request", ctOrcTexto:"Hello! I would like a quote.\n\nService: {setor}\nWhat I need: \nLocation of the work: {local}\n\nThank you.", ctOrcFalta:"Please describe what you need first, so the company can reply.", ccDistancia:'Distance', ccAteKm:'Within {x}', recsBtnCurto:'Answer 3 questions', ccPais:'Country', ccComAlvara:'Licensed', ccComAlvaraTip:'Show only companies with a verified licence', ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
+    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccCopiar:'Copy', ccNumCopiado:'Number copied', ccVazia:"No companies match these filters.", ccMinhaLoc:"Use my location", ssOficioEm:"{o} in {l}", ccDistDe:"Distances from {x}", ctEnviarPedido:"Send request", ctOrcTexto:"Hello! I would like a quote.\n\nService: {setor}\nWhat I need: \nLocation of the work: {local}\n\nThank you.", ctOrcFalta:"Please describe what you need first, so the company can reply.", ccDistancia:'Distance', ccAteKm:'Within {x}', recsBtnCurto:'Answer 3 questions', ccPais:'Country', ccComAlvara:'Licensed', ccComAlvaraTip:'Show only companies with a verified licence', ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
     detailNoActivities:'No areas of activity listed',
     credRequired:'Required', credOptional:'Optional',
     credLoginToView:'Sign in to view',
@@ -2204,7 +2204,7 @@ const translations = {
     alvaraImpic:'Licence IMPIC', alvaraImpicTip:'Licence de construction enregistrée auprès de IMPIC, autorité publique portugaise de la construction.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licence {x} confirmée dans le registre officiel', ccCertImpic:'Certificat IMPIC', ccCertImpicTip:'Certificat d\'entrepreneur de travaux privés enregistré auprès de l\'IMPIC (pas une licence complète).', ccFeatSemFiltro:'Aucune entreprise mise en avant avec ces filtres.',
-    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccCopiar:'Copier', ccNumCopiado:'Numéro copié', ccVazia:"Aucune entreprise avec ces filtres.", ccMinhaLoc:"Utiliser ma position", ccDistDe:"Distances depuis {x}", ctEnviarPedido:"Envoyer la demande", ctOrcTexto:"Bonjour ! Je souhaite recevoir un devis.\n\nService : {setor}\nCe dont j’ai besoin : \nLieu des travaux : {local}\n\nMerci.", ctOrcFalta:"Décrivez d’abord votre besoin, pour que l’entreprise puisse répondre.", ccDistancia:'Distance', ccAteKm:'Jusqu’à {x}', recsBtnCurto:'Répondez à 3 questions', ccPais:'Pays', ccComAlvara:'Avec licence', ccComAlvaraTip:'Afficher seulement les entreprises avec une licence vérifiée', ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
+    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccCopiar:'Copier', ccNumCopiado:'Numéro copié', ccVazia:"Aucune entreprise avec ces filtres.", ccMinhaLoc:"Utiliser ma position", ssOficioEm:"{o} à {l}", ccDistDe:"Distances depuis {x}", ctEnviarPedido:"Envoyer la demande", ctOrcTexto:"Bonjour ! Je souhaite recevoir un devis.\n\nService : {setor}\nCe dont j’ai besoin : \nLieu des travaux : {local}\n\nMerci.", ctOrcFalta:"Décrivez d’abord votre besoin, pour que l’entreprise puisse répondre.", ccDistancia:'Distance', ccAteKm:'Jusqu’à {x}', recsBtnCurto:'Répondez à 3 questions', ccPais:'Pays', ccComAlvara:'Avec licence', ccComAlvaraTip:'Afficher seulement les entreprises avec une licence vérifiée', ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
     detailNoActivities:'Aucun domaine d\'activité indiqué',
     credRequired:'Obligatoire', credOptional:'Facultatif',
     credLoginToView:'Connectez-vous pour voir',
@@ -3053,7 +3053,7 @@ const translations = {
     alvaraImpic:'Licencia IMPIC', alvaraImpicTip:'Licencia de construcción registrada en el IMPIC, autoridad pública portuguesa de la construcción.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licencia {x} confirmada en el registro oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de contratista de obras particulares registrado en el IMPIC (no es una licencia completa).', ccFeatSemFiltro:'Ninguna empresa destacada con estos filtros.',
-    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Ninguna empresa con estos filtros.", ccMinhaLoc:"Usar mi ubicación", ccDistDe:"Distancias desde {x}", ctEnviarPedido:"Enviar solicitud", ctOrcTexto:"¡Hola! Quisiera pedir un presupuesto.\n\nServicio: {setor}\nLo que necesito: \nLugar de la obra: {local}\n\nGracias.", ctOrcFalta:"Describa primero lo que necesita, para que la empresa pueda responder.", ccDistancia:'Distancia', ccAteKm:'Hasta {x}', recsBtnCurto:'Responde a 3 preguntas', ccPais:'País', ccComAlvara:'Con licencia', ccComAlvaraTip:'Mostrar solo empresas con licencia verificada', ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
+    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Ninguna empresa con estos filtros.", ccMinhaLoc:"Usar mi ubicación", ssOficioEm:"{o} en {l}", ccDistDe:"Distancias desde {x}", ctEnviarPedido:"Enviar solicitud", ctOrcTexto:"¡Hola! Quisiera pedir un presupuesto.\n\nServicio: {setor}\nLo que necesito: \nLugar de la obra: {local}\n\nGracias.", ctOrcFalta:"Describa primero lo que necesita, para que la empresa pueda responder.", ccDistancia:'Distancia', ccAteKm:'Hasta {x}', recsBtnCurto:'Responde a 3 preguntas', ccPais:'País', ccComAlvara:'Con licencia', ccComAlvaraTip:'Mostrar solo empresas con licencia verificada', ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
     detailNoActivities:'Sin áreas de actividad indicadas',
     credRequired:'Obligatorio', credOptional:'Opcional',
     credLoginToView:'Inicia sesión para ver',
@@ -3896,7 +3896,7 @@ const translations = {
     alvaraImpic:'IMPIC-Lizenz', alvaraImpicTip:'Bei IMPIC registrierte Baugenehmigung (portugiesische Baubehörde).',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Lizenz {x} im amtlichen Register bestätigt', ccCertImpic:'IMPIC-Zertifikat', ccCertImpicTip:'Bei IMPIC registriertes Zertifikat für private Bauarbeiten (keine volle Lizenz).', ccFeatSemFiltro:'Keine hervorgehobenen Unternehmen mit diesen Filtern.',
-    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccCopiar:'Kopieren', ccNumCopiado:'Nummer kopiert', ccVazia:"Keine Unternehmen mit diesen Filtern.", ccMinhaLoc:"Meinen Standort verwenden", ccDistDe:"Entfernungen ab {x}", ctEnviarPedido:"Anfrage senden", ctOrcTexto:"Hallo! Ich möchte ein Angebot anfragen.\n\nLeistung: {setor}\nWas ich brauche: \nOrt der Arbeiten: {local}\n\nVielen Dank.", ctOrcFalta:"Bitte beschreiben Sie zuerst, was Sie brauchen, damit das Unternehmen antworten kann.", ccDistancia:'Entfernung', ccAteKm:'Bis {x}', recsBtnCurto:'Beantworten Sie 3 Fragen', ccPais:'Land', ccComAlvara:'Mit Lizenz', ccComAlvaraTip:'Nur Unternehmen mit geprüfter Lizenz anzeigen', ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
+    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccCopiar:'Kopieren', ccNumCopiado:'Nummer kopiert', ccVazia:"Keine Unternehmen mit diesen Filtern.", ccMinhaLoc:"Meinen Standort verwenden", ssOficioEm:"{o} in {l}", ccDistDe:"Entfernungen ab {x}", ctEnviarPedido:"Anfrage senden", ctOrcTexto:"Hallo! Ich möchte ein Angebot anfragen.\n\nLeistung: {setor}\nWas ich brauche: \nOrt der Arbeiten: {local}\n\nVielen Dank.", ctOrcFalta:"Bitte beschreiben Sie zuerst, was Sie brauchen, damit das Unternehmen antworten kann.", ccDistancia:'Entfernung', ccAteKm:'Bis {x}', recsBtnCurto:'Beantworten Sie 3 Fragen', ccPais:'Land', ccComAlvara:'Mit Lizenz', ccComAlvaraTip:'Nur Unternehmen mit geprüfter Lizenz anzeigen', ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
     detailNoActivities:'Keine Tätigkeitsbereiche angegeben',
     credRequired:'Erforderlich', credOptional:'Optional',
     credLoginToView:'Zum Anzeigen anmelden',
@@ -7649,6 +7649,7 @@ window._syncReviewsUi = _syncReviewsUi;
 
 // Used by the empty-state buttons to bump the radius slider and re-run filters.
 function _expandRadiusTo(sliderVal) {
+  _pesqRaioAntes = null;   // distância escolhida pela pessoa: a pesquisa já não a repõe
   const slider = document.getElementById('radiusSlider');
   if (slider) { slider.value = sliderVal; updateRadius(sliderVal); }
   if (typeof applyFilters === 'function' && applyFilters.now) applyFilters.now();
@@ -7737,7 +7738,7 @@ function _geocodePlaceWorldwide(q, comFalha) {
 }
 function _flyToPlace(hit) {
   // só povoações: "Portugal" ou "Baviera" não são um ponto de onde medir km
-  _ccDefLugar(hit.zoom >= 10 ? hit.label : '', hit.lat, hit.lng);
+  _ccDefLugar(hit.zoom >= 10 || hit.povoacao ? hit.label : '', hit.lat, hit.lng);
   try { if (typeof map !== 'undefined' && map) map.setView([hit.lat, hit.lng], hit.zoom, { animate: true }); } catch (_) {}
   currentMapCenter = [hit.lat, hit.lng];
   try { invalidateDistanceCache(); } catch (_) {}
@@ -7745,7 +7746,7 @@ function _flyToPlace(hit) {
   // Em móvel/rede lenta o catálogo internacional não está pré-carregado —
   // voar para outro país traz as empresas dele a pedido.
   try { if (hit.cc && hit.cc !== 'pt') garantirPais(hit.cc); } catch (_) {}
-  showToast(hit.label);
+  showToast(hit.aviso || hit.label);
 }
 
 // Geocode location and center map — mundial (Photon primeiro, Nominatim como recurso)
@@ -8118,6 +8119,14 @@ function renderTagCloud() {
 // Lightweight in-place update of sector button + dropdown item states
 // Called on every toggle so the DOM is never rebuilt (no blink)
 function updateSectorActiveStates() {
+  _suqPedido++;   // áreas escolhidas entretanto ganham a uma pesquisa ainda à espera do mapa
+  // Mudou as áreas à mão: a caixa deixa de dizer "eletricista Lisboa" e fica só "Lisboa"
+  if (_pesqCaixa && !(activeSectors.size === _pesqCaixa.ks.length && _pesqCaixa.ks.every(k => activeSectors.has(k)))) {
+    const u = document.getElementById('searchUnified');
+    if (u && u.value === _pesqCaixa.txt) u.value = _pesqCaixa.lugar;
+    _pesqCaixa = null;
+    _pesqAMeio = false;
+  }
   // Update each top-level cat-item active class
   document.querySelectorAll('.cat-item[data-group]').forEach(catItem => {
     const group = SECTOR_HIERARCHY[catItem.dataset.group];
@@ -8720,8 +8729,9 @@ function fuzzyMatchToken(needle, haystack) {
 // Unified search: detects if input is a city/location or a keyword/company name
 function handleUnifiedSearch(val) {
   try { _renderSearchSuggest(val); } catch (_) {}
+  _suqPedido++; _pesqVez++;      // uma resposta atrasada do mapa já não mexe no que se está a escrever
   _ccLugar = null;   // o texto mudou: o lugar anterior já não é o da caixa
-  if (!val || !val.trim()) { _keywordFilter = ''; applyFilters(); return; }
+  if (!val || !val.trim()) { _pesqNova(''); _keywordFilter = ''; applyFilters(); return; }
   val = val.trim();
   // Known Portuguese city patterns — a place, do NOT use as keyword filter
   const cityPatterns = /portugal|lisboa|porto|braga|faro|coimbra|aveiro|leiria|viseu|setúbal|setubal|évora|evora|arouca|guimarães|guimaraes|funchal|sintra|cascais|almada|amadora|vila nova|santarém|santarem|beja|castelo branco|viana|bragança|braganca|guarda|portalegre/i;
@@ -8730,9 +8740,13 @@ function handleUnifiedSearch(val) {
   // Parece um lugar: não filtra por nome, mas também já não geocodifica a cada
   // tecla (cada letra voava o mapa e mostrava um aviso). Centrar fica para o
   // Enter/botão (submitUnifiedSearch) ou para a sugestão escolhida.
-  if (cityPatterns.test(val) || /,\s*(pt|portugal)/i.test(val) || padraoMundial.test(val)) {
+  const _p = _pesqDecide(val);
+  const _eNome = _p && _p.tipo === 'nome';
+  if ((_p && !_eNome && (_p.resto || _p.aqui)) || (!_eNome && (cityPatterns.test(val) || /,\s*(pt|portugal)/i.test(val) || padraoMundial.test(val)))) {
     _keywordFilter = '';  // location, not keyword
   } else {
+    // o ofício da pesquisa anterior só fica suspenso: pode estar a escrever uma terra ("eletricista", depois "Sintra")
+    _pesqAMeio = !!_pesqCaixa;
     _keywordFilter = val;  // actual keyword search
   }
   applyFilters();
@@ -8761,21 +8775,500 @@ function _setorDoTexto(val) {
   return null;
 }
 
+// ── "eletricista Lisboa" ────────────────────────────────────────────────────
+// Ofícios como as pessoas os escrevem (PT/EN/FR/ES/DE, sem acentos). Ganha a
+// expressão mais comprida ("gesso cartonado" antes de "gesso"). Só palavras
+// inteiras; as que também são terras ou apelidos ("pedra", "jardim") ficam fora.
+const _OFICIOS_TXT = [
+  ['eletricistas', 'ele[ct]{1,2}ri(?:cistas?|cidade|cidad|cite|city|cians?|ciens?)|(?:instalac(?:ao|oes) )?ele[ct]{1,2}ricas?|instalaciones electricas|quadros? ele[ct]{1,2}ricos?|curto circuito|tomadas?|falta de luz|carregador(?:es)?(?: de)? carros?(?: ele[ct]{1,2}ricos?)?|servicos? ele[ct]{1,2}ricos?|elektriker(?:in|innen)?|elektro(?:installation(?:en)?|installateure?)?'],
+  ['picheleiros canalizacao_saneamento', 'canalizador(?:es)?|encanador(?:es)?|picheleir[oa]s?|pichelarias?|torneiras?|canos?|rotura de canos?|termoacumulador(?:es)?|detec?cao de fugas|bombas? de agua|autoclismos?|fugas? de agua|esquentador(?:es)?|caldeiras?|canalizac(?:ao|oes)|plumb(?:ers?|ing)|plumm?ers?|plombiers?|plomberie|fontaner(?:os?|ia)|klempner(?:ei)?|badsanierung|heizungsbauer'],
+  ['canalizacao_saneamento', 'canalizacao (?:e )?saneamento|saneamento|esgotos?|desentup\\w+|fossas?(?: septicas?)?|septic tanks?|drainage|assainissement|saneamiento|sanitar|abwasser(?:technik)?'],
+  ['climatizacao_avac', 'ar condicionado|avac|climatizac(?:ao|oes)|climatizacion|ventilac(?:ao|oes)|aquecimento(?: central)?|bombas? de calor|piso radiante|recuperador(?:es)? de calor|salamandras?|lareiras?|calderas?|hvac|air con(?:ditioning)?|heating|heat pumps?|pompes? a chaleur|warmepumpen?|climatisation|chauffag(?:e|istes?)|cvc|aire acondicionado|calefaccion|klima(?:anlagen?|technik)?|luftung|heizung'],
+  ['gas', '(?:instalac(?:ao|oes) (?:de )?|instalaciones de )?gas natural|gas|gaz|installation gaz|gasinstallation|gas installation'],
+  ['domotica_automacao', 'domotica|domotique|automac(?:ao|oes)|automatizacion|casa inteligente|smart home|gebaudeautomation'],
+  ['energias_renovaveis', 'pain(?:el|eis) solar(?:es)?|(?:energia )?solar|energias renov(?:aveis|ables)|fotovoltaic[oa]s?|photovolta\\w+|solar panels?|renewable energy|panneaux solaires|energies renouvelables|placas solares|paneles solares|solaranlagen?|erneuerbare energien'],
+  ['seguranca_alarmes', 'seguranca (?:e )?alarmes|alarmes?|videovigilancia|cctv|camaras de (?:vigilancia|seguranca)|alarms?|security systems?|alarmas?|alarmanlagen?|sicherheitssysteme'],
+  ['pocos_agua', 'furos?(?: de agua| artesianos?)?|pocos? de agua|captac(?:ao|oes) de agua|water wells?|boreholes?|forages?|pozos? de agua|brunnenbau(?:er)?'],
+  ['pintores', 'pintor(?:es|as?)?|pintar|pinturas?|paint(?:ers?|ing)|peintres?(?: en batiment)?|peinture|maler|lackierer'],
+  ['estucadores', 'estucador(?:es)?|estuques?|rebocos?|gesso|plaster(?:ers?|ing)|platriers?|yeseros?|verputzer'],
+  ['gesso_cartonado', 'pladur(?:istas?)?|gesso cartonado|tec?tos? falsos?|drywall|plaquistes?|plasterboard|placo(?: platre)?|cloisons?(?: seches)?|trockenbau(?:er)?|gipskarton'],
+  ['pavimentos', 'pavimentos?|soalhos?|chao flutuante|parquet|floor(?:s|ing)?|revetements? de sol|suelos?|bodenbelage|bodenleger|estrich|microcimento|revestimentos?'],
+  ['azulejos', 'azulejos?|azulejador(?:es)?|azulejistas?|ladrilhador(?:es)?|ladrilhos?|mosaicos?|til(?:ers?|ing|es)|carreleurs?|carrelage|alicatador(?:es)?|alicatados?|fliesen(?:leger)?'],
+  ['marmoraria', 'marmorarias?|marmoristas?|marmores?|granitos?|pedra natural|marble|natural stone|marbre|marbriers?|marmol(?:istas?)?|marmor|naturstein'],
+  ['isolamento', 'isolamentos?(?: termicos?| acusticos?)?|capoto|insulation|isolation(?: thermique| phonique)?|aislamientos?(?: termicos?| acusticos?)?|warmedammung|dammung'],
+  ['carpinteiros', 'carpinteir[oa]s?|carpintarias?|portas?(?: interiores)?(?: (?:de )?madeira)?|escadas?(?: (?:de |em )?madeira)?|decks?(?: (?:de |em )?madeira)?|carpent(?:ers?|ry)|joiners?|joinery|menuisiers?|menuiserie|charpentiers?|carpinter(?:os?|ia)|tischler(?:ei)?|zimmer(?:er|ei)|schreiner(?:ei)?'],
+  ['serralharia', 'serralheir[oa]s?|serralharias?|chaveiros?|abrir portas?|portas? blindadas?|fechaduras?|ferro forjado|corrimaos?|corrimao|schlusseldienst|soldador(?:es)?|metalwork(?:ers?)?|metal fabrication|welders?|locksmiths?|serruriers?|serrurerie|metallerie|metalliers?|herrer(?:os?|ia)|cerrajer(?:os?|ia)|schlosser(?:ei)?|metallbau(?:er)?'],
+  ['aluminios_pvc caixilharia', 'aluminios?(?: (?:e )?pvc)?|pvc|alumini?um|carpinteria de aluminio'],
+  ['caixilharia aluminios_pvc', 'janelas?|portas e janelas|estores?|persianas?|caixilh(?:arias?|os?)|windows?(?: and doors)?|fenetres?|ventanas?|fenster(?:bau)?'],
+  ['vidraceiros', 'vidraceir[oa]s?|vidracarias?|vidros?|glaz(?:iers?|ing)|vitriers?|vitrerie|miroitiers?|vidrier[oa]s?|cristaler(?:os?|ia)|glaser(?:ei)?'],
+  ['portoes_vedacoes vedacoes_muros', 'port(?:ao|oes)|portas? de garagem|vedac(?:ao|oes)|cercas?|gates?|fenc(?:es?|ing)|portails?|clotures?|vallados?|einzaunungen|zaune|zaunbau'],
+  ['vedacoes_muros portoes_vedacoes', 'muros?|boundary walls?'],
+  ['moveis_medida', 'moveis(?: por medida)?|marceneir[oa]s?|marcenarias?|cozinhas?|roupeiros?|furniture|kitchens?|meubles?(?: sur mesure)?|ebenistes?|ebenisterie|cuisin(?:es?|istes?)|muebles?(?: a medida)?|ebanistas?|cocinas?|mobel|einbauschranke|kuchen'],
+  ['telhados_coberturas', 'telhados?|telhador(?:es)?|telhadistas?|caleiras?|algeroz(?:es)?|coberturas?|roof(?:ers?|ing|s)?|toitures?|couvreurs?|tejados?|cubiertas?|dach(?:decker(?:ei)?|bau)?'],
+  ['piscinas', 'piscinas?|(?:swimming )?pools?|piscines?|piscinistes?|schwimmbad(?:bau)?|poolbau'],
+  ['paisagismo_jardins jardineiros', 'paisagis(?:mo|tas?)|landscap(?:ing|ers?)|paysagistes?|paysagisme|paisajis(?:mo|tas?)|landschaftsbau'],
+  ['jardineiros paisagismo_jardins', 'jardineir[oa]s?|jardinagem|jardins|relva(?:dos?)?|podas?(?: de arvores)?|limpeza de terrenos?|rega(?: automatica)?|manutencao de jardim|garden(?:ers?|ing)|jardiniers?|jardinage|jardiner(?:os?|ia)|gartner(?:ei)?|gartenbau|gartenpflege'],
+  ['calcetamento', 'calceteir[oa]s?|calcadas?|calcetamentos?|pave|alcatrao|asfalto|pav(?:ing|ers?)|pavage|paveurs?|adoquin(?:es|ado)|pflaster(?:er|arbeiten)'],
+  ['fachadas', 'fachadas?|reabilitac(?:ao|oes)(?: de edificios)?|facades?|ravalement|facadiers?|fassaden?(?:sanierung)?'],
+  ['arquitetura_projetos', 'arquitec?t[oa]s?|arquitec?tura|projetistas?|projec?tos? (?:de )?(?:casas?|arquitec?tura|moradias?)|architects?|architecture|architectes?|architekt(?:en|in|ur)?|architekturburo'],
+  ['engenharia_civil', 'engenheir[oa]s?(?: civ(?:il|is))?|engenharia(?: civil)?|(?:civil |structural )?engineer(?:s|ing)?|ingenieurs?(?: civil)?|genie civil|ingenier(?:os?|ia)(?: civil)?|bauingenieure?|statiker'],
+  ['topografia', 'topograf(?:os?|as?|ia)|(?:land )?survey(?:ors?|ing)|geometres?|topographie|(?:levantamentos? )?topografic[oa]s?|vermessung|vermesser'],
+  ['gestao_obra', 'gestao de obras?|diret?c?tor(?:es)? de obras?|fiscalizac(?:ao|oes)(?: de obras?)?|direc?cao de obras?|site management|project management|conduite de travaux|direccion de obras?|bauleitung|bauleiter'],
+  ['certificacao_energetica', 'certifica(?:cao|coes|dos?) energetic[oa]s?|energy (?:performance )?certificates?|epc|dpe|diagnostic energetique|energieausweis'],
+  ['seguranca_trabalho', 'seguranca no trabalho|health and safety|prevencion de riesgos(?: laborales)?|arbeitssicherheit'],
+  ['design_interiores', 'design(?:ers?)? de interiores|decorador(?:es|as?)?(?: de interiores)?|decorac(?:ao|oes)(?: de interiores)?|interior design(?:ers?)?|architectes? d interieur|decorateurs?|interioris(?:mo|tas?)|diseno de interiores|innenarchitekt(?:en|in|ur)?'],
+  ['materiais_construcao', 'materiais(?: de construcao)?|building materials|materiaux(?: de construction)?|materiales(?: de construccion)?|baustoffe'],
+  ['equipamentos_construcao', '(?:aluguer de )?(?:equipamentos?|maquinas)(?: de construcao)?|andaimes?|gruas?|scaffold(?:ing|ers?)|echafaudages?|andamios?|geruste?(?:bau)?|baumaschinen'],
+  ['construcao_geral chave_na_mao_remodelacao chave_na_mao_construcao', 'handyman|faz tudo|biscates?|maridos? de aluguer|pequenas reparac(?:ao|oes)|reparac(?:ao|oes) ao domicilio|(?:remodelac(?:ao|oes)|renovac(?:ao|oes)|remodelar|renovar|obras)(?: (?:d[eao]s?|em|uma?))* (?:cozinhas?|casas?(?: de banho)?|wc|apartamentos?|moradias?|interiores)|(?:construir|construc(?:ao|oes))(?: (?:de|uma?))* (?:casas?|moradias?|vivendas?)|casas? (?:pre ?fabricadas?|modular(?:es)?|de madeira)|(?:bathroom|kitchen|home|house) (?:renovations?|remodel(?:ing|ling)?|refurbishment)|renovation (?:de )?(?:maison|salle de bains?|appartement|cuisine)|reformas? (?:de )?(?:casas?|banos?|cocinas?|pisos?)'],
+  ['construcao_geral chave_na_mao_remodelacao chave_na_mao_construcao', 'construtor(?:es|as?)?|empreiteir[oa]s?|construc(?:ao|oes)(?: civil)?|obras|remodelac(?:ao|oes)|remodelar|renovac(?:ao|oes)|builders?|(?:general )?contractors?|construction|renovations?|refurbishment|entrepreneurs?|travaux|contratistas?|constructor(?:es|as?)?|construccion(?:es)?|reformas?|bauunternehmen|bauunternehmer|baufirma|sanierung|renovierung'],
+  ['pedreiros alvenaria', 'pedreiros?|trolhas?|bricklayers?|masons?|macons?|albanil(?:es)?|maurer'],
+  ['alvenaria pedreiros', 'alvenaria|masonry|maconnerie|albanileria|mauerwerk'],
+  ['escavacao', 'escavac(?:ao|oes)|terraplana(?:gem|gens)|terraplena(?:gem|gens)|excavat(?:ion|ions|ors?)|groundworks?|terrassement|terrassiers?|excavacion(?:es)?|movimiento de tierras|erdarbeiten|retroescavadoras?|escavadoras?|giratorias?|erdbau'],
+  ['betao_cimento', 'betao|cimento|concrete|beton|hormigon|betonbau'],
+  ['estruturas_metalicas', 'estruturas? metalicas?|steel (?:frames?|structures?)|structures? metalliques?|charpente metallique|estructuras? metalicas?|stahlbau'],
+  ['demolicao', 'demolic(?:ao|oes)|demolir|demolitions?|demolicion(?:es)?|abbruch(?:arbeiten|unternehmen)?'],
+  ['cofragem', 'cofrage(?:m|ns)|cofrador(?:es)?|formwork|coffrage|encofrador(?:es)?|encofrados?|schalung'],
+  ['impermeabilizacao', 'impermeabilizac(?:ao|oes)|impermeabilizar|humidades?|infiltrac(?:ao|oes)|waterproofing|etancheite|impermeabilizacion(?:es)?|abdichtung'],
+  ['chave_na_mao_construcao chave_na_mao_remodelacao chave_na_mao_moradia chave_na_mao_apartamento chave_na_mao_comercial', 'chave na mao|turnkey|cle en main|llave en mano|schlusselfertig'],
+];
+// Palavras gerais de obra: só contam se não houver outro ofício no texto
+// ("construção de piscinas" é piscinas, "pintor construção civil" é pintor)
+const _OFICIOS_GERAIS = /^(?:construtor|empreiteir|construc|obras|remodel|renov|builder|general|contractor|construction|refurb|entrepreneur|travaux|contratista|constructor|reforma|bau|sanierung|engineer)/;
+let _oficiosRx = null;
+const _pesqNorm = s => _normTxt(String(s || '')).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+// Lisboa e Porto como os estrangeiros as escrevem, e as terras como se dizem cá
+const _PESQ_ALIAS = {
+  __proto__: null,   // senão "constructor" (construtor, em espanhol) era uma terra
+  lisbon: 'lisboa', lisbonne: 'lisboa', lissabon: 'lisboa', oporto: 'porto',
+  gaia: 'vila nova de gaia', famalicao: 'vila nova de famalicao', feira: 'santa maria da feira', 'vila da feira': 'santa maria da feira',
+  regua: 'peso da regua', povoa: 'povoa de varzim', viana: 'viana do castelo', caldas: 'caldas da rainha', figueira: 'figueira da foz',
+  'vila franca': 'vila franca de xira', vfx: 'vila franca de xira', cerveira: 'vila nova de cerveira', 'foz coa': 'vila nova de foz coa',
+  marinha: 'marinha grande', azemeis: 'oliveira de azemeis',
+};
+// Regiões: centram o mapa, mas não servem para medir quilómetros (zoom < 10)
+const _PESQ_REGIAO = {
+  __proto__: null,
+  algarve: ['Algarve', 37.14, -8.2, 9], alentejo: ['Alentejo', 38.3, -7.9, 8], 'baixo alentejo': ['Baixo Alentejo', 37.9, -7.9, 8], 'alto alentejo': ['Alto Alentejo', 39.2, -7.7, 8],
+  madeira: ['Madeira', 32.74, -16.98, 9], 'ilha da madeira': ['Madeira', 32.74, -16.98, 9], acores: ['Açores', 38.3, -27.9, 7], azores: ['Açores', 38.3, -27.9, 7],
+  minho: ['Minho', 41.65, -8.4, 9], ribatejo: ['Ribatejo', 39.3, -8.5, 9], 'tras os montes': ['Trás-os-Montes', 41.5, -7.1, 8], 'margem sul': ['Margem Sul', 38.62, -9.08, 9],
+  telheiras: ['Telheiras', 38.761, -9.167, 13], parede: ['Parede', 38.689, -9.354, 13], 'grande porto': ['Grande Porto', 41.17, -8.6, 9], 'grande lisboa': ['Grande Lisboa', 38.77, -9.2, 9],
+};
+// Terras que levam artigo ("no Porto", "na Maia")
+const _PESQ_ARTIGO = { __proto__: null };
+[['no', 'porto,funchal,barreiro,montijo,seixal,entroncamento,fundao,cartaxo,bombarral,cadaval,sabugal,crato,gaviao,alandroal,redondo,algarve,alentejo,baixo alentejo,alto alentejo,minho,ribatejo,estoril,cacem,grande porto,peso da regua,parque das nacoes,campo grande,lumiar,areeiro,bonfim'],
+ ['na', 'guarda,amadora,covilha,maia,trofa,moita,nazare,horta,golega,batalha,lousa,mealhada,murtosa,madeira,azambuja,lourinha,figueira da foz,povoa de varzim,povoa de lanhoso,marinha grande,ribeira grande,praia da vitoria,grande lisboa,margem sul,costa da caparica,charneca de caparica,foz do douro,parede,ericeira,ilha terceira'],
+ ['nos', 'acores'], ['nas', 'caldas da rainha']].forEach(([a, l]) => l.split(',').forEach(x => { _PESQ_ARTIGO[x] = a; }));
+// Texto à volta do ofício e da terra que não diz nem um nem outro
+const _PESQ_PERTO = /(?:^| )(?:(?:aqui )?(?:perto|proxim[oa]s?|ao pe)(?: de mim| daqui| de casa| da minha casa)?|(?:(?:n|d)?a )?minha (?:zona|casa|area)|near me|nearby|close to me|around me|(?:pres|autour) de (?:moi|chez moi)|cerca(?: de mi)?|in meiner nahe|in der nahe)$/;
+const _PESQ_ANTES = /^(?:a(?= procura)|procura de|preciso(?: de)?|procuro|quero|i need|looking for|find|je cherche|cherche|busco|necesito|ich suche|suche|uma?|an?|une?|the|em|no|na|nos|nas|in|at|around|near|perto d[eoa]s?|perto|junto [ao]|zona d[eoa]|zona|pres de|autour de|cerca de|en|dans|bei|nahe|de|do|da|dos|das|des|du|les|para|por|com|o|e|and|et|y|und|for|pour|fur)(?: |$)/;
+const _PESQ_DEPOIS = /(?: |^)(?:em|no|na|nos|nas|in|near|perto d[eoa]|perto|en|de|do|da|dos|das|para|por|com|e|and|et|y|und|for)$/;
+const _PESQ_RUIDO = new RegExp('(?:^| )(?:' + [
+  'casas? de banho|casa banho|salle de bains?|quanto custa|ao domicilio|por medida|pas cher|24 horas|24 ?h|24',
+  'instalar|instalac(?:ao|oes)|instalador(?:es)?|aplicador(?:es)?|garagem|garagens|estruturas|vinilic[oa]s?|ikea|maintenance|drilling|panels?|integrales|bauen|garten|reparar|reparac(?:ao|oes)|arranjar|arranjos?|conserto|consertar|montar|montagem|montagens|manutencao|assistencia|colocar|colocac(?:ao|oes)|aplicar|aplicac(?:ao|oes)|trocar|troca|substituir|substituicao|mudar|fazer|construir|limpar|limpeza',
+  'precos?|orcamentos?|custos?|gratis|servicos?|trabalhos?|empresas?|firmas?|profissiona(?:l|is)|tecnicos?|especialistas?|certificad[oa]s?|credenciad[oa]s?|licenciad[oa]s?|barat[oa]s?|urgentes?|urgencias?|bo[mn]s?|boas?|melhor(?:es)?|rapid[oa]s?|economic[oa]s?|particular(?:es)?|hoje|preciso|precisa se',
+  'casas?|wc|apartamentos?|moradias?|vivendas?|predios?|condominios?|interior(?:es)?|exterior(?:es)?|quartos?|salas?|automatic[oa]s?|eletric[oa]s?|electric[oa]s?|civi(?:l|s)|flutuantes?|portugues[ae]s?|novas?|novos?|nov[oa]|sanitas?|pingar|tec?tos?|terracos?|varandas?|pedras?|partid[oa]s?|avariad[oa]s?|inspec?cao|fugas?|afagar|envernizar|cortar|inox|divisorias?|sotaos?|sotao|chao|alugar|aluguer|mini|prontos?|armazem|lojas?|comprar|venda|onde|encontrar|domingos?|sabados?|noite|bancadas?|pain(?:el|eis)|sandwich|medida|natural|antig[oa]s?|pequen[oa]s?',
+  'repairs?|installations?|installers?|install|replacements?|services?|compan(?:y|ies)|cheap|affordable|emergency|bathrooms?|house|home|local|licensed|certified|best|good|quotes?|prices?|cost',
+  'reparations?|depannage|pose|entreprises?|devis|artisans?|maison|urgence|urgent|meilleur|prix|tarifs?',
+  'combles|terrazas?|reparacion(?:es)?|instalacion(?:es)?|presupuestos?|precios?|banos?|mejor|reparaturen?|reparatur|firma|betriebe?|notdienst|gunstige?r?|angebote?|haus|kosten|preise?',
+].join('|') + ')(?= |$)', 'g');
+// Palavras da lista acima que também fazem nomes de terras ("Pinhal Novo", "Casa Branca",
+// "Venda do Pinheiro", "Pedras Salgadas"): se saíram, pergunta-se primeiro pelo nome inteiro
+const _PESQ_DE_TERRA = /(?:^| )(?:casas?|nov[oa]s?|pedras?|vendas?|domingos?|bo[mn]s?|boas?|chao|natural|lojas?|armazem|salas?|quartos?|fazer|local)(?= |$)/;
+// O que pode sobrar à volta de uma terra sem mudar que terra é ("Porto centro", "concelho de Sintra")
+const _PESQ_VOLTA = /^(?:centro|baixa|cidade|concelho|distrito|freguesia|zona|area|portugal|contactos?|telefones?|numeros?|quem|faz|m2|\d+|de|do|da|dos|das|des|du|e|em|no|na|nos|nas|a|o|in|at|en|the|com|para|por)$/;
+// Uma rua com nome de engenheiro, arquiteto ou piscina é uma morada, não um serviço
+const _PESQ_RUA = /^(?:r|rua|av|avenida|travessa|tv|largo|praca|praceta|estrada|alameda|beco|urbanizacao|calcada d[eao]s?|rue|boulevard|calle|avda|street)(?= )/;
+function _pesqLimpa(s) {
+  s = s.replace(/ +/g, ' ').trim();
+  for (let a = null; a !== s;) { a = s; s = s.replace(_PESQ_ANTES, '').replace(_PESQ_DEPOIS, '').trim(); }
+  return s;
+}
+// Terras e nomes do catálogo já normalizados (a caixa é lida a cada letra)
+let _pesqIdxC = null;
+function _pesqIdx() {
+  const C = companies || [];
+  if (_pesqIdxC && _pesqIdxC.de === C && _pesqIdxC.n === C.length) return _pesqIdxC;
+  const terras = new Map(), txt = new Map(), curtas = [], nomes = [], nomesPt = [], cidade = [];
+  const norm = v => { let k = txt.get(v); if (k === undefined) txt.set(v, k = _pesqNorm(v)); return k; };
+  for (const c of C) {
+    const cc = String(c.country || 'pt').toLowerCase();
+    const nome = ' ' + _pesqNorm(c.name) + ' ';
+    nomes.push(nome);
+    if (cc === 'pt') nomesPt.push(nome);
+    const bruto = String(c.city || '').trim(), k = bruto ? norm(bruto) : '';
+    cidade.push(k);
+    if (!k || c.lat == null || c.lng == null || !Number.isFinite(+c.lat) || !Number.isFinite(+c.lng)) continue;
+    let m = terras.get(k);
+    if (!m) {
+      terras.set(k, m = {});
+      const par = bruto.indexOf('(');
+      if (par > 2) curtas.push([norm(bruto.slice(0, par).trim()), k]);   // "Alcabideche (Cascais)" também é "Alcabideche"
+    }
+    const o = m[cc] || (m[cc] = { la: [], ln: [], nome: bruto });
+    o.la.push(+c.lat); o.ln.push(+c.lng);
+  }
+  for (const [k, inteira] of curtas) if (!terras.has(k)) terras.set(k, terras.get(inteira));
+  return (_pesqIdxC = { de: C, n: C.length, terras, nomes, nomesPt, cidade });
+}
+// A terra no catálogo (centro = mediana das empresas). Portugal ganha às homónimas,
+// salvo quando cá é quase nada e lá é uma cidade ("Madrid" numa ficha mal preenchida).
+function _pesqCidade(k) {
+  const m = _pesqIdx().terras.get(k);
+  if (!m) return null;
+  let cc = null;
+  for (const x of Object.keys(m)) if (!cc || m[x].la.length > m[cc].la.length) cc = x;
+  if (m.pt && m.pt.la.length * 20 >= m[cc].la.length) cc = 'pt';
+  const o = m[cc], med = a => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
+  return { lat: med(o.la), lng: med(o.ln), cc, n: o.la.length, zoom: 11, label: _moradaLegivel(o.nome) || o.nome };
+}
+function _pesqTerra(lugar) {
+  const l0 = String(lugar || '').trim();
+  if (!l0) return null;
+  const extenso = l0.replace(/^v ?n /, 'vila nova ').replace(/^vila nova (?!de |da |do )/, 'vila nova de ').replace(/^sta /, 'santa ').replace(/^sto /, 'santo ').replace(/^s /, 'sao ');
+  for (const l of new Set([l0, l0.replace(/^(?:a|ao|o|as|os) /, ''), extenso])) {
+    const r = _PESQ_REGIAO[l];
+    if (r) return { label: r[0], lat: r[1], lng: r[2], zoom: r[3], cc: 'pt', n: 99 };
+    const g = _pesqCidade(_PESQ_ALIAS[l] || l);
+    if (g) return g;
+  }
+  return null;
+}
+// "Torneira a pingar em Sintra": a sequência mais comprida do texto que é uma terra
+function _pesqTerraDentro(s, so) {
+  const p = s.split(' ');
+  for (let n = Math.min(6, p.length - 1); n > 0; n--) for (let i = p.length - n; i >= 0; i--) {
+    const x = p.slice(i, i + n).join(' ');
+    if (x.length < 3 || /^(?:vila|nova|novo|santa|sao|casal|monte|ponte|marinha|feira|caldas|figueira|viana|povoa)$/.test(x)) continue;
+    const g = _pesqTerra(x);
+    if (g && so(g)) return { ...g, certa: p.every((w, j) => (j >= i && j < i + n) || _PESQ_VOLTA.test(w)) };
+  }
+  return null;
+}
+// Texto → { ks: áreas, txt, resto, semRuido, limpo, aqui, gralha, comEm } ou null se não fala de nenhum ofício.
+function _lerPesquisa(val) {
+  const s = _pesqNorm(val);
+  if (s.length < 3 || s.length > 90 || _PESQ_RUA.test(s)) return null;
+  if (!_oficiosRx) {
+    _oficiosRx = _OFICIOS_TXT.map(([ks, p]) => ({ ks: ks.split(' '), rx: new RegExp('(?:^| )(' + p + ')(?= |$)', 'g') }));
+    // e os nomes oficiais das áreas, por inteiro, nas 5 línguas
+    const base = _oficiosRx.slice();
+    for (const L of Object.values(translations)) for (const [k, nome] of Object.entries((L && L.sectors) || {})) {
+      const n = _pesqNorm(nome);
+      if (n) _oficiosRx.push({ ks: (base.find(o => o.ks[0] === k) || { ks: [k] }).ks, rx: new RegExp('(?:^| )(' + n + ')(?= |$)', 'g'), oficial: true });
+    }
+  }
+  let melhor = null;
+  for (const o of _oficiosRx) {
+    o.rx.lastIndex = 0;
+    let m;
+    while ((m = o.rx.exec(s))) {
+      const geral = !o.oficial && (!m[1].includes(' ') || / civil$|^general /.test(m[1])) && !/^(?:engenh|ingen|civil)/.test(m[1]) && _OFICIOS_GERAIS.test(m[1]);
+      const forca = m[1].length + (geral ? 0 : 100);
+      if (!melhor || forca > melhor.forca) melhor = { ks: o.ks, txt: m[1], rx: o.rx, forca };
+    }
+  }
+  let resto = null, gralha = false;
+  if (melhor) { melhor.rx.lastIndex = 0; resto = s.replace(melhor.rx, ' '); }
+  else {
+    const alvo = ['eletricista', 'electricista', 'canalizador', 'carpinteiro', 'serralheiro', 'pedreiro', 'empreiteiro', 'jardineiro', 'arquiteto', 'vidraceiro', 'estucador', 'electrician', 'plumber', 'carpenter', 'electricien', 'plombier', 'menuisier', 'fontanero', 'elektriker'];
+    for (const p of s.split(' ')) {
+      if (p.length < 7) continue;
+      const a = alvo.find(x => Math.abs(x.length - p.length) <= 2 && levenshtein(p, x) <= (x.length >= 10 ? 2 : 1));
+      if (!a) continue;
+      const r = _lerPesquisa(a);
+      if (r) { melhor = { ks: r.ks, txt: a }; resto = (' ' + s + ' ').replace(' ' + p + ' ', ' '); gralha = true; break; }
+    }
+  }
+  if (!melhor) return null;
+  if (/^(?:pintar|demolir|humidade|infiltrac)/.test(melhor.txt)) resto = resto.replace(/(^| )paredes?(?= |$)/, ' ');
+  // "móveis de madeira" não é na ilha, "humidade nas paredes" não é em Paredes
+  resto = resto.replace(/(^| )(?:(?:de|em) madeira|[dn]as? paredes?)(?= |$)/, ' ').replace(/ +/g, ' ').trim();
+  const aqui = _PESQ_PERTO.test(resto);
+  if (aqui) resto = resto.replace(_PESQ_PERTO, '').trim();
+  const semRuido = _pesqLimpa(resto.replace(_PESQ_RUIDO, ' '));
+  let limpo = semRuido;
+  for (const o of _oficiosRx) { o.rx.lastIndex = 0; limpo = limpo.replace(o.rx, ' '); }
+  limpo = _pesqLimpa(limpo.replace(/ +/g, ' ').replace(_PESQ_RUIDO, ' '));
+  // "em Xpto": a pessoa disse mesmo um sítio (só então vale dizer que não o encontrámos)
+  const inteiro = _pesqLimpa(resto);
+  const comEm = !!limpo && ['em', 'no', 'na', 'nos', 'nas', 'a', 'in', 'en', 'bei', 'near', 'perto de', 'zona de'].some(x => (' ' + s + ' ').includes(' ' + x + ' ' + limpo + ' ') || (' ' + s + ' ').includes(' ' + x + ' ' + inteiro + ' '));
+  return { ks: melhor.ks, txt: melhor.txt, resto: inteiro, semRuido, limpo, aqui: aqui && !limpo, gralha, comEm };
+}
+// Nomes de empresas: 'tudo' = o nome todo (sem "Lda"), 'seguido' = começa uma palavra do nome,
+// 'palavras' = todas as palavras estão no nome de uma empresa portuguesa, por qualquer ordem
+function _pesqNome(val, modo) {
+  const q = _pesqNorm(val), I = _pesqIdx();
+  if (!q) return false;
+  if (modo === 'seguido') return I.nomes.some(n => n.includes(' ' + q));
+  if (modo === 'palavras') {
+    const ps = q.split(' ').filter(p => p.length > 2 || /^\d+$/.test(p)).map(p => ' ' + p + ' ');
+    return ps.length > 1 && I.nomesPt.some(n => ps.every(p => n.includes(p)));
+  }
+  return I.nomes.some(n => n.startsWith(' ' + q + ' ') &&
+    n.slice(q.length + 1).replace(/ (?:lda|limitada|unipessoal|uni|unip|sociedade|s a|sa|sl|slu|sarl|sas|gmbh|ltd|e filhos)(?= )/g, '').trim() === '');
+}
+// O que fazer com o texto: null (não fala de ofício) ou { ...leitura, tipo, terra }
+//  'so' só o ofício · 'aqui' perto de mim · 'terra' ofício numa terra conhecida ·
+//  'nome' é o nome de uma empresa · 'geo' falta perguntar ao mapa que terra é
+function _pesqDecide(val) {
+  const p = _lerPesquisa(val);
+  if (!p) return null;
+  const e = (tipo, terra) => ({ ...p, tipo, terra: terra || null });
+  if (p.resto && _pesqNome(val, 'tudo')) return e('nome');
+  if (p.aqui) return e('aqui');
+  // "Pedreira" não é um "pedreiro" mal escrito
+  if (!p.resto) return e(p.gralha && _pesqNome(val, 'seguido') ? 'nome' : 'so');
+  // a terra está escrita tal e qual no catálogo, ou depois de tirar "reparação de", "24h"...
+  let t1 = _pesqTerra(p.resto), duvida = null;
+  if (!t1) {
+    t1 = _pesqTerra(p.semRuido) || _pesqTerra(p.limpo);
+    // ... mas "Castelo Novo" não é "Castelo": confirma-se no mapa, com esta de reserva
+    const semNome = _PESQ_DE_TERRA.test(p.resto) && !_PESQ_DE_TERRA.test(p.limpo);
+    if (t1 && semNome && !/(?:^| )casas?(?= |$)/.test(p.resto)) { duvida = t1; t1 = null; }
+  }
+  // "Construções Moura" é maneira de chamar uma empresa, não de procurar um serviço
+  if (t1 && t1.cc === 'pt') return p.txt === 'construcoes' && !p.comEm && (_pesqNome(val, 'seguido') || _pesqNome(val, 'palavras')) ? e('nome') : e('terra', t1);
+  if (!p.limpo) return e('so');
+  if (p.limpo.length < 3) return e('nome');   // "J. Construções"
+  if (_pesqNome(val, 'palavras')) return e('nome');
+  const dentro = duvida || _pesqTerraDentro(p.semRuido, g => g.cc === 'pt' && g.n >= 2);
+  if (dentro && dentro.certa) return e('terra', dentro);
+  if (!dentro && t1 && t1.n >= 3) return e('terra', t1);
+  if (_pesqNome(val, 'seguido')) return e('nome');
+  const fora = dentro || _pesqTerraDentro(p.semRuido, g => g.n >= 20);
+  if (fora && fora.certa) return e('terra', fora);
+  return { ...e('geo'), reserva: fora && (fora.cc === 'pt' || currentLang !== 'pt') ? fora : null };   // "Porto Covo": primeiro o nome inteiro, só depois o Porto
+}
+// O texto é só o nome de uma terra do catálogo? ("Gás" não é a aldeia francesa de Gas)
+function _pesqSoTerra(val) {
+  const g = _tnGeoCatalogo(val, 1) || _pesqCidade(_pesqNorm(val));
+  if (!g) return false;
+  if (g.cc === 'pt') return true;
+  const p = _lerPesquisa(val);
+  return !(p && !p.resto && !p.gralha);
+}
+const _pesqDoOficio = (c, ks) => ks.includes(c.sector) || !!(c.sectors && c.sectors.some(k => ks.includes(k)));
+function _pesqRotulo(ks, lugar) {
+  const o = ((translations[currentLang] || translations.pt).sectors || {})[ks[0]] || ks[0];
+  if (!lugar) return o;
+  const art = currentLang === 'pt' && _PESQ_ARTIGO[_pesqNorm(lugar)];
+  return art ? o + ' ' + art + ' ' + lugar : t('ssOficioEm').replace('{o}', o).replace('{l}', lugar);
+}
+// Distância às empresas mais próximas do ofício (a 3.ª, para não depender de uma ficha só)
+function _pesqKmAte(ks, lat, lng) {
+  const d = [];
+  for (const c of companies || []) {
+    if (c.lat == null || c.lng == null || !_pesqDoOficio(c, ks)) continue;
+    const k = calculateDistance(lat, lng, +c.lat, +c.lng);
+    if (Number.isFinite(k)) d.push(k);
+  }
+  if (!d.length) return null;
+  d.sort((a, b) => a - b);
+  return d[Math.min(2, d.length - 1)];
+}
+// Povoação portuguesa no Photon: freguesias e bairros incluídos ("Queluz", "Benfica").
+// Entre homónimas ganha a maior (cidade, vila, freguesia, aldeia, lugar).
+const _PESQ_PT_TIPOS = ['city', 'town', 'municipality', 'island', 'suburb', 'village', 'borough', 'quarter', 'neighbourhood', 'hamlet'];
+function _pesqGeoPt(lugar) {
+  const l = _pesqNorm(lugar), alvo = _PESQ_ALIAS[l] || l;
+  if (alvo.length < 2) return Promise.resolve(null);
+  return fetch('https://photon.komoot.io/api/?limit=15&lang=default&osm_tag=place&bbox=-31.5,32.3,-6.1,42.2&q=' + encodeURIComponent(alvo === l ? lugar : alvo))
+    .then(r => r.json())
+    .then(j => {
+      let melhor = null;
+      for (const f of (j && j.features) || []) {
+        const p = f.properties || {}, tipo = _PESQ_PT_TIPOS.indexOf(p.osm_value);
+        if (String(p.countrycode || '').toLowerCase() !== 'pt' || p.osm_key !== 'place' || tipo < 0) continue;
+        const n = _pesqNorm(p.name);
+        if (n !== alvo && !n.startsWith(alvo + ' ')) continue;
+        const ordem = (n === alvo ? 0 : 100) + tipo;
+        if (melhor && melhor.ordem <= ordem) continue;
+        const [lng, lat] = f.geometry.coordinates;
+        melhor = { lat, lng, cc: 'pt', label: p.name, ordem, lugarejo: tipo >= 8, zoom: tipo < 4 ? 12 : 13 };
+      }
+      return melhor;
+    })
+    .catch(() => null);
+}
+// Só uma terra, sem ofício: em Portugal, a não ser que cá seja uma aldeia e lá fora
+// uma cidade ("São Paulo", "Santiago")
+async function _pesqGeoLugar(val) {
+  const pt = await _pesqGeoPt(val);
+  if (pt && !pt.lugarejo && pt.zoom <= 12) return pt;
+  const hit = await _geocodePlaceWorldwide(val, true);
+  if (pt && !pt.lugarejo && !(hit && !hit.falhou && hit.zoom <= 11)) return pt;
+  return hit;
+}
+// Terra que não está no catálogo: o nome inteiro em Portugal, depois sem as palavras a
+// mais, depois a terra que aparece dentro do texto; lá fora só cidades com empresas do
+// ofício por perto ("eletricista Preciso" não vai parar ao Brasil)
+async function _pesqGeo(p) {
+  for (const l of new Set([p.resto, p.semRuido, p.limpo])) {
+    if (!l || l.split(' ').length > 6) continue;
+    const pt = await _pesqGeoPt(l);
+    if (pt) return pt;
+  }
+  if (p.reserva) return p.reserva;
+  const hit = await _geocodePlaceWorldwide(p.limpo, true);
+  if (!hit || hit.falhou) return hit;
+  const n = _pesqNorm(hit.label), parecido = n.startsWith(p.limpo) || p.limpo.startsWith(n);
+  if (!parecido && p.limpo.length < 5) return null;
+  if (hit.zoom <= 6) return hit;
+  if (hit.zoom > 11 && currentLang === 'pt') return null;
+  const km = _pesqKmAte(p.ks, hit.lat, hit.lng);
+  return km != null && km <= 150 ? hit : null;
+}
+// O texto da caixa enquanto corresponder ao que está filtrado (ver updateSectorActiveStates)
+let _pesqCaixa = null;
+document.addEventListener('input', e => { if (e.target && e.target.id === 'radiusSlider') _pesqRaioAntes = null; }, true);
+let _pesqRaioAntes = null;   // { antes, posto }: distância mudada por uma pesquisa, a repor na seguinte
+let _pesqAMeio = false;      // está a escrever um nome: o ofício da pesquisa anterior fica suspenso
+let _pesqVez = 0;
+function _pesqPoeRaio(sv) {
+  const s = document.getElementById('radiusSlider');
+  if (!s) return;
+  s.value = sv;
+  updateRadius(sv);
+  const b = document.getElementById('smRaios');
+  if (b) try { b.innerHTML = _smHtmlRaios(); } catch (_) {}
+}
+// Pesquisa nova: a resposta atrasada da anterior (mapa ou localização) já não conta.
+// Só o ofício ("canalizador") não diz onde: a localização pedida continua a valer.
+function _pesqNova(val) {
+  _suqPedido++; _pesqVez++;
+  _pesqAMeio = false;
+  const l = val ? _lerPesquisa(val) : null;
+  if (val && !(l && !l.limpo && !l.aqui)) {
+    if (window._geoToque && _geoInProgress) { const g = ++_geoGen; _geoCleanup(g); }
+    window._geoToque = false;
+  }
+  if (_pesqRaioAntes) {
+    const s = document.getElementById('radiusSlider');
+    if (s && parseInt(s.value, 10) === _pesqRaioAntes.posto) _pesqPoeRaio(_pesqRaioAntes.antes);
+    _pesqRaioAntes = null;
+  }
+  return _suqPedido;
+}
+// telemóvel e tablet: os mosaicos das áreas e o que fica guardado acompanham
+function _pesqAreasSm() {
+  if (!_semMapa()) return;
+  try { _smGuardar(); const b = document.getElementById('smAreas'); if (b) { b.innerHTML = _smHtmlAreas(); refreshLucide(); } } catch (_) {}
+}
+function _pesqSoOficio(ks, lugar) {
+  activeSectors.clear();
+  ks.forEach(k => activeSectors.add(k));
+  _keywordFilter = '';
+  const u = document.getElementById('searchUnified');
+  _pesqCaixa = null;
+  updateSectorActiveStates();
+  if (u) _pesqCaixa = { txt: u.value, ks, lugar: lugar || '' };
+  _pesqAreasSm();
+}
+// Passou a procurar uma empresa pelo nome: o ofício que veio da pesquisa anterior sai
+function _pesqLargaOficio() {
+  if (!_pesqCaixa) return;
+  activeSectors.clear();
+  updateSectorActiveStates();
+  _pesqAreasSm();
+}
+// Procura pelo nome da empresa: em todo o país, mesmo com uma distância escolhida
+// (que volta na pesquisa seguinte) — senão a empresa existia e aparecia "0"
+function _pesqPorNome(val) {
+  _pesqLargaOficio();
+  const s = document.getElementById('radiusSlider'), sv = s ? parseInt(s.value, 10) : 100;
+  if (sv < 100) { _pesqPoeRaio(100); _pesqRaioAntes = { antes: sv, posto: 100 }; }
+  _keywordFilter = val;
+  applyFilters();
+}
+function _pesqOficioEm(p, hit) {
+  if (!Number.isFinite(hit.lat) || !Number.isFinite(hit.lng)) { _pesqSoOficio(p.ks, ''); applyFilters(); return; }
+  _pesqSoOficio(p.ks, hit.label);
+  // com outro país escolhido no filtro, a terra pesquisada ficava sem empresas
+  if (window._countryFilter && hit.cc && window._countryFilter !== hit.cc) {
+    window._countryFilter = null;
+    try { renderCountryPills(); _ccChipsSync(); } catch (_) {}
+  }
+  // numa terra sem nenhuma, abre o mapa até às mais próximas
+  let zoom = hit.zoom;
+  const povoacao = zoom >= 10;
+  if (povoacao) {
+    const km = _pesqKmAte(p.ks, hit.lat, hit.lng);
+    if (km != null && km <= 250) zoom = Math.min(zoom, km <= 15 ? 13 : km <= 30 ? 10 : km <= 70 ? 9 : 8);
+  }
+  _flyToPlace({ ...hit, zoom, povoacao, aviso: _pesqRotulo(p.ks, hit.label) });
+  applyFilters();
+}
+// Sugestões "Eletricistas em Lisboa" (com quantas há), para a caixa do topo e a do telemóvel
+function _pesqSugestoes(val) {
+  const p = _lerPesquisa(val);
+  if (!p || p.gralha || p.aqui) return [];
+  for (const q of new Set([p.resto, p.semRuido, p.limpo])) {
+    const l = q.length < 2 ? [] : _pesqSugTerras(p, q);
+    if (l.length) return l;
+  }
+  return [];
+}
+function _pesqSugTerras(p, q) {
+  const alias = _PESQ_ALIAS[q] || q;
+  const I = _pesqIdx(), m = new Map();
+  I.de.forEach((c, i) => {
+    const k = I.cidade[i];
+    if (!k || !(k.startsWith(alias) || k.startsWith(q) || k.includes(' ' + q)) || !_pesqDoOficio(c, p.ks)) return;
+    const cc = String(c.country || 'pt').toLowerCase(), id = cc + k;
+    const o = m.get(id);
+    if (o) o.n++; else m.set(id, { k, pt: cc === 'pt', cidade: _moradaLegivel(String(c.city).trim()) || String(c.city).trim(), n: 1 });
+  });
+  const pos = o => (o.k === alias ? 0 : o.k.startsWith(q) ? 1 : 2);
+  let l = [...m.values()];
+  if (l.some(o => o.pt)) l = l.filter(o => o.pt || o.n >= 10);   // "lis" é Lisboa, não Lisbon Falls
+  return l.sort((a, b) => (b.pt - a.pt) || pos(a) - pos(b) || b.n - a.n).slice(0, 3)
+    .map(o => { const label = _pesqRotulo(p.ks, o.cidade); return { v: label, label, n: o.n }; });
+}
+function suggestPickTexto(v) {
+  const u = document.getElementById('searchUnified');
+  if (u) u.value = v;
+  try { _ssRemember({ t: 'texto', label: v }); } catch (_) {}
+  submitUnifiedSearch(v);
+}
+window.suggestPickTexto = suggestPickTexto;
+
 // Pesquisa explícita (Enter, botão Pesquisar, cartão de boas-vindas). Ordem:
 // 1) localidade do próprio catálogo com ≥3 empresas — centra na MEDIANA delas,
 //    sem rede (uma falha do Photon já não transforma "Porto" em filtro por nome);
-// 2) área de atividade escrita por extenso → filtro da área, como a sugestão;
+// 2) ofício, com ou sem terra ("eletricista Lisboa", "canalizador perto de mim") →
+//    filtro da área, centrado na terra; o nome exato de uma empresa ganha;
 // 3) povoação no Photon/Nominatim, mundial (lugar antes de empresa: "Paris");
 // 4) localidade do catálogo com 1-2 empresas;
 // 5) filtro por nome; uma morada ("Rua X, 12") vai ao geocoder geral.
 let _suqPedido = 0;   // só a resposta da pesquisa mais recente conta
+// Pesquisa feita antes de o catálogo chegar (ligação lenta): repete-se quando chegar,
+// se a pessoa entretanto não mexeu em nada
+function _pesqQuandoChegar(val) {
+  const n0 = (companies || []).length, vez = _pesqVez;
+  if (n0 >= 5000 || _semMapa()) return;
+  let k = 0, areas = null, centro = null;
+  const onde = () => { try { const c = map.getCenter(); return c.lat.toFixed(3) + ',' + c.lng.toFixed(3); } catch (_) { return ''; } };
+  const u = document.getElementById('searchUnified');
+  const id = setInterval(() => {
+    const agora = [...activeSectors].join();
+    if (++k === 4) areas = agora;
+    if (k === 8) centro = onde();
+    if (k > 60 || vez !== _pesqVez || !u || u.value.trim() !== val || document.activeElement === u || (areas !== null && areas !== agora) || (centro !== null && centro !== onde())) { clearInterval(id); return; }
+    if (k > 4 && companies.length >= 5000) { clearInterval(id); submitUnifiedSearch(val); }
+  }, 500);
+}
 function submitUnifiedSearch(val) {
-  const pedido = ++_suqPedido;
+  const pedido = _pesqNova((val || '').trim());
   try { _hideSuggest(); } catch (_) {}
   _ccLugar = null;   // volta a definir-se se o texto for um lugar (_flyToPlace)
   if (!val || !val.trim()) { _keywordFilter = ''; applyFilters(); return; }
   val = val.trim();
-  const loc = _tnGeoCatalogo(val, 3);
+  _pesqQuandoChegar(val);
+  const q = _pesqNorm(val);
+  // "Lisboa, eletricista": a vírgula não faz disto só uma terra
+  const virgula = val.includes(',') && !_pesqCidade(q) && !!_lerPesquisa(val.slice(val.indexOf(',') + 1));
+  const naTerra = !virgula && _pesqSoTerra(val);
+  const loc = naTerra ? _tnGeoCatalogo(val, 3) : null;
   if (loc) {
     _flyToPlace({ lat: loc.lat, lng: loc.lng, zoom: 11, label: val, cc: loc.cc });
     _keywordFilter = '';
@@ -8783,9 +9276,45 @@ function submitUnifiedSearch(val) {
     return;
   }
   // uma localidade do catálogo (mesmo com 1-2 empresas) nunca vira área: "Porto" ≠ Portões
-  const setor = _tnGeoCatalogo(val, 1) ? null : _setorDoTexto(val);
+  const p = naTerra ? null : _pesqDecide(val);
+  if (p && p.tipo === 'nome') {
+    _pesqPorNome(val);
+    return;
+  }
+  if (p && p.tipo === 'terra') { _pesqOficioEm(p, p.terra); return; }
+  if (p && p.tipo !== 'geo') {
+    _pesqSoOficio(p.ks, '');
+    applyFilters();
+    if (p.aqui) {
+      if (_semMapa()) _smGps('toque');
+      else {
+        const s = document.getElementById('radiusSlider');
+        _pesqRaioAntes = s && parseInt(s.value, 10) >= 100 ? { antes: s.value, posto: 50 } : null;
+        detectUserLocation(false);
+      }
+    }
+    return;
+  }
+  if (p) {
+    _pesqGeo(p).then(hit => {
+      if (pedido !== _suqPedido) return;   // entretanto houve outra pesquisa
+      if (hit && !hit.falhou) { _pesqOficioEm(p, hit); return; }
+      // não se sabe que terra é: mostra o ofício na mesma; só se queixa se foi dito um sítio
+      _pesqSoOficio(p.ks, '');
+      applyFilters();
+      showToast(hit && hit.falhou ? t('toastLocationError') : p.comEm ? t('toastPlaceNotFound') : _pesqRotulo(p.ks, ''));
+    });
+    return;
+  }
+  const setor = naTerra ? null : _setorDoTexto(val);
   if (setor) { suggestPickSector(setor); return; }
-  _geocodePlaceWorldwide(val, true).then(hit => {
+  const terra = _pesqTerra(q);   // "Gaia", "Algarve", "Lisbon", "Montemor-o-Novo"
+  if (terra && (terra.cc === 'pt' || terra.n >= 3)) { _keywordFilter = ''; _flyToPlace(terra); applyFilters(); return; }
+  _suqResto(val, pedido);
+}
+function _suqResto(val, pedido) {
+  // primeiro em Portugal ("Queluz", "Rio Tinto" iam parar ao Brasil), depois no mundo
+  _pesqGeoLugar(val).then(hit => {
     if (pedido !== _suqPedido) return;   // entretanto houve outra pesquisa
     // Uma vila/aldeia homónima noutro ponto do mundo não ganha a uma empresa do
     // catálogo com esse nome ("Orestes" voava para o Indiana); cidades ganham ("Paris").
@@ -8823,9 +9352,8 @@ function submitUnifiedSearch(val) {
       showToast(t('toastLocationError'));
       return;
     }
-    _keywordFilter = val;
     if (!companyMatch) showToast(t('toastPlaceNotFound'));
-    applyFilters();
+    _pesqPorNome(val);
   });
 }
 window.submitUnifiedSearch = submitUnifiedSearch;
@@ -8878,7 +9406,7 @@ function getFiltered() {
   // edição de tolerância, "Porto" apanhava "Ponto Rar LDA".
   const kwExato = !!kw && companies.some(c => fuzzySearch(kw, c, true));
   const sort = document.querySelector('input[name="sort"]:checked')?.value || 'all';
-  const hasSectorFilter = activeSectors.size > 0;
+  const hasSectorFilter = activeSectors.size > 0 && !(_pesqAMeio && _keywordFilter);
 
   // Sem área selecionada = "Todas as áreas": o mapa mostra TODAS as empresas
   // por defeito (pedido do dono); os filtros só estreitam quando o utilizador
@@ -9078,6 +9606,11 @@ function updateMarkers(filtered) {
 
 function clearAllFilters() {
   _ccLugar = null;
+  _pesqCaixa = null;
+  _pesqAMeio = false;
+  _pesqRaioAntes = null;
+  _pesqVez++;
+  _suqPedido++;
   activeSectors.clear();
   activeTag = null;
   window._countryFilter = null;
@@ -13232,6 +13765,7 @@ function detectUserLocation(auto = false) {
   if (auto && _geoInProgress) return;
 
   _geoGen++;                 // invalidates any pending callback
+  window._geoToque = !auto;  // pedido por um toque: uma pesquisa nova anula-o
   const myGen = _geoGen;
   _geoInProgress = true;
 
@@ -17185,18 +17719,30 @@ function _renderSearchSuggest(val) {
   if (q.length === 0) { _renderSuggestZero(box); return; }
   if (q.length < 2) { box.style.display = 'none'; return; }
   if (!_suggestIndex) _buildSuggestIndex();
+  const combos = _pesqSugestoes(val);
   let cities = _suggestIndex.cities.filter(c => _normTxt(c.label).includes(q))
     .sort((a, b) => b.n - a.n).slice(0, 3);
   let sectors = _suggestIndex.sectors.filter(s => _normTxt(s.label).includes(q)).slice(0, 2);
   let comps = (companies || []).filter(c => _normTxt(c.name).includes(q)).slice(0, 3);
-  if (!cities.length && !sectors.length && !comps.length && q.length >= 4 && typeof fuzzyMatchToken === 'function') {
+  // "Carpintaria Santos" encontra a "Carpintaria Mário, Oliveira & Santos"
+  if (comps.length < 3 && q.includes(' ')) {
+    const ps = _pesqNorm(val).split(' ').filter(x => x.length > 2);
+    if (ps.length > 1) {
+      const I = _pesqIdx();
+      for (let i = 0; i < I.n && comps.length < 3; i++) if (ps.every(x => I.nomes[i].includes(' ' + x)) && !comps.includes(I.de[i])) comps.push(I.de[i]);
+    }
+  }
+  // "canalizador", "pladur": o ofício pelas palavras das pessoas, não só pelo rótulo
+  const _of = _lerPesquisa(val);
+  if (_of && !_of.limpo && !sectors.some(v => v.k === _of.ks[0])) sectors = _suggestIndex.sectors.filter(v => v.k === _of.ks[0]).concat(sectors).slice(0, 2);
+  if (!combos.length && !cities.length && !sectors.length && !comps.length && q.length >= 4 && typeof fuzzyMatchToken === 'function') {
     // Tolerância a gralhas ("eletrecista", "canalizaçao") — só quando o exato falha
     const fz = v => { try { return fuzzyMatchToken(q, _normTxt(v)); } catch (_) { return false; } };
     cities = _suggestIndex.cities.filter(c => fz(c.label)).sort((a, b) => b.n - a.n).slice(0, 3);
     sectors = _suggestIndex.sectors.filter(v => fz(v.label)).slice(0, 2);
     comps = (companies || []).filter(c => fz(c.name)).slice(0, 3);
   }
-  if (!cities.length && !sectors.length && !comps.length) {
+  if (!combos.length && !cities.length && !sectors.length && !comps.length) {
     // catálogo local sem resposta (ainda a carregar, ou nome fora do índice):
     // pergunta ao servidor (pg_trgm), com guarda de corrida pelo valor atual
     clearTimeout(window._srvSuggestT);
@@ -17214,6 +17760,7 @@ function _renderSearchSuggest(val) {
     box.style.display = 'none'; return;
   }
   box.innerHTML =
+    combos.map(o => '<div class="ss-item" data-v="' + escHtml(o.v) + '" onmousedown="suggestPickTexto(this.dataset.v)"><span class="ss-ico">🛠️</span>' + escHtml(o.label) + '<span class="ss-n">' + o.n + '</span></div>').join('') +
     cities.map(c => '<div class="ss-item" onmousedown="suggestPickCity(\'' + escHtml(c.label).replace(/'/g, '&#39;') + '\',' + c.lat + ',' + c.lng + ')"><span class="ss-ico">📍</span>' + escHtml(c.label) + '<span class="ss-n">' + c.n + '</span></div>').join('') +
     sectors.map(s => '<div class="ss-item" onmousedown="suggestPickSector(\'' + s.k + '\')"><span class="ss-ico">🛠️</span>' + escHtml(s.label) + '</div>').join('') +
     comps.map(c => '<div class="ss-item" onmousedown="suggestPickCompany(' + c.id + ')"><span class="ss-ico">🏢</span>' + escHtml(c.name) + '</div>').join('');
@@ -17226,6 +17773,7 @@ function suggestPickCity(label, lat, lng) {
   try { const g = _tnGeoCatalogo(label, 1); if (g) { lat = g.lat; lng = g.lng; } } catch (_) {}
   _ssRemember({ t: 'city', label: label, lat: lat, lng: lng });
   _hideSuggest();
+  _pesqNova(label);
   const input = document.getElementById('searchUnified');
   if (input) input.value = label;
   _ccDefLugar(label, lat, lng);
@@ -17650,7 +18198,9 @@ async function saveSearchAlert() {
     const sector = [...activeSectors][0];
     if (!sector) { showToast(t('emptySectorTitle')); return; }
     const input = document.getElementById('searchUnified');
-    const cityTxt = input && input.value && input.value.trim().length <= 40 ? input.value.trim() : null;
+    // "piscinas Mértola" é um ofício numa terra: o alerta guarda só a terra
+    const _daCaixa = _pesqCaixa && input && input.value === _pesqCaixa.txt ? _pesqCaixa.lugar : (input && input.value) || '';
+    const cityTxt = _daCaixa.trim().length <= 40 ? _daCaixa.trim() || null : null;
     const country = (typeof _visitorCC === 'function' && _visitorCC()) || 'pt';
     await apiFetch('/saved-searches', { method: 'POST', body: { sector, city: cityTxt, country } });
     showToast(t('alertSaved'));
@@ -18275,6 +18825,7 @@ function _ssUseRecent(i) {
   if (r.t === 'city') suggestPickCity(r.label, r.lat, r.lng);
   else if (r.t === 'sector') suggestPickSector(r.k);
   else if (r.t === 'company') suggestPickCompany(r.id);
+  else if (r.t === 'texto') suggestPickTexto(r.label);
 }
 function _renderSuggestZero(box) {
   let html = '<div class="ss-item ss-zero" onmousedown="detectUserLocation(false)">📍 ' + escHtml(t('heroNearMe')) + '</div>';
@@ -19484,7 +20035,7 @@ function _smKm(km) {
 // ── Preferências: a última pesquisa fica para a próxima visita ──
 function _smGuardar() {
   try {
-    localStorage.setItem('hivex_sm', JSON.stringify({ v: 1, setores: [...activeSectors], slider: _smSlider(), alvara: _smExtra.alvara, gerida: _smExtra.gerida }));
+    localStorage.setItem('hivex_sm', JSON.stringify({ v: 1, setores: [...activeSectors], slider: _pesqRaioAntes && _smSlider() === _pesqRaioAntes.posto ? parseInt(_pesqRaioAntes.antes, 10) : _smSlider(), alvara: _smExtra.alvara, gerida: _smExtra.gerida }));
   } catch (_) {}
 }
 function _smRestaurar() {
@@ -19521,7 +20072,22 @@ function _smDefinirOnde(o, semAplicar) {
   try { if (o.cc && String(o.cc).toLowerCase() !== 'pt') garantirPais(String(o.cc).toLowerCase()); } catch (_) {}
   if (!semAplicar) applyFilters();
 }
+// Nome de empresa escrito em "Onde?": mostra-se ali mesmo, com um × para voltar a ver todas
+let _smNomeOnde = '';
+function _smTiraNome(semAplicar) {
+  if (_smNomeOnde && _keywordFilter === _smNomeOnde) {
+    _keywordFilter = '';
+    const n = document.getElementById('smNome');
+    if (n) n.value = '';
+  }
+  _smNomeOnde = '';
+  if (semAplicar) return;
+  _pesqNova('');
+  _smAtualizarOnde();
+  applyFilters();
+}
 function _smOndeTexto() {
+  if (_smNomeOnde && _keywordFilter === _smNomeOnde) return '<i data-lucide="search"></i><button type="button" class="sm-nome-x" onclick="_smTiraNome()"><span>' + escHtml('«' + _smNomeOnde + '»') + '</span> ✕<span class="sr-only">' + escHtml(t('clearFiltersBtn')) + '</span></button>';
   if (!_smOnde) return '<i data-lucide="map-pin"></i><span>' + escHtml(t('smOndeNada')) + '</span>';
   const l = _smOnde.label;
   if (_smOnde.fonte === 'gps') return '<i data-lucide="crosshair"></i><span>' + escHtml(l ? _tnFmt(t('smOndeGps'), { l }) : t('smOndeAqui')) + '</span>';
@@ -19622,13 +20188,17 @@ function _smSugestoes(v) {
   }
   const porN = (a, b) => b.n - a.n;
   const hits = comeca.sort(porN).concat(contem.sort(porN)).slice(0, 6);
-  ul.innerHTML = hits.map(o =>
+  ul.innerHTML = _pesqSugestoes(bruto).map(o =>
+    '<li><button type="button" class="sm-sug-of" data-v="' + escHtml(o.v) + '" onclick="_smLocalEscolher(this.dataset.v)"><i data-lucide="hammer"></i><span>' + escHtml(o.label) + '</span>' +
+    '<small>' + o.n.toLocaleString(_tnLocale()) + '</small></button></li>').join('') +
+    hits.map(o =>
     '<li><button type="button" data-v="' + escHtml(o.nome) + '" onclick="_smLocalEscolher(this.dataset.v)"><i data-lucide="map-pin"></i><span>' + escHtml(o.nome) + '</span>' +
     '<small>' + escHtml(o.n === 1 ? t('smEmpresas1') : _tnFmt(t('smEmpresasN'), { n: o.n.toLocaleString(_tnLocale()) })) + '</small></button></li>').join('') +
     '<li><button type="button" data-v="' + escHtml(bruto) + '" onclick="_smLocalEscolher(this.dataset.v)"><i data-lucide="search"></i><span>' + escHtml(_tnFmt(t('smProcurarLocal'), { q: bruto })) + '</span></button></li>';
   ul.hidden = false;
   refreshLucide();
 }
+let _smLocN = 0;   // só conta a resposta da última terra pedida
 async function _smLocalEscolher(v) {
   v = String(v || '').trim();
   if (!v) return;
@@ -19636,11 +20206,52 @@ async function _smLocalEscolher(v) {
   if (ul) { ul.hidden = true; ul.innerHTML = ''; }
   const inp = document.getElementById('smLocal');
   if (inp) { inp.value = ''; inp.blur(); }
+  // "eletricista Lisboa" também vale aqui: escolhe o serviço e o sítio
+  const _meu = ++_smLocN;
+  _pesqNova(v);
+  _smTiraNome(true);
+  const _virg = v.includes(',') && !_pesqCidade(_pesqNorm(v)) && !!_lerPesquisa(v.slice(v.indexOf(',') + 1));
+  const p = !_virg && _pesqSoTerra(v) ? null : _pesqDecide(v);
+  const escolheOficio = () => { activeSectors.clear(); p.ks.forEach(k => activeSectors.add(k)); _smSetoresMudaram(); };
+  if (p && (p.tipo === 'so' || p.tipo === 'aqui')) { _ev('pesquisa'); escolheOficio(); showToast(_pesqRotulo(p.ks, '')); if (p.aqui) _smGps('toque'); return; }
+  if (p && p.tipo === 'nome') {
+    // o nome de uma empresa: filtra por nome, como em "Mais filtros"
+    _ev('pesquisa');
+    // em todo o país e em todas as áreas; o nome fica à vista, com × para o tirar
+    activeSectors.clear();
+    _smSetoresMudaram();
+    const sv = _smSlider();
+    if (sv < 100) { _pesqPoeRaio(100); _pesqRaioAntes = { antes: sv, posto: 100 }; }
+    const n = document.getElementById('smNome');
+    if (n) n.value = v;
+    _smNomeOnde = v;
+    _smNome(v);
+    _smAtualizarOnde();
+    return;
+  }
+  _smGpsGen++;   // a localização ainda a chegar já não troca a terra escrita
+  { const b = document.getElementById('smPerto'); if (b) b.classList.remove('a-procurar'); }
   const el = document.getElementById('smOndeAtual');
   if (el) el.innerHTML = '<i data-lucide="search"></i><span>' + escHtml(t('smOndeProcura')) + '</span>';
   _ev('pesquisa');
   let g = null;
-  try { g = await _tnGeocodificar(v); } catch (_) {}
+  if (p) {
+    try { g = p.terra || await _pesqGeo(p); } catch (_) {}
+    if (_meu !== _smLocN) return;
+    const falhou = !g || g.falhou;
+    if (!falhou) v = g.label;
+    escolheOficio();
+    showToast(!falhou ? _pesqRotulo(p.ks, v) : g && g.falhou ? t('toastLocationError') : p.comEm ? t('toastPlaceNotFound') : _pesqRotulo(p.ks, ''));
+    if (falhou) { _smAtualizarOnde(); return; }
+  } else {
+    try {
+      g = _pesqTerra(_pesqNorm(v));
+      if (g && g.cc !== 'pt' && g.n < 3) g = null;
+      if (!g) { g = await _pesqGeoLugar(v); if (g && g.falhou) g = null; }
+      if (g) v = g.label; else g = await _tnGeocodificar(v);
+    } catch (_) {}
+    if (_meu !== _smLocN) return;
+  }
   if (!g) { showToast(t('toastPlaceNotFound')); _smAtualizarOnde(); return; }
   _smDefinirOnde({ lat: g.lat, lng: g.lng, label: g.label && g.cc && g.cc !== 'pt' ? g.label : v, fonte: 'local', cc: g.cc });
 }
@@ -19748,7 +20359,14 @@ function _smHtmlMais() {
     '<label class="sm-check"><input type="checkbox"' + (_smExtra.gerida ? ' checked' : '') + ' onchange="_smExtraMuda(\'gerida\',this.checked)"/><span>' + escHtml(t('smGerida')) + '</span></label>' +
     '</div></details>';
 }
-function _smNome(v) { _keywordFilter = String(v || '').trim(); applyFilters(); }
+function _smNome(v) {
+  // mudou o nome em "Mais filtros": a etiqueta de "Onde?" e a distância acompanham
+  if (_smNomeOnde && String(v || '').trim() !== _smNomeOnde) {
+    _smNomeOnde = '';
+    if (!String(v || '').trim()) _pesqNova('');
+    _smAtualizarOnde();
+  }
+  _keywordFilter = String(v || '').trim(); applyFilters(); }
 function _smExtraMuda(k, on) { _smExtra[k] = !!on; _smGuardar(); applyFilters(); }
 
 // ── Contagem e lista ──
