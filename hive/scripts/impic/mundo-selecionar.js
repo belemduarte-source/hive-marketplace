@@ -17,10 +17,12 @@ const H = JSON.parse(fs.readFileSync(D('hierarquia.json'), 'utf8')); const nomeA
 const JA_GRAVADAS = new Set(fs.existsSync(D('mundo-inseridas.jsonl')) ? fs.readFileSync(D('mundo-inseridas.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).idRegisto) : []);
 const FORA_MAO = new Set(fs.existsSync(D('mundo-fora.json')) ? JSON.parse(fs.readFileSync(D('mundo-fora.json'), 'utf8')).map(x => x.id) : []);   // revisão à mão
 const ALHEIOS = require('./mundo-partilhados').alheios(C);   // telefones/emails do registo que são de um gestor ou associação, não da empresa
+const { chaveMorada, moradasCheias } = require('./mundo-partilhados'), CHEIAS = moradasCheias(C);   // sedes virtuais: 8+ empresas na mesma porta
+const ehTeste = require('./mundo-teste').ehTeste;   // fichas de teste que o dono não quis no site: não entram, nem outra ficha da mesma empresa
 // entidades que não são empresas de obras para o público (e as joint ventures/coentreprises de grandes empreiteiros, para obras públicas)
 const FORA = /\b(GRAVSTELL|GRAVSTEIN|BEGRAVELS|VILLE|MUNICIPALITE|COMMUNE|CITY OF|COUNTY|SCHOOL|UNIVERSIT|HOPITAL|HOSPITAL|SYNDICAT|ASSOCIATION|CENTRE DE SERVICES|GOUVERNEMENT|MINISTERE|COMMISSION|DISTRICT|AUTHORITY|STATE OF|FONDATION|EGLISE|CHURCH|HOLDING|IMMOBILI|REAL ESTATE|PROPERTY MANAGEMENT|INVEST|JOINT VENTURE|COENTREPRISE)\b|\bJV( LLC| INC)?$/;
 // grandes grupos e organismos de inspeção: generalistas que não são o que um particular procura (como a Mota-Engil no gás)
-const GRANDES = /\b(NATURGY|GAS NATURAL|REPSOL|ENDESA|IBERDROLA|CEPSA|NEDGIA|NORTEGAS|REDEXIS|MADRILENA RED DE GAS|GALP|EDP|NCC|ASSEMBLIN|BRAVIDA|CAVERION|PEAB|HENT|BACKE|OBOS|COOR|ISS|HEXAOM|MAISONS FRANCE CONFORT|EIFFAGE|VINCI|DUMEZ|BOUYGUES|RABOT DUTILLEUL|SPIE|ENGIE|DALKIA|VERITAS|SOCOTEC|APAVE|DEKRA|EDF|IDEX|COFELY|AXIMA|FAYAT|COLAS|EUROVIA|LEON GROSSE|DEMATHIEU|CBRE|JLL|SKANSKA|TURNER|KIEWIT|BECHTEL|PCL|EBC INC|POMERLEAU|VEIDEKKE|AF GRUPPEN|ACCIONA|FERROVIAL|SACYR|DRAGADOS|NORTHWEST NATURAL|NW NATURAL|CASCADE NATURAL GAS|PUGET SOUND ENERGY|AVISTA|PACIFIC GAS AND ELECTRIC|SOUTHERN CALIFORNIA GAS|SOUTHERN CALIFORNIA EDISON|SAN DIEGO GAS|CON EDISON|CONSOLIDATED EDISON|NATIONAL GRID|PACIFICORP|PORTLAND GENERAL ELECTRIC|LNK INDUSTRIES|SKONTO BUVE|RBSSKALS|RBS SKALS|VELVE|RE RE|MERKO|YIT|NORDECON|BINDERS)\b/;   // e as distribuidoras de gás/eletricidade dos EUA e os maiores empreiteiros da Letónia
+const GRANDES = /\b(NATURGY|GAS NATURAL|REPSOL|ENDESA|IBERDROLA|CEPSA|NEDGIA|NORTEGAS|REDEXIS|MADRILENA RED DE GAS|GALP|EDP|NCC|ASSEMBLIN|BRAVIDA|CAVERION|PEAB|HENT|BACKE|OBOS|COOR|ISS|HEXAOM|MAISONS FRANCE CONFORT|EIFFAGE|VINCI|DUMEZ|BOUYGUES|RABOT DUTILLEUL|SPIE|ENGIE|DALKIA|VERITAS|SOCOTEC|APAVE|DEKRA|EDF|IDEX|COFELY|AXIMA|FAYAT|COLAS|EUROVIA|LEON GROSSE|DEMATHIEU|CBRE|JLL|SKANSKA|TURNER|KIEWIT|BECHTEL|PCL|EBC INC|POMERLEAU|VEIDEKKE|AF GRUPPEN|ACCIONA|FERROVIAL|SACYR|DRAGADOS|NORTHWEST NATURAL|NW NATURAL|CASCADE NATURAL GAS|PUGET SOUND ENERGY|AVISTA|PACIFIC GAS AND ELECTRIC|SOUTHERN CALIFORNIA GAS|SOUTHERN CALIFORNIA EDISON|SAN DIEGO GAS|CON EDISON|CONSOLIDATED EDISON|NATIONAL GRID|PACIFICORP|PORTLAND GENERAL ELECTRIC|LNK INDUSTRIES|SKONTO BUVE|RBSSKALS|RBS SKALS|VELVE|RE RE|TECTA AMERICA|RERE|UPB|MERKO|YIT|NORDECON|BINDERS)\b/;   // e as distribuidoras de gás/eletricidade dos EUA e os maiores empreiteiros da Letónia
 const { OFICIO_NOME } = M;   // palavras do ofício no nome (EN/FR/ES/NO), em mundo-lib.js
 const CIDADE_MAX = +(process.env.CIDADE_MAX || 2);   // no piloto, no máximo 2 por cidade
 const MAXP = +(process.env.MAXP || Math.max(3, Math.ceil(N / 6)));   // no piloto, no máximo MAXP por ofício principal (variedade)
@@ -31,6 +33,17 @@ const ativsFonte = [...new Set(C.flatMap(c => c.ativs))];
 const abertas = new Map();   // chave cidade|ativ → cidade
 for (const c of CID) for (const s of M.vazias(c.lat, c.lng, ativsFonte)) abertas.set(c.nome + '|' + s, c);
 console.log(`[${fonte}] cidades ${CID.length} | lacunas abertas (atividades desta fonte) ${abertas.size} | em cidades ≥ 20 mil ${[...abertas.values()].filter(c => c.pop >= 20000).length}`);
+// RESERVAR_PILOTO=1: o lugar das fichas de teste fica vazio — as lacunas que elas fechavam não se preenchem com outra empresa
+if (process.env.RESERVAR_PILOTO) {
+  const chaveAtiv = new Map(Object.entries(nomeAtiv).map(([k, v]) => [v, k])); let tirou = 0;
+  const tira = k => { if (abertas.delete(k)) tirou++; };
+  const P = JSON.parse(fs.readFileSync(D(`mundo-final-${fonte}-piloto.json`), 'utf8'));
+  for (const p of P) {
+    for (const f of p.fecha) { const i = f.indexOf(': '), s = f.slice(i + 2); tira(f.slice(0, i) + '|' + (chaveAtiv.get(s) || s)); }
+    for (const c of CID) if (km(c.lat, c.lng, p.lat, p.lng) <= 10) for (const s of p.sectors) tira(c.nome + '|' + s);
+  }
+  console.log(`[${fonte}] lugares das ${P.length} fichas de teste, que ficam vazios: ${tirou} lacunas | por preencher ${abertas.size}`);
+}
 
 const porNome = new Map(CID.map(c => [normal(c.nome), c]));
 const mot = {}; const m = k => mot[k] = (mot[k] || 0) + 1;
@@ -42,6 +55,8 @@ for (const c of C) {
   if (GRANDES.test(F.N(c.nome))) { m('grande grupo'); continue; }
   if (FORA_MAO.has(c.id)) { m('revisão à mão'); continue; }
   if (JA_GRAVADAS.has(c.id)) { m('já gravada'); continue; }
+  if (ehTeste({ id: c.id, pais: c.pais, tel: c.tel, email: c.email, nome: c.nome })) { m('ficha de teste'); continue; }
+  if (CHEIAS.has(chaveMorada(c))) { m('sede virtual (8+ empresas na mesma porta)'); continue; }
   if (c.tel && ALHEIOS.tel.has(M.telNacional(c.pais, c.tel))) { m('telefone de terceiros'); continue; }
   if (c.email && ALHEIOS.email.has(c.email.trim().toLowerCase())) c.email = '';   // não se publica; o resto da ficha pode ficar
   if (!c.tel) { m('sem telefone'); continue; }

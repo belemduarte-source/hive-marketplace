@@ -25,7 +25,17 @@ function alheios(C) {
     return m.size >= 3 || (m.size === 2 && new Set(v.map(x => x.t)).size === 2); };
   return { tel: new Set([...porT].filter(([, m]) => alheio(m)).map(([k]) => k)), email: new Set([...porE].filter(([, m]) => alheio(m)).map(([k]) => k)) };
 }
-module.exports = { alheios };
+// Sedes virtuais e agentes de registo: 8 ou mais empresas diferentes do ramo no mesmo número de porta (Rävala pst 8 em Tallinn, com
+// centenas; 5900 Balcones Dr em Austin). O pino mostraria um escritório de serviços, não a empresa. Junta as salas e apartamentos.
+const ABREV = { STREET: 'ST', DRIVE: 'DR', AVENUE: 'AVE', ROAD: 'RD', BOULEVARD: 'BLVD', LANE: 'LN', PARKWAY: 'PKWY', FREEWAY: 'FWY', HIGHWAY: 'HWY', COURT: 'CT', CIRCLE: 'CIR' };
+const chaveMorada = c => { const a = F.N(c.morada || '').replace(/\b(STE|SUITE|UNIT|APT|FL|FLOOR|BLDG|BUILDING|RM|ROOM|PMB)\b.*$/, '').trim();
+  const rua = /^\d/.test(a) ? a.split(' ').map(w => ABREV[w] || w).join(' ') : (a.match(/^.*?\b\d+[A-Z]?\b/) || [a])[0];   // EUA: número primeiro; Europa: até ao número da porta
+  return rua && /\d/.test(rua) ? rua + '|' + String(c.cp || '').replace(/\D/g, '').slice(0, 5) : ''; };
+function moradasCheias(C, min = 8) {
+  const g = new Map(); for (const c of C) { const k = chaveMorada(c); if (!k) continue; if (!g.has(k)) g.set(k, new Set()); g.get(k).add(c.id); }
+  return new Map([...g].filter(([, s]) => s.size >= min).map(([k, s]) => [k, s.size]));
+}
+module.exports = { alheios, chaveMorada, moradasCheias };
 
 // node mundo-partilhados.js → confere as fichas já gravadas (mundo-inseridas.jsonl) contra os contactos de terceiros de cada fonte
 if (require.main === module) {

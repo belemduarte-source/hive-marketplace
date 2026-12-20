@@ -25,6 +25,7 @@ const dorme = ms => new Promise(r => setTimeout(r, ms));
 // ordinais que a capitalização estragou: "8Th Ave" → "8th Ave" (EUA), "2E Rue" / "1Re Avenue" → "2e Rue" / "1re Avenue" (Québec, França)
 const ordinais = (s, pais) => String(s || '').replace(pais === 'us' ? /(\d)(St|Nd|Rd|Th)\b/g : /(\d)(Er|Re|E|Eme|Ème)\b/g, (m, d, x) => /^(us|ca|fr)$/.test(pais) ? d + x.toLowerCase() : m);
 // "Mcallen", "Mcminnville" → "McAllen", "McMinnville" (EUA e Canadá)
+const ruaUs = (s, pais) => pais !== 'us' ? s : String(s || '').replace(/\b(Ne|Nw|Se|Sw)\b/g, m => m.toUpperCase()).replace(/\b(DR|RD|LN|CT|ST|AVE|BLVD|PKWY|PL|CIR|TRL|HWY|TER)\b/g, m => m[0] + m.slice(1).toLowerCase());
 const mc = (s, pais) => /^(us|ca)$/.test(pais) ? String(s || '').replace(/\bMc([a-z])/g, (m, l) => 'Mc' + l.toUpperCase()) : s;
 // domínio próprio (site ou email). Não servem para casar nem contam como próprios: portais, ordens e certificadores, operadoras de
 // correio (orange.fr, videotron.ca) e domínios de rede (o mesmo domínio em 3 ou mais empresas do registo, ex. a franquia avenir-renovations.fr)
@@ -35,15 +36,18 @@ const REDE = (() => { const n = new Map();
 const proprio = d => !!d && !M.correioGeral(d) && !M.ehPortal(d) && !REDE.has(d);
 const domDe = x => { const d = x.website ? M.dominioDe(x.website) : (x.email ? x.email.split('@')[1].toLowerCase() : ''); return proprio(d) ? d : ''; };
 (async () => {
-  for (const x of L) { x.name = mc(ordinais(x.name, x.pais), x.pais); x.address = mc(ordinais(x.address, x.pais), x.pais); x.city = mc(x.city, x.pais);
+  for (const x of L) { x.name = mc(ordinais(x.name, x.pais), x.pais); x.address = ruaUs(mc(ordinais(x.address, x.pais), x.pais), x.pais); x.city = mc(x.city, x.pais);
     x.confidence = (x.website || proprio(x.email ? x.email.split('@')[1].toLowerCase() : '')) ? 3 : 2; }   // 3 = site validado ou email de domínio próprio
-  const fila = L.filter(x => !FEITOS.has(x.idRegisto));
+  const { ehTeste } = require('./mundo-teste');   // fichas de teste que o dono não quis no site: nunca se gravam
+  const teste = L.filter(x => ehTeste({ id: x.idRegisto, pais: x.pais, tel: x.phone, email: x.email, nome: x.name }));
+  if (teste.length) console.log(`[${fonte}] fichas de teste fora da fila: ${teste.length}`);
+  const fila = L.filter(x => !FEITOS.has(x.idRegisto) && !teste.includes(x));
   if (!fila.length) { console.log('nada por gravar'); return; }
   const pais = fila[0].pais, k = M.TEL[pais].k || M.TEL[pais].n;   // algarismos do fim do telefone com que se casa na BD
   // nome parecido só pesa perto (≤ 30 km, ou a mesma cidade se a ficha da BD não tiver pino): "Empire Concrete" em Washington não é
   // a "Empire Construction" do Connecticut; os duplicados verdadeiros apanham-se pelo registo, email, telefone ou domínio, em qualquer sítio
   const perto = (r, x) => (r.lat != null && r.lng != null) ? km(r.lat, r.lng, x.lat, x.lng) <= 30 : (!!r.city && F.N(r.city) === F.N(x.city));
-  const toks = s => new Set(F.N(s).toLowerCase().split(' ').filter(t => t.length >= 3 && !/^(sarl|sas|sasu|eurl|llc|inc|ltd|corp|lda|ltee|limitee|construction|services?|renovation|batiment)$/.test(t)));
+  const toks = s => new Set(F.N(s).toLowerCase().split(' ').filter(t => t.length >= 3 && !/^(sarl|sas|sasu|eurl|llc|inc|ltd|corp|lda|ltee|limitee|sia|construction|services?|renovation|batiment)$/.test(t)));
   const jac = (a, b) => { const A = toks(a), B = toks(b); const i = [...A].filter(t => B.has(t)).length; return i / Math.max(1, new Set([...A, ...B]).size); };
   const chaves = x => { const t = M.telNacional(pais, x.phone), d = domDe(x), e = (x.email || '').trim().toLowerCase();
     return ['nif:' + x.nif, e && 'e:' + e, t && 't:' + t, d && 'd:' + d].filter(Boolean); };
@@ -55,10 +59,10 @@ const domDe = x => { const d = x.website ? M.dominioDe(x.website) : (x.email ? x
     const doms = parte.map(domDe).filter(Boolean).map(d => '%' + d + '%');
     const marcas = [...new Set(parte.map(x => M.marca(x.name)).filter(Boolean))].map(m => '%' + m.toLowerCase() + '%');
     const hits = await q(`SELECT id::int id, name, status, city, lower(country) country, nif, lat::float8 lat, lng::float8 lng, lower(btrim(email)) e, right(regexp_replace(coalesce(phone,''),'[^0-9]','','g'), ${k}) t,
-        lower(coalesce(website,'')) w, translate(lower(name), 'áàâãäéèêëíìîïóòôõöúùûüçñ', 'aaaaaeeeeiiiiooooouuuucn') n
+        lower(coalesce(website,'')) w, translate(lower(name), 'áàâãäéèêëíìîïóòôõöúùûüçñāēīūšžčļņģķ', 'aaaaaeeeeiiiiooooouuuucnaeiuszclngk') n
       FROM companies
       WHERE nif = ANY($1) OR lower(btrim(email)) = ANY($2) OR (lower(country) = $6 AND right(regexp_replace(coalesce(phone,''),'[^0-9]','','g'), ${k}) = ANY($3))
-         OR lower(coalesce(website,'')) LIKE ANY($4) OR (lower(country) = $6 AND translate(lower(name), 'áàâãäéèêëíìîïóòôõöúùûüçñ', 'aaaaaeeeeiiiiooooouuuucn') LIKE ANY($5))`,
+         OR lower(coalesce(website,'')) LIKE ANY($4) OR (lower(country) = $6 AND translate(lower(name), 'áàâãäéèêëíìîïóòôõöúùûüçñāēīūšžčļņģķ', 'aaaaaeeeeiiiiooooouuuucnaeiuszclngk') LIKE ANY($5))`,
       [ids, emails, tels, doms, marcas, pais]);
     const caixas = parte.map(x => `(lat BETWEEN ${x.lat - 0.0065} AND ${x.lat + 0.0065} AND lng BETWEEN ${x.lng - 0.0085} AND ${x.lng + 0.0085})`).join(' OR ');
     const viz = await q(`SELECT lat::float8 lat, lng::float8 lng FROM companies WHERE status = 'approved' AND lat IS NOT NULL AND (${caixas})`);

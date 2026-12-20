@@ -77,12 +77,13 @@ async function siteDaEmpresa(url, nome, ids = []) {
       if (!r.ok || !/html/i.test(r.headers.get('content-type') || '')) continue;
       const h = (await r.text()).slice(0, 500000), txt = F.N(h.replace(/<[^>]+>/g, ' '));
       if (/domain is for sale|domaine (est )?a vendre|parked|this domain|coming soon|en construction|under construction/i.test(h.slice(0, 20000)) && txt.length < 3000) return { ok: false, motivo: 'estacionado-ou-em-construcao' };
+      if (txt.length < 80 && (h.match(/<script/gi) || []).length < 4) return { ok: false, motivo: 'sem-conteudo' };   // "Click here", página em branco
       const viu = ids.filter(Boolean).some(id => String(id).replace(/\s/g, '').length >= 6 && h.replace(/\s/g, '').includes(String(id).replace(/\s/g, '')));
       const palavra = pal.some(p => (' ' + txt + ' ').includes(' ' + p + ' '));   // palavra inteira: "INTER" não pode casar com "INTERVENTION"
       // o domínio é o próprio nome (também quando o nome só tem palavras genéricas: storeazur.fr ← "Store Azur")
       const colado = F.N(nome).split(' ').filter(p => !MAIUS.has(p)).join('');
       const noDominio = pal.some(p => p.length >= 5 && rot.includes(p)) || (colado.length >= 6 && (rot === colado || rot.includes(colado)));
-      if (viu || palavra || noDominio) return { ok: true, url: 'https://' + (u.includes('www.') ? 'www.' : '') + dom + '/', como: viu ? 'registo' : palavra ? 'nome' : 'dominio' };
+      if (viu || palavra || noDominio) return { ok: true, url: u + '/', como: viu ? 'registo' : palavra ? 'nome' : 'dominio' };
       return { ok: false, motivo: 'sem-nome-nem-registo' };
     } catch (_) { /* tenta a próxima forma */ }
   }

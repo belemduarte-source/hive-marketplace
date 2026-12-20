@@ -99,6 +99,33 @@ async function photon(c, pais, estado) {
   }
   return null;
 }
+// Estónia: In-ADS (Maa-amet, serviço oficial de moradas, sem chave): o ponto do edifício. Só se bater o número da porta (ou o nome da
+// casa, no campo) e a terra ou o código postal
+async function inads(c) {
+  const j = await getJ('https://inaadress.maaamet.ee/inaadress/gazetteer?results=5&appartment=0&address=' + encodeURIComponent(c.adrCompleta || `${c.morada}, ${c.cidade}`));
+  const num = (String(c.morada).match(/\s(\d+[a-z]?(?:\/\d+[a-z]?)*)$/i) || [])[1];
+  for (const a of (j && j.addresses) || []) {
+    const lat = +a.viitepunkt_b, lng = +a.viitepunkt_l; if (!lat || !lng || !/HOONE|KATASTRI/.test(a.liikVal || '')) continue;
+    if (num ? String(a.aadress_nr || '').toLowerCase() !== num.toLowerCase() : !igual(a.nimi || a.vaikekoht || '', c.morada)) continue;
+    if (String(a.sihtnumber || '') !== c.cp && ![a.omavalitsus, a.asustusyksus].some(t => igual(String(t || '').replace(/\s+(linn|alevik|alev|küla|vald)$/, ''), c.cidade))) continue;
+    return { lat, lng, fonte: /HOONE/.test(a.liikVal) ? 'inads-edificio' : 'inads-terreno', cidade: c.cidade };
+  }
+  return null;
+}
+// Nominatim (OpenStreetMap): recurso quando o Photon não responde. Um pedido de cada vez, com 1,2 s entre eles (regras do serviço)
+let filaNominatim = Promise.resolve();
+function nominatim(c, pais) {
+  const pedido = filaNominatim.then(async () => { await dorme(1200);
+    const j = await getJ('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=3&countrycodes=' + pais + '&street=' + encodeURIComponent(c.morada) + '&city=' + encodeURIComponent(c.cidade) + (c.estado ? '&state=' + c.estado : ''), { 'User-Agent': 'hivex-fontes/1.0 (https://hivex.pt)' });
+    const num = (String(c.morada).match(/(?:^|\s)(\d+[a-z]?)\b/i) || [])[1];
+    for (const f of Array.isArray(j) ? j : []) { const a = f.address || {}, casa = !!a.house_number, rua = !!a.road;
+      if (!casa && f.addresstype !== 'road') continue;
+      if (casa && num && String(a.house_number).toLowerCase() !== num.toLowerCase()) continue;
+      if (![a.city, a.town, a.village, a.municipality, a.suburb].some(t => igual(String(t || ''), c.cidade)) && String(a.postcode || '').replace(/\s/g, '') !== String(c.cp || '').replace(/\s/g, '')) continue;
+      if (rua || casa) return { lat: +f.lat, lng: +f.lon, fonte: 'nominatim-' + (casa ? 'house' : 'street'), cidade: c.cidade }; }
+    return null; });
+  filaNominatim = pedido.catch(() => null); return pedido;
+}
 // Canadá: a morada da RBQ traz a cidade no fim ("8322 RUE DE L'AUNIS MONTRÉAL"); tira-se para guardar e para geocodificar
 function ruaSemCidade(c) {
   const p = String(c.morada || '').trim().split(/\s+/), k = F.N(c.cidade).split(' ').filter(Boolean);
@@ -161,7 +188,7 @@ const daCache = c => {
   if (r.name !== c.nome || r.city !== c.cidade || (r.postal_code || '') !== (c.cp || '')) return null;
   if ((r.phone || '') !== (c.tel || '') || (r.email || '') !== e) return null;   // contactos mudaram (ex.: email de terceiros tirado): prepara de novo
   const sectors = c.ativs.slice(0, 3);
-  return { row: { ...r, sector: c.primario, sectors: sectors.includes(c.primario) ? sectors : [c.primario, ...sectors.slice(0, 2)], fecha: c.fecha, description: descricao(c, r.legal) }, cache: true };
+  return { row: { ...r, sector: c.primario, sectors: sectors.includes(c.primario) ? sectors : [c.primario, ...sectors.slice(0, 2)], fecha: c.fecha, description: descricao(c, r.legal), address: /^(es|ca)$/.test(c.pais) ? r.address : M.nomeBonito(c.morada) }, cache: true };   // em ES e CA a morada vem do geocodificador
 };
 // uma ficha: devolve { row } ou { fora: motivo }
 async function preparar(c) {
@@ -186,10 +213,11 @@ async function prepararNova(c) {
     let pos = null;
     if (c.pais === 'fr') { pos = await ban(c); if (pos && c.lat != null && km(pos.lat, pos.lng, c.lat, c.lng) > 3) pos = null; if (!pos && c.lat != null) pos = { lat: c.lat, lng: c.lng, fonte: 'ademe' }; }
     else if (c.pais === 'us' && (c.fonte === 'us-nyc' || c.fonte === 'us-nycdob')) pos = c.lat != null ? { lat: c.lat, lng: c.lng, fonte: 'nyc-registo' } : null;   // ponto do próprio registo da cidade (edifício)
-    else if (c.pais === 'us') { pos = await census(c); if (!pos) pos = await photon(c, 'us', { WA: /Washington/, OR: /Oregon/, CA: /California/, TX: /Texas/, MN: /Minnesota/ }[c.estado || 'WA']); }
+    else if (c.pais === 'us') { pos = await census(c); if (!pos) pos = await photon(c, 'us', { WA: /Washington/, OR: /Oregon/, CA: /California/, TX: /Texas/, MN: /Minnesota/ }[c.estado || 'WA']); if (!pos && photonFalhas > 0) pos = await nominatim(c, 'us'); }
     else if (c.pais === 'es') { pos = (c.regiao === 'es-cat' || /CATALU/i.test(c.ccaa || '')) ? await icgc(c) : null; if (!pos) pos = await cartociudad(c); if (pos) c.morada = pos.etiqueta ? pos.etiqueta.replace(/,\s*[^,]+$/, '') : moradaEs(c.morada).rua; }
     else if (c.pais === 'no') pos = await geonorge(c);
-    else if (c.pais === 'lv' || c.pais === 'ee') pos = await photon(c, c.pais, null);   // Letónia e Estónia: Photon, casa/rua na cidade certa ou no mesmo código postal
+    else if (c.pais === 'ee') pos = await inads(c);   // Estónia: serviço oficial de moradas (ponto do edifício)
+    else if (c.pais === 'lv') { pos = await photon(c, 'lv', null); if (!pos && photonFalhas > 0) pos = await nominatim(c, 'lv'); }   // Letónia: Photon (ou Nominatim, se ele estiver em baixo), na cidade certa ou no mesmo código postal
     else if (c.pais === 'ca') { pos = await nrcan(c); if (!pos) pos = await photon(c, 'ca', c.estado === 'ON' ? /Ontario/ : /Qu[ée]bec/); if (pos) c.morada = ruaSemCidade(c); }
     await dorme(400);
     if (!pos) return { fora: `${c.nome}: morada sem posição fiável (${c.morada}, ${c.cidade})`, k: 'morada sem posição fiável' };

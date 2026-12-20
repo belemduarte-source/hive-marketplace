@@ -372,10 +372,12 @@ async function txTdlr() {
     const m = String(r[2] || '').trim().match(/^(\d\d)\/(\d\d)\/(\d{4})$/), ate = m ? `${m[3]}-${m[1]}-${m[2]}` : '';
     const nome = String(r[9] || '').trim(), nN = require('./ficha').N(nome), morada = [r[10], r[11]].map(s => String(s || '').trim()).filter(Boolean).join(', ');
     const cid = String(r[12] || '').trim().match(/^(.*?)\s+([A-Z]{2})\s+(\d{5})(?:-\d{4})?$/);
+    const dba = nome.split(/\s+D\.?B\.?A\.?:?\s+/i);   // "X LLC DBA Y": mostra-se Y; "Fulano DBA Y" é empresário em nome individual
+    if (dba.length > 1 && !EMPRESA_US.test(require('./ficha').N(dba[0]))) continue;
     if (!ate || ate < hoje || !EMPRESA_US.test(nN) || !cid || cid[2] !== 'TX' || !morada || /^P ?O BOX|^PO BX|^BOX\b/.test(require('./ficha').N(morada))) continue;
     const tel = M.telFormatar('us', String(r[16] || '').replace(/\D/g, '').slice(-10)); if (!tel) continue;
     out.push({ fonte: 'us-tx', pais: 'us', regiao: 'us-tx', estado: 'TX', id: 'USTX' + String(r[1]).trim(), ids: [String(r[1]).trim()], licenca: String(r[1]).trim(),
-      nome: M.nomeBonito(nome), forma: 'empresa', morada, cp: cid[3], cidade: M.nomeBonito(cid[1]), lat: null, lng: null, tel, email: '', site: '', ativs: ['eletricistas'], primario: 'eletricistas',
+      nome: M.nomeBonito(dba[dba.length - 1].replace(/\bSERVIC$/i, 'SERVICES')), forma: 'empresa', morada, cp: cid[3], cidade: M.nomeBonito(cid[1]), lat: null, lng: null, tel, email: '', site: '', ativs: ['eletricistas'], primario: 'eletricistas',
       prova: `Texas TDLR Electrical Contractor license ${String(r[1]).trim()}, valid until ${ate}`, provaUrl: 'https://www.tdlr.texas.gov/LicenseSearch/', servePart: true });
   }
   console.log(`[us-tx] licenças de Electrical Contractor ${n} | candidatas ${out.length}`);
@@ -401,7 +403,7 @@ function usMn() {
       if (!EMPRESA_US.test(nN) || !morada || /^P ?O BOX|^PO BX|^BOX\b/.test(require('./ficha').N(morada))) continue;
       const tel = M.telFormatar('us', String(r[ix('Phone_No')] || '').replace(/\D/g, '').slice(-10)); if (!tel) continue;
       const k = M.telNacional('us', tel) + '|' + nN;
-      if (!porEmp.has(k)) porEmp.set(k, { nome, dba: String(r[ix('DBA_Name')] || '').trim(), morada, cp: String(r[ix('Zip')] || '').slice(0, 5), cidade: M.nomeBonito(r[ix('City')] || ''), tel, lic: [], ativs: [] });
+      if (!porEmp.has(k)) porEmp.set(k, { nome, dba: String(r[ix('DBA_Name')] || '').split(/,(?!\s*(?:LLC|INC|CO|CORP|LTD|LLP|LP|PLLC|PA|PC)\b)|;|\s\/\s/i)[0].trim(), morada, cp: String(r[ix('Zip')] || '').slice(0, 5), cidade: M.nomeBonito(String(r[ix('City')] || '').toUpperCase()), tel, lic: [], ativs: [] });
       const o = porEmp.get(k); o.lic.push(`${sub} ${r[ix('Lic_Number')]}${ate ? ` (valid until ${ate})` : ''}`); if (!o.ativs.includes(ativ)) o.ativs.push(ativ);
     }
   }
@@ -425,29 +427,42 @@ function usMn() {
 // esferas só de projeto, estradas, drenagem agrícola e telecomunicações ficam de fora.
 const ESFERA_LV = [[/^Ēku būvdarbu/i, 'construcao_geral'], [/^Elektroietaišu izbūves/i, 'eletricistas'], [/^Siltumapgādes, ventilācijas/i, 'climatizacao_avac'],
   [/^Ūdensapgādes un kanalizācijas/i, 'picheleiros'], [/gāzapgādes/i, 'gas'], [/^Restaurācijas būvdarbu/i, 'fachadas'], [/^Arhitekta prakse/i, 'arquitetura_projetos']];
-const FORMA_LV = /^(Sabiedrība ar ierobežotu atbildību|Akciju sabiedrība|Pilnsabiedrība|Komandītsabiedrība)$/;
+// PS/KS (Pilnsabiedrība, Komandītsabiedrība) são quase sempre consórcios para uma obra pública: ficam de fora
+const FORMA_LV = /^(Sabiedrība ar ierobežotu atbildību|Akciju sabiedrība)$/;
 // nome à maneira letã: forma abreviada à frente e a marca entre aspas — "Sabiedrība ar ierobežotu atbildību "X"", "SIA X", ""X" SIA" → SIA "X"
 const nomeLv = s => {
   let t = String(s || '').trim().replace(/\s+/g, ' ').replace(/[“”„]/g, '"')
     .replace(/^Sabiedrība ar ierobežotu atbildību\b\s*/i, 'SIA ').replace(/^Akciju sabiedrība\b\s*/i, 'AS ').replace(/^Pilnsabiedrība\b\s*/i, 'PS ').replace(/^Komandītsabiedrība\b\s*/i, 'KS ');
   let forma = (t.match(/^(SIA|AS|PS|KS)\b/) || t.match(/\b(SIA|AS|PS|KS)$/) || [])[1] || '';
-  let marca = t.replace(/^(SIA|AS|PS|KS)\b\s*/, '').replace(/\s*\b(SIA|AS|PS|KS)$/, '').replace(/"/g, '').trim();
+  let marca = t.replace(/^(SIA|AS|PS|KS)\b\s*/, '').replace(/\s*\b(SIA|AS|PS|KS)$/, '').replace(/"/g, '').replace(/[\s,]+$/, '').trim();
   if (marca === marca.toUpperCase() && marca.length > 3) marca = marca.split(' ').map(w => w.length <= 3 ? w : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');   // siglas curtas (RBS) ficam
   return forma ? `${forma} "${marca}"` : marca;
 };
 async function lvBis() {
-  const R = '528504c4-7391-4d92-9824-b94f38a7fc9c', out = [];
+  const R = '528504c4-7391-4d92-9824-b94f38a7fc9c', out = [], porEmp = new Map();
   const filtro = encodeURIComponent(JSON.stringify({ Aktualais_statuss: 'Aktīvs' }));
-  for (let off = 0; ; off += 10000) {
-    const j = await getJ(`https://data.gov.lv/dati/api/3/action/datastore_search?resource_id=${R}&limit=10000&offset=${off}&filters=${filtro}`, 180000);
-    const L = (j && j.result && j.result.records) || [];
-    for (const x of L) {
+  // o registo traz uma linha por cada ano em que a empresa foi classificada (10 ou mais por empresa): fica só a mais recente
+  for (let off = 0, lidas = 0; ; off += 10000) {
+    const j = await getJ(`https://data.gov.lv/dati/api/3/action/datastore_search?resource_id=${R}&limit=10000&offset=${off}&sort=_id&filters=${filtro}`, 180000);
+    const L = (j && j.result && j.result.records) || []; lidas += L.length;
+    for (const x of L) { const nr = String(x.Registracijas_numurs_mitnes_valsti || '').replace(/\D/g, ''), dt = String(x.Aktualas_kvalifikacijas_klases_pieskirsanas_datums || '').slice(0, 10);
+      if (nr && (!porEmp.has(nr) || dt > porEmp.get(nr).dt)) porEmp.set(nr, { x, dt }); }
+    console.log(`[lv-bis] ${lidas} linhas ativas lidas | ${porEmp.size} empresas`);
+    if (L.length < 10000) break; await dorme(2000);
+  }
+  // a classe é anual: mostra-se se for deste ano ou do anterior; quem já foi classificado mas não o é há mais de 2 anos pode estar parado
+  // (continua "Aktīvs" no registo) e fica de fora; sem classe nenhuma são sobretudo ateliês e empresas novas
+  const ano = new Date().getFullYear(), recente = (ano - 1) + '-01-01', parada = (ano - 2) + '-01-01';
+  for (const [regNr, { x, dt }] of porEmp) {
+      if (dt && dt < parada) continue;
       if (x.Mitnes_valsts !== 'LV' || !FORMA_LV.test(String(x.Komersanta_veids || '').trim())) continue;
       const nN = require('./ficha').N(x.Nosaukums || '');
       // empresas municipais e distribuidoras (Jūrmalas ūdens é a empresa das águas de Jūrmala, não um canalizador)
-      if (/\b(UDENS|SILTUMS|SILTUMTIKLI|NAMSAIMNIEKS|NAMU PARVALDE|KOMUNALIE|KOMUNALAIS|LATVENERGO|SADALES TIKLS|LATVIJAS GAZE|GASO|CONEXUS|PASVALDIBAS)\b/.test(nN)) continue;
+      if (/\b(UDENS|SILTUMS|SILTUMTIKLI|NAMSAIMNIEKS|NAMU PARVALDE|NAMU APSAIMNIEKO\w*|KOMUNAL\w*|DZIVOKLU|LABIEKARTO\w*|AUTOTRANSPORT\w*|LATVENERGO|SADALES TIKLS|LATVIJAS GAZE|GASO|CONEXUS|PASVALDIBAS)\b|S ENERGIJA$|MINING/.test(nN.replace(/ (SIA|AS)$/, ''))) continue;
       const esferas = [...new Set(String(x.Darbibas_sferas || '').split(';').map(s => s.trim()).filter(Boolean))];
-      let ativs = [...new Set(esferas.map(e => (ESFERA_LV.find(([re]) => re.test(e)) || [])[1]).filter(Boolean))];
+      const deObra = e => /(būvdarbu|izbūves darbu) vadīšana|^Arhitekta prakse/i.test(e);   // "projektēšana" é projeto, "ekspertīze" peritagem, só "būvuzraudzība" fiscalização
+      esferas.sort((a, b) => deObra(b) - deObra(a));
+      let ativs = [...new Set(esferas.filter(deObra).map(e => (ESFERA_LV.find(([re]) => re.test(e)) || [])[1]).filter(Boolean))];
       // quem também constrói estradas ou drenagem agrícola é empreiteiro de obra pública: faz redes de água e esgoto e obra geral,
       // não é o eletricista nem o canalizador de uma casa
       if (esferas.some(e => /^Ceļu būvdarbu|^Meliorācijas/i.test(e))) ativs = [...new Set(ativs.map(s => s === 'picheleiros' ? 'canalizacao_saneamento' : s))].filter(s => ['construcao_geral', 'canalizacao_saneamento', 'arquitetura_projetos'].includes(s));
@@ -455,22 +470,19 @@ async function lvBis() {
       // quem faz a obra; fica só como arquiteto, se tiver essa esfera
       if (/PROJEKT|BIROJ|UZRAUDZ|EKSPERT|KONSULT|CONSULT|INZENIER|ENGINEER|PROJECT|DESIGN|SUPERVIS|ARHITEKT|ARCHITECT|STUDIJ/.test(nN)) ativs = ativs.filter(s => s === 'arquitetura_projetos');
       if (!ativs.length) continue;
+      // construtora com arquiteto na equipa: o ofício principal é a obra, não o projeto
+      if (ativs.length > 1 && ativs[0] === 'arquitetura_projetos') ativs = [...ativs.slice(1), 'arquitetura_projetos'];
       const adr = String(x.Kontaktu_adrese || x.Juridiska_adrese || '').split(',').map(s => s.trim()).filter(Boolean);
       const cpM = (adr[adr.length - 1] || '').match(/^LV-?(\d{4})$/i); if (!cpM || adr.length < 3) continue;
       const meio = adr.slice(1, -1), cidade = meio.find(s => !/(nov\.|novads|pag\.|pagasts)$/i.test(s)) || meio[0];
       const t1 = (String(x.Kontaktu_talrunis || '').match(/(?:\+?371\s*)?([26]\d(?:\s?\d){6})/) || [])[1];
       const email = (String(x.Kontaktu_e_pasta_adrese || '').toLowerCase().match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/) || [''])[0];
       const web = String(x.Majas_lapa || '').trim().split(/[\s,;]+/)[0].replace(/^(?!https?:\/\/)/i, 'https://');
-      const regNr = String(x.Registracijas_numurs_mitnes_valsti || '').replace(/\D/g, '');
-      if (!regNr) continue;
       out.push({ fonte: 'lv-bis', pais: 'lv', regiao: 'lv', id: 'LV' + regNr, ids: [regNr, x.Registra_numurs], licenca: x.Registra_numurs, nome: nomeLv(x.Nosaukums),
-        forma: x.Komersanta_veids, morada: adr[0], cp: 'LV-' + cpM[1], cidade, lat: null, lng: null, tel: M.telFormatar('lv', t1), email, site: /^https:\/\/[^\s/]+\.[a-z]{2,}/i.test(web) ? web : '',
+        forma: x.Komersanta_veids, morada: adr[0].replace(/(\d+[A-Za-zĀ-ž]?)\s*-\s*\d+[A-Za-z]?$/, '$1'), cp: 'LV-' + cpM[1], cidade, lat: null, lng: null, tel: M.telFormatar('lv', t1), email, site: /^https:\/\/[^\s/]+\.[a-z]{2,}/i.test(web) ? web : '',
         ativs, primario: ativs[0], esferas,
-        prova: `Reģistrēts Būvkomersantu reģistrā, reģ. Nr. ${x.Registra_numurs}${x.Aktuala_kvalifikacijas_klase ? `, ${String(x.Aktuala_kvalifikacijas_klase).replace(/\s*klase\s*$/i, '')} kvalifikācijas klase` : ''}. Darbības sfēras: ${esferas.slice(0, 3).join('; ').toLowerCase()}`,
-        provaUrl: 'https://data.gov.lv/dati/lv/dataset/916d8750-8ad8-4245-bf1a-82c1f4f5b44f', servePart: true });
-    }
-    console.log(`[lv-bis] ${off + L.length} ativos lidos | candidatas ${out.length}`);
-    if (L.length < 10000) break; await dorme(2000);
+        prova: `Reģistrēts Būvkomersantu reģistrā, reģ. Nr. ${x.Registra_numurs}${x.Aktuala_kvalifikacijas_klase && dt >= recente ? `, ${String(x.Aktuala_kvalifikacijas_klase).replace(/\s*klase\s*$/i, '')} kvalifikācijas klase (${dt.slice(0, 4)})` : ''}. Darbības sfēras: ${esferas.slice(0, 3).join('; ').toLowerCase()}`,
+        provaUrl: 'https://data.gov.lv/dati/lv/dataset/916d8750-8ad8-4245-bf1a-82c1f4f5b44f', classeEm: dt, servePart: true });
   }
   return out.filter(c => c.tel || c.email);
 }
@@ -482,8 +494,10 @@ async function lvBis() {
 function ofEmtak(a) {
   const v = +a.emtak_versioon, k4 = String(a.emtak_kood || '').slice(0, 4), t = String(a.emtak_tekstina || '');
   if (k4 === '4100' || k4 === '4120') return ['construcao_geral'];
-  if (k4 === '4321') return ['eletricistas'];
-  if (k4 === '4322') { const ar = /Kütte|ventilats|kliima/i.test(t), agua = /Veetoru|sanitaar/i.test(t); return ar && !agua ? ['climatizacao_avac'] : agua && !ar ? ['picheleiros'] : ['picheleiros', 'climatizacao_avac']; }
+  const k5 = String(a.emtak_kood || '');
+  if (k4 === '4321') return /^4321[23]/.test(k5) ? [] : ['eletricistas'];   // 43212 alarmes e 43213 antenas/telecomunicações não são o eletricista da casa
+  if (k5.startsWith('43223')) return ['climatizacao_avac'];                  // fogões, fornos e lareiras
+  if (k4 === '4322') return k5.startsWith('43221') ? ['climatizacao_avac'] : k5.startsWith('43222') ? ['picheleiros'] : ['picheleiros', 'climatizacao_avac'];
   if (k4 === '4323' && v >= 3) return ['isolamento'];
   if (k4 === '4331') return ['estucadores']; if (k4 === '4332') return ['carpinteiros']; if (k4 === '4333') return ['pavimentos']; if (k4 === '4334') return ['pintores'];
   if (k4 === '4341' && v >= 3) return ['telhados_coberturas']; if (k4 === '4391') return [v >= 3 ? 'pedreiros' : 'telhados_coberturas'];
@@ -491,17 +505,24 @@ function ofEmtak(a) {
   if (k4 === '7111') return ['arquitetura_projetos'];
   return [];
 }
+// o nome diz um ofício (em estónio) que a empresa não declara: contradição, fica de fora — "Saarte Katused" (telhados) declara alvenaria,
+// porque o 43911 mudou de telhados (2008) para alvenaria (2025) e muitos telhadores ficaram com o número antigo
+const NOME_EE = [[/KATUS|\bKATE\b|ROOF/, ['telhados_coberturas']], [/MUURIS|MUURI\b|MUURITOO/, ['pedreiros']], [/ELEKT/, ['eletricistas']], [/\bTORU\b|TORUTOO|TORUMEE/, ['picheleiros', 'climatizacao_avac']],
+  [/PORAND|PARKETT|PLAAT|PLAADI|FLOOR/, ['pavimentos']], [/MAALR|MAALER|VARVI/, ['pintores']], [/KROHV/, ['estucadores']], [/ARHITEKT/, ['arquitetura_projetos']], [/KAEVE/, ['escavacao']], [/LAMMUT/, ['demolicao']],
+  [/KAMIN|\bAHI\b|AHJU|POTTSEP/, ['climatizacao_avac']], [/WOOD|PUIT|PUIDU/, ['carpinteiros', 'construcao_geral']], [/TRANSPORT|\bVEOD\b/, ['escavacao']], [/HALJASTUS|\bAED\b|AIAND|\bILU\b|INVEST|TOOJOU|PERSONAL/, []]];
+const contradizEe = (nN, ativs) => NOME_EE.some(([re, s]) => re.test(nN) && !s.some(x => ativs.includes(x)));
 // nome à maneira estónia: marca e forma no fim — "osaühing KRIHAN VIIMISTLUS", "OÜ Ideaalkaminad", "aktsiaselts Electrum" → "Krihan Viimistlus OÜ", "Ideaalkaminad OÜ", "Electrum AS"
 const FORMAS_EE = [[/^osaühing(?=\s)/i, 'OÜ'], [/^aktsiaselts(?=\s)/i, 'AS'], [/^usaldusühing(?=\s)/i, 'UÜ'], [/^täisühing(?=\s)/i, 'TÜ'], [/^(OÜ|AS|UÜ|TÜ)(?=\s)/, null]];   // \b não vê o "Ü" como letra
 const nomeEe = s => {
   let t = String(s || '').trim().replace(/\s+/g, ' ').replace(/[“”„]/g, '"'), forma = (t.match(/\s(OÜ|AS|UÜ|TÜ)$/) || [])[1] || '';
+  t = t.replace(/\sosaühing$/i, ' OÜ').replace(/\saktsiaselts$/i, ' AS'); forma = forma || (t.match(/\s(OÜ|AS)$/) || [])[1] || '';
   for (const [re, f] of FORMAS_EE) if (re.test(t)) { forma = f || t.match(re)[1]; t = t.replace(re, '').trim(); break; }
   t = t.replace(/\s(OÜ|AS|UÜ|TÜ)$/, '').replace(/^"(.*)"$/, '$1').trim();
   if (t === t.toUpperCase() && t.length > 3) t = t.split(' ').map(w => w.length <= 3 ? w : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
   return forma ? `${t} ${forma}` : t;
 };
 function eeRik() {
-  const out = [];
+  const out = []; let contradiz = 0;
   for (const l of fs.readFileSync(dados('ee-construcao.jsonl'), 'utf8').split('\n')) {
     if (!l.trim()) continue; let r; try { r = JSON.parse(l); } catch (_) { continue; }
     const y = r.yldandmed || {};
@@ -509,6 +530,10 @@ function eeRik() {
     const ativas = (y.teatatud_tegevusalad || []).filter(a => !a.lopp_kpv), pr = ativas.find(a => a.on_pohitegevusala);
     const ativs0 = pr ? ofEmtak(pr) : []; if (!ativs0.length) continue;   // a atividade principal manda
     const ativs = [...new Set([...ativs0, ...ativas.filter(a => a !== pr).flatMap(ofEmtak)])];
+    const nEe = require('./ficha').N(r.nimi || '');
+    if (contradizEe(nEe, ativs)) { contradiz++; continue; }
+    // 43911 de 2025 (alvenaria) como principal: entre eles há telhadores que ficaram com o número de 2008; só conta se o nome disser alvenaria
+    if (+pr.emtak_versioon >= 3 && /^43911/.test(String(pr.emtak_kood)) && !/MUUR|\bKIVI|BETOON/.test(nEe)) { contradiz++; continue; }
     const ctt = (y.sidevahendid || []).filter(s => !s.lopp_kpv), um = liik => (ctt.find(s => s.liik === liik) || {}).sisu || '';
     const tel = M.telFormatar('ee', um('TEL') || um('MOB')), email = (String(um('EMAIL')).toLowerCase().match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/) || [''])[0];
     const web = String(um('WWW')).trim().split(/[\s,;]+/)[0].replace(/^(?!https?:\/\/)/i, 'https://');
@@ -516,12 +541,12 @@ function eeRik() {
     if (partes.length < 3 || !ad.postiindeks) continue;
     const mun = partes[1], cidade = /\bvald$/.test(mun) ? partes[2].replace(/\s+(alevik|alev|küla|linn)$/, '') : mun.replace(/\s+linn$/, '');
     out.push({ fonte: 'ee-rik', pais: 'ee', regiao: 'ee', id: 'EE' + r.ariregistri_kood, ids: [String(r.ariregistri_kood)], nome: nomeEe(r.nimi), forma: y.oiguslik_vorm,
-      morada: partes[partes.length - 1].replace(/(\d+[A-Za-z]?)-\d+$/, '$1'), cp: String(ad.postiindeks), cidade, lat: null, lng: null, tel, email, site: /^https:\/\/[^\s/]+\.[a-z]{2,}/i.test(web) ? web : '',   // "Rahu tn 46-64" = casa 46, apartamento 64
+      adrCompleta: partes.join(', ').replace(/(\d+[A-Za-z]?)-\d+$/, '$1'), morada: partes[partes.length - 1].replace(/(\d+[A-Za-z]?)-\d+$/, '$1'), cp: String(ad.postiindeks), cidade, lat: null, lng: null, tel, email, site: /^https:\/\/[^\s/]+\.[a-z]{2,}/i.test(web) ? web : '',   // "Rahu tn 46-64" = casa 46, apartamento 64
       ativs, primario: ativs[0],
       prova: `Registreeritud äriregistris (registrikood ${r.ariregistri_kood}), põhitegevusala EMTAK ${pr.emtak_kood} ${String(pr.emtak_tekstina || '').trim()}`,
       provaUrl: 'https://ariregister.rik.ee/est/company/' + r.ariregistri_kood, servePart: true });
   }
-  console.log(`[ee-rik] sociedades registadas com atividade principal de construção ${out.length}`);
+  console.log(`[ee-rik] sociedades registadas com atividade principal de construção ${out.length} | fora porque o nome contradiz o ofício ${contradiz}`);
   return out.filter(c => c.tel || c.email);
 }
 
