@@ -747,6 +747,9 @@ const translations = {
     heroUserCta:'Anunciar Empresa',
     // Master sector toggle
     sectorAllLabel:'Todas as áreas',
+    areaPergunta:"De que serviço precisa?", areaDica:"Escolha a área e depois a atividade",
+    areaEscolhidas:"{n} atividades escolhidas", areaEscolhida1:"1 atividade escolhida", areaVer:"Ver empresas",
+    areaExemplos:{ estrutura_fundacao:"Pedreiros, betão", instalacoes:"Eletricista, água, AVAC", acabamentos:"Pintura, pavimentos, azulejo", carpintaria:"Carpinteiros, móveis", serralharia_metal:"Alumínio, vidro, portões", exterior_jardim:"Telhados, piscinas", projeto_gestao:"Arquitetos, engenheiros", chave_na_mao:"Casas e remodelações" },
     sectorAllSelectAll:'Selecionar todas as áreas',
     sectorAllDeselectAll:'Desmarcar todas as áreas', sectorSelectAllHere:'Selecionar todas',
     // Empty-state hint when no sector selected
@@ -1595,6 +1598,9 @@ const translations = {
     heroUserTagline:'Want to advertise your company on the marketplace?',
     heroUserCta:'Advertise Company',
     sectorAllLabel:'All areas',
+    areaPergunta:"What do you need done?", areaDica:"Choose an area, then the activity",
+    areaEscolhidas:"{n} activities selected", areaEscolhida1:"1 activity selected", areaVer:"See companies",
+    areaExemplos:{ estrutura_fundacao:"Masonry, concrete, digging", instalacoes:"Electrics, plumbing, HVAC", acabamentos:"Painting, floors, tiles", carpintaria:"Carpenters, furniture", serralharia_metal:"Aluminium, glass, gates", exterior_jardim:"Roofs, pools, gardens", projeto_gestao:"Architects, engineers", chave_na_mao:"Homes and renovations" },
     sectorAllSelectAll:'Select all areas',
     sectorAllDeselectAll:'Deselect all areas', sectorSelectAllHere:'Select all',
     emptySectorTitle:'Select an area of activity',
@@ -2442,6 +2448,9 @@ const translations = {
     heroUserTagline:'Vous souhaitez annoncer votre entreprise sur le marketplace ?',
     heroUserCta:'Annoncer Entreprise',
     sectorAllLabel:'Tous les domaines',
+    areaPergunta:"De quel service avez-vous besoin ?", areaDica:"Choisissez un domaine, puis l’activité",
+    areaEscolhidas:"{n} activités choisies", areaEscolhida1:"1 activité choisie", areaVer:"Voir les entreprises",
+    areaExemplos:{ estrutura_fundacao:"Maçonnerie, béton", instalacoes:"Électricité, plomberie", acabamentos:"Peinture, sols, carrelage", carpintaria:"Menuisiers, meubles", serralharia_metal:"Aluminium, verre, portails", exterior_jardim:"Toitures, piscines", projeto_gestao:"Architectes, ingénieurs", chave_na_mao:"Maisons et rénovations" },
     sectorAllSelectAll:'Sélectionner tous les domaines',
     sectorAllDeselectAll:'Désélectionner tous les domaines', sectorSelectAllHere:'Tout sélectionner',
     emptySectorTitle:'Sélectionnez un domaine d’activité',
@@ -3284,6 +3293,9 @@ const translations = {
     heroUserTagline:'¿Quiere anunciar su empresa en el marketplace?',
     heroUserCta:'Anunciar Empresa',
     sectorAllLabel:'Todas las áreas',
+    areaPergunta:"¿Qué servicio necesita?", areaDica:"Elija un área y después la actividad",
+    areaEscolhidas:"{n} actividades elegidas", areaEscolhida1:"1 actividad elegida", areaVer:"Ver empresas",
+    areaExemplos:{ estrutura_fundacao:"Albañiles, hormigón", instalacoes:"Electricista, fontanería", acabamentos:"Pintura, suelos, azulejos", carpintaria:"Carpinteros, muebles", serralharia_metal:"Aluminio, vidrio", exterior_jardim:"Tejados, piscinas", projeto_gestao:"Arquitectos, ingenieros", chave_na_mao:"Casas y reformas" },
     sectorAllSelectAll:'Seleccionar todas las áreas',
     sectorAllDeselectAll:'Deseleccionar todas las áreas', sectorSelectAllHere:'Seleccionar todas',
     emptySectorTitle:'Seleccione un área de actividad',
@@ -4123,6 +4135,9 @@ const translations = {
     heroUserTagline:'Möchten Sie Ihr Unternehmen im Marketplace inserieren?',
     heroUserCta:'Unternehmen inserieren',
     sectorAllLabel:'Alle Bereiche',
+    areaPergunta:"Was brauchen Sie?", areaDica:"Bereich wählen, dann die Tätigkeit",
+    areaEscolhidas:"{n} Tätigkeiten ausgewählt", areaEscolhida1:"1 Tätigkeit ausgewählt", areaVer:"Unternehmen ansehen",
+    areaExemplos:{ estrutura_fundacao:"Maurer, Beton, Aushub", instalacoes:"Elektro, Sanitär, Klima", acabamentos:"Maler, Böden, Fliesen", carpintaria:"Schreiner, Möbel", serralharia_metal:"Aluminium, Glas, Tore", exterior_jardim:"Dächer, Pools, Gärten", projeto_gestao:"Architekten, Ingenieure", chave_na_mao:"Häuser, Sanierungen" },
     sectorAllSelectAll:'Alle Bereiche auswählen',
     sectorAllDeselectAll:'Auswahl aller Bereiche aufheben', sectorSelectAllHere:'Alle auswählen',
     emptySectorTitle:'Wählen Sie einen Tätigkeitsbereich',
@@ -7830,7 +7845,14 @@ function renderSectorFilters() {
     renderSectorFilters();
     applyFilters();
   });
-  container.appendChild(allBtn);
+
+  // Topo da barra (computador): a pergunta que diz o que fazer e, à direita,
+  // "Todas as áreas" e "Limpar". Os mosaicos ficam por baixo, em toda a largura.
+  const topo = document.createElement('div');
+  topo.className = 'cat-topo';
+  topo.innerHTML = `<span class="cat-pergunta">${escHtml(t('areaPergunta'))}</span><span class="cat-dica" aria-live="polite">${escHtml(_areaDicaTxt())}</span>`;
+  topo.appendChild(allBtn);
+  container.appendChild(topo);
 
   // Company count per subcategory — total count regardless of radius
   const subCounts = {};
@@ -7857,7 +7879,7 @@ function renderSectorFilters() {
 
     // Build dropdown HTML with translated labels
     let dropdownHTML = `<div class="cat-dropdown">`;
-    dropdownHTML += `<div class="cat-dd-all" data-group="${groupKey}">☰ ${t('sectorSelectAllHere')} · ${shortName}</div>`;
+    dropdownHTML += `<div class="cat-dd-all" data-group="${groupKey}" role="button" tabindex="0">☰ ${t('sectorSelectAllHere')} · ${shortName}</div>`;
 
     Object.entries(group.categories).forEach(([catKey, cat]) => {
       const catLabel = sg[catKey] || cat.label;
@@ -7866,16 +7888,19 @@ function renderSectorFilters() {
         const isActive = activeSectors.has(subKey) ? ' active' : '';
         const tLabel = sc[subKey] || subLabel;
         const cnt = subCounts[subKey] || 0;
-        dropdownHTML += `<div class="cat-dd-item${isActive}" data-sector="${subKey}"><span class="cat-dd-label">${tLabel}</span>${cnt > 0 ? ` <span class="cat-dd-count">${cnt}</span>` : ''}</div>`;
+        dropdownHTML += `<div class="cat-dd-item${isActive}" data-sector="${subKey}" role="checkbox" tabindex="0" aria-checked="${!!isActive}"><span class="cat-dd-label">${tLabel}</span>${cnt > 0 ? ` <span class="cat-dd-count">${cnt}</span>` : ''}</div>`;
       });
     });
-    dropdownHTML += `</div>`;
+    dropdownHTML += `<div class="cat-dd-pe"><button type="button" class="cat-dd-ver">${escHtml(t('areaVer'))} →</button></div></div>`;
 
-    // Computador: ícone por cima; nome, atividades escolhidas e seta por baixo
+    // Computador: mosaico com ícone a cores, nome, atividades escolhidas, seta e
+    // (nos ecrãs largos) exemplos do que a área inclui
     const nEscolhidas = allSubKeys.filter(k => activeSectors.has(k)).length;
     catItem.innerHTML = `
+      <span class="cat-alvo" role="button" tabindex="0" aria-expanded="false">
       <span class="cat-ico" aria-hidden="true"><i data-lucide="${_iconesGrupos()[groupKey] || 'box'}"></i></span>
-      <span class="cat-row"><span class="cat-label">${shortName}</span><span class="cat-cnt"${nEscolhidas ? '' : ' hidden'}>${nEscolhidas || ''}</span><span class="cat-arrow" aria-hidden="true">▾</span></span>
+      <span class="cat-txt"><span class="cat-row"><span class="cat-label">${shortName}</span><span class="cat-cnt"${nEscolhidas ? '' : ' hidden'}>${nEscolhidas || ''}</span><span class="cat-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></span><span class="cat-ex">${escHtml((t('areaExemplos') || {})[groupKey] || '')}</span></span>
+      </span>
       ${dropdownHTML}
     `;
 
@@ -7905,14 +7930,25 @@ function renderSectorFilters() {
       });
     });
 
+    // Teclado: Enter/Espaço abre o menu e escolhe atividades, Escape fecha-o
+    const alvo = catItem.querySelector('.cat-alvo');
+    alvo.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); catItem.click(); }
+    });
+    catItem.addEventListener('keydown', (e) => {
+      const op = e.target.closest('.cat-dd-item,.cat-dd-all');
+      if (op && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); op.click(); return; }
+      if (e.key === 'Escape' && catItem.classList.contains('open')) { e.stopPropagation(); _fechaMenusAreas(); alvo.focus(); }
+    });
+    catItem.querySelector('.cat-dd-ver').addEventListener('click', (e) => { e.stopPropagation(); _fechaMenusAreas(); });
+
     // Click to toggle dropdown (fixed position)
     const dropdown = catItem.querySelector('.cat-dropdown');
     catItem.addEventListener('click', (e) => {
       e.stopPropagation();
       const isOpen = dropdown.classList.contains('show');
       // Close all other open dropdowns
-      document.querySelectorAll('.cat-dropdown.show').forEach(d => d.classList.remove('show'));
-      document.querySelectorAll('.cat-item.open').forEach(d => d.classList.remove('open'));
+      _fechaMenusAreas();
       if (!isOpen) {
         // The desktop body uses `zoom` (see the >=1160px rule). A position:fixed
         // element inside a zoomed body has its top/left MULTIPLIED by that zoom,
@@ -7929,6 +7965,7 @@ function renderSectorFilters() {
         dropdown.style.maxHeight = Math.min(560, (window.innerHeight - rect.bottom - bottomBar - 8) / z) + 'px';
         dropdown.classList.add('show');
         catItem.classList.add('open');
+        alvo.setAttribute('aria-expanded', 'true');
         // Measure the ACTUAL (layout) width now it's visible, then clamp left so
         // the whole dropdown — and every activity — stays on screen (never
         // clipped on the right, e.g. for right-side areas like "Chave na Mão").
@@ -7946,7 +7983,7 @@ function renderSectorFilters() {
   const clearSectors = document.createElement('button');
   clearSectors.className = 'cat-clear-btn';
   clearSectors.id = 'sectorClearBtn';
-  clearSectors.title = 'Limpar áreas de atividade';
+  clearSectors.title = t('compareClear');
   clearSectors.style.display = activeSectors.size > 0 ? '' : 'none';
   // Telemóvel: só o ✕. Computador: separador "Limpar" com ícone (ver a CSS).
   const _svgX = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
@@ -7957,7 +7994,7 @@ function renderSectorFilters() {
     updateSectorActiveStates();
     applyFilters();
   });
-  filterContainer.appendChild(clearSectors);
+  topo.appendChild(clearSectors);
 
   // Nota: a fila móvel mostra os 8 GRUPOS de atividade (cada um abre o seu
   // dropdown de subsetores) — já é compacta; não precisa de chip "Mais…".
@@ -7967,13 +8004,26 @@ function renderSectorFilters() {
   // Close all dropdowns when clicking outside
   if (!window._sectorDropdownOutsideListener) {
     window._sectorDropdownOutsideListener = true;
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.cat-dropdown.show').forEach(d => d.classList.remove('show'));
-      document.querySelectorAll('.cat-item.open').forEach(d => d.classList.remove('open'));
-    });
+    document.addEventListener('click', _fechaMenusAreas);
   }
 
   refreshLucide();
+}
+
+function _fechaMenusAreas() {
+  document.querySelectorAll('.cat-dropdown.show').forEach(d => d.classList.remove('show'));
+  document.querySelectorAll('.cat-item.open').forEach(d => {
+    d.classList.remove('open');
+    const a = d.querySelector('.cat-alvo');
+    if (a) a.setAttribute('aria-expanded', 'false');
+  });
+}
+
+// Texto ao lado da pergunta: o que fazer ou, já com escolhas, quantas são.
+function _areaDicaTxt() {
+  const n = activeSectors.size;
+  if (!n) return t('areaDica');
+  return n === 1 ? t('areaEscolhida1') : String(t('areaEscolhidas')).replace('{n}', n);
 }
 
 // Lightweight: only swap translated text in the already-rendered sector
@@ -7996,12 +8046,20 @@ function refreshSectorFilterLabels() {
     const labelEl = item.querySelector('.cat-label');
     if (labelEl) labelEl.textContent = label;
     const all = item.querySelector('.cat-dd-all');
-    if (all) all.textContent = '☰ ' + label;
+    if (all) all.textContent = '☰ ' + t('sectorSelectAllHere') + ' · ' + label;
+    const ex = item.querySelector('.cat-ex');
+    if (ex) ex.textContent = (t('areaExemplos') || {})[key] || '';
+    const ver = item.querySelector('.cat-dd-ver');
+    if (ver) ver.textContent = t('areaVer') + ' →';
   });
   const masterLabel = container.querySelector('.cat-item-master .cat-label');
   if (masterLabel) masterLabel.textContent = t('sectorAllLabel');
   const clearLabel = container.querySelector('.cat-clear-btn .cat-label');
-  if (clearLabel) clearLabel.textContent = t('compareClear');
+  if (clearLabel) { clearLabel.textContent = t('compareClear'); clearLabel.parentElement.title = t('compareClear'); }
+  const pergunta = container.querySelector('.cat-pergunta');
+  if (pergunta) pergunta.textContent = t('areaPergunta');
+  const dica = container.querySelector('.cat-dica');
+  if (dica) dica.textContent = _areaDicaTxt();
   container.querySelectorAll('.cat-dd-head[data-cat]').forEach(h => {
     const cat = h.dataset.cat;
     h.textContent = sg[cat] || h.textContent;
@@ -8060,7 +8118,9 @@ function updateSectorActiveStates() {
   });
   // Update each dropdown item's active class
   document.querySelectorAll('.cat-dd-item[data-sector]').forEach(item => {
-    item.classList.toggle('active', activeSectors.has(item.dataset.sector));
+    const sel = activeSectors.has(item.dataset.sector);
+    item.classList.toggle('active', sel);
+    item.setAttribute('aria-checked', String(sel));
   });
   // Master "Todas as áreas": checked only while EVERY activity is selected.
   // This used to be computed only when the bar was rebuilt, so the clear-all ✕
@@ -8081,6 +8141,8 @@ function updateSectorActiveStates() {
   // Show/hide clear-all button
   const clearBtn = document.getElementById('sectorClearBtn');
   if (clearBtn) clearBtn.style.display = activeSectors.size > 0 ? '' : 'none';
+  const dica = document.querySelector('#sectorFilters .cat-dica');
+  if (dica) dica.textContent = _areaDicaTxt();
   // O ✕ e o separador ativo (a negrito) ocupam mais largura: volta a medir a
   // barra, senão o ✕ ficava cortado na borda direita.
   fitSectorBar();
@@ -15029,13 +15091,14 @@ function fitSectorBar() {
       window.__fitRetry = setTimeout(fitSectorBar, 200);
       return;
     }
-    // UM tamanho para todos os separadores: 20px (eram 15px; o dono pediu +30%
-    // a 19/12/2026). Os separadores medem o próprio texto; só se a língua não
+    // UM tamanho para todos os mosaicos: 20px, ou 22/25px nos ecrãs largos (o dono
+    // pediu a barra maior a 20/12/2026). Os separadores medem o próprio texto; só se a língua não
     // couber na barra é que o tamanho desce, igual para todos, até 13px. (Antes
     // cada etiqueta encolhia sozinha e a barra ficava com 5 tamanhos e nomes
     // cortados com reticências.)
     labels.forEach(l => l.style.removeProperty('font-size'));
-    let fs = 20;
+    const larg = ub.clientWidth;
+    let fs = larg >= 2200 ? 25 : larg >= 1640 ? 22 : 20;
     for (; fs > 13; fs--) {
       ub.style.setProperty('--cat-fs', fs + 'px');
       // Mede a barra inteira: o botão "Todas" fica fora do .sector-filter-container,
