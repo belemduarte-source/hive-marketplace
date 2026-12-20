@@ -343,7 +343,16 @@
   <!-- BANNER PUBLICITÁRIO — coluna central da grelha do nav (Início e Mapa) -->
   <div class="nav-ad" id="navAdBanner">
     <div class="nav-ad-fallback"></div>
-    <div class="nav-ad-content nav-ad-slide nav-ad-casa active">
+    <!-- "Como funciona" em 15 s: o banner-demo.vN.js troca este texto pela animação (só ≥1280px) -->
+    <div class="nav-ad-content nav-ad-slide nav-ad-demo active" onclick="var i=document.getElementById('searchUnified');if(i){i.focus();i.select();}">
+      <div class="nav-ad-left">
+        <span class="nav-ad-badge">Como funciona</span>
+        <span class="nav-ad-title">Diga o que precisa</span>
+        <span class="nav-ad-sub">Escreva o serviço ou a cidade.</span>
+      </div>
+    </div>
+    <script>/* O slide de demonstração só interessa onde o banner existe (≥1280px): nos outros ecrãs não se pede nada. */(function(){var m=window.matchMedia&&matchMedia('(min-width:1280px)'),p=0;function c(){if(p||!m.matches)return;p=1;var s=document.createElement('script');s.src='/banner-demo.v1.js';document.head.appendChild(s)}if(!m)return;c();if(m.addEventListener)m.addEventListener('change',c)})()</script>
+    <div class="nav-ad-content nav-ad-slide nav-ad-casa">
       <div class="nav-ad-left">
         <span class="nav-ad-badge" data-i18n="adBadge">Exemplo Prático</span>
         <span class="nav-ad-title" data-i18n="adTitle">Construir uma casa?</span>
