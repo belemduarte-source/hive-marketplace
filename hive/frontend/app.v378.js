@@ -500,7 +500,7 @@ const translations = {
     alvaraImpic:'Alvará IMPIC', alvaraImpicTip:'Empresa com alvará de construção registado no IMPIC, a autoridade pública portuguesa da construção.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licença {x} confirmada no registo oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de empreiteiro de obras particulares registado no IMPIC (não é um alvará).', ccFeatSemFiltro:'Nenhuma empresa destacada com estes filtros.',
-    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccDistancia:'Distância', ccAteKm:'Até {x}', recsBtnCurto:'Responda a 3 perguntas', ccPais:'País', ccComAlvara:'Com alvará', ccComAlvaraTip:'Mostrar só empresas com alvará ou licença verificados', ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
+    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccDistancia:'Distância', ccAteKm:'Até {x}', recsBtnCurto:'Responda a 3 perguntas', ccPais:'País', ccComAlvara:'Com alvará', ccComAlvaraTip:'Mostrar só empresas com alvará ou licença verificados', ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
     detailNoActivities:'Sem áreas de atividade indicadas',
     credRequired:'Obrigatória', credOptional:'Opcional',
     credLoginToView:'Inicie sessão para ver',
@@ -1357,7 +1357,7 @@ const translations = {
     alvaraImpic:'IMPIC Licence', alvaraImpicTip:'Holds a construction licence registered with IMPIC, the Portuguese public construction authority.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licence {x} confirmed in the official register', ccCertImpic:'IMPIC certificate', ccCertImpicTip:'Private-works contractor certificate registered with IMPIC (not a full licence).', ccFeatSemFiltro:'No featured companies match these filters.',
-    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccDistancia:'Distance', ccAteKm:'Within {x}', recsBtnCurto:'Answer 3 questions', ccPais:'Country', ccComAlvara:'Licensed', ccComAlvaraTip:'Show only companies with a verified licence', ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
+    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccCopiar:'Copy', ccNumCopiado:'Number copied', ccDistancia:'Distance', ccAteKm:'Within {x}', recsBtnCurto:'Answer 3 questions', ccPais:'Country', ccComAlvara:'Licensed', ccComAlvaraTip:'Show only companies with a verified licence', ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
     detailNoActivities:'No areas of activity listed',
     credRequired:'Required', credOptional:'Optional',
     credLoginToView:'Sign in to view',
@@ -2204,7 +2204,7 @@ const translations = {
     alvaraImpic:'Licence IMPIC', alvaraImpicTip:'Licence de construction enregistrée auprès de IMPIC, autorité publique portugaise de la construction.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licence {x} confirmée dans le registre officiel', ccCertImpic:'Certificat IMPIC', ccCertImpicTip:'Certificat d\'entrepreneur de travaux privés enregistré auprès de l\'IMPIC (pas une licence complète).', ccFeatSemFiltro:'Aucune entreprise mise en avant avec ces filtres.',
-    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccDistancia:'Distance', ccAteKm:'Jusqu’à {x}', recsBtnCurto:'Répondez à 3 questions', ccPais:'Pays', ccComAlvara:'Avec licence', ccComAlvaraTip:'Afficher seulement les entreprises avec une licence vérifiée', ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
+    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccCopiar:'Copier', ccNumCopiado:'Numéro copié', ccDistancia:'Distance', ccAteKm:'Jusqu’à {x}', recsBtnCurto:'Répondez à 3 questions', ccPais:'Pays', ccComAlvara:'Avec licence', ccComAlvaraTip:'Afficher seulement les entreprises avec une licence vérifiée', ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
     detailNoActivities:'Aucun domaine d\'activité indiqué',
     credRequired:'Obligatoire', credOptional:'Facultatif',
     credLoginToView:'Connectez-vous pour voir',
@@ -2448,7 +2448,7 @@ const translations = {
     heroUserTagline:'Vous souhaitez annoncer votre entreprise sur le marketplace ?',
     heroUserCta:'Annoncer Entreprise',
     sectorAllLabel:'Tous les domaines',
-    areaPergunta:"De quel service avez-vous besoin ?", areaDica:"Choisissez un domaine, puis l’activité",
+    areaPergunta:"De quel service avez-vous besoin ?", areaDica:"Le domaine, puis l’activité",
     areaEscolhidas:"{n} activités choisies", areaEscolhida1:"1 activité choisie", areaVer:"Voir les entreprises",
     areaExemplos:{ estrutura_fundacao:"Maçonnerie, béton", instalacoes:"Électricité, plomberie", acabamentos:"Peinture, sols, carrelage", carpintaria:"Menuisiers, meubles", serralharia_metal:"Aluminium, verre, portails", exterior_jardim:"Toitures, piscines", projeto_gestao:"Architectes, ingénieurs", chave_na_mao:"Maisons et rénovations" },
     sectorAllSelectAll:'Sélectionner tous les domaines',
@@ -3053,7 +3053,7 @@ const translations = {
     alvaraImpic:'Licencia IMPIC', alvaraImpicTip:'Licencia de construcción registrada en el IMPIC, autoridad pública portuguesa de la construcción.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licencia {x} confirmada en el registro oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de contratista de obras particulares registrado en el IMPIC (no es una licencia completa).', ccFeatSemFiltro:'Ninguna empresa destacada con estos filtros.',
-    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccDistancia:'Distancia', ccAteKm:'Hasta {x}', recsBtnCurto:'Responde a 3 preguntas', ccPais:'País', ccComAlvara:'Con licencia', ccComAlvaraTip:'Mostrar solo empresas con licencia verificada', ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
+    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccDistancia:'Distancia', ccAteKm:'Hasta {x}', recsBtnCurto:'Responde a 3 preguntas', ccPais:'País', ccComAlvara:'Con licencia', ccComAlvaraTip:'Mostrar solo empresas con licencia verificada', ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
     detailNoActivities:'Sin áreas de actividad indicadas',
     credRequired:'Obligatorio', credOptional:'Opcional',
     credLoginToView:'Inicia sesión para ver',
@@ -3896,7 +3896,7 @@ const translations = {
     alvaraImpic:'IMPIC-Lizenz', alvaraImpicTip:'Bei IMPIC registrierte Baugenehmigung (portugiesische Baubehörde).',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Lizenz {x} im amtlichen Register bestätigt', ccCertImpic:'IMPIC-Zertifikat', ccCertImpicTip:'Bei IMPIC registriertes Zertifikat für private Bauarbeiten (keine volle Lizenz).', ccFeatSemFiltro:'Keine hervorgehobenen Unternehmen mit diesen Filtern.',
-    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccDistancia:'Entfernung', ccAteKm:'Bis {x}', recsBtnCurto:'Beantworten Sie 3 Fragen', ccPais:'Land', ccComAlvara:'Mit Lizenz', ccComAlvaraTip:'Nur Unternehmen mit geprüfter Lizenz anzeigen', ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
+    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccCopiar:'Kopieren', ccNumCopiado:'Nummer kopiert', ccDistancia:'Entfernung', ccAteKm:'Bis {x}', recsBtnCurto:'Beantworten Sie 3 Fragen', ccPais:'Land', ccComAlvara:'Mit Lizenz', ccComAlvaraTip:'Nur Unternehmen mit geprüfter Lizenz anzeigen', ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
     detailNoActivities:'Keine Tätigkeitsbereiche angegeben',
     credRequired:'Erforderlich', credOptional:'Optional',
     credLoginToView:'Zum Anzeigen anmelden',
@@ -4298,7 +4298,8 @@ document.addEventListener('click', (e) => {
   const a = e.target && e.target.closest && e.target.closest('a, #btnSearch');
   if (!a) return;
   if (a.id === 'btnSearch') _ev('pesquisa');
-  else if (/^tel:/i.test(a.getAttribute('href') || '')) _ev('telefone');
+  // o número à vista nos cartões da coluna já contou ao abrir (_ccLigar)
+  else if (/^tel:/i.test(a.getAttribute('href') || '')) { if (!a.closest('.cc-tel')) _ev('telefone'); }
   else if (/wa\.me\//i.test(a.getAttribute('href') || '')) _ev('whatsapp');
   else if (a.classList.contains('dp-social-website')) _ev('site');
 }, true);
@@ -6003,7 +6004,7 @@ async function openCompareModal() {
       val: c => (c.phone?'T':'') + (c.email?'E':'') + (c.website?'W':''),
       render: c => {
         const a = [];
-        if (c.phone) a.push(`<a class="cmp-ct" href="tel:${escHtml(String(c.phone).replace(/\s+/g,''))}" title="${escHtml(c.phone)}">📞</a>`);
+        if (c.phone) a.push(`<a class="cmp-ct" href="${escHtml(_telHref(c.phone))}" title="${escHtml(c.phone)}">📞</a>`);
         if (c.email) a.push(`<a class="cmp-ct" href="mailto:${escHtml(c.email)}" title="${escHtml(c.email)}">✉️</a>`);
         if (c.website) a.push(`<a class="cmp-ct" href="${escHtml(c.website)}" target="_blank" rel="noopener" title="${escHtml(c.website)}">🌐</a>`);
         return a.join('') || null;
@@ -7857,7 +7858,11 @@ function renderSectorFilters() {
   const topo = document.createElement('div');
   topo.className = 'cat-topo';
   topo.innerHTML = `<span class="cat-pergunta">${escHtml(t('areaPergunta'))}</span><span class="cat-dica" aria-live="polite">${escHtml(_areaDicaTxt())}</span>`;
-  topo.appendChild(allBtn);
+  // os dois botões num só bloco: no computador largo o banner fica entre a dica e eles
+  const topoBts = document.createElement('div');
+  topoBts.className = 'cat-topo-bts';
+  topoBts.appendChild(allBtn);
+  topo.appendChild(topoBts);
   container.appendChild(topo);
 
   // Company count per subcategory — total count regardless of radius
@@ -8000,7 +8005,7 @@ function renderSectorFilters() {
     updateSectorActiveStates();
     applyFilters();
   });
-  topo.appendChild(clearSectors);
+  topoBts.appendChild(clearSectors);
 
   // Nota: a fila móvel mostra os 8 GRUPOS de atividade (cada um abre o seu
   // dropdown de subsetores) — já é compacta; não precisa de chip "Mais…".
@@ -9370,7 +9375,7 @@ function _appendListCards(frag, data, start, end) {
     const sectorLabel = (tr.sectors && tr.sectors[c.sector]) || c.sector || '';
     const stars = c.rating > 0 ? '★'.repeat(Math.round(c.rating)) + ` ${c.rating.toFixed(1)}` : `<span class="badge-new">${t('newOnHivex')}</span>`;
     const tags = (c.tags || []).slice(0, 3).map(tag => `<span class="slc-tag">${tag}</span>`).join('');
-    const phoneFrag = c.phone ? `<a class="slc-phone" href="tel:${c.phone}" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${c.phone}</a>` : '';
+    const phoneFrag = c.phone ? `<a class="slc-phone" href="${escHtml(_telHref(c.phone))}" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${c.phone}</a>` : '';
     // WhatsApp: em PT converte 9 dígitos para +351; noutros países exige indicativo no número
     const waNum = _waNumber(c);
     const waFrag = waNum ? `<a class="slc-wa" href="https://wa.me/${waNum}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87zm8.42-18.29A11.8 11.8 0 0 0 12.04 0C5.46 0 .1 5.35.1 11.92c0 2.1.55 4.15 1.6 5.95L0 24l6.28-1.64a11.93 11.93 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.92 0-3.18-1.24-6.17-3.51-8.41z"/></svg></a>` : '';
@@ -9655,7 +9660,7 @@ function _appendNearbyCards(listEl, upTo, sentinel) {
         </div>
         ${c.featured ? '<div class="nc-side"><span class="nc-feat-badge">★ ' + escHtml(t('featuredBadge')) + '</span></div>' : ''}
       </div>
-      <div class="cc-foot">${_ccLocalHtml(c, 'cc-local')}${confia}${_ccAcoesHtml(c)}</div>`;
+      <div class="cc-foot">${_ccLocalHtml(c, 'cc-local')}${confia}${_ccAcoesHtml(c)}</div>${_ccTelHtml(c)}`;
     frag.appendChild(div);
   }
   if (sentinel) listEl.insertBefore(frag, sentinel); else listEl.appendChild(frag);
@@ -9795,13 +9800,69 @@ function _ccConfiancaHtml(c) {
   return out.length ? '<div class="cc-trust">' + out.join('') + '</div>' : '';
 }
 
+// Números de telefone de uma empresa, prontos a mostrar e a marcar. Há fichas com
+// vários números no mesmo campo ("+351 …;+351 …"), às vezes com o último cortado
+// ao meio: separa-os e deixa cair os restos. Devolve [{ txt, tel }].
+function _telLista(phone) {
+  const vistos = new Set();
+  const partes = String(phone || '').split(/[;,|\n]/);
+  // o campo só guarda 40 caracteres: se o último número ficou cortado, não serve
+  const alg = p => p.replace(/\D/g, '').length;
+  if (String(phone || '').length >= 40 && partes.length > 1 && alg(partes[partes.length - 1]) < alg(partes[0])) partes.pop();
+  return partes.map(p => {
+    let txt = p.replace(/\s+/g, ' ').trim();
+    let tel = txt.replace(/\(0\)/g, '').replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
+    // Portugal: 9 algarismos seguidos leem-se melhor em grupos de três
+    const m = tel.match(/^(?:\+|00)351([2-9]\d{8})$/);
+    if (m) { tel = '+351' + m[1]; txt = '+351 ' + m[1].replace(/(\d{3})(?=\d)/g, '$1 '); }
+    return { txt, tel };
+  }).filter(n => n.tel.replace(/\D/g, '').length >= 7 && !vistos.has(n.tel) && vistos.add(n.tel));
+}
+function _telHref(phone) { const n = _telLista(phone)[0]; return 'tel:' + (n ? n.tel : String(phone || '').replace(/[^\d+]/g, '')); }
+
+// "Ligar" num cartão da coluna mostra logo o número no próprio cartão (pedido do
+// dono, 20/12/2026): num computador o que serve é ler ou copiar o número; quem
+// puder ligar dali clica no número. Um de cada vez; o aberto sobrevive ao
+// redesenho da lista quando o mapa mexe.
+var _ccTelAberto = null;
+function _ccTelHtml(c) {
+  const ns = _telLista(c.phone);
+  if (!ns.length) return '';
+  return '<div class="cc-tel" id="ccTel' + Number(c.id) + '" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"' + (_ccTelAberto === Number(c.id) ? '' : ' hidden') + '>' +
+    ns.map(n => '<div class="cc-tel-linha"><a class="cc-tel-num" href="tel:' + escHtml(n.tel) + '" aria-label="' + escHtml(t('fcCall') + ' ' + n.txt) + '">' + escHtml(n.txt) + '</a>' +
+      '<button type="button" class="cc-tel-copiar" data-n="' + escHtml(n.txt) + '" onclick="_ccTelCopiar(this)">' + escHtml(t('ccCopiar')) + '</button></div>').join('') + '</div>';
+}
+function _ccLigar(id, bt) {
+  const abrir = _ccTelAberto !== id;
+  // fechar outro cartão mais acima não pode tirar o botão de baixo do rato
+  const side = _ccSide();
+  const antes = bt ? bt.getBoundingClientRect().top : 0;
+  _ccTelAberto = abrir ? id : null;
+  if (abrir) _ev('telefone');
+  document.querySelectorAll('.cc-card .cc-tel').forEach(el => {
+    const on = el.id === 'ccTel' + _ccTelAberto;
+    el.hidden = !on;
+    const b = el.closest('.cc-card').querySelector('.cc-ligar');
+    if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  });
+  if (bt && side) side.scrollTop += (bt.getBoundingClientRect().top - antes) / (side.getBoundingClientRect().height / side.offsetHeight || 1);
+  const el = abrir && document.getElementById('ccTel' + id);
+  if (el) el.scrollIntoView({ block: 'nearest' });
+}
+window._ccLigar = _ccLigar;
+function _ccTelCopiar(b) {
+  const n = b.dataset.n;
+  try { navigator.clipboard.writeText(n).then(() => showToast(t('ccNumCopiado') + ': ' + n), () => prompt('', n)); } catch (_) { prompt('', n); }
+}
+window._ccTelCopiar = _ccTelCopiar;
+
 // Ações rápidas (aparecem no hover/foco; sempre à vista em ecrãs táteis):
 // Comparar, Ligar (só com telefone) e Pedir orçamento (só com email — o mesmo
 // critério dos cartões da Lista; abre o formulário de pedido dessa empresa sem
 // passar pela ficha, via pedirOrcamento). Nenhum clique abre a ficha.
 function _ccAcoesHtml(c, destacada) {
   const id = Number(c.id);
-  const tel = String(c.phone || '').replace(/[^\d+]/g, '');
+  const tel = _telLista(c.phone)[0];
   const cmp = typeof _compareIds !== 'undefined' && _compareIds.has(id);
   const cmpHtml = '<label class="cc-act cc-cmp' + (cmp ? ' on' : '') + '" title="' + escHtml(t('dpCompare')) + '">' +
       '<input type="checkbox" aria-label="' + escHtml(t('dpCompare') + ' — ' + c.name) + '" ' + (cmp ? 'checked ' : '') + 'onchange="this.parentNode.classList.toggle(\x27on\x27,this.checked);toggleCompare(' + id + ')"/>' +
@@ -9809,9 +9870,9 @@ function _ccAcoesHtml(c, destacada) {
       // quando a coluna estreita esconde a palavra
       '<svg class="cc-cmp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></svg>' +
       '<span class="cc-act-txt">' + escHtml(t('dpCompare')) + '</span></label>';
-  const telHtml = (tel ? '<a class="cc-act cc-ligar" href="tel:' + escHtml(tel) + '" title="' + escHtml(String(c.phone)) + '" aria-label="' + escHtml(t('fcCall') + ' ' + c.phone) + '">' +
+  const telHtml = (tel ? '<button type="button" class="cc-act cc-ligar" aria-expanded="' + (_ccTelAberto === id) + '" aria-controls="ccTel' + id + '" onclick="_ccLigar(' + id + ',this)" title="' + escHtml(tel.txt) + '" aria-label="' + escHtml(t('fcCall') + ' — ' + c.name) + '">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
-      '<span class="cc-act-txt">' + escHtml(t('fcCall')) + '</span></a>' : '');
+      '<span class="cc-act-txt">' + escHtml(t('fcCall')) + '</span></button>' : '');
   const orcHtml = (String(c.email || '').trim() ? '<button type="button" class="cc-act cc-orc" onclick="_ccPedirOrc(' + id + ')">' + escHtml(t('ccPedirOrc')) + '</button>' : '');
   // Pela ordem em que se veem (Tab e leitores de ecrã): nas Destacadas só o
   // pedido de orçamento e o telefone; nas Próximas o pedido fica no fim.
@@ -10247,7 +10308,7 @@ function _featCardHtml(c) {
       '</div><span class="feat-abre" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></div>' +
     (desc ? '<div class="feat-texto" title="' + escHtml(desc) + '">' + escHtml(desc) + '</div>'
       : servicos.length ? '<ul class="feat-servicos">' + servicos.map(s => '<li>' + escHtml(s) + '</li>').join('') + '</ul>' : '') +
-    '<div class="feat-foot cc-foot">' + _ccAcoesHtml(c, true) + '</div>' +
+    '<div class="feat-foot cc-foot">' + _ccAcoesHtml(c, true) + '</div>' + _ccTelHtml(c) +
   '</div>';
 }
 
@@ -11416,7 +11477,7 @@ function callCompany() {
   const c = companies.find(x => x.id === selectedId);
   if (!c) return;
   if (c.phone) {
-    window.open('tel:' + c.phone.replace(/\s/g, ''), '_blank');
+    window.open(_telHref(c.phone), '_blank');
   } else {
     showToast(t('toastPhoneUnavailable'));
   }
@@ -16729,7 +16790,7 @@ function renderLpFeatured() {
     const descTxt = String(c.description || c.address || '').replace(/\s+/g, ' ').trim();
     // ações diretas: ligar / email / site / como chegar (não abrem a ficha)
     const acoes = [];
-    if (c.phone) acoes.push('<a class="fc-act" href="tel:' + escHtml(String(c.phone).replace(/\s+/g, '')) + '" onclick="event.stopPropagation()">📞 ' + escHtml(t('fcCall')) + '</a>');
+    if (c.phone) acoes.push('<a class="fc-act" href="' + escHtml(_telHref(c.phone)) + '" onclick="event.stopPropagation()">📞 ' + escHtml(t('fcCall')) + '</a>');
     if (c.email) acoes.push('<a class="fc-act" href="mailto:' + escHtml(c.email) + '" onclick="event.stopPropagation()">✉️ Email</a>');
     if (c.website) acoes.push('<a class="fc-act" href="' + escHtml(c.website) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">🌐 Site</a>');
     if (isFinite(+c.lat) && isFinite(+c.lng)) acoes.push('<a class="fc-act fc-act-rota" href="https://www.google.com/maps/dir/?api=1&destination=' + (+c.lat) + ',' + (+c.lng) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 ' + escHtml(t('fcRoute')) + '</a>');

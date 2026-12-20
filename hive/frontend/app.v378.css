@@ -5814,3 +5814,103 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
   #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:is(:hover,:focus-within) .cc-chip-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}
   #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:is(:hover,:focus-within) .cc-chip{padding:0 8px}
 }
+/* "Ligar" mostra o número no cartão (pedido do dono, 20/12/2026) */
+.cc-tel[hidden]{display:none !important}
+@media (min-width:1025px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-tel{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding:10px 10px 10px 16px;border-radius:12px;background:rgba(37,99,235,.08);cursor:default}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-tel-linha{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-tel-num{min-width:0;font-size:23px;font-weight:700;line-height:1.25;color:var(--primary-dark);text-decoration:none;user-select:text;overflow-wrap:anywhere}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-tel-num:hover{text-decoration:underline}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-tel-copiar{flex:none;height:40px;padding:0 15px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;font-size:16px;font-weight:600;line-height:1;cursor:pointer}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-tel-copiar:hover{border-color:var(--primary)}
+  #searchPane:not(.vista-lista) > .filter-sidebar :is(.cc-tel-num,.cc-tel-copiar):focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:8px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-ligar[aria-expanded="true"]{border-color:var(--primary);background:rgba(37,99,235,.08)}
+[data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .cc-tel,[data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .cc-ligar[aria-expanded="true"]{background:rgba(96,165,250,.16)}
+[data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .cc-tel-num{color:#bfdbfe}
+}
+@media (min-width:1025px) and (max-width:1279px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-tel-num{font-size:20px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-tel{padding:8px 8px 8px 12px}
+}
+.cat-topo-bts{display:contents}
+/* ══ Banner até às áreas de atividade (pedido do dono, 20/12/2026) ══
+   O banner desce por cima da linha "De que serviço precisa?" — vazia ao centro:
+   a pergunta fica à esquerda dele e "Todas as áreas" à direita — e acaba 8px
+   antes dos mosaicos: 199px de altura (eram 144px). O cabeçalho continua com
+   160px, por isso nada do que está por baixo muda de sítio. Com a ficha aberta
+   (que começa logo abaixo do cabeçalho) volta aos 144px. */
+@media (min-width:1280px){
+  nav.nav-map-grid > #navAdBanner.nav-ad{height:199px !important;align-self:start}
+  body:has(.detail-panel.open) nav.nav-map-grid > #navAdBanner.nav-ad{height:144px !important}
+  /* com sessão iniciada a coluna da direita é mais estreita: guarda o lugar do "Todas as áreas" */
+  nav.nav-map-grid > .nav-right{min-width:170px !important}
+  nav.nav-map-grid > .nav-right:lang(fr){min-width:200px !important}
+  /* a dica acaba antes do banner */
+  #sectorFilters .cat-topo{position:relative}
+  #sectorFilters .cat-topo-bts{display:flex;gap:8px;position:absolute;right:0;top:0}
+  #sectorFilters .cat-topo > .cat-dica{margin-right:calc(100% - clamp(480px, calc(100vw / var(--z, 1) * .45), 680px) - 16px)}
+  #navAdBanner .nav-ad-content{padding:16px 22px 16px 28px;gap:26px}
+  #navAdBanner .nav-ad-left{max-width:340px}
+  #navAdBanner .nav-ad-badge{font-size:15px;padding:4px 13px;margin-bottom:11px}
+  #navAdBanner .nav-ad-title{font-size:30px}
+  #navAdBanner .nav-ad-sub{font-size:18px;margin-top:7px}
+  #navAdBanner .nav-ad-cta{gap:10px}
+  #navAdBanner .nav-ad-cta-text{font-size:18px}
+  #navAdBanner .nav-ad-cta-ring{width:70px;height:70px;font-size:30px}
+}
+@media (min-width:1280px) and (max-height:640px){
+  nav.nav-map-grid > #navAdBanner.nav-ad{height:196px !important}
+}
+@container (max-width:479px){
+  #navAdBanner .nav-ad-content{padding:14px 12px 14px 20px;gap:10px}
+  #navAdBanner .nav-ad-left{flex:1 1 0}
+  #navAdBanner .nav-ad-title{font-size:25px}
+  #navAdBanner .nav-ad-sub{font-size:16px}
+  #navAdBanner .nav-ad-cta{padding:4px}
+  #navAdBanner .nav-ad-cta-text{font-size:16px}
+  #navAdBanner .nav-ad-cta-ring{width:60px;height:60px;font-size:26px}
+}
+@container (min-width:760px){
+  #navAdBanner .nav-ad-slide .nav-ad-steps{gap:10px 10px;max-height:170px}
+  #navAdBanner .nav-ad-step{font-size:17px;padding:8px 14px;gap:8px}
+  #navAdBanner .nav-ad-step span{font-size:17px}
+  #navAdBanner .nav-ad-step .lucide{width:19px;height:19px}
+}
+@container (min-width:760px) and (max-width:1199px){
+  #navAdBanner .nav-ad-left{max-width:270px}
+  #navAdBanner .nav-ad-title{font-size:26px}
+  #navAdBanner .nav-ad-sub{font-size:17px}
+  #navAdBanner .nav-ad-content{gap:18px}
+  #navAdBanner .nav-ad-slide .nav-ad-steps{gap:9px 8px}
+  #navAdBanner .nav-ad-step{font-size:16px;padding:8px 12px;gap:7px}
+  #navAdBanner .nav-ad-step span{font-size:16px}
+}
+@container (min-width:900px){
+  #navAdBanner .story-step{flex-basis:96px;gap:8px}
+  #navAdBanner .story-ico{width:60px;height:60px}
+  #navAdBanner .story-ico svg{width:48px;height:48px}
+  #navAdBanner .story-ico .lucide{width:29px;height:29px}
+  #navAdBanner .story-cap{font-size:13.5px;max-width:100px}
+  #navAdBanner .story-arrow{margin-top:28px}
+}
+@container (min-width:1200px){
+  #navAdBanner .nav-ad-slide .nav-ad-steps{gap:12px 14px;max-width:820px;margin:0 auto}
+  #navAdBanner .nav-ad-step{font-size:19px;padding:11px 18px;gap:10px}
+  #navAdBanner .nav-ad-step span{font-size:19px}
+  #navAdBanner .nav-ad-step .lucide{width:22px;height:22px}
+  #navAdBanner .story-step{flex-basis:130px}
+  #navAdBanner .story-ico{width:74px;height:74px}
+  #navAdBanner .story-ico svg{width:58px;height:58px}
+  #navAdBanner .story-ico .lucide{width:34px;height:34px}
+  #navAdBanner .story-cap{font-size:17px;max-width:130px}
+  #navAdBanner .story-arrow{margin-top:35px}
+}
+/* com a barra do Comparar no fundo do ecrã, o número aberto fica acima dela */
+@media (min-width:1025px){
+  body:has(#compareBar:not([hidden])) .filter-sidebar{padding-bottom:110px}
+  body:has(#compareBar:not([hidden])) .cc-tel{scroll-margin-bottom:125px}
+}
+/* com atividades escolhidas aparece "Limpar": o "Todas" fica só com o ícone para os dois caberem ao lado do banner */
+@media (min-width:1280px){
+  #sectorFilters .cat-topo-bts:has(.cat-clear-btn:not([style*="none"])) .cat-item-master .cat-label{position:absolute !important;width:1px;height:1px;overflow:hidden !important;clip-path:inset(50%)}
+}
