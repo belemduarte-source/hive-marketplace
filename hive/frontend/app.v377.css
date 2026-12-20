@@ -5756,3 +5756,61 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
   #searchPane:not(.vista-lista) > .filter-sidebar #ccChipAval .cc-aval-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}
 }
 @media (min-width:1025px) and (max-width:1499px){#searchPane:not(.vista-lista) > .filter-sidebar #ccChipAval{min-width:0}}
+/* ── Coluna do mapa simples: só o que interessa, com letra maior (pedido do
+   dono, 20/12/2026) ── Saíram a marca de água, o 2.º ofício, o Ver ficha (o
+   cartão abre-a), o Comparar das Destacadas e os contadores repetidos (o total
+   está na pílula do mapa). */
+@media (min-width:1025px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-title{font-size:21px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-sub{font-size:17px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-chips{border-bottom:0}
+  #searchPane:not(.vista-lista) > .filter-sidebar :is(.feat-count,.nearby-count){display:none}
+  #searchPane:not(.vista-lista) > .filter-sidebar :is(.feat-panel-title,.nearby-panel-title){font-size:23px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyRef{font-size:16px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-panel-body{gap:14px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card{padding:20px !important;border-top:1px solid var(--border);border-left:5px solid #f59e0b;background:var(--surface)}
+[data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .feat-card{background:var(--surface)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-name{font-size:23px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-abre{flex:none;width:26px;height:26px;margin-left:auto;color:var(--muted);transition:transform .15s,color .15s}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card:hover .feat-abre{transform:translateX(3px);color:var(--primary)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficios{height:32px;margin-top:8px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficio{font-size:16.5px;padding:5px 13px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-factos .feat-local{font-size:18px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-local::before,#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-local::before{width:18px;height:18px}
+  #searchPane:not(.vista-lista) > .filter-sidebar :is(.feat-texto,.feat-servicos){font-size:18px;line-height:1.45;margin-top:15px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot.cc-foot{gap:10px !important;margin-top:17px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act,#searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act:is(.cc-orc,.cc-ligar){flex:1 1 0;justify-content:center;text-align:center;height:52px;padding:0 12px;font-size:18px;font-weight:700}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-orc{flex-grow:1.5 !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-ligar svg{width:21px;height:21px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-ligar .cc-act-txt{position:static !important;width:auto !important;height:auto !important;margin:0 !important;clip:auto !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar :is(.feat-todas,.list-more-btn){font-size:18px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-cta{font-size:16.5px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-name{font-size:21px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-local{font-size:17.5px}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-desc{font-size:17px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-chip{height:33px;font-size:16px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-chip svg{width:17px;height:17px}
+}
+@media (min-width:1025px) and (max-width:1499px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-title{font-size:19px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-sub{font-size:16px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-card{padding:16px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-name{font-size:21px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar :is(.feat-texto,.feat-servicos){font-size:17px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-factos .feat-local{font-size:17px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficio{font-size:15.5px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-oficios{height:31px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act,#searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act:is(.cc-orc,.cc-ligar){height:48px;padding:0 8px;font-size:17px}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-name{font-size:20px !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-local{font-size:16.5px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-chip{font-size:15px}
+}
+@media (min-width:1025px) and (max-width:1279px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act,#searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act:is(.cc-orc,.cc-ligar){font-size:15.5px;gap:5px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot.cc-foot{gap:7px !important}
+}
+/* com a letra maior, o selo das Próximas também encolhe para o ícone no hover até 1919px */
+@media (min-width:1500px) and (max-width:1919px){
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:is(:hover,:focus-within) .cc-chip-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:is(:hover,:focus-within) .cc-chip{padding:0 8px}
+}

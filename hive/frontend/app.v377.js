@@ -500,7 +500,7 @@ const translations = {
     alvaraImpic:'Alvará IMPIC', alvaraImpicTip:'Empresa com alvará de construção registado no IMPIC, a autoridade pública portuguesa da construção.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licença {x} confirmada no registo oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de empreiteiro de obras particulares registado no IMPIC (não é um alvará).', ccFeatSemFiltro:'Nenhuma empresa destacada com estes filtros.',
-    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccRaio:'Raio', ccPais:'País', ccComAlvara:'Com alvará', ccComAlvaraTip:'Mostrar só empresas com alvará ou licença verificados', ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
+    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccDistancia:'Distância', ccAteKm:'Até {x}', recsBtnCurto:'Responda a 3 perguntas', ccPais:'País', ccComAlvara:'Com alvará', ccComAlvaraTip:'Mostrar só empresas com alvará ou licença verificados', ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
     detailNoActivities:'Sem áreas de atividade indicadas',
     credRequired:'Obrigatória', credOptional:'Opcional',
     credLoginToView:'Inicie sessão para ver',
@@ -1357,7 +1357,7 @@ const translations = {
     alvaraImpic:'IMPIC Licence', alvaraImpicTip:'Holds a construction licence registered with IMPIC, the Portuguese public construction authority.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licence {x} confirmed in the official register', ccCertImpic:'IMPIC certificate', ccCertImpicTip:'Private-works contractor certificate registered with IMPIC (not a full licence).', ccFeatSemFiltro:'No featured companies match these filters.',
-    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccRaio:'Radius', ccPais:'Country', ccComAlvara:'Licensed', ccComAlvaraTip:'Show only companies with a verified licence', ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
+    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccDistancia:'Distance', ccAteKm:'Within {x}', recsBtnCurto:'Answer 3 questions', ccPais:'Country', ccComAlvara:'Licensed', ccComAlvaraTip:'Show only companies with a verified licence', ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
     detailNoActivities:'No areas of activity listed',
     credRequired:'Required', credOptional:'Optional',
     credLoginToView:'Sign in to view',
@@ -2204,7 +2204,7 @@ const translations = {
     alvaraImpic:'Licence IMPIC', alvaraImpicTip:'Licence de construction enregistrée auprès de IMPIC, autorité publique portugaise de la construction.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licence {x} confirmée dans le registre officiel', ccCertImpic:'Certificat IMPIC', ccCertImpicTip:'Certificat d\'entrepreneur de travaux privés enregistré auprès de l\'IMPIC (pas une licence complète).', ccFeatSemFiltro:'Aucune entreprise mise en avant avec ces filtres.',
-    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccRaio:'Rayon', ccPais:'Pays', ccComAlvara:'Avec licence', ccComAlvaraTip:'Afficher seulement les entreprises avec une licence vérifiée', ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
+    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccDistancia:'Distance', ccAteKm:'Jusqu’à {x}', recsBtnCurto:'Répondez à 3 questions', ccPais:'Pays', ccComAlvara:'Avec licence', ccComAlvaraTip:'Afficher seulement les entreprises avec une licence vérifiée', ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
     detailNoActivities:'Aucun domaine d\'activité indiqué',
     credRequired:'Obligatoire', credOptional:'Facultatif',
     credLoginToView:'Connectez-vous pour voir',
@@ -3053,7 +3053,7 @@ const translations = {
     alvaraImpic:'Licencia IMPIC', alvaraImpicTip:'Licencia de construcción registrada en el IMPIC, autoridad pública portuguesa de la construcción.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licencia {x} confirmada en el registro oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de contratista de obras particulares registrado en el IMPIC (no es una licencia completa).', ccFeatSemFiltro:'Ninguna empresa destacada con estos filtros.',
-    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccRaio:'Radio', ccPais:'País', ccComAlvara:'Con licencia', ccComAlvaraTip:'Mostrar solo empresas con licencia verificada', ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
+    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccDistancia:'Distancia', ccAteKm:'Hasta {x}', recsBtnCurto:'Responde a 3 preguntas', ccPais:'País', ccComAlvara:'Con licencia', ccComAlvaraTip:'Mostrar solo empresas con licencia verificada', ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
     detailNoActivities:'Sin áreas de actividad indicadas',
     credRequired:'Obligatorio', credOptional:'Opcional',
     credLoginToView:'Inicia sesión para ver',
@@ -3896,7 +3896,7 @@ const translations = {
     alvaraImpic:'IMPIC-Lizenz', alvaraImpicTip:'Bei IMPIC registrierte Baugenehmigung (portugiesische Baubehörde).',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Lizenz {x} im amtlichen Register bestätigt', ccCertImpic:'IMPIC-Zertifikat', ccCertImpicTip:'Bei IMPIC registriertes Zertifikat für private Bauarbeiten (keine volle Lizenz).', ccFeatSemFiltro:'Keine hervorgehobenen Unternehmen mit diesen Filtern.',
-    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccRaio:'Umkreis', ccPais:'Land', ccComAlvara:'Mit Lizenz', ccComAlvaraTip:'Nur Unternehmen mit geprüfter Lizenz anzeigen', ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
+    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccDistancia:'Entfernung', ccAteKm:'Bis {x}', recsBtnCurto:'Beantworten Sie 3 Fragen', ccPais:'Land', ccComAlvara:'Mit Lizenz', ccComAlvaraTip:'Nur Unternehmen mit geprüfter Lizenz anzeigen', ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
     detailNoActivities:'Keine Tätigkeitsbereiche angegeben',
     credRequired:'Erforderlich', credOptional:'Optional',
     credLoginToView:'Zum Anzeigen anmelden',
@@ -9813,10 +9813,10 @@ function _ccAcoesHtml(c, destacada) {
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
       '<span class="cc-act-txt">' + escHtml(t('fcCall')) + '</span></a>' : '');
   const orcHtml = (String(c.email || '').trim() ? '<button type="button" class="cc-act cc-orc" onclick="_ccPedirOrc(' + id + ')">' + escHtml(t('ccPedirOrc')) + '</button>' : '');
-  // Pela ordem em que se veem (Tab e leitores de ecrã): nas Destacadas o pedido
-  // de orçamento vem primeiro; nas Próximas fica no fim do rodapé.
+  // Pela ordem em que se veem (Tab e leitores de ecrã): nas Destacadas só o
+  // pedido de orçamento e o telefone; nas Próximas o pedido fica no fim.
   return '<div class="cc-acoes" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">' +
-    (destacada ? orcHtml + telHtml + cmpHtml : cmpHtml + telHtml + orcHtml) + '</div>';
+    (destacada ? orcHtml + telHtml : cmpHtml + telHtml + orcHtml) + '</div>';
 }
 // "Pedir orçamento" num cartão com a ficha de OUTRA empresa aberta: o
 // formulário usa o selectedId global, que a ficha aberta também usa (favorito,
@@ -10102,7 +10102,7 @@ function _ccChipsSync() {
   const sl = document.getElementById('radiusSlider');
   const todo = !sl || parseInt(sl.value, 10) >= 100;
   const rv = document.getElementById('ccRaioVal');
-  if (rv) rv.textContent = todo ? t('radiusAll') : sliderToKm(sl.value) + ' km';
+  if (rv) rv.textContent = todo ? t('ccDistancia') : String(t('ccAteKm')).replace('{x}', sliderToKm(sl.value) + ' km');
   const cr = document.getElementById('ccChipRaio');
   if (cr) { cr.setAttribute('aria-expanded', raioAberto ? 'true' : 'false'); cr.classList.toggle('cc-on', !todo); }
   const cp = document.getElementById('ccChipPais');
@@ -10226,9 +10226,10 @@ function _ccOficiosHtml(c, max) {
     '<span class="cc-oficio" data-g="' + escHtml(SUB_TO_SECTOR[s] || (SECTOR_COLORS[s] ? s : '')) + '" title="' + escHtml(sc[s] || s) + '">' + escHtml(sc[s] || s) + '</span>').join('') + '</div>';
 }
 
-// Cartão das Destacadas: logótipo grande, áreas a cores, o que a empresa faz
-// (texto real em duas linhas ou, sem ele, os serviços em etiquetas), onde fica
-// e os botões sempre à vista. A distância só aparece até 150 km.
+// Cartão das Destacadas, só com o que ajuda a escolher (pedido do dono,
+// 20/12/2026): logótipo, nome, ofício, onde fica, o que faz (texto real em duas
+// linhas ou, sem ele, os serviços) e dois botões. O cartão todo abre a ficha; o
+// Comparar está nas Próximas e na Lista. A distância só aparece até 150 km.
 const _FEAT_MAX_KM = 150;
 function _featCardHtml(c) {
   const tr = translations[currentLang] || translations.pt;
@@ -10238,16 +10239,15 @@ function _featCardHtml(c) {
   const g = _ccGrupo(c);
   // Clique no cartão com o rato; o controlo de teclado é o nome (_ccNomeHtml)
   return '<div class="feat-card cc-card" data-company-id="' + c.id + '" data-g="' + g + '" onclick="_ev(\x27destacada\x27);openDetail(' + c.id + ')">' +
-    '<span class="feat-marca" aria-hidden="true">' + _ccIcoSvg(_iconesGrupos()[g] || 'hard-hat') + '</span>' +
     '<div class="feat-top">' + _ccLogoHtml(c, 'feat-logo') +
       '<div class="feat-main">' +
         '<div class="feat-name">' + _ccNomeHtml(c) + '</div>' +
-        _ccOficiosHtml(c, 2) +
+        _ccOficiosHtml(c, 1) +
         '<div class="feat-factos">' + _ccLocalHtml(c, 'feat-local', _FEAT_MAX_KM) + _ccConfiancaHtml(c) + '</div>' +
-      '</div></div>' +
+      '</div><span class="feat-abre" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></div>' +
     (desc ? '<div class="feat-texto" title="' + escHtml(desc) + '">' + escHtml(desc) + '</div>'
       : servicos.length ? '<ul class="feat-servicos">' + servicos.map(s => '<li>' + escHtml(s) + '</li>').join('') + '</ul>' : '') +
-    '<div class="feat-foot cc-foot">' + _ccAcoesHtml(c, true) + '<span class="feat-ver">' + escHtml(t('recsSeeProfile')) + ' →</span></div>' +
+    '<div class="feat-foot cc-foot">' + _ccAcoesHtml(c, true) + '</div>' +
   '</div>';
 }
 
