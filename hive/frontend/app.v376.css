@@ -5722,3 +5722,37 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
   #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act.cc-cmp{padding:0 7px}
   #searchPane:not(.vista-lista) > .filter-sidebar .feat-card .feat-foot .feat-ver{font-size:14px;padding:0 2px}
 }
+/* Filtros (Raio, País, Com alvará) maiores e a encher a linha (pedido do dono, 20/12/2026) */
+@media (min-width:1025px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-chips{gap:10px;padding:16px 14px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-fchip{flex:1 1 auto;justify-content:center;height:54px;padding:0 12px;gap:10px;border-radius:14px;font-size:18px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-fchip svg{width:27px;height:27px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-fchip .cc-seta{font-size:15px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-fchip .cc-estrela{font-size:24px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-pais-lbl{gap:10px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-pais-lbl .lang-flag{width:28px;height:20px;border-radius:3px}
+}
+@media (min-width:1025px) and (max-width:1499px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-chips{gap:8px;padding:14px 12px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-fchip{height:50px;padding:0 8px;gap:7px;font-size:16.5px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-fchip svg{width:24px;height:24px}
+}
+@media (min-width:1025px) and (max-width:1279px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-chips{gap:6px;padding:12px 10px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-fchip{height:46px;padding:0 6px;gap:5px;font-size:15px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-fchip svg{width:21px;height:21px}
+}
+/* "Melhor avaliados" (só com avaliações reais) fica só com a ★ até caber; um
+   país de nome comprido corta com reticências em vez de empurrar a linha */
+@media (min-width:1025px){
+  #searchPane:not(.vista-lista) > .filter-sidebar #ccChipPais{min-width:0;flex-shrink:1}
+  #searchPane:not(.vista-lista) > .filter-sidebar #ccPaisLbl{min-width:0}
+  #searchPane:not(.vista-lista) > .filter-sidebar #ccPaisLbl > span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #searchPane:not(.vista-lista) > .filter-sidebar #ccPaisLbl .lang-flag{flex:none}
+  #searchPane:not(.vista-lista) > .filter-sidebar :is(#ccChipRaio,#ccChipAlvara,#ccChipAval){flex-shrink:0}
+}
+@media (min-width:1025px) and (max-width:2199px){
+  #searchPane:not(.vista-lista) > .filter-sidebar #ccChipAval{flex-grow:0;min-width:52px}
+  #searchPane:not(.vista-lista) > .filter-sidebar #ccChipAval .cc-aval-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}
+}
+@media (min-width:1025px) and (max-width:1499px){#searchPane:not(.vista-lista) > .filter-sidebar #ccChipAval{min-width:0}}

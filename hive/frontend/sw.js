@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hive-v401';
+const CACHE_NAME = 'hive-v402';
 const HTML_FALLBACK = '/index.html';
 const ASSETS = [
   '/manifest.json',
