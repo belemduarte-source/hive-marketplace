@@ -500,7 +500,7 @@ const translations = {
     alvaraImpic:'Alvará IMPIC', alvaraImpicTip:'Empresa com alvará de construção registado no IMPIC, a autoridade pública portuguesa da construção.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licença {x} confirmada no registo oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de empreiteiro de obras particulares registado no IMPIC (não é um alvará).', ccFeatSemFiltro:'Nenhuma empresa destacada com estes filtros.',
-    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccDistancia:'Distância', ccAteKm:'Até {x}', recsBtnCurto:'Responda a 3 perguntas', ccPais:'País', ccComAlvara:'Com alvará', ccComAlvaraTip:'Mostrar só empresas com alvará ou licença verificados', ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
+    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Nenhuma empresa com estes filtros.", ccMinhaLoc:"Usar a minha localização", ccDistDe:"Distâncias a partir de {x}", ctEnviarPedido:"Enviar pedido", ctOrcTexto:"Olá! Gostaria de pedir um orçamento.\n\nServiço: {setor}\nO que preciso: \nLocal da obra: {local}\n\nObrigado.", ctOrcFalta:"Escreva primeiro o que precisa, para a empresa poder responder.", ccDistancia:'Distância', ccAteKm:'Até {x}', recsBtnCurto:'Responda a 3 perguntas', ccPais:'País', ccComAlvara:'Com alvará', ccComAlvaraTip:'Mostrar só empresas com alvará ou licença verificados', ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
     detailNoActivities:'Sem áreas de atividade indicadas',
     credRequired:'Obrigatória', credOptional:'Opcional',
     credLoginToView:'Inicie sessão para ver',
@@ -1357,7 +1357,7 @@ const translations = {
     alvaraImpic:'IMPIC Licence', alvaraImpicTip:'Holds a construction licence registered with IMPIC, the Portuguese public construction authority.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licence {x} confirmed in the official register', ccCertImpic:'IMPIC certificate', ccCertImpicTip:'Private-works contractor certificate registered with IMPIC (not a full licence).', ccFeatSemFiltro:'No featured companies match these filters.',
-    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccCopiar:'Copy', ccNumCopiado:'Number copied', ccDistancia:'Distance', ccAteKm:'Within {x}', recsBtnCurto:'Answer 3 questions', ccPais:'Country', ccComAlvara:'Licensed', ccComAlvaraTip:'Show only companies with a verified licence', ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
+    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccCopiar:'Copy', ccNumCopiado:'Number copied', ccVazia:"No companies match these filters.", ccMinhaLoc:"Use my location", ccDistDe:"Distances from {x}", ctEnviarPedido:"Send request", ctOrcTexto:"Hello! I would like a quote.\n\nService: {setor}\nWhat I need: \nLocation of the work: {local}\n\nThank you.", ctOrcFalta:"Please describe what you need first, so the company can reply.", ccDistancia:'Distance', ccAteKm:'Within {x}', recsBtnCurto:'Answer 3 questions', ccPais:'Country', ccComAlvara:'Licensed', ccComAlvaraTip:'Show only companies with a verified licence', ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
     detailNoActivities:'No areas of activity listed',
     credRequired:'Required', credOptional:'Optional',
     credLoginToView:'Sign in to view',
@@ -2204,7 +2204,7 @@ const translations = {
     alvaraImpic:'Licence IMPIC', alvaraImpicTip:'Licence de construction enregistrée auprès de IMPIC, autorité publique portugaise de la construction.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licence {x} confirmée dans le registre officiel', ccCertImpic:'Certificat IMPIC', ccCertImpicTip:'Certificat d\'entrepreneur de travaux privés enregistré auprès de l\'IMPIC (pas une licence complète).', ccFeatSemFiltro:'Aucune entreprise mise en avant avec ces filtres.',
-    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccCopiar:'Copier', ccNumCopiado:'Numéro copié', ccDistancia:'Distance', ccAteKm:'Jusqu’à {x}', recsBtnCurto:'Répondez à 3 questions', ccPais:'Pays', ccComAlvara:'Avec licence', ccComAlvaraTip:'Afficher seulement les entreprises avec une licence vérifiée', ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
+    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccCopiar:'Copier', ccNumCopiado:'Numéro copié', ccVazia:"Aucune entreprise avec ces filtres.", ccMinhaLoc:"Utiliser ma position", ccDistDe:"Distances depuis {x}", ctEnviarPedido:"Envoyer la demande", ctOrcTexto:"Bonjour ! Je souhaite recevoir un devis.\n\nService : {setor}\nCe dont j’ai besoin : \nLieu des travaux : {local}\n\nMerci.", ctOrcFalta:"Décrivez d’abord votre besoin, pour que l’entreprise puisse répondre.", ccDistancia:'Distance', ccAteKm:'Jusqu’à {x}', recsBtnCurto:'Répondez à 3 questions', ccPais:'Pays', ccComAlvara:'Avec licence', ccComAlvaraTip:'Afficher seulement les entreprises avec une licence vérifiée', ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
     detailNoActivities:'Aucun domaine d\'activité indiqué',
     credRequired:'Obligatoire', credOptional:'Facultatif',
     credLoginToView:'Connectez-vous pour voir',
@@ -3053,7 +3053,7 @@ const translations = {
     alvaraImpic:'Licencia IMPIC', alvaraImpicTip:'Licencia de construcción registrada en el IMPIC, autoridad pública portuguesa de la construcción.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licencia {x} confirmada en el registro oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de contratista de obras particulares registrado en el IMPIC (no es una licencia completa).', ccFeatSemFiltro:'Ninguna empresa destacada con estos filtros.',
-    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccDistancia:'Distancia', ccAteKm:'Hasta {x}', recsBtnCurto:'Responde a 3 preguntas', ccPais:'País', ccComAlvara:'Con licencia', ccComAlvaraTip:'Mostrar solo empresas con licencia verificada', ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
+    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Ninguna empresa con estos filtros.", ccMinhaLoc:"Usar mi ubicación", ccDistDe:"Distancias desde {x}", ctEnviarPedido:"Enviar solicitud", ctOrcTexto:"¡Hola! Quisiera pedir un presupuesto.\n\nServicio: {setor}\nLo que necesito: \nLugar de la obra: {local}\n\nGracias.", ctOrcFalta:"Describa primero lo que necesita, para que la empresa pueda responder.", ccDistancia:'Distancia', ccAteKm:'Hasta {x}', recsBtnCurto:'Responde a 3 preguntas', ccPais:'País', ccComAlvara:'Con licencia', ccComAlvaraTip:'Mostrar solo empresas con licencia verificada', ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
     detailNoActivities:'Sin áreas de actividad indicadas',
     credRequired:'Obligatorio', credOptional:'Opcional',
     credLoginToView:'Inicia sesión para ver',
@@ -3896,7 +3896,7 @@ const translations = {
     alvaraImpic:'IMPIC-Lizenz', alvaraImpicTip:'Bei IMPIC registrierte Baugenehmigung (portugiesische Baubehörde).',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Lizenz {x} im amtlichen Register bestätigt', ccCertImpic:'IMPIC-Zertifikat', ccCertImpicTip:'Bei IMPIC registriertes Zertifikat für private Bauarbeiten (keine volle Lizenz).', ccFeatSemFiltro:'Keine hervorgehobenen Unternehmen mit diesen Filtern.',
-    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccCopiar:'Kopieren', ccNumCopiado:'Nummer kopiert', ccDistancia:'Entfernung', ccAteKm:'Bis {x}', recsBtnCurto:'Beantworten Sie 3 Fragen', ccPais:'Land', ccComAlvara:'Mit Lizenz', ccComAlvaraTip:'Nur Unternehmen mit geprüfter Lizenz anzeigen', ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
+    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccCopiar:'Kopieren', ccNumCopiado:'Nummer kopiert', ccVazia:"Keine Unternehmen mit diesen Filtern.", ccMinhaLoc:"Meinen Standort verwenden", ccDistDe:"Entfernungen ab {x}", ctEnviarPedido:"Anfrage senden", ctOrcTexto:"Hallo! Ich möchte ein Angebot anfragen.\n\nLeistung: {setor}\nWas ich brauche: \nOrt der Arbeiten: {local}\n\nVielen Dank.", ctOrcFalta:"Bitte beschreiben Sie zuerst, was Sie brauchen, damit das Unternehmen antworten kann.", ccDistancia:'Entfernung', ccAteKm:'Bis {x}', recsBtnCurto:'Beantworten Sie 3 Fragen', ccPais:'Land', ccComAlvara:'Mit Lizenz', ccComAlvaraTip:'Nur Unternehmen mit geprüfter Lizenz anzeigen', ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
     detailNoActivities:'Keine Tätigkeitsbereiche angegeben',
     credRequired:'Erforderlich', credOptional:'Optional',
     credLoginToView:'Zum Anzeigen anmelden',
@@ -7736,6 +7736,8 @@ function _geocodePlaceWorldwide(q, comFalha) {
     .catch(() => (comFalha ? { falhou: true } : null));
 }
 function _flyToPlace(hit) {
+  // só povoações: "Portugal" ou "Baviera" não são um ponto de onde medir km
+  _ccDefLugar(hit.zoom >= 10 ? hit.label : '', hit.lat, hit.lng);
   try { if (typeof map !== 'undefined' && map) map.setView([hit.lat, hit.lng], hit.zoom, { animate: true }); } catch (_) {}
   currentMapCenter = [hit.lat, hit.lng];
   try { invalidateDistanceCache(); } catch (_) {}
@@ -8718,6 +8720,7 @@ function fuzzyMatchToken(needle, haystack) {
 // Unified search: detects if input is a city/location or a keyword/company name
 function handleUnifiedSearch(val) {
   try { _renderSearchSuggest(val); } catch (_) {}
+  _ccLugar = null;   // o texto mudou: o lugar anterior já não é o da caixa
   if (!val || !val.trim()) { _keywordFilter = ''; applyFilters(); return; }
   val = val.trim();
   // Known Portuguese city patterns — a place, do NOT use as keyword filter
@@ -8769,6 +8772,7 @@ let _suqPedido = 0;   // só a resposta da pesquisa mais recente conta
 function submitUnifiedSearch(val) {
   const pedido = ++_suqPedido;
   try { _hideSuggest(); } catch (_) {}
+  _ccLugar = null;   // volta a definir-se se o texto for um lugar (_flyToPlace)
   if (!val || !val.trim()) { _keywordFilter = ''; applyFilters(); return; }
   val = val.trim();
   const loc = _tnGeoCatalogo(val, 3);
@@ -9073,6 +9077,7 @@ function updateMarkers(filtered) {
 }
 
 function clearAllFilters() {
+  _ccLugar = null;
   activeSectors.clear();
   activeTag = null;
   window._countryFilter = null;
@@ -9469,9 +9474,21 @@ function _nearbyViewBounds() {
 }
 // Rótulo de distância: até à localização real do utilizador quando a temos;
 // senão até ao centro da vista (o referencial desta secção).
+// O lugar que o visitante pesquisou ("Lisboa"); null sem pesquisa de lugar.
+var _ccLugar = null;
+function _ccDefLugar(label, lat, lng) {
+  const nome = String(label || '').split(',')[0].trim();
+  _ccLugar = nome && isFinite(+lat) && isFinite(+lng) ? { nome: nome.charAt(0).toUpperCase() + nome.slice(1), lat: +lat, lng: +lng } : null;
+}
+function _ccTemGps() { try { return typeof userLocationMarker !== 'undefined' && !!userLocationMarker; } catch (_) { return false; } }
+// Na coluna do mapa só há "N km" quando se sabe de onde: localização do
+// visitante ou lugar pesquisado. Do centro do mapa não diz nada a ninguém.
+function _ccSabeOnde() { return _ccTemGps() || !!_ccLugar; }
 function _nearbyLabelDist(c) {
   let ref = null;
-  try { if (typeof userLocationMarker !== 'undefined' && userLocationMarker) { const ll = userLocationMarker.getLatLng(); ref = [ll.lat, ll.lng]; } } catch (_) {}
+  // o lugar que pesquisou ganha à localização: quem escreve "Lisboa" quer saber dali
+  if (_ccLugar) ref = [_ccLugar.lat, _ccLugar.lng];
+  try { if (!ref && typeof userLocationMarker !== 'undefined' && userLocationMarker) { const ll = userLocationMarker.getLatLng(); ref = [ll.lat, ll.lng]; } } catch (_) {}
   if (!ref) ref = _nearbyViewPoint();
   return calculateDistance(ref[0], ref[1], c.lat, c.lng);
 }
@@ -9510,6 +9527,8 @@ function renderNearbyPanel(filtered, fromMapMove) {
   if (!listEl || !panel) return;
   _nearbyLastFiltered = filtered;
   try { renderFeaturedPanel(filtered); } catch (_) {}
+  const vazia = document.getElementById('colVazia');
+  if (vazia) vazia.hidden = !!filtered.length || !(companies || []).length || !_ccColunaAtiva();
   // Skip work when the panel is hidden by layout (mobile/tablet bottom sheet,
   // or the map tab is inactive). Our own empty-state display:none must NOT be
   // treated as "layout-hidden", otherwise a later re-show would be blocked.
@@ -9531,10 +9550,15 @@ function renderNearbyPanel(filtered, fromMapMove) {
   // (_nearbyLabelDist) — dizê-lo, em vez de parecer a distância ao utilizador.
   const _refEl = document.getElementById('nearbyRef');
   if (_refEl) {
-    let _gps = false;
-    try { _gps = typeof userLocationMarker !== 'undefined' && !!userLocationMarker; } catch (_) {}
+    const _gps = _ccTemGps() && !_ccLugar;
     _refEl.hidden = _gps;
-    if (!_gps) _refEl.textContent = t('nearbyRefCentro');
+    // Redesenha-se só quando muda: o botão não pode perder o foco a cada movimento do mapa
+    const est = _gps ? '' : _ccLugar ? String(t('ccDistDe')).replace('{x}', _ccLugar.nome) : _ccColunaAtiva() ? t('ccMinhaLoc') : t('nearbyRefCentro');
+    if (!_gps && _refEl.dataset.est !== est) {
+      _refEl.dataset.est = est;
+      if (!_ccLugar && _ccColunaAtiva()) _refEl.innerHTML = '<button type="button" class="cc-minha-loc" onclick="this.classList.add(\x27a-ver\x27);detectUserLocation(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>' + escHtml(est) + '</button>';
+      else _refEl.textContent = est;
+    }
   }
 
   const [refLat, refLng] = _nearbyViewPoint();
@@ -9660,7 +9684,8 @@ function _appendNearbyCards(listEl, upTo, sentinel) {
         </div>
         ${c.featured ? '<div class="nc-side"><span class="nc-feat-badge">★ ' + escHtml(t('featuredBadge')) + '</span></div>' : ''}
       </div>
-      <div class="cc-foot">${_ccLocalHtml(c, 'cc-local')}${confia}${_ccAcoesHtml(c)}</div>${_ccTelHtml(c)}`;
+      <div class="cc-linha">${_ccLocalHtml(c, 'cc-local')}${confia}</div>
+      <div class="feat-foot cc-foot nc-foot">${_ccAcoesHtml(c)}</div>${_ccTelHtml(c)}`;
     frag.appendChild(div);
   }
   if (sentinel) listEl.insertBefore(frag, sentinel); else listEl.appendChild(frag);
@@ -9735,7 +9760,8 @@ function _ccNomeHtml(c) {
 function _ccLocalHtml(c, cls, maxKm) {
   const l = _ccLocal(c);
   // maxKm: acima disto a distância não ajuda ("1268 km") — fica a localidade
-  if (maxKm && l && _nearbyLabelDist(c) > maxKm) return '<span class="' + cls + '"><span class="cc-cid">' + escHtml(l) + '</span></span>';
+  if (!_ccSabeOnde() && !l) return '';
+  if (!_ccSabeOnde() || (maxKm && l && _nearbyLabelDist(c) > maxKm)) return '<span class="' + cls + '"><span class="cc-cid">' + escHtml(l) + '</span></span>';
   return '<span class="' + cls + '">' + (l ? '<span class="cc-cid">' + escHtml(l) + ' ·</span>' : '') +
     '<strong class="cc-km">' + escHtml(_ccDist(c)) + '</strong></span>';
 }
@@ -9829,8 +9855,11 @@ function _ccTelHtml(c) {
   const ns = _telLista(c.phone);
   if (!ns.length) return '';
   return '<div class="cc-tel" id="ccTel' + Number(c.id) + '" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"' + (_ccTelAberto === Number(c.id) ? '' : ' hidden') + '>' +
-    ns.map(n => '<div class="cc-tel-linha"><a class="cc-tel-num" href="tel:' + escHtml(n.tel) + '" aria-label="' + escHtml(t('fcCall') + ' ' + n.txt) + '">' + escHtml(n.txt) + '</a>' +
-      '<button type="button" class="cc-tel-copiar" data-n="' + escHtml(n.txt) + '" onclick="_ccTelCopiar(this)">' + escHtml(t('ccCopiar')) + '</button></div>').join('') + '</div>';
+    _telLinhasHtml(ns) + '</div>';
+}
+function _telLinhasHtml(ns) {
+  return ns.map(n => '<div class="cc-tel-linha"><a class="cc-tel-num" href="tel:' + escHtml(n.tel) + '" aria-label="' + escHtml(t('fcCall') + ' ' + n.txt) + '">' + escHtml(n.txt) + '</a>' +
+      '<button type="button" class="cc-tel-copiar" data-i18n="ccCopiar" data-n="' + escHtml(n.txt) + '" onclick="_ccTelCopiar(this)">' + escHtml(t('ccCopiar')) + '</button></div>').join('');
 }
 function _ccLigar(id, bt) {
   const abrir = _ccTelAberto !== id;
@@ -9874,10 +9903,9 @@ function _ccAcoesHtml(c, destacada) {
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
       '<span class="cc-act-txt">' + escHtml(t('fcCall')) + '</span></button>' : '');
   const orcHtml = (String(c.email || '').trim() ? '<button type="button" class="cc-act cc-orc" onclick="_ccPedirOrc(' + id + ')">' + escHtml(t('ccPedirOrc')) + '</button>' : '');
-  // Pela ordem em que se veem (Tab e leitores de ecrã): nas Destacadas só o
-  // pedido de orçamento e o telefone; nas Próximas o pedido fica no fim.
+  // Pela ordem em que se veem; nas Destacadas sem o Comparar.
   return '<div class="cc-acoes" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">' +
-    (destacada ? orcHtml + telHtml : cmpHtml + telHtml + orcHtml) + '</div>';
+    orcHtml + telHtml + (destacada ? '' : cmpHtml) + '</div>';
 }
 // "Pedir orçamento" num cartão com a ficha de OUTRA empresa aberta: o
 // formulário usa o selectedId global, que a ficha aberta também usa (favorito,
@@ -9898,9 +9926,15 @@ window._ccPedirOrc = _ccPedirOrc;
 // filtros), na cor da empresa sobre um fundo claro, para quem não tem
 // logótipo — em vez das iniciais. Só nos cartões da coluna.
 var _ccIcoCache = null;
+// O ofício da empresa que o visitante escolheu na barra das áreas (quem procura
+// "Pintores" vê "Pintores", mesmo que a 1.ª atividade da empresa seja outra).
+function _ccOficioEscolhido(c) {
+  if (typeof activeSectors === 'undefined' || !activeSectors.size) return '';
+  return [c.sector, ...(c.sectors || [])].find(s => s && activeSectors.has(s)) || '';
+}
 function _ccGrupo(c) {
   const g = s => SUB_TO_SECTOR[s] || (SECTOR_COLORS[s] ? s : '');
-  return g(c.sector) || (c.sectors || []).map(g).find(Boolean) || '';
+  return g(_ccOficioEscolhido(c)) || g(c.sector) || (c.sectors || []).map(g).find(Boolean) || '';
 }
 function _ccIcoSvg(nome) {
   if (!_ccIcoCache) _ccIcoCache = new Map();
@@ -9929,7 +9963,7 @@ function _ccLogoHtml(c, cls) {
   }
   const ico = _ccIcoSvg(_iconesGrupos()[_ccGrupo(c)] || 'hard-hat');
   if (!ico) return _logoHtml(c, cls);
-  let cor = c.color || '';
+  let cor = (_ccOficioEscolhido(c) && SECTOR_COLORS[_ccGrupo(c)]) || c.color || '';
   if (!/^#[0-9a-f]{3,8}$/i.test(cor)) { try { cor = getSectorColor(c); } catch (_) { cor = '#2563eb'; } }
   return '<div class="' + cls + ' hx-logo cc-ico" style="--mc:' + cor + '">' + ico + '</div>';
 }
@@ -10238,6 +10272,7 @@ let _featSetDe = null, _featSet = null;
 function renderFeaturedPanel(filtered) {
   const panel = document.getElementById('featPanel');
   const list = document.getElementById('featList');
+  if (panel) panel.classList.remove('feat-sem');
   if (!panel || !list || getComputedStyle(panel).display === 'none') return;
   let feat = (companies || []).filter(c => c.featured && isFinite(+c.lat) && isFinite(+c.lng));
   // Arranque: enquanto o catálogo não chega, as destacadas da última visita
@@ -10251,6 +10286,12 @@ function renderFeaturedPanel(filtered) {
   const cfF = window._countryFilter, soF = _ccSoAlvaraAtivo();
   const filtrou = !!(cfF || soF) && feat.length > 0;
   if (cfF || soF) feat = feat.filter(c => (!cfF || (c.country || 'pt').toLowerCase() === cfF) && (!soF || _ccTemLicenca(c)));
+  // Com um ofício escolhido, só as destacadas que o fazem; se nenhuma faz, o
+  // grupo sai e a coluna começa nas Próximas (decisão do dono, 20/12/2026)
+  if (typeof activeSectors !== 'undefined' && activeSectors.size && !aCarregar) {
+    feat = feat.filter(c => _ccOficioEscolhido(c));
+    if (!feat.length) { list.innerHTML = ''; panel.classList.add('feat-sem'); return; }
+  }
   const cnt = document.getElementById('featCount');
   if (cnt) cnt.textContent = feat.length || (aCarregar ? '…' : 0);
   if (!feat.length) { list.innerHTML = aCarregar ? '' : '<div class="feat-empty">' + escHtml(t(filtrou ? 'ccFeatSemFiltro' : 'featEmpty')) + '</div>'; return; }
@@ -10282,7 +10323,7 @@ window.renderFeaturedPanel = renderFeaturedPanel;
 // mosaicos da barra das áreas). Sem setor reconhecido, nada.
 function _ccOficiosHtml(c, max) {
   const sc = (translations[currentLang] || translations.pt).sectors || {};
-  const todos = [...new Set([c.sector, ...(c.sectors || [])].filter(Boolean))].filter(s => sc[s] || s === c.sector);
+  const todos = [...new Set([_ccOficioEscolhido(c), c.sector, ...(c.sectors || [])].filter(Boolean))].filter(s => sc[s] || s === c.sector);
   return '<div class="cc-oficios">' + todos.slice(0, max).map(s =>
     '<span class="cc-oficio" data-g="' + escHtml(SUB_TO_SECTOR[s] || (SECTOR_COLORS[s] ? s : '')) + '" title="' + escHtml(sc[s] || s) + '">' + escHtml(sc[s] || s) + '</span>').join('') + '</div>';
 }
@@ -11338,6 +11379,7 @@ function _renderDetailPanel(c) {
   // local exato — o bloqueio só fazia desistir quem queria ligar. Login fica
   // para o que precisa de conta: escrever avaliação, reportar, favoritos.
   // O email da empresa continua oculto (a mensagem segue pelo relay).
+  _dpTelFecha();
   const loggedIn = !!JSON.parse(localStorage.getItem('hive_user') || 'null');
   const quoteBar = document.getElementById('dpQuoteBar');
   const loginGate = document.getElementById('dpLoginGate');
@@ -11472,10 +11514,26 @@ function closeDetail() {
 }
 
 // ── CALL / SHARE ────────────────────────────────────────────────────────────
+function _dpTelFecha() {
+  const el = document.getElementById('dpTel');
+  if (el) { el.hidden = true; el.innerHTML = ''; }
+  document.querySelectorAll('#dpQuoteBar .qs-call').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
 function callCompany() {
-  _ev('telefone');
   const c = companies.find(x => x.id === selectedId);
   if (!c) return;
+  // No computador mostra o número na ficha (como nos cartões); no telemóvel liga
+  const ns = _telLista(c.phone), el = document.getElementById('dpTel');
+  if (ns.length && el && window.matchMedia('(min-width:1025px)').matches) {
+    if (!el.hidden) { _dpTelFecha(); return; }
+    _ev('telefone');
+    el.innerHTML = _telLinhasHtml(ns);
+    try { _i18nMarkDirty(); } catch (_) {}
+    el.hidden = false;
+    document.querySelectorAll('#dpQuoteBar .qs-call').forEach(b => b.setAttribute('aria-expanded', 'true'));
+    return;
+  }
+  _ev('telefone');
   if (c.phone) {
     window.open(_telHref(c.phone), '_blank');
   } else {
@@ -13159,6 +13217,7 @@ function _geoCleanup(gen) {
   const b2 = document.getElementById('btnMyLocation');
   if (b)  { b.classList.remove('locating');  b.title = 'Usar localização atual'; }
   if (b2) b2.classList.remove('locating');
+  document.querySelectorAll('.cc-minha-loc').forEach(b3 => b3.classList.remove('a-ver'));
   return true; // current — caller should process result
 }
 
@@ -13204,9 +13263,15 @@ function detectUserLocation(auto = false) {
     if (lb) lb.classList.add('geo-active');
     if (mb) mb.classList.add('geo-active');
 
-    currentMapCenter = [lat, lng];
-    invalidateDistanceCache();
-    if (radiusCircle) radiusCircle.setLatLng([lat, lng]);
+    if (!auto) _ccLugar = null;   // pediu "a minha localização": deixa de contar do lugar pesquisado
+    // Resposta tardia do pedido automático, com um lugar já pesquisado: fica só o
+    // ponto azul — o mapa, o centro e a caixa de pesquisa continuam nesse lugar.
+    const soPonto = !!auto && !!_ccLugar;
+    if (!soPonto) {
+      currentMapCenter = [lat, lng];
+      invalidateDistanceCache();
+      if (radiusCircle) radiusCircle.setLatLng([lat, lng]);
+    }
 
     // Narrow the radius to 50 km ONLY when the user explicitly tapped the
     // locate button ("near me" intent). The automatic boot-time detection
@@ -13221,7 +13286,7 @@ function detectUserLocation(auto = false) {
     // Zoom à localização no toque manual (auto=false) E no pedido feito ao
     // abrir o mapa (auto='soft' — "pergunta e vai lá", pedido do dono). Só a
     // deteção silenciosa de arranque (auto=true) mantém o mapa afastado.
-    if (map && auto !== true) map.flyTo([lat, lng], 13, { duration: 1.8 });
+    if (map && auto !== true && !soPonto) map.flyTo([lat, lng], 13, { duration: 1.8 });
     if (typeof updateRadius === 'function') {
       const _rs = document.getElementById('radiusSlider');
       updateRadius(_rs ? _rs.value : 50);
@@ -13239,6 +13304,8 @@ function detectUserLocation(auto = false) {
       }).addTo(map)
         .bindPopup(`<strong>📍 A sua localização</strong><br><small style="color:#6b7280">Precisão: ±${Math.round(accuracy)} m</small>`);
       if (!auto) userLocationMarker.openPopup();
+      // as distâncias da coluna passam a contar-se daqui
+      try { if (_nearbyLastFiltered) renderNearbyPanel(_nearbyLastFiltered, true); } catch (_) {}
     }
 
     // Reverse-geocode to fill city inputs — fire-and-forget, never blocks UX
@@ -13250,7 +13317,7 @@ function detectUserLocation(auto = false) {
         if (a.country_code) window._userCountry = String(a.country_code).toLowerCase();
         const city  = a.city || a.town || a.village || a.municipality || '';
         const label = [city, a.country].filter(Boolean).join(', ');
-        if (label) {
+        if (label && !_ccLugar) {
           const uni = document.getElementById('searchUnified');
           if (uni && !uni.matches(':focus')) uni.value = label;
           const hero = document.getElementById('heroLocation');
@@ -15838,7 +15905,11 @@ function escHtml(str) {
 // ═══════════════════════════════════════════════════════════════════════════════
 // FEATURE: Contact Form Modal
 // ═══════════════════════════════════════════════════════════════════════════════
-function openContactModal() {
+// Pedido de orçamento (botões dos cartões): título, botão e texto próprios. O
+// texto já diz o serviço; falta o visitante dizer o que precisa e onde.
+var _ctOrc = null;
+function openContactModal(orcamento) {
+  _ctOrc = null;
   // Guests can send messages too — the backend accepts unauthenticated contact
   // with a name + email (rate-limited + honeypot). No more login wall here.
   const user = JSON.parse(localStorage.getItem('hive_user') || 'null');
@@ -15850,6 +15921,16 @@ function openContactModal() {
   if (sub) sub.textContent = t('contactSendTo') + ' ' + c.name;
   const msg = document.getElementById('contactMessage');
   if (msg) msg.value = '';
+  if (orcamento === true && msg) {
+    const s = _ccOficioEscolhido(c) || c.sector, sc = (translations[currentLang] || translations.pt).sectors || {};
+    _ctOrc = String(t('ctOrcTexto')).replace('{setor}', sc[s] || s || '').replace('{local}', _ccLugar ? _ccLugar.nome : '');
+    msg.value = _ctOrc;
+  }
+  msg?.classList.toggle('ct-orc', !!_ctOrc);
+  [['contactModalTitle', 'ccPedirOrc'], ['contactSubmit', 'ctEnviarPedido']].forEach(([id, k]) => {
+    const el = document.getElementById(id);
+    if (el) { el.dataset.i18n = _ctOrc ? k : 'contactTitle'; el.textContent = t(el.dataset.i18n); }
+  });
   // identidade lembrada (convidado) + modelos de um toque
   try {
     const saved = JSON.parse(localStorage.getItem('hivex_guest_contact') || 'null');
@@ -15861,9 +15942,24 @@ function openContactModal() {
     }
   } catch (_) {}
   try { _ctRenderTemplates(c); } catch (_) {}
+  // os modelos de mensagem apagavam o pedido já começado
+  const tpl = document.getElementById('ctTplBar');
+  if (tpl) tpl.style.display = _ctOrc ? 'none' : '';
   _ev('pedido_abrir');
   document.getElementById('contactModal').classList.add('open');
-  setTimeout(() => (user ? msg : document.getElementById('contactGuestName'))?.focus(), 200);
+  setTimeout(() => {
+    const gn = document.getElementById('contactGuestName');
+    const alvo = user || (_ctOrc && gn && gn.value) ? msg : gn;
+    alvo?.focus();
+    if (alvo === msg) _ctOrcCursor();
+  }, 200);
+}
+// O cursor vai logo para a linha "O que preciso:"
+function _ctOrcCursor() {
+  const msg = document.getElementById('contactMessage');
+  if (!msg || !_ctOrc || msg.value !== _ctOrc) return;
+  const p = _ctOrc.split('\n').slice(0, 4).join('\n').length;
+  msg.setSelectionRange(p, p);
 }
 
 function closeContactModal() {
@@ -15882,7 +15978,7 @@ function closeContactModal() {
 function pedirOrcamento(id) {
   if (!companies.some(x => x.id === id)) return;
   selectedId = id;
-  openContactModal();
+  openContactModal(true);
 }
 window.pedirOrcamento = pedirOrcamento;
 // Clique num cartão da lista: no computador a ficha abre por cima, sem sair
@@ -15893,9 +15989,32 @@ function _abrirDaLista(id) {
   else openDetail(id);
 }
 
+// Verdadeiro se o pedido não diz o que é preciso fazer (linha "O que preciso:"
+// em branco; a terra, a assinatura ou o serviço não chegam)
+function _ctOrcVazio(msg) {
+  const nu = s => String(s).replace(/\s+/g, ' ').trim();
+  const rot = l => l.split(':')[0].trim().toLowerCase();
+  const linhas = _ctOrc.split('\n').map(nu).filter(Boolean);
+  const [, rServ, rPreciso, rLocal] = linhas.map(rot);
+  const ls = String(msg).split('\n').map(nu).filter(Boolean);
+  const i = ls.findIndex(l => l.includes(':') && rot(l) === rPreciso);
+  if (i >= 0) {
+    if (ls[i].slice(ls[i].indexOf(':') + 1).trim()) return false;
+    // escreveu na linha de baixo, antes do "Local da obra:"
+    const seg = ls[i + 1];
+    if (seg && rot(seg) !== rLocal && !linhas.includes(seg)) return false;
+    // ou descreveu o trabalho noutro sítio: uma frase, não só o nome ou a terra
+    return !ls.some(l => !linhas.includes(l) && ![rServ, rLocal].includes(rot(l)) && l.split(' ').length >= 4);
+  }
+  // apagou a linha e escreveu à sua maneira
+  const j = ls.findIndex(l => rot(l) === rLocal);
+  return !ls.some((l, k) => !linhas.includes(l) && ![rServ, rLocal].includes(rot(l)) && (j < 0 || k < j || l.split(' ').length >= 4));
+}
 async function submitContactForm() {
   const msg = (document.getElementById('contactMessage')?.value || '').trim();
   if (msg.length < 10) { showToast(t('toastMsgTooShort')); return; }
+  // pedido por preencher: a empresa não teria o que responder
+  if (_ctOrc && _ctOrcVazio(msg)) { showToast(t('ctOrcFalta')); document.getElementById('contactMessage')?.focus(); _ctOrcCursor(); return; }
   const user = JSON.parse(localStorage.getItem('hive_user') || 'null');
   const body = { message: msg };
   if (!user) {
@@ -15918,7 +16037,7 @@ async function submitContactForm() {
   } catch(e) {
     showToast(e.message || 'Erro ao enviar mensagem');
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = 'Enviar Mensagem'; }
+    if (btn) { btn.disabled = false; btn.textContent = t(btn.dataset.i18n || 'contactTitle'); }
   }
 }
 
@@ -16952,6 +17071,7 @@ function flyToCountry(cc) {
   const v = _COUNTRY_VIEWS[cc];
   if (!v || typeof map === 'undefined' || !map) return;
   window._countryFilter = cc;
+  _ccLugar = null;
   try { renderCountryPills(); } catch (_) {}
   // Em móvel/rede lenta o catálogo internacional não é pré-carregado — traz
   // este país a pedido (não bloqueia a animação do mapa).
@@ -17108,6 +17228,7 @@ function suggestPickCity(label, lat, lng) {
   _hideSuggest();
   const input = document.getElementById('searchUnified');
   if (input) input.value = label;
+  _ccDefLugar(label, lat, lng);
   _keywordFilter = '';
   if (typeof map !== 'undefined' && map) { map.setView([lat, lng], 11, { animate: true }); currentMapCenter = [lat, lng]; }
   try { invalidateDistanceCache(); } catch (_) {}
@@ -17785,6 +17906,7 @@ document.addEventListener('click', (e) => {
 // Limpa o filtro por país (linha 'Todos os países' do dropdown)
 function clearCountryFilter() {
   window._countryFilter = null;
+  _ccLugar = null;
   try { renderCountryPills(); } catch (_) {}
   try { if (map) { map.setView([45, -25], 3, { animate: true }); currentMapCenter = [45, -25]; invalidateDistanceCache(); } } catch (_) {}
   try { applyFilters.now(); } catch (_) { applyFilters(); }

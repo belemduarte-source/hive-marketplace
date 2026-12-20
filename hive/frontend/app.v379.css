@@ -5578,7 +5578,7 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
   /* colunas estreitas: no hover, selos só com o ícone e Comparar/Ligar só com
      ícone (o texto fica para leitores de ecrã; title e aria-label dizem o resto);
      com as três ações à vista nas Próximas fica só a distância */
-  @media (max-width:1499px){#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:is(:hover,:focus-within) .cc-chip-txt,#searchPane:not(.vista-lista) > .filter-sidebar .cc-foot:has(.cc-cmp.on) .cc-chip-txt,#searchPane:not(.vista-lista) > .filter-sidebar .cc-cmp:not(.on) .cc-act-txt,#searchPane:not(.vista-lista) > .filter-sidebar .cc-card:is(:hover,:focus-within) .cc-cmp .cc-act-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;padding:0 !important;border:0 !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:is(:hover,:focus-within) .cc-chip{padding:0 8px}#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:has(.cc-ligar):is(:hover,:focus-within) .cc-cid{display:none}#searchPane:not(.vista-lista) > .filter-sidebar .cc-card:is(:hover,:focus-within) .cc-cmp,#searchPane:not(.vista-lista) > .filter-sidebar .cc-cmp:not(.on){padding:0 10px}}
+  @media (max-width:1499px){#searchPane:not(.vista-lista) > .filter-sidebar .cc-foot:has(.cc-cmp.on) .cc-chip-txt,#searchPane:not(.vista-lista) > .filter-sidebar .cc-cmp:not(.on) .cc-act-txt,#searchPane:not(.vista-lista) > .filter-sidebar .cc-card:is(:hover,:focus-within) .cc-cmp .cc-act-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;padding:0 !important;border:0 !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}#searchPane:not(.vista-lista) > .filter-sidebar .cc-card:is(:hover,:focus-within) .cc-cmp,#searchPane:not(.vista-lista) > .filter-sidebar .cc-cmp:not(.on){padding:0 10px}}
   @media (max-width:1279px){#searchPane:not(.vista-lista) > .filter-sidebar .cc-ligar .cc-act-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;padding:0 !important;border:0 !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}#searchPane:not(.vista-lista) > .filter-sidebar .cc-ligar{padding:0 10px}#searchPane:not(.vista-lista) > .filter-sidebar .cc-acoes{gap:4px}#searchPane:not(.vista-lista) > .filter-sidebar .cc-act{padding:0 10px;font-size:14px}#searchPane:not(.vista-lista) > .filter-sidebar .cc-card:is(:hover,:focus-within) .cc-cmp,#searchPane:not(.vista-lista) > .filter-sidebar .cc-cmp:not(.on){padding:0 8px}}
   #searchPane:not(.vista-lista) > .filter-sidebar .cc-act:hover{border-color:var(--primary)}
   #searchPane:not(.vista-lista) > .filter-sidebar .cc-act:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
@@ -5809,11 +5809,6 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
   #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act,#searchPane:not(.vista-lista) > .filter-sidebar .feat-foot .cc-act:is(.cc-orc,.cc-ligar){font-size:15.5px;gap:5px}
   #searchPane:not(.vista-lista) > .filter-sidebar .feat-foot.cc-foot{gap:7px !important}
 }
-/* com a letra maior, o selo das Próximas também encolhe para o ícone no hover até 1919px */
-@media (min-width:1500px) and (max-width:1919px){
-  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:is(:hover,:focus-within) .cc-chip-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}
-  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .cc-card:is(:hover,:focus-within) .cc-chip{padding:0 8px}
-}
 /* "Ligar" mostra o número no cartão (pedido do dono, 20/12/2026) */
 .cc-tel[hidden]{display:none !important}
 @media (min-width:1025px){
@@ -5913,4 +5908,49 @@ nav.nav-map-grid .ub-input i.ub-ico[data-lucide]{width:18px;height:18px}
 /* com atividades escolhidas aparece "Limpar": o "Todas" fica só com o ícone para os dois caberem ao lado do banner */
 @media (min-width:1280px){
   #sectorFilters .cat-topo-bts:has(.cat-clear-btn:not([style*="none"])) .cat-item-master .cat-label{position:absolute !important;width:1px;height:1px;overflow:hidden !important;clip-path:inset(50%)}
+}
+/* ══ Coluna do mapa: 5 melhorias aprovadas pelo dono (20/12/2026) ══ */
+#featPanel.feat-sem{display:none !important}
+@media (min-width:1025px){
+/* Próximas: local e alvará numa linha; por baixo, Pedir orçamento e Ligar sempre à vista */
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-linha{display:flex;align-items:center;gap:8px;margin-top:11px;min-width:0}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-linha .cc-trust{min-width:0}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot.feat-foot.cc-foot{margin-top:13px !important;gap:8px !important;min-height:0}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-act{height:44px !important;font-size:17px}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-act.cc-orc{background:var(--primary-light);border-color:transparent;color:var(--primary-dark)}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-act.cc-orc:hover{border-color:var(--primary)}
+[data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-act.cc-orc{background:rgba(96,165,250,.2);color:#dbeafe}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-act.cc-cmp{flex:0 0 44px;width:44px;padding:0 !important;margin-left:0;justify-content:center;order:4}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-cmp .cc-act-txt,#searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-cmp.on .cc-act-txt{position:absolute !important;width:1px !important;height:1px !important;margin:-1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-cmp{position:relative}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-cmp .cc-cmp-ico{width:20px;height:20px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-minha-loc{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);color:var(--primary-dark);font-family:inherit;font-size:17px;font-weight:600;line-height:1;cursor:pointer}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-minha-loc svg{width:20px;height:20px;flex:none}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-minha-loc:hover{border-color:var(--primary)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-minha-loc:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  #searchPane:not(.vista-lista) > .filter-sidebar .cc-minha-loc.a-ver{opacity:.6;cursor:progress}
+[data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .cc-minha-loc{color:#bfdbfe}
+/* o número na ficha */
+#dpTel{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(37,99,235,.08)}
+#dpTel .cc-tel-linha{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#dpTel .cc-tel-num{font-size:33px;font-weight:700;line-height:1.25;color:var(--primary-dark);text-decoration:none;user-select:text;overflow-wrap:anywhere}
+#dpTel .cc-tel-copiar{flex:none;height:58px;padding:0 22px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;font-size:22px;font-weight:600;cursor:pointer}
+#dpTel :is(.cc-tel-num,.cc-tel-copiar):focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+[data-theme="dark"] #dpTel{background:rgba(96,165,250,.16)}
+[data-theme="dark"] #dpTel .cc-tel-num{color:#bfdbfe}
+}
+@media (min-width:1025px) and (max-width:1279px){
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-act{height:42px !important;font-size:15.5px}
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-act.cc-cmp{flex-basis:42px;width:42px}
+}
+#contactMessage.ct-orc{min-height:210px}
+.col-vazia{display:none}
+@media (min-width:1025px){
+  #searchPane:not(.vista-lista) > .filter-sidebar .col-vazia:not([hidden]){display:block;padding:34px 22px;text-align:center}
+  #searchPane:not(.vista-lista) > .filter-sidebar .col-vazia p{margin:0 0 16px;font-size:19px;font-weight:600;color:var(--text)}
+  #searchPane:not(.vista-lista) > .filter-sidebar .col-vazia button{height:48px;padding:0 22px;border-radius:12px;border:1.5px solid var(--primary);background:var(--surface);color:var(--primary-dark);font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}
+[data-theme="dark"] #searchPane:not(.vista-lista) > .filter-sidebar .col-vazia button{color:#bfdbfe}
+/* nas Próximas a palavra "Ligar" cabe também em alemão e francês */
+  #searchPane:not(.vista-lista) > .filter-sidebar #nearbyList .nc-foot .cc-ligar:is(:lang(de),:lang(fr),:lang(pt),:lang(en),:lang(es)) .cc-act-txt{position:static !important;width:auto !important;height:auto !important;margin:0 !important;clip:auto !important;overflow:visible !important}
 }
