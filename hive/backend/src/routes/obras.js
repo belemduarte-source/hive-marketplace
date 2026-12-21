@@ -642,6 +642,55 @@ router.post('/obras', requireAuth, async (req, res, next) => {
 // o email da conta provado, até 100 km (as 40 mais próximas). Uma mensagem por
 // conta e no máximo 3 por conta em 24 h (obra_notices). Quem está em
 // email_optouts só recebe o aviso no telemóvel.
+// ── Deixar de receber os avisos de trabalhos novos ───────────────────────────
+// Link pessoal sem sessão: o código é um HMAC do id da conta (não expira, não
+// dá acesso a mais nada). GET mostra a confirmação (os filtros de email abrem
+// links sozinhos); POST regista — botão da página e cancelamento num clique
+// (RFC 8058). Referrer-Policy strict-origin: ver optoutConvite em tenders.js.
+function _codigoAvisos(uid) {
+  return crypto.createHmac('sha256', String(process.env.JWT_SECRET || ''))
+    .update('obras-avisos:' + String(uid)).digest('base64url').slice(0, 32);
+}
+function _linkAvisos(uid) { return `${BASE}/api/obras/avisos/${uid}/${_codigoAvisos(uid)}`; }
+async function avisosPagina(req, res) {
+  const pagina = (corpo, status = 200) => res.status(status).set({
+    'Content-Type': 'text/html; charset=utf-8', 'Referrer-Policy': 'strict-origin', 'Cache-Control': 'no-store',
+  }).send(
+    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">` +
+    `<div style="font-family:Arial,sans-serif;max-width:520px;margin:60px auto;padding:0 20px;color:#374151;line-height:1.6">${corpo}` +
+    `<p><a href="https://www.hivex.pt/marketplace" style="color:#2563eb">Ir para o Marketplace</a></p></div>`);
+  const botao = (acao, txt, cor) => `<form method="post"><input type="hidden" name="acao" value="${acao}"><button type="submit" style="background:${cor};color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer">${txt}</button></form>`;
+  const uid = String(req.params.uid || '');
+  const cod = String(req.params.cod || '');
+  const certo = _codigoAvisos(uid);
+  const valido = /^\d{1,15}$/.test(uid) && cod.length === certo.length &&
+    crypto.timingSafeEqual(Buffer.from(cod), Buffer.from(certo));
+  let u = null;
+  if (valido) {
+    const { rows } = await pool.query(`SELECT id, email, obras_avisos_off FROM users WHERE id = $1`, [uid]);
+    u = rows[0] || null;
+  }
+  if (!u) return pagina(`<h2>Link inválido</h2><p>Este link não é válido. Responda a qualquer email da Hivex e tratamos do pedido.</p>`, 404);
+  if (req.method === 'POST') {
+    // O cancelamento num clique (RFC 8058) chega sem "acao": conta como desligar
+    const ligar = String((req.body && req.body.acao) || '') === 'ligar';
+    try {
+      await pool.query(`UPDATE users SET obras_avisos_off = ${ligar ? 'NULL' : 'COALESCE(obras_avisos_off, NOW())'} WHERE id = $1`, [u.id]);
+    } catch (e) {
+      console.error('[obras] avisos on/off falhou:', e.message);
+      return pagina('<h2>Erro</h2><p>Não foi possível registar o pedido. Tente de novo.</p>', 500);
+    }
+    return ligar
+      ? pagina(`<h2>Avisos ligados</h2><p>Volta a receber em <strong>${esc(u.email)}</strong> os avisos de trabalhos novos na área da sua empresa.</p>`)
+      : pagina(`<h2>Pedido registado</h2><p>Deixa de receber em <strong>${esc(u.email)}</strong> os avisos de trabalhos novos do Marketplace. Continua a poder ver os trabalhos e a enviar propostas em hivex.pt/marketplace.</p>` + botao('ligar', 'Afinal quero receber', '#6b7280'));
+  }
+  return u.obras_avisos_off
+    ? pagina(`<h2>Avisos desligados</h2><p>O endereço <strong>${esc(u.email)}</strong> já não recebe os avisos de trabalhos novos do Marketplace.</p>` + botao('ligar', 'Voltar a receber', '#2563eb'))
+    : pagina(`<h2>Deixar de receber avisos</h2><p>Confirme que <strong>${esc(u.email)}</strong> não quer receber os avisos de trabalhos novos do Marketplace (emails e notificações no telemóvel). As respostas às suas propostas continuam a chegar.</p>` + botao('desligar', 'Confirmar', '#2563eb'));
+}
+router.get('/obras/avisos/:uid/:cod', avisosPagina);
+router.post('/obras/avisos/:uid/:cod', express.urlencoded({ extended: false, limit: '2kb' }), avisosPagina);
+
 async function _avisarEmpresas(postId) {
   const { rows: ps } = await pool.query(`SELECT * FROM obra_posts WHERE id = $1`, [postId]);
   const p = ps[0];
@@ -658,6 +707,7 @@ async function _avisarEmpresas(postId) {
                  cos(radians($1)) * cos(radians(c.lat)) * power(sin(radians(c.lng - $2) / 2), 2)))) AS km
          FROM companies c JOIN users u ON u.id = c.created_by
         WHERE c.status = 'approved' AND c.created_by <> ${PLATAFORMA} AND u.email_proven_at IS NOT NULL
+          AND u.obras_avisos_off IS NULL
           AND c.created_by <> $3 AND lower(coalesce(c.country, 'pt')) = $4
           AND (c.sector = ANY($5::text[]) OR c.sectors && $5::text[])
           AND c.lat BETWEEN $1 - $6::float8 AND $1 + $6::float8
@@ -679,8 +729,10 @@ async function _avisarEmpresas(postId) {
       const empresa = nomeLegivel(c.name, c.country);
       pushToUser(c.user_id, 'Novo trabalho na sua área', `${p.title} em ${p.concelho}`, { url: _url(p.id) }).catch(() => {});
       if (!c.recusou) {
+        const sair = _linkAvisos(c.user_id);
         await sendBrandedEmail({
           to: c.user_email,
+          headers: { 'List-Unsubscribe': `<${sair}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
           subject: `Novo trabalho na sua área: ${_linha(p.title, 100)} em ${p.concelho}`,
           title: 'Hivex — Novo trabalho na sua área',
           bodyHtml: `
@@ -693,7 +745,7 @@ async function _avisarEmpresas(postId) {
             </div>
             <p>Propostas até <strong>${esc(_dataLonga(p.expires_at))}</strong>.</p>
             <p style="text-align:center;margin:24px 0"><a href="${_link(p.id)}" style="display:inline-block;background:#2563eb;color:#fff;padding:13px 30px;border-radius:8px;text-decoration:none;font-weight:700">Ver o trabalho e enviar proposta</a></p>
-            <p style="color:#9ca3af;font-size:12px;margin-bottom:0">Recebe este aviso porque gere a ficha da ${esc(empresa)} na Hivex e ela trabalha nesta área. Enviamos no máximo ${LIMITES.avisosPorConta} avisos por dia.</p>`,
+            <p style="color:#9ca3af;font-size:12px;margin-bottom:0">Recebe este aviso porque gere a ficha da ${esc(empresa)} na Hivex e ela trabalha nesta área. Enviamos no máximo ${LIMITES.avisosPorConta} avisos por dia. <a href="${sair}" style="color:#9ca3af">Não quero receber avisos de trabalhos novos</a>.</p>`,
         });
       }
       enviados++;
@@ -1279,4 +1331,4 @@ async function manutencaoObras() {
 
 module.exports = router;
 module.exports.manutencaoObras = manutencaoObras;
-module.exports._interno = { _temExif, _avisarEmpresas, _estado, LIMITES };
+module.exports._interno = { _temExif, _avisarEmpresas, _estado, LIMITES, _linkAvisos };
