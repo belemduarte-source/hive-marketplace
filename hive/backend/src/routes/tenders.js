@@ -1305,6 +1305,10 @@ async function manutencaoConcursos() {
 module.exports = router;
 module.exports.manutencaoConcursos = manutencaoConcursos;
 module.exports._paraLixo = _paraLixo;
-module.exports._interno = { _confereConteudo, _convidavel, _nomeSeguro, TIPOS, LIMITES };
+// Também usados pelo Marketplace (routes/obras.js): mesmas regras de anexos, textos e erros.
+module.exports._interno = {
+  _confereConteudo, _convidavel, _nomeSeguro, TIPOS, LIMITES,
+  _ext, _nomeVisivel, _txt, _linha, _dataOk, _dataLonga, _euros, IVA, _erro, _resp, EMAIL_RE, deferEmail,
+};
 module.exports.SQL_CONVIDAVEL = SQL_CONVIDAVEL;
 module.exports._estado = _estado;

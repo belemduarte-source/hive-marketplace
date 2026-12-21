@@ -737,6 +737,14 @@ router.delete('/me', requireAuth, async (req, res, next) => {
           WHERE t.owner_user_id = $1 AND f.status <> 'deleted'`, [user.id]);
       if (fs.length) await require('./tenders')._paraLixo(fs.map(f => f.pathname));
     } catch (e) { console.error('[auth] anexos dos concursos por apagar:', e.message); }
+    // O mesmo para as fotos e os documentos dos anúncios do Marketplace (e os
+    // anexos das propostas que esses anúncios receberam), que também saem em cascata.
+    try {
+      const { rows: fs } = await pool.query(
+        `SELECT f.pathname FROM obra_files f JOIN obra_posts p ON p.id = f.post_id
+          WHERE p.owner_user_id = $1 AND f.status <> 'deleted'`, [user.id]);
+      if (fs.length) await require('./tenders')._paraLixo(fs.map(f => f.pathname));
+    } catch (e) { console.error('[auth] anexos do Marketplace por apagar:', e.message); }
     await pool.query('DELETE FROM users WHERE id = $1', [user.id]);
     esquecerConta(user.id);
     // O email sai também dos códigos de acesso: a política promete apagar os

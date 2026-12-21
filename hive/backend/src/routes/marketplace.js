@@ -809,6 +809,9 @@ router.get('/messages/purge', async (req, res) => {
   // Concursos: resumos de prazo, convites por enviar e retenção dos anexos.
   let concursos = null;
   try { concursos = await require('./tenders').manutencaoConcursos(); } catch (e) { console.error('[concursos] manutenção:', e.message); }
+  // Marketplace (anúncios de trabalhos): aviso de fim de prazo, retenção das fotos e documentos.
+  let obras = null;
+  try { obras = await require('./obras').manutencaoObras(); } catch (e) { console.error('[obras] manutenção:', e.message); }
   // Retenção: pedidos de orçamento apagados 12 meses depois (os destinatários e
   // as respostas antigas saem em cascata) — política de privacidade, 5.3
   let orcamentosApagados = null;
@@ -817,7 +820,7 @@ router.get('/messages/purge', async (req, res) => {
   // envio 1 hora; depois disso a linha só guardava o email de quem o pediu.
   let codigosApagados = null;
   try { codigosApagados = await purgeLoginCodes(); } catch (e) { console.error('[auth] retenção dos códigos:', e.message); }
-  res.json({ ok: true, pedidosAvaliacao: pedidos, concursos, orcamentosApagados, codigosApagados });
+  res.json({ ok: true, pedidosAvaliacao: pedidos, concursos, obras, orcamentosApagados, codigosApagados });
 });
 async function purgeQuoteRequests() {
   const r = await pool.query(`DELETE FROM quote_requests WHERE created_at < NOW() - INTERVAL '12 months'`);

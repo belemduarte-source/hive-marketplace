@@ -246,6 +246,210 @@ const translations = {
     rfqCityUnknown:"Não reconhecemos esta localidade. Escreva a cidade, vila ou freguesia (ex.: Braga).", rfqOkTitle:"Pedido enviado", rfqOkText:"Enviámos o seu pedido a {n}. As respostas chegam ao seu email.", rfqOk1:"1 empresa", rfqOkN:"{n} empresas", rfqOkClose:"Fechar", emailProvaMsgs:"Para ver as suas mensagens, confirme que este email é seu. Enviámos um código para {e}.", emailProvaOrc:"Para ver também os pedidos que fez sem entrar, confirme que este email é seu. Enviámos um código para {e}.", alvaraDeclarado:"indicado pela empresa", siteTitle:"Hivex — Empresas de construção e serviços: orçamentos grátis",
     rfqNone:'Não encontrámos empresas desta área, perto de si, que possam receber pedidos por email. Escolha outra área ou veja a lista de empresas e contacte-as diretamente.',
     tnMenu:'Concursos',
+    // Marketplace (anúncios de trabalhos)
+    mkNav:"Marketplace",
+    mkTitulo:"Marketplace",
+    mkSub:"Publique o trabalho que precisa e receba propostas de empresas.",
+    mkPublicar:"Publicar um trabalho",
+    mkVoltar:"Voltar à pesquisa",
+    mkSmSub:"Publique um trabalho e receba propostas",
+    mkWelcomeCta:"Tem uma obra? Publique o trabalho e receba propostas →",
+    mkTabLista:"Trabalhos publicados",
+    mkTabMeus:"Os meus anúncios",
+    mkTabPropostas:"As minhas propostas",
+    mkTodas:"Todas",
+    mkDistrito:"Distrito",
+    mkDistritoTodos:"Todo o país",
+    mkOrdem:"Ordenar",
+    mkOrdRecentes:"Mais recentes",
+    mkOrdPrazo:"A terminar",
+    mkOrdPerto:"Mais perto",
+    mkMinhaArea:"Só na minha área",
+    mkPesquisaPh:"Procurar nos trabalhos…",
+    mkSemLocal:"Não sabemos onde está. Autorize a localização para ordenar por distância.",
+    mkVerMais:"Ver mais",
+    mkTentar:"Tentar de novo",
+    mkErroCarregar:"Não foi possível carregar. Tente de novo.",
+    mkNenhum:"Não há trabalhos publicados com estes filtros.",
+    mkNenhumDica:"Tem uma obra? Publique-a e as empresas da zona com ficha na Hivex podem enviar-lhe propostas.",
+    mkTotal1:"1 trabalho",
+    mkTotal:"{n} trabalhos",
+    mkTermina:"Termina em {n} dias",
+    mkTerminaHoje:"Termina em menos de 24 h",
+    mkNProp0:"Sem propostas",
+    mkNProp1:"1 proposta",
+    mkNProp:"{n} propostas",
+    mkOrcamento:"Orçamento",
+    mkKm:"a {n} km",
+    mkEstOpen:"Aberto",
+    mkEstExpired:"Prazo terminado",
+    mkEstAwarded:"Adjudicado",
+    mkEstClosed:"Fechado",
+    mkEstRemoved:"Retirado",
+    mkRetiradoMotivo:"A Hivex retirou este anúncio. Motivo:",
+    mkPublicadoEm:"Publicado a {d}",
+    mkNovas:"{n} por decidir",
+    mkVistas1:"1 empresa viu os detalhes",
+    mkVistas:"{n} empresas viram os detalhes",
+    mkMeusVazio:"Ainda não publicou nenhum trabalho.",
+    mkMinhasVazio:"Ainda não enviou propostas. Veja os trabalhos publicados na sua área.",
+    mkNaoExiste:"Este anúncio não existe ou foi retirado.",
+    mkFechar:"Fechar",
+    mkArea:"Área",
+    mkAtividades:"Atividades",
+    mkLocal:"Local",
+    mkInicio:"Início desejado",
+    mkPrazo:"Recebe propostas até",
+    mkPropostas:"Propostas",
+    mkDescricao:"O trabalho",
+    mkFotoN:"Fotografia {i} de {n}",
+    mkIniUrgente:"Urgente",
+    mkIni1mes:"Dentro de 1 mês",
+    mkIni3meses:"Dentro de 3 meses",
+    mkIniFlexivel:"Sem pressa",
+    mkPrivadoTitulo:"Contactos e projeto",
+    mkMorada:"Morada da obra",
+    mkCliente:"Cliente",
+    mkEmail:"Email",
+    mkTelefone:"Telefone",
+    mkDocs:"Ficheiros do projeto",
+    mkSemDocs:"O cliente não juntou ficheiros.",
+    mkPrivadoNota:"Só as empresas que podem enviar proposta veem estes dados.",
+    mkEntrarVer:"Entre com a conta da sua empresa para ver os contactos e enviar proposta.",
+    mkEntrar:"Entrar",
+    mkMotivoEmail:"Confirme o email da sua conta para ver os contactos e enviar proposta.",
+    mkConfirmarEmail:"Confirmar o email",
+    mkMotivoSemFicha:"Para enviar propostas tem de gerir a ficha da sua empresa na Hivex.",
+    mkReclamar:"Reclame ou registe a ficha da sua empresa",
+    mkMotivoArea:"A sua empresa não trabalha nesta área.",
+    mkMotivoFechado:"Este anúncio já não aceita propostas.",
+    mkEmailProva:"Para continuar, confirme que este email é seu. Enviámos um código para {e}.",
+    mkPropTitulo:"A sua proposta",
+    mkPropEmpresa:"Empresa",
+    mkPropEstado:"A sua proposta",
+    mkPreco:"Preço (€)",
+    mkIva:"IVA",
+    mkIvaAcresce:"Acresce IVA",
+    mkIvaIncluido:"IVA incluído",
+    mkIvaIsento:"Isento de IVA",
+    mkInclui:"O que inclui o preço",
+    mkIncluiPh:"Materiais, mão de obra, transporte, limpeza no fim…",
+    mkDuracao:"Prazo de execução",
+    mkDias:"dias",
+    mkSemanas:"semanas",
+    mkMeses:"meses",
+    mkInicioPossivel:"Pode começar a",
+    mkOpcional:"opcional",
+    mkValidade:"Validade (dias)",
+    mkNotas:"Notas",
+    mkAnexos:"Anexos",
+    mkAnexosNota:"Orçamento detalhado, catálogos, certificados… até {n} ficheiros.",
+    mkSoCliente:"Só o cliente (e a equipa da Hivex) vê o seu preço. As outras empresas veem apenas quantas propostas há.",
+    mkEnviarProp:"Enviar proposta",
+    mkAtualizarProp:"Atualizar proposta",
+    mkRetirarProp:"Retirar proposta",
+    mkConfirmRetirar:"Retirar a sua proposta? O cliente deixa de a ver.",
+    mkPropEnviada:"Proposta enviada. O cliente vai ser avisado.",
+    mkPropAtualizada:"Proposta atualizada.",
+    mkPropRetirada:"Proposta retirada.",
+    mkStSubmitted:"Enviada",
+    mkStAccepted:"Aceite",
+    mkStDeclined:"Não selecionada",
+    mkStWithdrawn:"Retirada",
+    mkErrPreco:"Indique o preço.",
+    mkErrInclui:"Diga o que inclui o preço (pelo menos 10 caracteres).",
+    mkErrDuracao:"Indique o prazo de execução.",
+    mkErrEnvios:"Espere que os ficheiros acabem de enviar.",
+    mkGanhou:"O cliente aceitou a sua proposta. Os contactos estão acima: combine com ele os próximos passos.",
+    mkPerdeu:"O cliente escolheu outra proposta.",
+    mkSeuAnuncio:"O seu anúncio",
+    mkDonoTitulo:"Propostas recebidas",
+    mkSemPropostas:"Ainda não recebeu propostas. Avisámos as empresas da zona com ficha na Hivex que trabalham nesta área.",
+    mkSemPropostasFim:"Não recebeu propostas.",
+    mkMaisBaixa:"Mais baixa",
+    mkAceitar:"Aceitar",
+    mkRecusar:"Recusar",
+    mkMensagem:"Enviar mensagem",
+    mkConfirmAceitar:"Aceitar a proposta de {c}? As outras propostas ficam recusadas e o anúncio deixa de receber propostas.",
+    mkConfirmRecusar:"Recusar a proposta de {c}?",
+    mkRecebida:"Recebida a",
+    mkVerFicha:"Ver a ficha da empresa",
+    mkAdjudicadoA:"Escolheu a proposta de {c}.",
+    mkProlongar:"Prolongar o prazo",
+    mkMaisDias:"+{n} dias",
+    mkProlongado:"Prazo prolongado.",
+    mkFecharAnuncio:"Fechar o anúncio",
+    mkConfirmFechar:"Fechar o anúncio? Deixa de receber propostas; pode continuar a escolher uma das que recebeu.",
+    mkFechado:"Anúncio fechado.",
+    mkEditar:"Editar",
+    mkGuardar:"Guardar",
+    mkCancelar:"Cancelar",
+    mkGuardado:"Alterações guardadas.",
+    mkPubTitulo:"Publicar um trabalho",
+    mkPasso1:"Área",
+    mkPasso2:"Detalhes",
+    mkPasso3:"Fotos",
+    mkPasso4:"Prazo",
+    mkQualArea:"Que tipo de trabalho precisa?",
+    mkQuaisAtividades:"Escolha as atividades (pode escolher várias)",
+    mkCampoTitulo:"Título",
+    mkTituloPh:"Ex.: Remodelar casa de banho com 6 m²",
+    mkCampoDesc:"Descrição",
+    mkDescPh:"Descreva o trabalho: medidas, materiais, estado atual, o que já tem e o que falta…",
+    mkCampoInicio:"Quando quer começar?",
+    mkCampoConcelho:"Concelho",
+    mkConcelhoPh:"Ex.: Sintra",
+    mkCampoOrc:"Orçamento indicativo",
+    mkOrcPh:"Ex.: até 5.000 €",
+    mkCampoMorada:"Morada exata",
+    mkMoradaNota:"Só as empresas que podem enviar proposta a veem.",
+    mkCampoTel:"Telefone",
+    mkTelNota:"Só as empresas que podem enviar proposta o veem.",
+    mkFotosTitulo:"Fotografias",
+    mkFotosNota:"Até {n}. Ajudam as empresas a dar um preço certo. A localização gravada nas fotografias é apagada antes do envio.",
+    mkFotosAdd:"Juntar fotografias",
+    mkDocsTitulo:"Ficheiros do projeto",
+    mkResumoFotos:"{n} fotografias",
+    mkResumoFotos1:"1 fotografia",
+    mkResumoDocs:"{n} ficheiros do projeto",
+    mkResumoDocs1:"1 ficheiro do projeto",
+    mkDocsNota:"Plantas, medições, caderno de encargos… Só as empresas que podem enviar proposta os veem.",
+    mkQuantoTempo:"Durante quantos dias quer receber propostas?",
+    mkNDias:"{n} dias",
+    mkResumo:"Resumo",
+    mkPublicarAgora:"Publicar",
+    mkSeguinte:"Seguinte",
+    mkAnterior:"Voltar",
+    mkPubNota:"O anúncio fica visível logo e avisamos as empresas da zona com ficha na Hivex. Pode publicar até {n} trabalhos por dia.",
+    mkErrArea:"Escolha a área do trabalho.",
+    mkErrAtiv:"Escolha pelo menos uma atividade.",
+    mkErrAtivMax:"Pode escolher até 8 atividades.",
+    mkErrTitulo:"Escreva um título com pelo menos 5 caracteres.",
+    mkErrDesc:"Descreva o trabalho com pelo menos 30 caracteres.",
+    mkErrInicio:"Diga quando quer começar.",
+    mkErrConcelho:"Indique o concelho da obra.",
+    mkErrConcelhoServ:"Não conhecemos esse concelho. Escolha um concelho de Portugal da lista.",
+    mkErrLocal:"Não conseguimos localizar este concelho. Escolha outro próximo.",
+    mkErrLimiteDiario:"Pode publicar no máximo {n} anúncios por dia. Tente de novo amanhã.",
+    mkErrVidaMax:"Um anúncio pode ficar no máximo {n} dias online.",
+    mkConfirmPrecoBaixo:"O preço da proposta fica em {v}. Está correto?",
+    mkErrDias:"Escolha durante quantos dias quer receber propostas.",
+    mkErrFotoTipo:"{name} não é uma fotografia.",
+    mkErrFotoLer:"Não foi possível ler a fotografia {name}.",
+    mkErrMax:"Chegou ao limite de {n} ficheiros.",
+    mkEnviandoFotos:"A enviar fotografias e ficheiros… {i} de {n}",
+    mkPublicado:"Trabalho publicado. Avisamos as empresas da zona com ficha na Hivex.",
+    mkAlgunsFalharam:"O trabalho foi publicado, mas alguns ficheiros não foram enviados. Pode juntá-los no anúncio.",
+    mkLoginPrimeiro:"Entre ou crie uma conta para publicar. O que escreveu fica guardado.",
+    mkRascunho:"Continuámos o anúncio que estava a escrever.",
+    mkAdmTab:"Marketplace",
+    mkAdmTodos:"Todos",
+    mkAdmAbertos:"Abertos",
+    mkAdmRetirados:"Retirados",
+    mkAdmRetirar:"Retirar",
+    mkAdmMotivo:"Motivo da retirada (segue no email ao autor):",
+    mkAdmRetirado:"Anúncio retirado.",
+    mkAdmVazio:"Sem anúncios.",
     tnRfqLink:'Tem um projeto ou caderno de encargos? Lance um concurso com anexos →',
     tnAccept:'Aceitar',
     tnAccepted:'Aceite',
@@ -1103,6 +1307,210 @@ const translations = {
     rfqCityUnknown:"We don’t recognise this place. Enter a city, town or parish (e.g. Braga).", rfqOkTitle:"Request sent", rfqOkText:"We sent your request to {n}. Replies will come to your email.", rfqOk1:"1 company", rfqOkN:"{n} companies", rfqOkClose:"Close", emailProvaMsgs:"To see your messages, confirm this email is yours. We sent a code to {e}.", emailProvaOrc:"To also see requests you made without signing in, confirm this email is yours. We sent a code to {e}.", alvaraDeclarado:"stated by the company", siteTitle:"Hivex — Construction and service companies: free quotes",
     rfqNone:'We couldn’t find companies in this trade near you that can receive requests by email. Choose another trade, or browse the list and contact companies directly.',
     tnMenu:'Tenders',
+    // Marketplace (anúncios de trabalhos)
+    mkNav:"Marketplace",
+    mkTitulo:"Marketplace",
+    mkSub:"Post the job you need done and get quotes from companies.",
+    mkPublicar:"Post a job",
+    mkVoltar:"Back to search",
+    mkSmSub:"Post a job and get quotes",
+    mkWelcomeCta:"Got a project? Post the job and get quotes →",
+    mkTabLista:"Posted jobs",
+    mkTabMeus:"My job posts",
+    mkTabPropostas:"My quotes",
+    mkTodas:"All",
+    mkDistrito:"District",
+    mkDistritoTodos:"Whole country",
+    mkOrdem:"Sort by",
+    mkOrdRecentes:"Newest",
+    mkOrdPrazo:"Ending soon",
+    mkOrdPerto:"Nearest",
+    mkMinhaArea:"Only in my field",
+    mkPesquisaPh:"Search jobs…",
+    mkSemLocal:"We don’t know where you are. Allow location access to sort by distance.",
+    mkVerMais:"Show more",
+    mkTentar:"Try again",
+    mkErroCarregar:"Couldn’t load. Please try again.",
+    mkNenhum:"No jobs match these filters.",
+    mkNenhumDica:"Got a project? Post it and local companies listed on Hivex can send you quotes.",
+    mkTotal1:"1 job",
+    mkTotal:"{n} jobs",
+    mkTermina:"Ends in {n} days",
+    mkTerminaHoje:"Ends in less than 24 h",
+    mkNProp0:"No quotes yet",
+    mkNProp1:"1 quote",
+    mkNProp:"{n} quotes",
+    mkOrcamento:"Budget",
+    mkKm:"{n} km away",
+    mkEstOpen:"Open",
+    mkEstExpired:"Deadline passed",
+    mkEstAwarded:"Awarded",
+    mkEstClosed:"Closed",
+    mkEstRemoved:"Removed",
+    mkRetiradoMotivo:"Hivex removed this job post. Reason:",
+    mkPublicadoEm:"Posted on {d}",
+    mkNovas:"{n} awaiting your decision",
+    mkVistas1:"1 company viewed the details",
+    mkVistas:"{n} companies viewed the details",
+    mkMeusVazio:"You haven’t posted any jobs yet.",
+    mkMinhasVazio:"You haven’t sent any quotes yet. Have a look at the jobs posted in your field.",
+    mkNaoExiste:"This job post doesn’t exist or has been removed.",
+    mkFechar:"Close",
+    mkArea:"Field",
+    mkAtividades:"Trades",
+    mkLocal:"Location",
+    mkInicio:"Preferred start",
+    mkPrazo:"Accepting quotes until",
+    mkPropostas:"Quotes",
+    mkDescricao:"The job",
+    mkFotoN:"Photo {i} of {n}",
+    mkIniUrgente:"Urgent",
+    mkIni1mes:"Within 1 month",
+    mkIni3meses:"Within 3 months",
+    mkIniFlexivel:"No rush",
+    mkPrivadoTitulo:"Contact details and project",
+    mkMorada:"Site address",
+    mkCliente:"Client",
+    mkEmail:"Email",
+    mkTelefone:"Phone",
+    mkDocs:"Project files",
+    mkSemDocs:"The client didn’t attach any files.",
+    mkPrivadoNota:"Only companies that can send a quote see these details.",
+    mkEntrarVer:"Sign in with your company account to see the contact details and send a quote.",
+    mkEntrar:"Sign in",
+    mkMotivoEmail:"Confirm your account email to see the contact details and send a quote.",
+    mkConfirmarEmail:"Confirm email",
+    mkMotivoSemFicha:"To send quotes you need to manage your company’s listing on Hivex.",
+    mkReclamar:"Claim or register your company listing",
+    mkMotivoArea:"Your company doesn’t work in this field.",
+    mkMotivoFechado:"This job is no longer accepting quotes.",
+    mkEmailProva:"To continue, confirm this email is yours. We sent a code to {e}.",
+    mkPropTitulo:"Your quote",
+    mkPropEmpresa:"Company",
+    mkPropEstado:"Your quote",
+    mkPreco:"Price (€)",
+    mkIva:"VAT",
+    mkIvaAcresce:"Plus VAT",
+    mkIvaIncluido:"VAT included",
+    mkIvaIsento:"VAT exempt",
+    mkInclui:"What the price includes",
+    mkIncluiPh:"Materials, labour, transport, clean-up at the end…",
+    mkDuracao:"Time to complete",
+    mkDias:"days",
+    mkSemanas:"weeks",
+    mkMeses:"months",
+    mkInicioPossivel:"Can start on",
+    mkOpcional:"optional",
+    mkValidade:"Valid for (days)",
+    mkNotas:"Notes",
+    mkAnexos:"Attachments",
+    mkAnexosNota:"Detailed quote, catalogues, certificates… up to {n} files.",
+    mkSoCliente:"Only the client (and the Hivex team) sees your price. Other companies only see how many quotes there are.",
+    mkEnviarProp:"Send quote",
+    mkAtualizarProp:"Update quote",
+    mkRetirarProp:"Withdraw quote",
+    mkConfirmRetirar:"Withdraw your quote? The client will no longer see it.",
+    mkPropEnviada:"Quote sent. The client will be notified.",
+    mkPropAtualizada:"Quote updated.",
+    mkPropRetirada:"Quote withdrawn.",
+    mkStSubmitted:"Sent",
+    mkStAccepted:"Accepted",
+    mkStDeclined:"Not selected",
+    mkStWithdrawn:"Withdrawn",
+    mkErrPreco:"Enter the price.",
+    mkErrInclui:"Say what the price includes (at least 10 characters).",
+    mkErrDuracao:"Enter the time to complete.",
+    mkErrEnvios:"Wait for the files to finish uploading.",
+    mkGanhou:"The client accepted your quote. Their contact details are above: arrange the next steps with them.",
+    mkPerdeu:"The client chose another quote.",
+    mkSeuAnuncio:"Your job post",
+    mkDonoTitulo:"Quotes received",
+    mkSemPropostas:"No quotes yet. We notified local companies listed on Hivex that work in this area.",
+    mkSemPropostasFim:"You didn’t receive any quotes.",
+    mkMaisBaixa:"Lowest",
+    mkAceitar:"Accept",
+    mkRecusar:"Decline",
+    mkMensagem:"Send a message",
+    mkConfirmAceitar:"Accept the quote from {c}? The other quotes will be declined and the job will stop accepting quotes.",
+    mkConfirmRecusar:"Decline the quote from {c}?",
+    mkRecebida:"Received on",
+    mkVerFicha:"View the company listing",
+    mkAdjudicadoA:"You chose the quote from {c}.",
+    mkProlongar:"Extend the deadline",
+    mkMaisDias:"+{n} days",
+    mkProlongado:"Deadline extended.",
+    mkFecharAnuncio:"Close the job post",
+    mkConfirmFechar:"Close the job post? You will stop receiving quotes, but you can still choose one of those you received.",
+    mkFechado:"Job post closed.",
+    mkEditar:"Edit",
+    mkGuardar:"Save",
+    mkCancelar:"Cancel",
+    mkGuardado:"Changes saved.",
+    mkPubTitulo:"Post a job",
+    mkPasso1:"Field",
+    mkPasso2:"Details",
+    mkPasso3:"Photos",
+    mkPasso4:"Deadline",
+    mkQualArea:"What kind of work do you need?",
+    mkQuaisAtividades:"Choose the trades (you can pick several)",
+    mkCampoTitulo:"Title",
+    mkTituloPh:"E.g. Renovate a 6 m² bathroom",
+    mkCampoDesc:"Description",
+    mkDescPh:"Describe the job: measurements, materials, current condition, what you already have and what’s missing…",
+    mkCampoInicio:"When do you want to start?",
+    mkCampoConcelho:"Municipality",
+    mkConcelhoPh:"E.g. Sintra",
+    mkCampoOrc:"Rough budget",
+    mkOrcPh:"E.g. up to €5,000",
+    mkCampoMorada:"Exact address",
+    mkMoradaNota:"Only companies that can send a quote see it.",
+    mkCampoTel:"Phone",
+    mkTelNota:"Only companies that can send a quote see it.",
+    mkFotosTitulo:"Photos",
+    mkFotosNota:"Up to {n}. They help companies give an accurate price. Location data stored in the photos is removed before upload.",
+    mkFotosAdd:"Add photos",
+    mkDocsTitulo:"Project files",
+    mkResumoFotos:"{n} photos",
+    mkResumoFotos1:"1 photo",
+    mkResumoDocs:"{n} project files",
+    mkResumoDocs1:"1 project file",
+    mkDocsNota:"Plans, measurements, specifications… Only companies that can send a quote see them.",
+    mkQuantoTempo:"For how many days do you want to receive quotes?",
+    mkNDias:"{n} days",
+    mkResumo:"Summary",
+    mkPublicarAgora:"Post",
+    mkSeguinte:"Next",
+    mkAnterior:"Back",
+    mkPubNota:"Your post goes live straight away and we notify local companies listed on Hivex. You can post up to {n} jobs a day.",
+    mkErrArea:"Choose the field of work.",
+    mkErrAtiv:"Choose at least one trade.",
+    mkErrAtivMax:"You can choose up to 8 trades.",
+    mkErrTitulo:"Write a title of at least 5 characters.",
+    mkErrDesc:"Describe the job in at least 30 characters.",
+    mkErrInicio:"Say when you want to start.",
+    mkErrConcelho:"Enter the municipality of the job.",
+    mkErrConcelhoServ:"We don’t recognise that municipality. Choose a Portuguese municipality from the list.",
+    mkErrLocal:"We couldn’t locate this municipality. Choose another one nearby.",
+    mkErrLimiteDiario:"You can post at most {n} jobs a day. Please try again tomorrow.",
+    mkErrVidaMax:"A job post can stay online for at most {n} days.",
+    mkConfirmPrecoBaixo:"The quote price will be {v}. Is that correct?",
+    mkErrDias:"Choose for how many days you want to receive quotes.",
+    mkErrFotoTipo:"{name} is not a photo.",
+    mkErrFotoLer:"Couldn’t read the photo {name}.",
+    mkErrMax:"You’ve reached the limit of {n} files.",
+    mkEnviandoFotos:"Uploading photos and files… {i} of {n}",
+    mkPublicado:"Job posted. We will notify local companies listed on Hivex.",
+    mkAlgunsFalharam:"The job was posted, but some files weren’t uploaded. You can add them in the post.",
+    mkLoginPrimeiro:"Sign in or create an account to post. What you wrote is saved.",
+    mkRascunho:"We picked up the job post you were writing.",
+    mkAdmTab:"Marketplace",
+    mkAdmTodos:"All",
+    mkAdmAbertos:"Open",
+    mkAdmRetirados:"Removed",
+    mkAdmRetirar:"Remove",
+    mkAdmMotivo:"Reason for removal (sent to the author by email):",
+    mkAdmRetirado:"Job post removed.",
+    mkAdmVazio:"No job posts.",
     tnRfqLink:'Have a project or a specification? Run a tender with attachments →',
     tnAccept:'Accept',
     tnAccepted:'Accepted',
@@ -1951,6 +2359,210 @@ const translations = {
     rfqCityUnknown:"Nous ne reconnaissons pas cette localité. Indiquez une ville ou une commune (ex. : Braga).", rfqOkTitle:"Demande envoyée", rfqOkText:"Nous avons envoyé votre demande à {n}. Les réponses arriveront par e-mail.", rfqOk1:"1 entreprise", rfqOkN:"{n} entreprises", rfqOkClose:"Fermer", emailProvaMsgs:"Pour voir vos messages, confirmez que cette adresse est la vôtre. Nous avons envoyé un code à {e}.", emailProvaOrc:"Pour voir aussi les demandes faites sans vous connecter, confirmez que cette adresse est la vôtre. Nous avons envoyé un code à {e}.", alvaraDeclarado:"indiqué par l’entreprise", siteTitle:"Hivex — Entreprises de construction et services : devis gratuits",
     rfqNone:'Nous n’avons trouvé aucune entreprise de ce métier près de chez vous pouvant recevoir des demandes par e-mail. Choisissez un autre métier ou parcourez la liste et contactez les entreprises directement.',
     tnMenu:'Appels d’offres',
+    // Marketplace (anúncios de trabalhos)
+    mkNav:"Marketplace",
+    mkTitulo:"Marketplace",
+    mkSub:"Publiez les travaux dont vous avez besoin et recevez des devis d’entreprises.",
+    mkPublicar:"Publier des travaux",
+    mkVoltar:"Retour à la recherche",
+    mkSmSub:"Publiez vos travaux et recevez des devis",
+    mkWelcomeCta:"Un chantier en vue ? Publiez-le et recevez des devis →",
+    mkTabLista:"Travaux publiés",
+    mkTabMeus:"Mes annonces",
+    mkTabPropostas:"Mes devis",
+    mkTodas:"Tous",
+    mkDistrito:"District",
+    mkDistritoTodos:"Tout le pays",
+    mkOrdem:"Trier",
+    mkOrdRecentes:"Plus récents",
+    mkOrdPrazo:"Bientôt clos",
+    mkOrdPerto:"Plus proches",
+    mkMinhaArea:"Seulement mon domaine",
+    mkPesquisaPh:"Rechercher des travaux…",
+    mkSemLocal:"Nous ne savons pas où vous êtes. Autorisez la localisation pour trier par distance.",
+    mkVerMais:"Voir plus",
+    mkTentar:"Réessayer",
+    mkErroCarregar:"Chargement impossible. Réessayez.",
+    mkNenhum:"Aucun travail publié ne correspond à ces filtres.",
+    mkNenhumDica:"Un chantier en vue ? Publiez-le et les entreprises de la région inscrites sur Hivex pourront vous envoyer des devis.",
+    mkTotal1:"1 annonce",
+    mkTotal:"{n} annonces",
+    mkTermina:"Se termine dans {n} jours",
+    mkTerminaHoje:"Se termine dans moins de 24 h",
+    mkNProp0:"Aucun devis",
+    mkNProp1:"1 devis",
+    mkNProp:"{n} devis",
+    mkOrcamento:"Budget",
+    mkKm:"à {n} km",
+    mkEstOpen:"Ouvert",
+    mkEstExpired:"Délai écoulé",
+    mkEstAwarded:"Attribué",
+    mkEstClosed:"Fermé",
+    mkEstRemoved:"Retiré",
+    mkRetiradoMotivo:"Hivex a retiré cette annonce. Motif :",
+    mkPublicadoEm:"Publié le {d}",
+    mkNovas:"{n} en attente de décision",
+    mkVistas1:"1 entreprise a consulté les détails",
+    mkVistas:"{n} entreprises ont consulté les détails",
+    mkMeusVazio:"Vous n’avez encore publié aucune annonce.",
+    mkMinhasVazio:"Vous n’avez encore envoyé aucun devis. Consultez les travaux publiés dans votre domaine.",
+    mkNaoExiste:"Cette annonce n’existe pas ou a été retirée.",
+    mkFechar:"Fermer",
+    mkArea:"Domaine",
+    mkAtividades:"Métiers",
+    mkLocal:"Lieu",
+    mkInicio:"Début souhaité",
+    mkPrazo:"Devis acceptés jusqu’au",
+    mkPropostas:"Devis",
+    mkDescricao:"Les travaux",
+    mkFotoN:"Photo {i} sur {n}",
+    mkIniUrgente:"Urgent",
+    mkIni1mes:"Sous 1 mois",
+    mkIni3meses:"Sous 3 mois",
+    mkIniFlexivel:"Pas pressé",
+    mkPrivadoTitulo:"Coordonnées et projet",
+    mkMorada:"Adresse du chantier",
+    mkCliente:"Client",
+    mkEmail:"E-mail",
+    mkTelefone:"Téléphone",
+    mkDocs:"Fichiers du projet",
+    mkSemDocs:"Le client n’a joint aucun fichier.",
+    mkPrivadoNota:"Seules les entreprises qui peuvent envoyer un devis voient ces informations.",
+    mkEntrarVer:"Connectez-vous avec le compte de votre entreprise pour voir les coordonnées et envoyer un devis.",
+    mkEntrar:"Se connecter",
+    mkMotivoEmail:"Confirmez l’e-mail de votre compte pour voir les coordonnées et envoyer un devis.",
+    mkConfirmarEmail:"Confirmer l’e-mail",
+    mkMotivoSemFicha:"Pour envoyer des devis, vous devez gérer la fiche de votre entreprise sur Hivex.",
+    mkReclamar:"Revendiquez ou créez la fiche de votre entreprise",
+    mkMotivoArea:"Votre entreprise ne travaille pas dans ce domaine.",
+    mkMotivoFechado:"Cette annonce n’accepte plus de devis.",
+    mkEmailProva:"Pour continuer, confirmez que cet e-mail est le vôtre. Nous avons envoyé un code à {e}.",
+    mkPropTitulo:"Votre devis",
+    mkPropEmpresa:"Entreprise",
+    mkPropEstado:"Votre devis",
+    mkPreco:"Prix (€)",
+    mkIva:"TVA",
+    mkIvaAcresce:"Hors TVA",
+    mkIvaIncluido:"TVA comprise",
+    mkIvaIsento:"Exonéré de TVA",
+    mkInclui:"Ce que comprend le prix",
+    mkIncluiPh:"Matériaux, main-d’œuvre, transport, nettoyage final…",
+    mkDuracao:"Délai d’exécution",
+    mkDias:"jours",
+    mkSemanas:"semaines",
+    mkMeses:"mois",
+    mkInicioPossivel:"Début possible le",
+    mkOpcional:"facultatif",
+    mkValidade:"Validité (jours)",
+    mkNotas:"Remarques",
+    mkAnexos:"Pièces jointes",
+    mkAnexosNota:"Devis détaillé, catalogues, certificats… jusqu’à {n} fichiers.",
+    mkSoCliente:"Seul le client (et l’équipe Hivex) voit votre prix. Les autres entreprises voient seulement le nombre de devis.",
+    mkEnviarProp:"Envoyer le devis",
+    mkAtualizarProp:"Mettre à jour le devis",
+    mkRetirarProp:"Retirer le devis",
+    mkConfirmRetirar:"Retirer votre devis ? Le client ne le verra plus.",
+    mkPropEnviada:"Devis envoyé. Le client sera prévenu.",
+    mkPropAtualizada:"Devis mis à jour.",
+    mkPropRetirada:"Devis retiré.",
+    mkStSubmitted:"Envoyé",
+    mkStAccepted:"Accepté",
+    mkStDeclined:"Non retenu",
+    mkStWithdrawn:"Retiré",
+    mkErrPreco:"Indiquez le prix.",
+    mkErrInclui:"Précisez ce que comprend le prix (au moins 10 caractères).",
+    mkErrDuracao:"Indiquez le délai d’exécution.",
+    mkErrEnvios:"Attendez la fin de l’envoi des fichiers.",
+    mkGanhou:"Le client a accepté votre devis. Ses coordonnées sont ci-dessus : convenez avec lui des prochaines étapes.",
+    mkPerdeu:"Le client a choisi un autre devis.",
+    mkSeuAnuncio:"Votre annonce",
+    mkDonoTitulo:"Devis reçus",
+    mkSemPropostas:"Aucun devis pour l’instant. Nous avons prévenu les entreprises de la région inscrites sur Hivex qui travaillent dans ce domaine.",
+    mkSemPropostasFim:"Vous n’avez reçu aucun devis.",
+    mkMaisBaixa:"Le moins cher",
+    mkAceitar:"Accepter",
+    mkRecusar:"Refuser",
+    mkMensagem:"Envoyer un message",
+    mkConfirmAceitar:"Accepter le devis de {c} ? Les autres devis seront refusés et l’annonce n’acceptera plus de devis.",
+    mkConfirmRecusar:"Refuser le devis de {c} ?",
+    mkRecebida:"Reçu le",
+    mkVerFicha:"Voir la fiche de l’entreprise",
+    mkAdjudicadoA:"Vous avez choisi le devis de {c}.",
+    mkProlongar:"Prolonger le délai",
+    mkMaisDias:"+{n} jours",
+    mkProlongado:"Délai prolongé.",
+    mkFecharAnuncio:"Fermer l’annonce",
+    mkConfirmFechar:"Fermer l’annonce ? Vous ne recevrez plus de devis, mais vous pourrez encore choisir parmi ceux reçus.",
+    mkFechado:"Annonce fermée.",
+    mkEditar:"Modifier",
+    mkGuardar:"Enregistrer",
+    mkCancelar:"Annuler",
+    mkGuardado:"Modifications enregistrées.",
+    mkPubTitulo:"Publier des travaux",
+    mkPasso1:"Domaine",
+    mkPasso2:"Détails",
+    mkPasso3:"Photos",
+    mkPasso4:"Délai",
+    mkQualArea:"De quel type de travaux avez-vous besoin ?",
+    mkQuaisAtividades:"Choisissez les métiers (plusieurs choix possibles)",
+    mkCampoTitulo:"Titre",
+    mkTituloPh:"Ex. : Rénover une salle de bains de 6 m²",
+    mkCampoDesc:"Description",
+    mkDescPh:"Décrivez les travaux : dimensions, matériaux, état actuel, ce que vous avez déjà et ce qui manque…",
+    mkCampoInicio:"Quand voulez-vous commencer ?",
+    mkCampoConcelho:"Commune",
+    mkConcelhoPh:"Ex. : Sintra",
+    mkCampoOrc:"Budget indicatif",
+    mkOrcPh:"Ex. : jusqu’à 5 000 €",
+    mkCampoMorada:"Adresse exacte",
+    mkMoradaNota:"Seules les entreprises qui peuvent envoyer un devis la voient.",
+    mkCampoTel:"Téléphone",
+    mkTelNota:"Seules les entreprises qui peuvent envoyer un devis le voient.",
+    mkFotosTitulo:"Photos",
+    mkFotosNota:"Jusqu’à {n}. Elles aident les entreprises à donner un prix juste. La localisation enregistrée dans les photos est supprimée avant l’envoi.",
+    mkFotosAdd:"Ajouter des photos",
+    mkDocsTitulo:"Fichiers du projet",
+    mkResumoFotos:"{n} photos",
+    mkResumoFotos1:"1 photo",
+    mkResumoDocs:"{n} fichiers du projet",
+    mkResumoDocs1:"1 fichier du projet",
+    mkDocsNota:"Plans, métrés, cahier des charges… Seules les entreprises qui peuvent envoyer un devis les voient.",
+    mkQuantoTempo:"Pendant combien de jours voulez-vous recevoir des devis ?",
+    mkNDias:"{n} jours",
+    mkResumo:"Récapitulatif",
+    mkPublicarAgora:"Publier",
+    mkSeguinte:"Suivant",
+    mkAnterior:"Retour",
+    mkPubNota:"L’annonce est visible tout de suite et nous prévenons les entreprises de la région inscrites sur Hivex. Vous pouvez publier jusqu’à {n} annonces par jour.",
+    mkErrArea:"Choisissez le domaine des travaux.",
+    mkErrAtiv:"Choisissez au moins un métier.",
+    mkErrAtivMax:"Vous pouvez choisir jusqu’à 8 métiers.",
+    mkErrTitulo:"Écrivez un titre d’au moins 5 caractères.",
+    mkErrDesc:"Décrivez les travaux en au moins 30 caractères.",
+    mkErrInicio:"Indiquez quand vous voulez commencer.",
+    mkErrConcelho:"Indiquez la commune du chantier.",
+    mkErrConcelhoServ:"Nous ne connaissons pas cette commune. Choisissez une commune du Portugal dans la liste.",
+    mkErrLocal:"Nous n’avons pas pu localiser cette commune. Choisissez-en une autre à proximité.",
+    mkErrLimiteDiario:"Vous pouvez publier au maximum {n} annonces par jour. Réessayez demain.",
+    mkErrVidaMax:"Une annonce peut rester en ligne {n} jours au maximum.",
+    mkConfirmPrecoBaixo:"Le prix du devis sera de {v}. Est-ce correct ?",
+    mkErrDias:"Choisissez pendant combien de jours recevoir des devis.",
+    mkErrFotoTipo:"{name} n’est pas une photo.",
+    mkErrFotoLer:"Impossible de lire la photo {name}.",
+    mkErrMax:"Vous avez atteint la limite de {n} fichiers.",
+    mkEnviandoFotos:"Envoi des photos et des fichiers… {i} sur {n}",
+    mkPublicado:"Annonce publiée. Nous prévenons les entreprises de la région inscrites sur Hivex.",
+    mkAlgunsFalharam:"L’annonce est publiée, mais certains fichiers n’ont pas été envoyés. Vous pouvez les ajouter dans l’annonce.",
+    mkLoginPrimeiro:"Connectez-vous ou créez un compte pour publier. Ce que vous avez écrit est conservé.",
+    mkRascunho:"Nous avons repris l’annonce que vous rédigiez.",
+    mkAdmTab:"Marketplace",
+    mkAdmTodos:"Toutes",
+    mkAdmAbertos:"Ouvertes",
+    mkAdmRetirados:"Retirées",
+    mkAdmRetirar:"Retirer",
+    mkAdmMotivo:"Motif du retrait (envoyé à l’auteur par e-mail) :",
+    mkAdmRetirado:"Annonce retirée.",
+    mkAdmVazio:"Aucune annonce.",
     tnRfqLink:'Vous avez un projet ou un cahier des charges ? Lancez un appel d’offres avec pièces jointes →',
     tnAccept:'Accepter',
     tnAccepted:'Acceptée',
@@ -2803,6 +3415,210 @@ const translations = {
     rfqCityUnknown:"No reconocemos esta localidad. Escriba la ciudad o el pueblo (ej.: Braga).", rfqOkTitle:"Solicitud enviada", rfqOkText:"Hemos enviado su solicitud a {n}. Las respuestas llegarán a su email.", rfqOk1:"1 empresa", rfqOkN:"{n} empresas", rfqOkClose:"Cerrar", emailProvaMsgs:"Para ver sus mensajes, confirme que este email es suyo. Hemos enviado un código a {e}.", emailProvaOrc:"Para ver también las solicitudes hechas sin iniciar sesión, confirme que este email es suyo. Hemos enviado un código a {e}.", alvaraDeclarado:"indicado por la empresa", siteTitle:"Hivex — Empresas de construcción y servicios: presupuestos gratis",
     rfqNone:'No encontramos empresas de esta actividad cerca de usted que puedan recibir solicitudes por email. Elija otra actividad o consulte la lista y contacte directamente con las empresas.',
     tnMenu:'Concursos',
+    // Marketplace (anúncios de trabalhos)
+    mkNav:"Marketplace",
+    mkTitulo:"Marketplace",
+    mkSub:"Publique el trabajo que necesita y reciba presupuestos de empresas.",
+    mkPublicar:"Publicar un trabajo",
+    mkVoltar:"Volver a la búsqueda",
+    mkSmSub:"Publique un trabajo y reciba presupuestos",
+    mkWelcomeCta:"¿Tiene una obra? Publique el trabajo y reciba presupuestos →",
+    mkTabLista:"Trabajos publicados",
+    mkTabMeus:"Mis anuncios",
+    mkTabPropostas:"Mis presupuestos",
+    mkTodas:"Todas",
+    mkDistrito:"Distrito",
+    mkDistritoTodos:"Todo el país",
+    mkOrdem:"Ordenar",
+    mkOrdRecentes:"Más recientes",
+    mkOrdPrazo:"A punto de cerrar",
+    mkOrdPerto:"Más cerca",
+    mkMinhaArea:"Solo en mi sector",
+    mkPesquisaPh:"Buscar trabajos…",
+    mkSemLocal:"No sabemos dónde está. Permita la ubicación para ordenar por distancia.",
+    mkVerMais:"Ver más",
+    mkTentar:"Volver a intentar",
+    mkErroCarregar:"No se ha podido cargar. Inténtelo de nuevo.",
+    mkNenhum:"No hay trabajos publicados con estos filtros.",
+    mkNenhumDica:"¿Tiene una obra? Publíquela y las empresas de la zona con ficha en Hivex podrán enviarle presupuestos.",
+    mkTotal1:"1 trabajo",
+    mkTotal:"{n} trabajos",
+    mkTermina:"Termina en {n} días",
+    mkTerminaHoje:"Termina en menos de 24 h",
+    mkNProp0:"Sin presupuestos",
+    mkNProp1:"1 presupuesto",
+    mkNProp:"{n} presupuestos",
+    mkOrcamento:"Presupuesto orientativo",
+    mkKm:"a {n} km",
+    mkEstOpen:"Abierto",
+    mkEstExpired:"Plazo terminado",
+    mkEstAwarded:"Adjudicado",
+    mkEstClosed:"Cerrado",
+    mkEstRemoved:"Retirado",
+    mkRetiradoMotivo:"Hivex ha retirado este anuncio. Motivo:",
+    mkPublicadoEm:"Publicado el {d}",
+    mkNovas:"{n} por decidir",
+    mkVistas1:"1 empresa ha visto los detalles",
+    mkVistas:"{n} empresas han visto los detalles",
+    mkMeusVazio:"Todavía no ha publicado ningún trabajo.",
+    mkMinhasVazio:"Todavía no ha enviado presupuestos. Vea los trabajos publicados en su sector.",
+    mkNaoExiste:"Este anuncio no existe o ha sido retirado.",
+    mkFechar:"Cerrar",
+    mkArea:"Sector",
+    mkAtividades:"Actividades",
+    mkLocal:"Ubicación",
+    mkInicio:"Inicio deseado",
+    mkPrazo:"Acepta presupuestos hasta",
+    mkPropostas:"Presupuestos",
+    mkDescricao:"El trabajo",
+    mkFotoN:"Foto {i} de {n}",
+    mkIniUrgente:"Urgente",
+    mkIni1mes:"En 1 mes",
+    mkIni3meses:"En 3 meses",
+    mkIniFlexivel:"Sin prisa",
+    mkPrivadoTitulo:"Contacto y proyecto",
+    mkMorada:"Dirección de la obra",
+    mkCliente:"Cliente",
+    mkEmail:"Correo electrónico",
+    mkTelefone:"Teléfono",
+    mkDocs:"Archivos del proyecto",
+    mkSemDocs:"El cliente no ha adjuntado archivos.",
+    mkPrivadoNota:"Solo las empresas que pueden enviar presupuesto ven estos datos.",
+    mkEntrarVer:"Inicie sesión con la cuenta de su empresa para ver los contactos y enviar un presupuesto.",
+    mkEntrar:"Iniciar sesión",
+    mkMotivoEmail:"Confirme el correo de su cuenta para ver los contactos y enviar un presupuesto.",
+    mkConfirmarEmail:"Confirmar el correo",
+    mkMotivoSemFicha:"Para enviar presupuestos tiene que gestionar la ficha de su empresa en Hivex.",
+    mkReclamar:"Reclame o registre la ficha de su empresa",
+    mkMotivoArea:"Su empresa no trabaja en este sector.",
+    mkMotivoFechado:"Este anuncio ya no acepta presupuestos.",
+    mkEmailProva:"Para continuar, confirme que este correo es suyo. Hemos enviado un código a {e}.",
+    mkPropTitulo:"Su presupuesto",
+    mkPropEmpresa:"Empresa",
+    mkPropEstado:"Su presupuesto",
+    mkPreco:"Precio (€)",
+    mkIva:"IVA",
+    mkIvaAcresce:"IVA no incluido",
+    mkIvaIncluido:"IVA incluido",
+    mkIvaIsento:"Exento de IVA",
+    mkInclui:"Qué incluye el precio",
+    mkIncluiPh:"Materiales, mano de obra, transporte, limpieza final…",
+    mkDuracao:"Plazo de ejecución",
+    mkDias:"días",
+    mkSemanas:"semanas",
+    mkMeses:"meses",
+    mkInicioPossivel:"Puede empezar el",
+    mkOpcional:"opcional",
+    mkValidade:"Validez (días)",
+    mkNotas:"Notas",
+    mkAnexos:"Adjuntos",
+    mkAnexosNota:"Presupuesto detallado, catálogos, certificados… hasta {n} archivos.",
+    mkSoCliente:"Solo el cliente (y el equipo de Hivex) ve su precio. Las demás empresas solo ven cuántos presupuestos hay.",
+    mkEnviarProp:"Enviar presupuesto",
+    mkAtualizarProp:"Actualizar presupuesto",
+    mkRetirarProp:"Retirar presupuesto",
+    mkConfirmRetirar:"¿Retirar su presupuesto? El cliente dejará de verlo.",
+    mkPropEnviada:"Presupuesto enviado. El cliente recibirá un aviso.",
+    mkPropAtualizada:"Presupuesto actualizado.",
+    mkPropRetirada:"Presupuesto retirado.",
+    mkStSubmitted:"Enviado",
+    mkStAccepted:"Aceptado",
+    mkStDeclined:"No seleccionado",
+    mkStWithdrawn:"Retirado",
+    mkErrPreco:"Indique el precio.",
+    mkErrInclui:"Indique qué incluye el precio (al menos 10 caracteres).",
+    mkErrDuracao:"Indique el plazo de ejecución.",
+    mkErrEnvios:"Espere a que terminen de enviarse los archivos.",
+    mkGanhou:"El cliente ha aceptado su presupuesto. Sus datos de contacto están arriba: acuerde con él los próximos pasos.",
+    mkPerdeu:"El cliente ha elegido otro presupuesto.",
+    mkSeuAnuncio:"Su anuncio",
+    mkDonoTitulo:"Presupuestos recibidos",
+    mkSemPropostas:"Todavía no ha recibido presupuestos. Avisamos a las empresas de la zona con ficha en Hivex que trabajan en esta área.",
+    mkSemPropostasFim:"No ha recibido presupuestos.",
+    mkMaisBaixa:"El más bajo",
+    mkAceitar:"Aceptar",
+    mkRecusar:"Rechazar",
+    mkMensagem:"Enviar mensaje",
+    mkConfirmAceitar:"¿Aceptar el presupuesto de {c}? Los demás presupuestos quedarán rechazados y el anuncio dejará de aceptar presupuestos.",
+    mkConfirmRecusar:"¿Rechazar el presupuesto de {c}?",
+    mkRecebida:"Recibido el",
+    mkVerFicha:"Ver la ficha de la empresa",
+    mkAdjudicadoA:"Ha elegido el presupuesto de {c}.",
+    mkProlongar:"Ampliar el plazo",
+    mkMaisDias:"+{n} días",
+    mkProlongado:"Plazo ampliado.",
+    mkFecharAnuncio:"Cerrar el anuncio",
+    mkConfirmFechar:"¿Cerrar el anuncio? Dejará de recibir presupuestos, pero podrá seguir eligiendo uno de los recibidos.",
+    mkFechado:"Anuncio cerrado.",
+    mkEditar:"Editar",
+    mkGuardar:"Guardar",
+    mkCancelar:"Cancelar",
+    mkGuardado:"Cambios guardados.",
+    mkPubTitulo:"Publicar un trabajo",
+    mkPasso1:"Sector",
+    mkPasso2:"Detalles",
+    mkPasso3:"Fotos",
+    mkPasso4:"Plazo",
+    mkQualArea:"¿Qué tipo de trabajo necesita?",
+    mkQuaisAtividades:"Elija las actividades (puede elegir varias)",
+    mkCampoTitulo:"Título",
+    mkTituloPh:"Ej.: Reformar un baño de 6 m²",
+    mkCampoDesc:"Descripción",
+    mkDescPh:"Describa el trabajo: medidas, materiales, estado actual, lo que ya tiene y lo que falta…",
+    mkCampoInicio:"¿Cuándo quiere empezar?",
+    mkCampoConcelho:"Municipio",
+    mkConcelhoPh:"Ej.: Sintra",
+    mkCampoOrc:"Presupuesto orientativo",
+    mkOrcPh:"Ej.: hasta 5.000 €",
+    mkCampoMorada:"Dirección exacta",
+    mkMoradaNota:"Solo la ven las empresas que pueden enviar presupuesto.",
+    mkCampoTel:"Teléfono",
+    mkTelNota:"Solo lo ven las empresas que pueden enviar presupuesto.",
+    mkFotosTitulo:"Fotos",
+    mkFotosNota:"Hasta {n}. Ayudan a las empresas a dar un precio ajustado. La ubicación guardada en las fotos se elimina antes del envío.",
+    mkFotosAdd:"Añadir fotos",
+    mkDocsTitulo:"Archivos del proyecto",
+    mkResumoFotos:"{n} fotos",
+    mkResumoFotos1:"1 foto",
+    mkResumoDocs:"{n} archivos del proyecto",
+    mkResumoDocs1:"1 archivo del proyecto",
+    mkDocsNota:"Planos, mediciones, pliego de condiciones… Solo los ven las empresas que pueden enviar presupuesto.",
+    mkQuantoTempo:"¿Durante cuántos días quiere recibir presupuestos?",
+    mkNDias:"{n} días",
+    mkResumo:"Resumen",
+    mkPublicarAgora:"Publicar",
+    mkSeguinte:"Siguiente",
+    mkAnterior:"Atrás",
+    mkPubNota:"El anuncio se ve enseguida y avisamos a las empresas de la zona con ficha en Hivex. Puede publicar hasta {n} trabajos al día.",
+    mkErrArea:"Elija el sector del trabajo.",
+    mkErrAtiv:"Elija al menos una actividad.",
+    mkErrAtivMax:"Puede elegir hasta 8 actividades.",
+    mkErrTitulo:"Escriba un título de al menos 5 caracteres.",
+    mkErrDesc:"Describa el trabajo con al menos 30 caracteres.",
+    mkErrInicio:"Indique cuándo quiere empezar.",
+    mkErrConcelho:"Indique el municipio de la obra.",
+    mkErrConcelhoServ:"No reconocemos ese municipio. Elija un municipio de Portugal de la lista.",
+    mkErrLocal:"No hemos podido localizar este municipio. Elija otro cercano.",
+    mkErrLimiteDiario:"Puede publicar como máximo {n} anuncios al día. Inténtelo de nuevo mañana.",
+    mkErrVidaMax:"Un anuncio puede estar publicado como máximo {n} días.",
+    mkConfirmPrecoBaixo:"El precio del presupuesto será {v}. ¿Es correcto?",
+    mkErrDias:"Elija durante cuántos días quiere recibir presupuestos.",
+    mkErrFotoTipo:"{name} no es una foto.",
+    mkErrFotoLer:"No se ha podido leer la foto {name}.",
+    mkErrMax:"Ha llegado al límite de {n} archivos.",
+    mkEnviandoFotos:"Enviando fotos y archivos… {i} de {n}",
+    mkPublicado:"Trabajo publicado. Avisaremos a las empresas de la zona con ficha en Hivex.",
+    mkAlgunsFalharam:"El trabajo se ha publicado, pero algunos archivos no se han enviado. Puede añadirlos en el anuncio.",
+    mkLoginPrimeiro:"Inicie sesión o cree una cuenta para publicar. Lo que ha escrito queda guardado.",
+    mkRascunho:"Hemos recuperado el anuncio que estaba escribiendo.",
+    mkAdmTab:"Marketplace",
+    mkAdmTodos:"Todos",
+    mkAdmAbertos:"Abiertos",
+    mkAdmRetirados:"Retirados",
+    mkAdmRetirar:"Retirar",
+    mkAdmMotivo:"Motivo de la retirada (se envía al autor por correo):",
+    mkAdmRetirado:"Anuncio retirado.",
+    mkAdmVazio:"No hay anuncios.",
     tnRfqLink:'¿Tiene un proyecto o un pliego de condiciones? Lance un concurso con adjuntos →',
     tnAccept:'Aceptar',
     tnAccepted:'Aceptada',
@@ -3647,6 +4463,210 @@ const translations = {
     rfqCityUnknown:"Diesen Ort kennen wir nicht. Geben Sie eine Stadt oder Gemeinde ein (z. B. Braga).", rfqOkTitle:"Anfrage gesendet", rfqOkText:"Wir haben Ihre Anfrage an {n} gesendet. Antworten kommen per E-Mail.", rfqOk1:"1 Unternehmen", rfqOkN:"{n} Unternehmen", rfqOkClose:"Schließen", emailProvaMsgs:"Um Ihre Nachrichten zu sehen, bestätigen Sie, dass diese E-Mail Ihnen gehört. Wir haben einen Code an {e} gesendet.", emailProvaOrc:"Um auch Anfragen zu sehen, die Sie ohne Anmeldung gestellt haben, bestätigen Sie diese E-Mail. Wir haben einen Code an {e} gesendet.", alvaraDeclarado:"Angabe des Unternehmens", siteTitle:"Hivex — Bau- und Handwerksfirmen: kostenlose Angebote",
     rfqNone:'Wir haben in Ihrer Nähe keine Unternehmen dieses Gewerks gefunden, die Anfragen per E-Mail erhalten können. Wählen Sie ein anderes Gewerk oder kontaktieren Sie Unternehmen direkt über die Liste.',
     tnMenu:'Ausschreibungen',
+    // Marketplace (anúncios de trabalhos)
+    mkNav:"Marketplace",
+    mkTitulo:"Marketplace",
+    mkSub:"Stellen Sie Ihren Auftrag ein und erhalten Sie Angebote von Unternehmen.",
+    mkPublicar:"Auftrag einstellen",
+    mkVoltar:"Zurück zur Suche",
+    mkSmSub:"Auftrag einstellen und Angebote erhalten",
+    mkWelcomeCta:"Sie planen ein Bauprojekt? Stellen Sie den Auftrag ein und erhalten Sie Angebote →",
+    mkTabLista:"Aufträge",
+    mkTabMeus:"Meine Aufträge",
+    mkTabPropostas:"Meine Angebote",
+    mkTodas:"Alle",
+    mkDistrito:"Bezirk",
+    mkDistritoTodos:"Ganzes Land",
+    mkOrdem:"Sortieren",
+    mkOrdRecentes:"Neueste",
+    mkOrdPrazo:"Endet bald",
+    mkOrdPerto:"In der Nähe",
+    mkMinhaArea:"Nur mein Bereich",
+    mkPesquisaPh:"Aufträge durchsuchen…",
+    mkSemLocal:"Wir wissen nicht, wo Sie sind. Erlauben Sie den Standortzugriff, um nach Entfernung zu sortieren.",
+    mkVerMais:"Mehr anzeigen",
+    mkTentar:"Erneut versuchen",
+    mkErroCarregar:"Laden fehlgeschlagen. Bitte erneut versuchen.",
+    mkNenhum:"Keine Aufträge mit diesen Filtern.",
+    mkNenhumDica:"Sie planen ein Bauprojekt? Stellen Sie es ein, und Unternehmen aus der Region, die auf Hivex eingetragen sind, können Ihnen Angebote senden.",
+    mkTotal1:"1 Auftrag",
+    mkTotal:"{n} Aufträge",
+    mkTermina:"Endet in {n} Tagen",
+    mkTerminaHoje:"Endet in weniger als 24 Std.",
+    mkNProp0:"Noch keine Angebote",
+    mkNProp1:"1 Angebot",
+    mkNProp:"{n} Angebote",
+    mkOrcamento:"Budget",
+    mkKm:"{n} km entfernt",
+    mkEstOpen:"Offen",
+    mkEstExpired:"Frist abgelaufen",
+    mkEstAwarded:"Vergeben",
+    mkEstClosed:"Geschlossen",
+    mkEstRemoved:"Entfernt",
+    mkRetiradoMotivo:"Hivex hat diesen Auftrag entfernt. Grund:",
+    mkPublicadoEm:"Eingestellt am {d}",
+    mkNovas:"{n} offen",
+    mkVistas1:"1 Unternehmen hat die Details angesehen",
+    mkVistas:"{n} Unternehmen haben die Details angesehen",
+    mkMeusVazio:"Sie haben noch keinen Auftrag eingestellt.",
+    mkMinhasVazio:"Sie haben noch keine Angebote gesendet. Sehen Sie sich die Aufträge in Ihrem Bereich an.",
+    mkNaoExiste:"Diesen Auftrag gibt es nicht oder er wurde entfernt.",
+    mkFechar:"Schließen",
+    mkArea:"Bereich",
+    mkAtividades:"Gewerke",
+    mkLocal:"Ort",
+    mkInicio:"Gewünschter Beginn",
+    mkPrazo:"Angebote bis",
+    mkPropostas:"Angebote",
+    mkDescricao:"Der Auftrag",
+    mkFotoN:"Foto {i} von {n}",
+    mkIniUrgente:"Dringend",
+    mkIni1mes:"Innerhalb eines Monats",
+    mkIni3meses:"Innerhalb von 3 Monaten",
+    mkIniFlexivel:"Keine Eile",
+    mkPrivadoTitulo:"Kontakt und Projekt",
+    mkMorada:"Adresse der Baustelle",
+    mkCliente:"Auftraggeber",
+    mkEmail:"E-Mail",
+    mkTelefone:"Telefon",
+    mkDocs:"Projektdateien",
+    mkSemDocs:"Der Auftraggeber hat keine Dateien angehängt.",
+    mkPrivadoNota:"Nur Unternehmen, die ein Angebot senden können, sehen diese Angaben.",
+    mkEntrarVer:"Melden Sie sich mit dem Konto Ihres Unternehmens an, um die Kontaktdaten zu sehen und ein Angebot zu senden.",
+    mkEntrar:"Anmelden",
+    mkMotivoEmail:"Bestätigen Sie die E-Mail-Adresse Ihres Kontos, um die Kontaktdaten zu sehen und ein Angebot zu senden.",
+    mkConfirmarEmail:"E-Mail bestätigen",
+    mkMotivoSemFicha:"Um Angebote zu senden, müssen Sie den Eintrag Ihres Unternehmens auf Hivex verwalten.",
+    mkReclamar:"Eintrag Ihres Unternehmens beanspruchen oder anlegen",
+    mkMotivoArea:"Ihr Unternehmen ist in diesem Bereich nicht tätig.",
+    mkMotivoFechado:"Für diesen Auftrag werden keine Angebote mehr angenommen.",
+    mkEmailProva:"Bestätigen Sie zum Fortfahren, dass diese E-Mail-Adresse Ihnen gehört. Wir haben einen Code an {e} gesendet.",
+    mkPropTitulo:"Ihr Angebot",
+    mkPropEmpresa:"Unternehmen",
+    mkPropEstado:"Ihr Angebot",
+    mkPreco:"Preis (€)",
+    mkIva:"MwSt.",
+    mkIvaAcresce:"zzgl. MwSt.",
+    mkIvaIncluido:"inkl. MwSt.",
+    mkIvaIsento:"MwSt.-befreit",
+    mkInclui:"Was der Preis umfasst",
+    mkIncluiPh:"Material, Arbeitsleistung, Transport, Endreinigung…",
+    mkDuracao:"Ausführungsdauer",
+    mkDias:"Tage",
+    mkSemanas:"Wochen",
+    mkMeses:"Monate",
+    mkInicioPossivel:"Möglicher Beginn",
+    mkOpcional:"optional",
+    mkValidade:"Gültigkeit (Tage)",
+    mkNotas:"Anmerkungen",
+    mkAnexos:"Anhänge",
+    mkAnexosNota:"Detailliertes Angebot, Kataloge, Zertifikate… bis zu {n} Dateien.",
+    mkSoCliente:"Nur der Auftraggeber (und das Hivex-Team) sieht Ihren Preis. Andere Unternehmen sehen nur, wie viele Angebote es gibt.",
+    mkEnviarProp:"Angebot senden",
+    mkAtualizarProp:"Angebot aktualisieren",
+    mkRetirarProp:"Angebot zurückziehen",
+    mkConfirmRetirar:"Ihr Angebot zurückziehen? Der Auftraggeber sieht es dann nicht mehr.",
+    mkPropEnviada:"Angebot gesendet. Der Auftraggeber wird benachrichtigt.",
+    mkPropAtualizada:"Angebot aktualisiert.",
+    mkPropRetirada:"Angebot zurückgezogen.",
+    mkStSubmitted:"Gesendet",
+    mkStAccepted:"Angenommen",
+    mkStDeclined:"Nicht ausgewählt",
+    mkStWithdrawn:"Zurückgezogen",
+    mkErrPreco:"Geben Sie den Preis an.",
+    mkErrInclui:"Beschreiben Sie, was der Preis umfasst (mindestens 10 Zeichen).",
+    mkErrDuracao:"Geben Sie die Ausführungsdauer an.",
+    mkErrEnvios:"Warten Sie, bis die Dateien hochgeladen sind.",
+    mkGanhou:"Der Auftraggeber hat Ihr Angebot angenommen. Die Kontaktdaten stehen oben: Stimmen Sie die nächsten Schritte mit ihm ab.",
+    mkPerdeu:"Der Auftraggeber hat ein anderes Angebot gewählt.",
+    mkSeuAnuncio:"Ihr Auftrag",
+    mkDonoTitulo:"Erhaltene Angebote",
+    mkSemPropostas:"Noch keine Angebote. Wir haben Unternehmen aus der Region benachrichtigt, die auf Hivex eingetragen sind und in diesem Bereich arbeiten.",
+    mkSemPropostasFim:"Sie haben keine Angebote erhalten.",
+    mkMaisBaixa:"Günstigstes",
+    mkAceitar:"Annehmen",
+    mkRecusar:"Ablehnen",
+    mkMensagem:"Nachricht senden",
+    mkConfirmAceitar:"Das Angebot von {c} annehmen? Die anderen Angebote werden abgelehnt, und es werden keine Angebote mehr angenommen.",
+    mkConfirmRecusar:"Das Angebot von {c} ablehnen?",
+    mkRecebida:"Erhalten am",
+    mkVerFicha:"Eintrag des Unternehmens ansehen",
+    mkAdjudicadoA:"Sie haben das Angebot von {c} gewählt.",
+    mkProlongar:"Frist verlängern",
+    mkMaisDias:"+{n} Tage",
+    mkProlongado:"Frist verlängert.",
+    mkFecharAnuncio:"Auftrag schließen",
+    mkConfirmFechar:"Den Auftrag schließen? Sie erhalten dann keine neuen Angebote mehr, können aber weiterhin eines der erhaltenen auswählen.",
+    mkFechado:"Auftrag geschlossen.",
+    mkEditar:"Bearbeiten",
+    mkGuardar:"Speichern",
+    mkCancelar:"Abbrechen",
+    mkGuardado:"Änderungen gespeichert.",
+    mkPubTitulo:"Auftrag einstellen",
+    mkPasso1:"Bereich",
+    mkPasso2:"Details",
+    mkPasso3:"Fotos",
+    mkPasso4:"Frist",
+    mkQualArea:"Welche Art von Arbeit brauchen Sie?",
+    mkQuaisAtividades:"Wählen Sie die Gewerke (Mehrfachauswahl möglich)",
+    mkCampoTitulo:"Titel",
+    mkTituloPh:"Z. B. Badezimmer mit 6 m² renovieren",
+    mkCampoDesc:"Beschreibung",
+    mkDescPh:"Beschreiben Sie den Auftrag: Maße, Materialien, aktueller Zustand, was schon vorhanden ist und was fehlt…",
+    mkCampoInicio:"Wann möchten Sie beginnen?",
+    mkCampoConcelho:"Gemeinde",
+    mkConcelhoPh:"Z. B. Sintra",
+    mkCampoOrc:"Ungefähres Budget",
+    mkOrcPh:"Z. B. bis 5.000 €",
+    mkCampoMorada:"Genaue Adresse",
+    mkMoradaNota:"Nur Unternehmen, die ein Angebot senden können, sehen sie.",
+    mkCampoTel:"Telefon",
+    mkTelNota:"Nur Unternehmen, die ein Angebot senden können, sehen die Nummer.",
+    mkFotosTitulo:"Fotos",
+    mkFotosNota:"Bis zu {n}. Sie helfen den Unternehmen, einen genauen Preis zu nennen. Standortdaten in den Fotos werden vor dem Hochladen entfernt.",
+    mkFotosAdd:"Fotos hinzufügen",
+    mkDocsTitulo:"Projektdateien",
+    mkResumoFotos:"{n} Fotos",
+    mkResumoFotos1:"1 Foto",
+    mkResumoDocs:"{n} Projektdateien",
+    mkResumoDocs1:"1 Projektdatei",
+    mkDocsNota:"Pläne, Aufmaße, Leistungsverzeichnis… Nur Unternehmen, die ein Angebot senden können, sehen sie.",
+    mkQuantoTempo:"Wie viele Tage möchten Sie Angebote erhalten?",
+    mkNDias:"{n} Tage",
+    mkResumo:"Zusammenfassung",
+    mkPublicarAgora:"Einstellen",
+    mkSeguinte:"Weiter",
+    mkAnterior:"Zurück",
+    mkPubNota:"Der Auftrag ist sofort sichtbar und wir benachrichtigen Unternehmen aus der Region, die auf Hivex eingetragen sind. Sie können bis zu {n} Aufträge pro Tag einstellen.",
+    mkErrArea:"Wählen Sie den Bereich des Auftrags.",
+    mkErrAtiv:"Wählen Sie mindestens ein Gewerk.",
+    mkErrAtivMax:"Sie können bis zu 8 Gewerke wählen.",
+    mkErrTitulo:"Geben Sie einen Titel mit mindestens 5 Zeichen ein.",
+    mkErrDesc:"Beschreiben Sie den Auftrag mit mindestens 30 Zeichen.",
+    mkErrInicio:"Geben Sie an, wann Sie beginnen möchten.",
+    mkErrConcelho:"Geben Sie die Gemeinde der Baustelle an.",
+    mkErrConcelhoServ:"Diese Gemeinde kennen wir nicht. Wählen Sie eine portugiesische Gemeinde aus der Liste.",
+    mkErrLocal:"Wir konnten diese Gemeinde nicht finden. Wählen Sie eine andere in der Nähe.",
+    mkErrLimiteDiario:"Sie können höchstens {n} Aufträge pro Tag einstellen. Versuchen Sie es morgen wieder.",
+    mkErrVidaMax:"Ein Auftrag kann höchstens {n} Tage online bleiben.",
+    mkConfirmPrecoBaixo:"Der Angebotspreis beträgt {v}. Ist das richtig?",
+    mkErrDias:"Wählen Sie, wie viele Tage Sie Angebote erhalten möchten.",
+    mkErrFotoTipo:"{name} ist kein Foto.",
+    mkErrFotoLer:"Das Foto {name} konnte nicht gelesen werden.",
+    mkErrMax:"Sie haben das Limit von {n} Dateien erreicht.",
+    mkEnviandoFotos:"Fotos und Dateien werden hochgeladen… {i} von {n}",
+    mkPublicado:"Auftrag eingestellt. Wir benachrichtigen Unternehmen aus der Region, die auf Hivex eingetragen sind.",
+    mkAlgunsFalharam:"Der Auftrag wurde eingestellt, aber einige Dateien wurden nicht hochgeladen. Sie können sie im Auftrag hinzufügen.",
+    mkLoginPrimeiro:"Melden Sie sich an oder erstellen Sie ein Konto, um den Auftrag einzustellen. Ihre Eingaben bleiben gespeichert.",
+    mkRascunho:"Wir haben den Auftrag wiederhergestellt, den Sie gerade geschrieben haben.",
+    mkAdmTab:"Marketplace",
+    mkAdmTodos:"Alle",
+    mkAdmAbertos:"Offen",
+    mkAdmRetirados:"Entfernt",
+    mkAdmRetirar:"Entfernen",
+    mkAdmMotivo:"Grund für die Entfernung (wird dem Verfasser per E-Mail gesendet):",
+    mkAdmRetirado:"Auftrag entfernt.",
+    mkAdmVazio:"Keine Aufträge.",
     tnRfqLink:'Sie haben ein Projekt oder ein Leistungsverzeichnis? Starten Sie eine Ausschreibung mit Anhängen →',
     tnAccept:'Annehmen',
     tnAccepted:'Angenommen',
@@ -4335,6 +5355,20 @@ function showTab(name) {
   if (home) home.style.display = 'none';
   if (search) search.style.display = 'none';
   if (about) about.style.display = 'none';
+
+  // Marketplace (/marketplace): página própria #tab-marketplace, à vista com a
+  // classe hx-mkt no <html>. Quem entra por /marketplace já a tem antes de pintar
+  // (index.html) e ela fica até o bloco do marketplace abrir a página
+  // (window._mkAbriu) — os showTab('search') do arranque não a tiram.
+  try {
+    const _h = document.documentElement;
+    if (name === 'marketplace') _h.classList.add('hx-mkt');
+    else if (_h.classList.contains('hx-mkt') && (window._mkAbriu || location.pathname !== '/marketplace')) {
+      _h.classList.remove('hx-mkt');
+      if (location.pathname === '/marketplace') history.replaceState({}, '', '/');
+      if (typeof _mkMetaPagina === 'function') _mkMetaPagina(false);
+    }
+  } catch (_) {}
 
   // 'home' agora é o mapa com o cartão de boas-vindas por cima (fusão).
   // Mostra o cartão diretamente — showWelcome() chama showTab e recursava.
@@ -5208,6 +6242,7 @@ function setLanguage(lang) {
   if (typeof _smRelang === 'function') _smRelang();
   if (typeof _sdRelang === 'function') _sdRelang();
   if (typeof _gfRelang === 'function') _gfRelang();
+  if (typeof _mkRelang === 'function') _mkRelang();
   // Rótulo do raio ("Todo"/"All") é escrito por updateRadius, não por data-i18n
   try { const rs = document.getElementById('radiusSlider'); if (rs) updateRadius(rs.value); } catch (_) {}
 }
@@ -14912,6 +15947,8 @@ function updateNavAuth() {
           <div class="avatar-menu-item" onclick="startCompanyFlow();closeAvatarMenu()"><i data-lucide="building-2"></i>${t('avatarRegisterCompany')}</div>
           <div class="avatar-menu-item" onclick="openProfilePanel();closeAvatarMenu()"><i data-lucide="user"></i>${t('profileTitle')}</div>
           <div class="avatar-menu-item" onclick="openMyChats();closeAvatarMenu()"><i data-lucide="message-circle"></i>As minhas mensagens</div>
+          <div class="avatar-menu-item" onclick="openMarketplace();closeAvatarMenu()"><i data-lucide="briefcase"></i>${t('mkNav')}</div>
+          <div class="avatar-menu-item" onclick="closeAvatarMenu();openMarketplace({aba:'meus'})"><i data-lucide="megaphone"></i>${t('mkTabMeus')}</div>
           <div class="avatar-menu-item" onclick="openMyTenders(null,'meus');closeAvatarMenu()"><i data-lucide="clipboard-list"></i>${t('tnMenu')}</div>
           <div class="avatar-menu-item" id="avMenuPedidos" onclick="openClientRequests();closeAvatarMenu()"${_rqDono() ? '' : ' hidden'}><i data-lucide="inbox"></i>${t('rqMenu')} <span class="avatar-menu-badge" id="avMenuPedidosN" hidden></span></div>
           <div class="avatar-menu-item" onclick="openMyFavourites();closeAvatarMenu()"><i data-lucide="star"></i>${t('navFavourites')} <span class="avatar-menu-badge" id="avMenuFavCount" hidden></span></div>
@@ -14922,7 +15959,7 @@ function updateNavAuth() {
           <div class="avatar-menu-item danger" onclick="doLogout()"><i data-lucide="log-out"></i>${t('avatarLogout')}</div>
         </div>
       </div>`;
-    if (mobileArea) mobileArea.innerHTML = `<button class="mobile-nav-link" onclick="openProfilePanel();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>${escHtml(user.name)}</span></button><button class="mobile-nav-link" onclick="openMyChats();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>As minhas mensagens</span></button><button class="mobile-nav-link" onclick="openMyTenders(null,'meus');closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>${t('tnMenu')}</span></button><button class="mobile-nav-link" id="mobPedidos" onclick="openClientRequests();closeMobileNavPanel()"${_rqDono() ? '' : ' hidden'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>${t('rqMenu')}</span><span class="avatar-menu-badge" id="mobPedidosN" hidden></span></button><button class="mobile-nav-link" onclick="closeMobileNavPanel();startCompanyFlow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>${t('avatarRegisterCompany') || 'Anunciar Empresa'}</span></button><button class="mobile-nav-link" onclick="openMyFavourites();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="navFavourites">Favoritos</span></button><button class="mobile-nav-link" style="color:#ef4444" onclick="doLogout();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>${t('avatarLogout')}</span></button>`;
+    if (mobileArea) mobileArea.innerHTML = `<button class="mobile-nav-link" onclick="openProfilePanel();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>${escHtml(user.name)}</span></button><button class="mobile-nav-link" onclick="openMyChats();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>As minhas mensagens</span></button><button class="mobile-nav-link" onclick="openMyTenders(null,'meus');closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>${t('tnMenu')}</span></button><button class="mobile-nav-link" onclick="closeMobileNavPanel();openMarketplace({aba:'meus'})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>${t('mkTabMeus')}</span></button><button class="mobile-nav-link" id="mobPedidos" onclick="openClientRequests();closeMobileNavPanel()"${_rqDono() ? '' : ' hidden'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>${t('rqMenu')}</span><span class="avatar-menu-badge" id="mobPedidosN" hidden></span></button><button class="mobile-nav-link" onclick="closeMobileNavPanel();startCompanyFlow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>${t('avatarRegisterCompany') || 'Anunciar Empresa'}</span></button><button class="mobile-nav-link" onclick="openMyFavourites();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="navFavourites">Favoritos</span></button><button class="mobile-nav-link" style="color:#ef4444" onclick="doLogout();closeMobileNavPanel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>${t('avatarLogout')}</span></button>`;
     if (mobileTopAuth) mobileTopAuth.innerHTML = `<button class="mobile-top-avatar" onclick="toggleMobileNav()" title="${escHtml(user.name)}">${escHtml(initials)}</button>`;
     if (heroCta) {
       heroCta.hidden = false;
@@ -14933,6 +15970,8 @@ function updateNavAuth() {
     if (anonCta) anonCta.hidden = true;
   }
   refreshLucide();
+  // Marketplace aberto: as abas dependem da conta (no arranque o bloco ainda não correu)
+  if (typeof _mkAoMudarConta === 'function') { try { _mkAoMudarConta(); } catch (_) {} }
 }
 
 function toggleAvatarMenu(e) {
@@ -16691,7 +17730,7 @@ function closeAdminPanel() {
 function adminSwitchTab(tab) {
   _adminCurrentTab = tab;
   document.querySelectorAll('.admin-tab').forEach((el, i) => {
-    el.classList.toggle('active', ['stats','saude','gestao','pending','all','reports','errors'][i] === tab);
+    el.classList.toggle('active', ['stats','saude','gestao','pending','all','reports','errors','obras'][i] === tab);
   });
   if (tab === 'stats') adminLoadStats();
   else if (tab === 'saude') adminLoadSaude();
@@ -16699,6 +17738,7 @@ function adminSwitchTab(tab) {
   else if (tab === 'pending') adminLoadCompanies('pending');
   else if (tab === 'reports') adminLoadReports('pending');
   else if (tab === 'errors') adminLoadErrors();
+  else if (tab === 'obras') adminLoadObras();
   else adminLoadCompanies();
 }
 
@@ -19141,6 +20181,8 @@ function _tnEsquecerUp(key) {
   _tnUpsConv = _tnUpsConv.filter(u => u.key !== key);
   if (document.getElementById('tenderOverlay').classList.contains('open')) _tnRender();
   if (document.getElementById('tenderInviteOverlay').classList.contains('open')) _tnRenderConvite();
+  // a mesma lista serve os envios do Marketplace (anúncio e proposta)
+  if (typeof _mkEsquecerUp === 'function') { try { _mkEsquecerUp(key); } catch (_) {} }
 }
 function _tnZonaFicheiros(id, aoEscolher, n, max, mb) {
   return '<label class="tn-drop" id="' + id + '" ondragover="event.preventDefault();this.classList.add(\'tn-drop-on\')" ' +
@@ -19838,6 +20880,7 @@ function _tnReclamar(companyId) {
 function _tnRetomar(p) {
   if (!p) return;
   if (p.guardarPesquisa) { try { _smGuardarPesquisa(); } catch (_) {} return; }
+  if (p.mk) { try { _mkRetomar(p); } catch (_) {} return; }
   if (p.wizard) openTenderWizard(p.wizard === 'novo' ? null : p.wizard, { mais: p.mais });
   else if (p.painel === 'clientes' || p.painel === 'orcamentos') openMyTenders(null, p.painel);
   else if (p.painel) openMyTenders(p.painel === 'lista' ? null : p.painel);
@@ -19880,7 +20923,8 @@ function _tnTokenGuardado() {
   return null;
 }
 function _tnLinkAtivo() {
-  return /[?&](concursos?|pedidos)=/.test(location.search) || !!_tnTokenGuardado();
+  // (e o Marketplace: quem lá entra não vem explorar o mapa)
+  return /[?&](concursos?|pedidos)=/.test(location.search) || !!_tnTokenGuardado() || location.pathname === '/marketplace';
 }
 // ... e ?pedidos=recebidos (emails às empresas: "Pedidos de clientes")
 document.addEventListener('DOMContentLoaded', () => {
@@ -20617,6 +21661,8 @@ function _smRenderFiltros() {
     '<section class="sm-bloco" id="smMais">' + _smHtmlMais() + '</section>' +
     // o assistente "Top 3" vivia nos chips e no painel do mapa
     '<button type="button" class="sm-recs" onclick="openRecs()"><i data-lucide="sparkles"></i><span><strong>' + escHtml(t('recsBtn')) + '</strong><small>' + escHtml(t('recsBtnSub')) + '</small></span><span aria-hidden="true">→</span></button>' +
+    // Marketplace: publicar um trabalho / ver os publicados
+    '<button type="button" class="sm-recs mk-sm-entrada" onclick="openMarketplace()"><i data-lucide="briefcase"></i><span><strong>' + escHtml(t('mkNav')) + '</strong><small>' + escHtml(t('mkSmSub')) + '</small></span><span aria-hidden="true">→</span></button>' +
     '<p class="sm-dono">' + escHtml(t('authOwnerHint')) + ' <button type="button" class="auth-link" onclick="startCompanyFlow()">' + escHtml(t('smDonoCta')) + '</button></p>' +
     '<div class="sm-rodape"><button type="button" class="sm-ver" id="smVer" onclick="_smVerResultados()"></button></div>');
   _smAtualizarOnde();
@@ -21150,3 +22196,1502 @@ async function _smGuardarPesquisa(btn) {
 }
 
 Object.assign(window, { _ativarAvisos, _smGuardarPesquisa });
+
+// ══ MARKETPLACE (anúncios de trabalhos) ══════════════════════════════════════
+// Página /marketplace (um só segmento: os ficheiros do site carregam-se por
+// caminho relativo) e /marketplace?p=ID para um anúncio. Quem precisa de uma
+// obra publica-a logo (até 3 por dia, email provado); as empresas com ficha
+// reclamada e aprovada na mesma ÁREA veem a morada, os contactos e os
+// ficheiros e enviam proposta. As propostas são FECHADAS: só o autor do
+// anúncio vê os preços; as empresas veem só quantas há (e a sua). Regras no
+// backend (routes/obras.js). As fotografias passam por um canvas antes de
+// sair do browser (JPEG ≤1600 px), o que tira o EXIF — e a localização GPS.
+const _MK_DIAS = [7, 14, 30, 60];
+const _MK_PROLONGAR = [7, 14, 30];
+const _MK_INICIOS = ['urgente', '1mes', '3meses', 'flexivel'];
+const _MK_INI_KEY = { urgente: 'mkIniUrgente', '1mes': 'mkIni1mes', '3meses': 'mkIni3meses', flexivel: 'mkIniFlexivel' };
+const _MK_DISTRITOS = 'Aveiro|Beja|Braga|Bragança|Castelo Branco|Coimbra|Évora|Faro|Guarda|Leiria|Lisboa|Portalegre|Porto|Santarém|Setúbal|Viana do Castelo|Vila Real|Viseu|Madeira|Açores'.split('|');
+// Os 308 concelhos (backend/src/distritos.js) para as sugestões do campo; o servidor normaliza
+const _MK_CONCELHOS = 'Abrantes|Águeda|Aguiar da Beira|Alandroal|Albergaria-a-Velha|Albufeira|Alcácer do Sal|Alcanena|Alcobaça|Alcochete|Alcoutim|Alenquer|Alfândega da Fé|Alijó|Aljezur|Aljustrel|Almada|Almeida|Almeirim|Almodôvar|Alpiarça|Alter do Chão|Alvaiázere|Alvito|Amadora|Amarante|Amares|Anadia|Angra do Heroísmo|Ansião|Arcos de Valdevez|Arganil|Armamar|Arouca|Arraiolos|Arronches|Arruda dos Vinhos|Aveiro|Avis|Azambuja|Baião|Barcelos|Barrancos|Barreiro|Batalha|Beja|Belmonte|Benavente|Bombarral|Borba|Boticas|Braga|Bragança|Cabeceiras de Basto|Cadaval|Caldas da Rainha|Calheta|Calheta de São Jorge|Câmara de Lobos|Caminha|Campo Maior|Cantanhede|Carrazeda de Ansiães|Carregal do Sal|Cartaxo|Cascais|Castanheira de Pêra|Castelo Branco|Castelo de Paiva|Castelo de Vide|Castro Daire|Castro Marim|Castro Verde|Celorico da Beira|Celorico de Basto|Chamusca|Chaves|Cinfães|Coimbra|Condeixa-a-Nova|Constância|Coruche|Corvo|Covilhã|Crato|Cuba|Elvas|Entroncamento|Espinho|Esposende|Estarreja|Estremoz|Évora|Fafe|Faro|Felgueiras|Ferreira do Alentejo|Ferreira do Zêzere|Figueira da Foz|Figueira de Castelo Rodrigo|Figueiró dos Vinhos|Fornos de Algodres|Freixo de Espada à Cinta|Fronteira|Funchal|Fundão|Gavião|Góis|Golegã|Gondomar|Gouveia|Grândola|Guarda|Guimarães|Horta|Idanha-a-Nova|Ílhavo|Lagoa|Lagoa (Açores)|Lagos|Lajes das Flores|Lajes do Pico|Lamego|Leiria|Lisboa|Loulé|Loures|Lourinhã|Lousã|Lousada|Mação|Macedo de Cavaleiros|Machico|Madalena|Mafra|Maia|Mangualde|Manteigas|Marco de Canaveses|Marinha Grande|Marvão|Matosinhos|Mealhada|Mêda|Melgaço|Mértola|Mesão Frio|Mira|Miranda do Corvo|Miranda do Douro|Mirandela|Mogadouro|Moimenta da Beira|Moita|Monção|Monchique|Mondim de Basto|Monforte|Montalegre|Montemor-o-Novo|Montemor-o-Velho|Montijo|Mora|Mortágua|Moura|Mourão|Murça|Murtosa|Nazaré|Nelas|Nisa|Nordeste|Óbidos|Odemira|Odivelas|Oeiras|Oleiros|Olhão|Oliveira de Azeméis|Oliveira de Frades|Oliveira do Bairro|Oliveira do Hospital|Ourém|Ourique|Ovar|Paços de Ferreira|Palmela|Pampilhosa da Serra|Paredes|Paredes de Coura|Pedrógão Grande|Penacova|Penafiel|Penalva do Castelo|Penamacor|Penedono|Penela|Peniche|Peso da Régua|Pinhel|Pombal|Ponta Delgada|Ponta do Sol|Ponte da Barca|Ponte de Lima|Ponte de Sor|Portalegre|Portel|Portimão|Porto|Porto de Mós|Porto Moniz|Porto Santo|Póvoa de Lanhoso|Póvoa de Varzim|Povoação|Praia da Vitória|Proença-a-Nova|Redondo|Reguengos de Monsaraz|Resende|Ribeira Brava|Ribeira de Pena|Ribeira Grande|Rio Maior|Sabrosa|Sabugal|Salvaterra de Magos|Santa Comba Dão|Santa Cruz|Santa Cruz da Graciosa|Santa Cruz das Flores|Santa Maria da Feira|Santa Marta de Penaguião|Santana|Santarém|Santiago do Cacém|Santo Tirso|São Brás de Alportel|São João da Madeira|São João da Pesqueira|São Pedro do Sul|São Roque do Pico|São Vicente|Sardoal|Sátão|Seia|Seixal|Sernancelhe|Serpa|Sertã|Sesimbra|Setúbal|Sever do Vouga|Silves|Sines|Sintra|Sobral de Monte Agraço|Soure|Sousel|Tábua|Tabuaço|Tarouca|Tavira|Terras de Bouro|Tomar|Tondela|Torre de Moncorvo|Torres Novas|Torres Vedras|Trancoso|Trofa|Vagos|Vale de Cambra|Valença|Valongo|Valpaços|Velas|Vendas Novas|Viana do Alentejo|Viana do Castelo|Vidigueira|Vieira do Minho|Vila de Rei|Vila do Bispo|Vila do Conde|Vila do Porto|Vila Flor|Vila Franca de Xira|Vila Franca do Campo|Vila Nova da Barquinha|Vila Nova de Cerveira|Vila Nova de Famalicão|Vila Nova de Foz Côa|Vila Nova de Gaia|Vila Nova de Paiva|Vila Nova de Poiares|Vila Pouca de Aguiar|Vila Real|Vila Real de Santo António|Vila Velha de Ródão|Vila Verde|Vila Viçosa|Vimioso|Vinhais|Viseu|Vizela|Vouzela'.split('|');
+const _MK_LIM = { fotos: 10, docs: 10, mbFoto: 10, mbDoc: 25, porDia: 3, dias: _MK_DIAS, ficheirosProposta: 5, vidaMaxDias: 90 };
+const _MK_FOTO_PX = 1600;
+const _MK_RASCUNHO = 'hivex_mk_rascunho';
+let _mkCfg = null;
+let _mkMe = null;            // { uid, d: resposta de /obras/me, at }
+let _mkAba = 'lista';        // 'lista' | 'meus' | 'propostas'
+let _mkF = { area: '', activity: '', distrito: '', q: '', sort: 'recentes', minha: null, lat: null, lng: null };
+let _mkLista = null;         // { total, posts, recebidos }
+let _mkPag = 1;
+let _mkGen = 0;
+let _mkCarregando = false;
+let _mkErro = '';
+let _mkMeus = null;          // os meus anúncios
+let _mkMinhas = null;        // as minhas propostas
+let _mkPostId = null;
+let _mkPost = null;          // detalhe aberto
+let _mkPostErro = '';
+let _mkPostEmpurrado = false;
+let _mkEmpSel = null;        // empresa escolhida no formulário da proposta
+let _mkPropFila = [];        // anexos escolhidos antes de a proposta existir
+let _mkUps = [];             // envios em curso no anúncio aberto (dono ou proposta)
+let _mkEdit = false;
+let _mkVerProlongar = false;
+let _mkPub = null;           // assistente de publicação
+let _mkLb = -1;              // fotografia aberta em grande
+let _mkQT = null;
+let _mkAdmEstado = 'todos';
+let _mkContaUid = null;      // conta com que a página foi desenhada (updateNavAuth corre várias vezes)
+
+async function _mkConfig() {
+  if (_mkCfg) return _mkCfg;
+  try {
+    const c = await apiFetch('/obras/config');
+    c.limites = Object.assign({}, _MK_LIM, c.limites || {});
+    _mkCfg = c;
+    return c;
+  } catch (_) { return { anexos: false, limites: _MK_LIM }; }
+}
+const _mkL = () => (_mkCfg && _mkCfg.limites) || _MK_LIM;
+const _mkEsc = (s) => escHtml(s == null ? '' : String(s));
+function _mkUrl(u) {
+  if (!u) return '';
+  u = String(u);
+  if (/^https?:\/\//i.test(u)) return u;
+  const base = window.API_BASE;
+  if (base && /^https?:\/\//i.test(base) && u.indexOf('/api/') === 0) return base.replace(/\/api\/?$/, '') + u;
+  return u;
+}
+const _mkFotoUrl = (f) => _mkUrl(f.url || ('/api/obras/fotos/' + f.id));
+const _mkDocUrl = (f) => _mkUrl(f.url || ('/api/obras/ficheiros/' + f.id));
+const _mkAreaNome = (g) => (((translations[currentLang] || translations.pt).sectorGroups || {})[g]) || ((translations.pt.sectorGroups || {})[g]) || (SECTOR_HIERARCHY[g] && SECTOR_HIERARCHY[g].label) || g;
+const _mkSubs = (g) => (SECTOR_HIERARCHY[g] ? _smSubsDe(g) : []);
+function _mkUid() {
+  try { const u = JSON.parse(localStorage.getItem('hive_user') || 'null'); return u && u.id != null ? String(u.id) : null; } catch (_) { return null; }
+}
+function _mkVisivel() { return document.documentElement.classList.contains('hx-mkt'); }
+// Código e campo do erro do servidor (o corpo vem cortado aos 200 caracteres: se o JSON não fechar, lê-se à mão)
+function _mkErroCampo(e, k) {
+  const b = String((e && e.body) || '');
+  try { return String(JSON.parse(b || '{}')[k] || ''); } catch (_) {}
+  const m = new RegExp('"' + k + '"\\s*:\\s*"([A-Za-z_]+)"').exec(b);
+  return m ? m[1] : '';
+}
+function _mkCodigo(e) { return _mkErroCampo(e, 'code'); }
+// As mensagens do servidor são em português: as conhecidas mostram-se na língua do site
+function _mkErroTxt(e) {
+  const c = _mkCodigo(e), L = _mkL();
+  if (c === 'LIMITE_DIARIO') return _tnFmt(t('mkErrLimiteDiario'), { n: L.porDia || 3 });
+  if (c === 'VIDA_MAX') return _tnFmt(t('mkErrVidaMax'), { n: L.vidaMaxDias || 90 });
+  if (c === 'LOCAL_DESCONHECIDO') return t('mkErrLocal');
+  if (_mkErroCampo(e, 'campo') === 'concelho') return t('mkErrConcelhoServ');
+  return (e && e.message) || t('tnErrGeneric');
+}
+
+// ── Conta: empresas que podem enviar propostas (/obras/me, guardado por conta) ──
+async function _mkCarregarMe(forcar) {
+  const uid = _mkUid();
+  if (!uid || !_isLoggedIn()) { _mkMe = null; return null; }
+  if (!forcar && _mkMe && _mkMe.uid === uid && Date.now() - _mkMe.at < 120000) return _mkMe.d;
+  try {
+    const d = await apiFetch('/obras/me');
+    _mkMe = { uid, d, at: Date.now() };
+    try { localStorage.setItem('hivex_mk_dono', (d.empresas || []).length ? uid : ''); } catch (_) {}
+    return d;
+  } catch (_) { return _mkMe && _mkMe.uid === uid ? _mkMe.d : null; }
+}
+// Dono de uma ficha reclamada (sem esperar pela rede: a última resposta fica guardada)
+function _mkDonoEmpresa() {
+  const uid = _mkUid();
+  if (!uid) return false;
+  if (_mkMe && _mkMe.uid === uid) return !!((_mkMe.d && _mkMe.d.empresas) || []).length;
+  try { return localStorage.getItem('hivex_mk_dono') === uid; } catch (_) { return false; }
+}
+// Áreas (grupos) em que as empresas da conta trabalham
+function _mkMinhasAreas() {
+  const d = _mkMe && _mkMe.uid === _mkUid() ? _mkMe.d : null;
+  const s = new Set();
+  ((d && d.empresas) || []).forEach(e => {
+    (Array.isArray(e.areas) ? e.areas : []).forEach(a => { if (SECTOR_HIERARCHY[a]) s.add(a); });
+    [e.sector].concat(e.sectors || []).forEach(k => { const g = SUB_TO_SECTOR[k] || (SECTOR_HIERARCHY[k] ? k : null); if (g) s.add(g); });
+  });
+  return s;
+}
+// "Só na minha área": ligado por omissão para donos de empresas (até mexerem nele)
+function _mkSoMinha() {
+  const on = _mkF.minha === null ? _mkDonoEmpresa() : _mkF.minha;
+  return !!on && _mkDonoEmpresa() && _mkMinhasAreas().size > 0;
+}
+
+// ── Página ─────────────────────────────────────────────────────────────────────
+function _mkMetaPagina(on) {
+  try {
+    document.title = on ? t('mkTitulo') + ' — Hivex' : t('siteTitle');
+    const url = on ? 'https://www.hivex.pt/marketplace' : 'https://www.hivex.pt/';
+    const link = document.querySelector('link[rel="canonical"]');
+    if (link) link.setAttribute('href', url);
+    const og = document.querySelector('meta[property="og:url"]');
+    if (og) og.setAttribute('content', url);
+  } catch (_) {}
+}
+function openMarketplace(op) {
+  op = op || {};
+  window._mkAbriu = true;
+  if (op.aba) _mkAba = op.aba;
+  try { const w = document.getElementById('welcomeOverlay'); if (w) w.style.display = 'none'; } catch (_) {}
+  try { closeMobileNavPanel(); } catch (_) {}
+  try { closeAvatarMenu(); } catch (_) {}
+  if (!op.semHistorico && location.pathname !== '/marketplace') { history.pushState({ mk: 1 }, '', '/marketplace'); window._mkEmpurrou = true; }
+  showTab('marketplace');
+  _mkMetaPagina(true);
+  _mkConfig();
+  _mkRender();
+  // com sessão, as empresas da conta decidem as abas e o filtro "Só na minha área":
+  // a 1.ª vez espera-se por elas antes de pedir a lista
+  const uid = _mkUid();
+  _mkContaUid = uid;
+  const temMe = !!(_mkMe && _mkMe.uid === uid);
+  if (!uid || temMe) _mkCarregarAba();
+  const antes = [_mkDonoEmpresa(), _mkSoMinha()].join();
+  _mkCarregarMe(temMe).then(() => {
+    if (!_mkVisivel()) return;
+    const mudou = [_mkDonoEmpresa(), _mkSoMinha()].join() !== antes;
+    if (!temMe || mudou) {
+      _mkRender();
+      // o filtro mudou: pede-se outra vez mesmo que um pedido sem ele ainda esteja a meio
+      if (mudou && _mkAba === 'lista') { _mkCarregar(true); return; }
+      _mkCarregarAba();
+    }
+  });
+  try { const pg = document.getElementById('tab-marketplace'); if (pg) pg.scrollTop = 0; } catch (_) {}
+}
+function closeMarketplace() {
+  closeMkPost(true);
+  closeMkPublish();
+  // entrou-se a partir do site: volta-se à entrada anterior (o popstate esconde a página),
+  // para o "voltar" do browser não reabrir o Marketplace; quem chegou por link fica em '/'
+  const voltar = window._mkEmpurrou && location.pathname === '/marketplace' && !/[?&]p=/.test(location.search) && history.state && history.state.mk;
+  window._mkEmpurrou = false;
+  if (voltar) { try { history.back(); return; } catch (_) {} }
+  if (location.pathname === '/marketplace') history.replaceState({}, '', '/');
+  showTab('search');
+  _mkMetaPagina(false);
+}
+function _mkCarregarAba() {
+  if (_mkAba === 'lista') { if (!_mkLista && !_mkCarregando) _mkCarregar(true); }
+  else if (_mkAba === 'meus') _mkCarregarMeus();
+  else if (_mkAba === 'propostas') _mkCarregarMinhas();
+}
+function _mkVerAba(a) {
+  _mkAba = a;
+  _mkRender();
+  _mkCarregarAba();
+}
+function _mkRender() {
+  const el = document.getElementById('mkApp');
+  if (!el) return;
+  const logado = _isLoggedIn();
+  const dono = _mkDonoEmpresa();
+  if (_mkAba === 'meus' && !logado) _mkAba = 'lista';
+  if (_mkAba === 'propostas' && !dono) _mkAba = 'lista';
+  const abas = [['lista', 'mkTabLista', 'layout-grid']];
+  if (logado) abas.push(['meus', 'mkTabMeus', 'megaphone']);
+  if (dono) abas.push(['propostas', 'mkTabPropostas', 'file-text']);
+  el.innerHTML = '<div class="mk-wrap">' +
+    '<button type="button" class="mk-voltar" onclick="closeMarketplace()"><i data-lucide="arrow-left"></i><span>' + _mkEsc(t('mkVoltar')) + '</span></button>' +
+    '<header class="mk-cab"><div class="mk-cab-txt"><h1 class="mk-titulo">' + _mkEsc(t('mkTitulo')) + '</h1><p class="mk-sub">' + _mkEsc(t('mkSub')) + '</p></div>' +
+    '<button type="button" class="mk-btn mk-btn-pri mk-publicar" onclick="openMkPublish()"><i data-lucide="plus"></i><span>' + _mkEsc(t('mkPublicar')) + '</span></button></header>' +
+    (abas.length > 1 ? '<div class="mk-abas" role="tablist">' + abas.map(([k, n, ic]) =>
+      '<button type="button" role="tab" aria-selected="' + (_mkAba === k) + '" class="' + (_mkAba === k ? 'on' : '') + '" onclick="_mkVerAba(\'' + k + '\')"><i data-lucide="' + ic + '"></i><span>' + _mkEsc(t(n)) + '</span></button>').join('') + '</div>' : '') +
+    '<div id="mkCorpo">' + _mkHtmlCorpo() + '</div></div>';
+  refreshLucide();
+}
+function _mkRenderCorpo() {
+  const c = document.getElementById('mkCorpo');
+  if (c) { c.innerHTML = _mkHtmlCorpo(); refreshLucide(); }
+}
+function _mkHtmlCorpo() {
+  if (_mkAba === 'meus') return _mkHtmlMeus();
+  if (_mkAba === 'propostas') return _mkHtmlMinhas();
+  return '<div id="mkFiltros">' + _mkHtmlFiltros() + '</div><div id="mkRes">' + _mkHtmlResultados() + '</div>';
+}
+
+// ── Trabalhos publicados: filtros ──
+function _mkHtmlFiltros() {
+  const minha = _mkSoMinha();
+  const minhas = minha ? _mkMinhasAreas() : null;
+  const grupos = Object.keys(SECTOR_HIERARCHY).filter(g => !minhas || minhas.has(g));
+  let h = '<div class="sm-areas mk-areas">' +
+    '<button type="button" class="sm-area' + (_mkF.area ? '' : ' on') + '" aria-pressed="' + !_mkF.area + '" onclick="_mkFiltroArea(\'\')"><i data-lucide="grid-2x2"></i><span>' + _mkEsc(t('mkTodas')) + '</span></button>' +
+    grupos.map(g => '<button type="button" class="sm-area' + (_mkF.area === g ? ' on' : '') + '" aria-pressed="' + (_mkF.area === g) + '" onclick="_mkFiltroArea(\'' + g + '\')"><i data-lucide="' + (_mspIcones[g] || 'box') + '"></i><span>' + _mkEsc(_mkAreaNome(g)) + '</span></button>').join('') +
+    '</div>';
+  if (_mkF.area) {
+    const sc = (translations[currentLang] || translations.pt).sectors || {};
+    h += '<div class="sm-chips mk-subs">' + _mkSubs(_mkF.area).map(k =>
+      '<button type="button" class="sm-chip' + (_mkF.activity === k ? ' on' : '') + '" aria-pressed="' + (_mkF.activity === k) + '" onclick="_mkFiltroAtividade(\'' + k + '\')">' + _mkEsc(_smNomeSub(k, sc)) + '</button>').join('') + '</div>';
+  }
+  h += '<div class="mk-barra">' +
+    '<label class="mk-campo mk-busca"><i data-lucide="search"></i><input type="search" id="mkQ" value="' + _mkEsc(_mkF.q) + '" placeholder="' + _mkEsc(t('mkPesquisaPh')) + '" autocomplete="off" enterkeyhint="search" oninput="_mkFiltroQ(this.value)"/></label>' +
+    '<label class="mk-campo"><span class="mk-rot">' + _mkEsc(t('mkDistrito')) + '</span><select id="mkDistrito" onchange="_mkFiltro(\'distrito\',this.value)">' +
+      '<option value="">' + _mkEsc(t('mkDistritoTodos')) + '</option>' + _MK_DISTRITOS.map(d => '<option' + (_mkF.distrito === d ? ' selected' : '') + '>' + _mkEsc(d) + '</option>').join('') + '</select></label>' +
+    '<label class="mk-campo"><span class="mk-rot">' + _mkEsc(t('mkOrdem')) + '</span><select id="mkOrdem" onchange="_mkOrdenar(this.value)">' +
+      [['recentes', 'mkOrdRecentes'], ['prazo', 'mkOrdPrazo'], ['perto', 'mkOrdPerto']].map(([v, k]) => '<option value="' + v + '"' + (_mkF.sort === v ? ' selected' : '') + '>' + _mkEsc(t(k)) + '</option>').join('') + '</select></label>' +
+    (_mkDonoEmpresa() && _mkMinhasAreas().size ? '<label class="mk-toggle"><input type="checkbox"' + (minha ? ' checked' : '') + ' onchange="_mkFiltroMinha(this.checked)"/><span>' + _mkEsc(t('mkMinhaArea')) + '</span></label>' : '') +
+    '</div>';
+  return h;
+}
+function _mkRenderFiltros() {
+  const el = document.getElementById('mkFiltros');
+  if (!el) return;
+  const q = document.getElementById('mkQ');
+  const foco = q && document.activeElement === q;
+  el.innerHTML = _mkHtmlFiltros();
+  refreshLucide();
+  if (foco) { const n = document.getElementById('mkQ'); if (n) { n.focus(); try { n.setSelectionRange(n.value.length, n.value.length); } catch (_) {} } }
+}
+function _mkFiltroArea(g) {
+  _mkF.area = _mkF.area === g ? '' : g;
+  _mkF.activity = '';
+  _mkRenderFiltros();
+  _mkCarregar(true);
+}
+function _mkFiltroAtividade(k) {
+  _mkF.activity = _mkF.activity === k ? '' : k;
+  _mkRenderFiltros();
+  _mkCarregar(true);
+}
+function _mkFiltro(k, v) { _mkF[k] = v; _mkCarregar(true); }
+function _mkFiltroQ(v) {
+  clearTimeout(_mkQT);
+  _mkQT = setTimeout(() => { _mkF.q = String(v || '').trim(); _mkCarregar(true); }, 350);
+}
+function _mkFiltroMinha(on) {
+  _mkF.minha = !!on;
+  if (on && _mkF.area && !_mkMinhasAreas().has(_mkF.area)) { _mkF.area = ''; _mkF.activity = ''; }
+  _mkRenderFiltros();
+  _mkCarregar(true);
+}
+// "Mais perto": o local da 1.ª empresa da conta, o local escolhido no ecrã
+// sem mapa ou, por fim, a localização do browser
+async function _mkOrdenar(v) {
+  if (v === 'perto' && _mkF.lat == null) {
+    const d = await _mkCarregarMe();
+    const e = ((d && d.empresas) || []).find(x => Number.isFinite(+x.lat) && Number.isFinite(+x.lng) && x.lat != null);
+    if (e) { _mkF.lat = +e.lat; _mkF.lng = +e.lng; }
+    else if (typeof _smOnde !== 'undefined' && _smOnde && Number.isFinite(+_smOnde.lat)) { _mkF.lat = +_smOnde.lat; _mkF.lng = +_smOnde.lng; }
+    else {
+      const pos = await new Promise(res => {
+        try { navigator.geolocation.getCurrentPosition(p => res(p), () => res(null), { enableHighAccuracy: false, maximumAge: 600000, timeout: 15000 }); }
+        catch (_) { res(null); }
+      });
+      if (pos) { _mkF.lat = pos.coords.latitude; _mkF.lng = pos.coords.longitude; }
+      else { showToast(t('mkSemLocal'), 'error'); const s = document.getElementById('mkOrdem'); if (s) s.value = _mkF.sort; return; }
+    }
+  }
+  _mkF.sort = v;
+  _mkCarregar(true);
+}
+async function _mkCarregar(reset) {
+  if (reset) { _mkPag = 1; }
+  else _mkPag++;
+  const qs = new URLSearchParams();
+  const minhas = _mkSoMinha() ? _mkMinhasAreas() : null;
+  let area = _mkF.area;
+  // várias áreas da conta e nenhuma escolhida: o servidor filtra por todas (area=a,b)
+  if (!area && minhas && minhas.size) area = [...minhas].join(',');
+  if (area) qs.set('area', area);
+  if (_mkF.activity) qs.set('activity', _mkF.activity);
+  if (_mkF.distrito) qs.set('distrito', _mkF.distrito);
+  if (_mkF.q) qs.set('q', _mkF.q);
+  qs.set('sort', _mkF.sort);
+  if (_mkF.sort === 'perto' && _mkF.lat != null) { qs.set('lat', _mkF.lat.toFixed(3)); qs.set('lng', _mkF.lng.toFixed(3)); }
+  qs.set('page', String(_mkPag));
+  const gen = ++_mkGen;
+  _mkCarregando = true; _mkErro = '';
+  if (reset) { _mkLista = null; _mkRenderResultados(); }
+  else _mkRenderResultados();
+  try {
+    const r = await apiFetch('/obras?' + qs.toString());
+    if (gen !== _mkGen) return;
+    const veio = Array.isArray(r.posts) ? r.posts : [];
+    const antes = reset || !_mkLista ? { posts: [], recebidos: 0 } : _mkLista;
+    _mkLista = { total: Number(r.total) || 0, posts: antes.posts.concat(veio), recebidos: antes.recebidos + veio.length };
+  } catch (e) {
+    if (gen !== _mkGen) return;
+    _mkErro = e.message || t('mkErroCarregar');
+    if (!reset) _mkPag--;
+  }
+  _mkCarregando = false;
+  _mkRenderResultados();
+}
+function _mkRenderResultados() {
+  const el = document.getElementById('mkRes');
+  if (el) { el.innerHTML = _mkHtmlResultados(); refreshLucide(); }
+}
+function _mkHtmlResultados() {
+  if (!_mkLista) {
+    if (_mkErro) return '<div class="mk-vazio"><i data-lucide="wifi-off"></i><p>' + _mkEsc(t('mkErroCarregar')) + '</p><button type="button" class="mk-btn" onclick="_mkCarregar(true)">' + _mkEsc(t('mkTentar')) + '</button></div>';
+    return '<div class="mk-grelha mk-a-carregar" aria-busy="true">' + '<div class="mk-card mk-card-esq"></div>'.repeat(6) + '</div>';
+  }
+  const L = _mkLista;
+  if (!L.posts.length && !_mkCarregando) {
+    return '<div class="mk-vazio"><i data-lucide="clipboard-list"></i><p>' + _mkEsc(t('mkNenhum')) + '</p><p class="mk-vazio-sub">' + _mkEsc(t('mkNenhumDica')) + '</p>' +
+      '<button type="button" class="mk-btn mk-btn-pri" onclick="openMkPublish()"><i data-lucide="plus"></i><span>' + _mkEsc(t('mkPublicar')) + '</span></button></div>';
+  }
+  const n = L.total;
+  let h = '<p class="mk-total">' + _mkEsc(n === 1 ? t('mkTotal1') : _tnFmt(t('mkTotal'), { n })) + '</p>' +
+    '<div class="mk-grelha">' + L.posts.map(_mkCartao).join('') + '</div>';
+  if (_mkErro) h += '<p class="mk-erro">' + _mkEsc(_mkErro) + '</p>';
+  if (L.recebidos < L.total) h += '<div class="mk-mais"><button type="button" class="mk-btn" onclick="_mkCarregar(false)"' + (_mkCarregando ? ' disabled' : '') + '>' + _mkEsc(_mkCarregando ? t('loadingGeneric') : t('mkVerMais')) + '</button></div>';
+  return h;
+}
+function _mkKm(p) {
+  if (_mkF.sort !== 'perto' || _mkF.lat == null) return '';
+  if (p.km != null && Number.isFinite(+p.km)) return _tnFmt(t('mkKm'), { n: Math.max(1, Math.round(+p.km)) });
+  if (p.lat_pub == null) return '';
+  const R = 6371, r = Math.PI / 180;
+  const dLat = (p.lat_pub - _mkF.lat) * r, dLng = (p.lng_pub - _mkF.lng) * r;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(_mkF.lat * r) * Math.cos(p.lat_pub * r) * Math.sin(dLng / 2) ** 2;
+  const km = 2 * R * Math.asin(Math.sqrt(a));
+  let n;
+  try { n = km.toLocaleString(_tnLocale(), { maximumFractionDigits: km < 10 ? 1 : 0 }); } catch (_) { n = Math.round(km); }
+  return _tnFmt(t('mkKm'), { n });
+}
+const _mkLocal = (p) => [p.concelho, p.distrito && p.distrito !== p.concelho ? p.distrito : ''].filter(Boolean).join(' · ');
+function _mkNProp(n) {
+  n = Number(n) || 0;
+  return n === 0 ? t('mkNProp0') : n === 1 ? t('mkNProp1') : _tnFmt(t('mkNProp'), { n });
+}
+function _mkEstadoChip(est) {
+  const m = { open: ['mkEstOpen', 'tn-chip-open'], expired: ['mkEstExpired', 'tn-chip-exp'], awarded: ['mkEstAwarded', 'mk-chip-win'], closed: ['mkEstClosed', 'tn-chip-closed'], removed: ['mkEstRemoved', 'mk-chip-off'] }[est] || ['mkEstOpen', 'tn-chip-open'];
+  return '<span class="tn-chip ' + m[1] + '">' + _mkEsc(t(m[0])) + '</span>';
+}
+function _mkPrazoTxt(p) {
+  const est = p.estado || 'open';
+  if (est !== 'open') return _mkEstadoChip(est);
+  const ms = new Date(p.expires_at).getTime() - Date.now();
+  if (!(ms > 0)) return _mkEstadoChip('expired');
+  if (ms < 86400e3) return '<span class="mk-prazo mk-prazo-fim"><i data-lucide="clock"></i>' + _mkEsc(t('mkTerminaHoje')) + '</span>';
+  return '<span class="mk-prazo' + (ms < 3 * 86400e3 ? ' mk-prazo-fim' : '') + '"><i data-lucide="clock"></i>' + _mkEsc(_tnFmt(t('mkTermina'), { n: Math.ceil(ms / 86400e3) })) + '</span>';
+}
+function _mkCartao(p) {
+  const ic = _mspIcones[p.area] || 'hammer';
+  const acts = p.activities || [];
+  const km = _mkKm(p);
+  return '<button type="button" class="mk-card" onclick="openMkPost(' + Number(p.id) + ')">' +
+    '<span class="mk-card-foto' + (p.foto ? '' : ' mk-card-sem') + '">' +
+      (p.foto ? '<img src="' + _mkEsc(_mkUrl(p.foto)) + '" alt="" loading="lazy" decoding="async"/>' : '<i data-lucide="' + ic + '"></i>') +
+      (Number(p.fotos) > 1 ? '<em><i data-lucide="image"></i>' + Number(p.fotos) + '</em>' : '') + '</span>' +
+    '<span class="mk-card-corpo"><strong class="mk-card-tit">' + _mkEsc(p.title) + '</strong>' +
+      '<span class="mk-card-local"><i data-lucide="map-pin"></i><span>' + _mkEsc(_mkLocal(p)) + (km ? ' · ' + _mkEsc(km) : '') + '</span></span>' +
+      (acts.length ? '<span class="mk-chips">' + acts.slice(0, 3).map(k => '<span class="mk-chip">' + _mkEsc(_tnSetorNome(k)) + '</span>').join('') + (acts.length > 3 ? '<span class="mk-chip">+' + (acts.length - 3) + '</span>' : '') + '</span>' : '') +
+      (p.budget ? '<span class="mk-card-orc">' + _mkEsc(t('mkOrcamento')) + ': <b>' + _mkEsc(p.budget) + '</b></span>' : '') +
+      '<span class="mk-card-pe">' + _mkPrazoTxt(p) + '<span class="mk-nprop"><i data-lucide="file-text"></i>' + _mkEsc(_mkNProp(p.propostas)) + '</span></span>' +
+    '</span></button>';
+}
+
+// ── Os meus anúncios / As minhas propostas ──
+async function _mkCarregarMeus() {
+  if (!_isLoggedIn()) return;
+  try {
+    const r = await apiFetch('/obras/mine');
+    _mkMeus = Array.isArray(r) ? r : (r.posts || []);
+  } catch (e) { _mkMeus = { erro: e.message || t('mkErroCarregar') }; }
+  if (_mkAba === 'meus') _mkRenderCorpo();
+}
+function _mkHtmlMeus() {
+  if (!_mkMeus) return '<p class="mk-carregar">' + _mkEsc(t('loadingGeneric')) + '</p>';
+  if (_mkMeus.erro) return '<div class="mk-vazio"><p>' + _mkEsc(_mkMeus.erro) + '</p><button type="button" class="mk-btn" onclick="_mkMeus=null;_mkRenderCorpo();_mkCarregarMeus()">' + _mkEsc(t('mkTentar')) + '</button></div>';
+  if (!_mkMeus.length) return '<div class="mk-vazio"><i data-lucide="megaphone"></i><p>' + _mkEsc(t('mkMeusVazio')) + '</p><button type="button" class="mk-btn mk-btn-pri" onclick="openMkPublish()"><i data-lucide="plus"></i><span>' + _mkEsc(t('mkPublicar')) + '</span></button></div>';
+  return '<ul class="mk-linhas">' + _mkMeus.map(p => {
+    const nv = Number(p.novas) || 0, vi = Number(p.vistas) || 0;
+    return '<li><button type="button" class="mk-linha" onclick="openMkPost(' + Number(p.id) + ')">' +
+      '<span class="mk-linha-ic"><i data-lucide="' + (_mspIcones[p.area] || 'hammer') + '"></i></span>' +
+      '<span class="mk-linha-main"><strong>' + _mkEsc(p.title) + '</strong><span>' + _mkEsc([_mkLocal(p), _tnFmt(t('mkPublicadoEm'), { d: _tnData(p.published_at) })].filter(Boolean).join(' · ')) + '</span>' +
+      '<span class="mk-linha-meta">' + _mkPrazoTxt(p) + '<span class="mk-nprop"><i data-lucide="file-text"></i>' + _mkEsc(_mkNProp(p.propostas)) + '</span>' +
+      (nv ? '<span class="mk-novas">' + _mkEsc(_tnFmt(t('mkNovas'), { n: nv })) + '</span>' : '') +
+      (vi ? '<span class="mk-vistas"><i data-lucide="eye"></i>' + _mkEsc(vi === 1 ? t('mkVistas1') : _tnFmt(t('mkVistas'), { n: vi })) + '</span>' : '') +
+      '</span>' + (p.estado === 'removed' && p.removed_reason ? '<span class="mk-retirado-motivo">' + _mkEsc(t('mkRetiradoMotivo')) + ' ' + _mkEsc(p.removed_reason) + '</span>' : '') +
+      '</span><i data-lucide="chevron-right"></i></button></li>';
+  }).join('') + '</ul>';
+}
+async function _mkCarregarMinhas() {
+  if (!_isLoggedIn()) return;
+  try {
+    const r = await apiFetch('/obras/propostas/minhas');
+    _mkMinhas = Array.isArray(r) ? r : (r.propostas || r.items || []);
+  } catch (e) { _mkMinhas = { erro: e.message || t('mkErroCarregar') }; }
+  if (_mkAba === 'propostas') _mkRenderCorpo();
+}
+function _mkPropChip(st) {
+  const m = { submitted: ['mkStSubmitted', 'tn-chip-draft'], accepted: ['mkStAccepted', 'mk-chip-win'], declined: ['mkStDeclined', 'tn-chip-closed'], withdrawn: ['mkStWithdrawn', 'tn-chip-closed'] }[st] || ['mkStSubmitted', 'tn-chip-draft'];
+  return '<span class="tn-chip ' + m[1] + '">' + _mkEsc(t(m[0])) + '</span>';
+}
+function _mkHtmlMinhas() {
+  if (!_mkMinhas) return '<p class="mk-carregar">' + _mkEsc(t('loadingGeneric')) + '</p>';
+  if (_mkMinhas.erro) return '<div class="mk-vazio"><p>' + _mkEsc(_mkMinhas.erro) + '</p><button type="button" class="mk-btn" onclick="_mkMinhas=null;_mkRenderCorpo();_mkCarregarMinhas()">' + _mkEsc(t('mkTentar')) + '</button></div>';
+  if (!_mkMinhas.length) return '<div class="mk-vazio"><i data-lucide="file-text"></i><p>' + _mkEsc(t('mkMinhasVazio')) + '</p><button type="button" class="mk-btn" onclick="_mkVerAba(\'lista\')">' + _mkEsc(t('mkTabLista')) + '</button></div>';
+  return '<ul class="mk-linhas">' + _mkMinhas.map(x => {
+    const p = x.post || x;
+    const pid = Number(x.post_id || (x.post && x.post.id) || p.id);
+    const titulo = p.title || x.title || '';
+    return '<li><button type="button" class="mk-linha" onclick="openMkPost(' + pid + ')">' +
+      '<span class="mk-linha-ic"><i data-lucide="' + (_mspIcones[p.area] || 'hammer') + '"></i></span>' +
+      '<span class="mk-linha-main"><strong>' + _mkEsc(titulo) + '</strong><span>' + _mkEsc([_mkLocal(p), x.company_name].filter(Boolean).join(' · ')) + '</span>' +
+      '<span class="mk-linha-meta">' + _mkPropChip(x.status) + (x.price_cents != null ? '<span class="mk-preco-p">' + _mkEsc(_tnEuros(x.price_cents)) + '</span>' : '') +
+      (p.estado && p.estado !== 'open' ? _mkEstadoChip(p.estado) : (p.expires_at ? _mkPrazoTxt(p) : '')) + '</span></span><i data-lucide="chevron-right"></i></button></li>';
+  }).join('') + '</ul>';
+}
+
+// ── Um anúncio ──────────────────────────────────────────────────────────────────
+async function openMkPost(id, op) {
+  op = op || {};
+  id = Number(id);
+  if (!Number.isFinite(id) || id <= 0) return;
+  try { closeAdminPanel(); } catch (_) {}
+  if (!_mkVisivel()) openMarketplace({ semHistorico: !!op.semHistorico });
+  const url = '/marketplace?p=' + id;
+  if (!op.semHistorico && location.pathname + location.search !== url) {
+    history.pushState({ mk: 1, p: id }, '', url);
+    _mkPostEmpurrado = true;
+  }
+  const mudou = _mkPostId !== id;
+  _mkPostId = id;
+  if (mudou) {
+    _mkPost = null; _mkEdit = false; _mkVerProlongar = false; _mkPropFila = []; _mkUps = []; _mkEmpSel = null;
+    const el = document.getElementById('mkPost');
+    if (el) el.innerHTML = '';   // o formulário do anúncio anterior não passa para este
+  }
+  _mkPostErro = '';
+  const ov = document.getElementById('mkPostOverlay');
+  if (ov) ov.classList.add('open');
+  _mkRenderPost();
+  await _mkCarregarPost();
+  try { const m = document.querySelector('#mkPostOverlay .modal'); if (m && mudou) m.scrollTop = 0; } catch (_) {}
+}
+async function _mkCarregarPost() {
+  const id = _mkPostId;
+  if (!id) return;
+  try {
+    const d = await apiFetch('/obras/' + id);
+    if (_mkPostId !== id) return;
+    _mkPost = d; _mkPostErro = '';
+  } catch (e) {
+    if (_mkPostId !== id) return;
+    _mkPostErro = e.status === 404 ? t('mkNaoExiste') : (e.message || t('mkErroCarregar'));
+  }
+  _mkRenderPost();
+}
+function closeMkPost(semHistorico) {
+  const ov = document.getElementById('mkPostOverlay');
+  if (!ov || !ov.classList.contains('open')) return;
+  ov.classList.remove('open');
+  _mkFecharFoto();
+  const eraDono = _mkPost && _mkEDono(_mkPost);
+  _mkPostId = null; _mkPost = null; _mkUps = []; _mkPropFila = [];
+  if (!semHistorico && location.pathname === '/marketplace' && /[?&]p=/.test(location.search)) {
+    if (_mkPostEmpurrado) { _mkPostEmpurrado = false; try { history.back(); } catch (_) {} }
+    else history.replaceState({ mk: 1 }, '', '/marketplace');
+  }
+  _mkPostEmpurrado = false;
+  // contagens e estados podem ter mudado (proposta enviada, anúncio fechado…)
+  if (_mkAba === 'meus' && eraDono) _mkCarregarMeus();
+  else if (_mkAba === 'propostas') _mkCarregarMinhas();
+}
+const _mkEDono = (d) => !!(d && (d.dono || (d.elegibilidade && d.elegibilidade.motivo === 'dono') || Array.isArray(d.propostas)));
+function _mkMinhasPropostas(d) {
+  const m = d && (d.minhasPropostas || d.minhaProposta);
+  return Array.isArray(m) ? m : m ? [m] : [];
+}
+const _mkNomeF = (f) => f.filename || f.name || '';
+const _mkTamF = (f) => f.size != null ? f.size : f.size_bytes;
+function _mkRenderPost() {
+  const el = document.getElementById('mkPost');
+  if (!el) return;
+  const keep = _mkLerProposta();
+  const keepEd = _mkLerEdicao();
+  if (!_mkPost) {
+    el.innerHTML = _mkPostErro
+      ? '<div class="mk-vazio"><i data-lucide="alert-circle"></i><p id="mkPostTitle">' + _mkEsc(_mkPostErro) + '</p><button type="button" class="mk-btn" onclick="closeMkPost()">' + _mkEsc(t('mkFechar')) + '</button></div>'
+      : '<p class="mk-carregar" id="mkPostTitle">' + _mkEsc(t('loadingGeneric')) + '</p>';
+    refreshLucide();
+    return;
+  }
+  const d = _mkPost;
+  const est = d.estado || 'open';
+  const dono = _mkEDono(d);
+  const lista = Array.isArray(d.propostas) ? d.propostas : null;
+  const nProp = lista ? lista.filter(p => p.status !== 'withdrawn').length : (Number(d.propostas) || 0);
+  const fotos = Array.isArray(d.fotos) ? d.fotos : [];
+  let h = '<p class="tn-kicker mk-kicker"><i data-lucide="' + (_mspIcones[d.area] || 'hammer') + '"></i>' + _mkEsc(_mkAreaNome(d.area)) + '</p>' +
+    '<div class="mk-post-tit"><h2 class="legal-title" id="mkPostTitle">' + _mkEsc(d.title) + '</h2>' + (est !== 'open' ? _mkEstadoChip(est) : '') + '</div>' +
+    '<p class="mk-post-local"><i data-lucide="map-pin"></i>' + _mkEsc(_mkLocal(d)) + '</p>';
+  if (fotos.length) {
+    h += '<div class="mk-galeria' + (fotos.length === 1 ? ' mk-galeria-1' : '') + '">' + fotos.map((f, i) =>
+      '<span class="mk-foto"><button type="button" class="mk-foto-btn" onclick="_mkAbrirFoto(' + i + ')" aria-label="' + _mkEsc(_tnFmt(t('mkFotoN'), { i: i + 1, n: fotos.length })) + '"><img src="' + _mkEsc(_mkFotoUrl(f)) + '" alt="" loading="lazy" decoding="async"/></button>' +
+      (dono && est === 'open' ? '<button type="button" class="mk-foto-x" onclick="_mkRetirarFicheiroPost(' + Number(f.id) + ')" aria-label="' + _mkEsc(t('tnRemove')) + '" title="' + _mkEsc(t('tnRemove')) + '"><i data-lucide="x"></i></button>' : '') + '</span>').join('') + '</div>';
+  }
+  const acts = (d.activities || []).map(k => _tnSetorNome(k)).join(', ');
+  const fim = d.expires_at ? new Date(d.expires_at) : null;
+  h += '<dl class="tn-facts mk-facts">' +
+    (acts ? '<div><dt>' + _mkEsc(t('mkAtividades')) + '</dt><dd>' + _mkEsc(acts) + '</dd></div>' : '') +
+    (d.start_wish ? '<div><dt>' + _mkEsc(t('mkInicio')) + '</dt><dd>' + _mkEsc(t(_MK_INI_KEY[d.start_wish] || 'mkIniFlexivel')) + '</dd></div>' : '') +
+    (d.budget ? '<div><dt>' + _mkEsc(t('mkOrcamento')) + '</dt><dd>' + _mkEsc(d.budget) + '</dd></div>' : '') +
+    (fim ? '<div><dt>' + _mkEsc(t('mkPrazo')) + '</dt><dd>' + _mkEsc(_tnData(fim)) + (est === 'open' ? '<br>' + _mkPrazoTxt(d) : '') + '</dd></div>' : '') +
+    '<div><dt>' + _mkEsc(t('mkPropostas')) + '</dt><dd>' + _mkEsc(_mkNProp(nProp)) + '</dd></div>' +
+    '</dl>' +
+    '<h3 class="mk-h3">' + _mkEsc(t('mkDescricao')) + '</h3><p class="tn-desc mk-desc">' + _mkEsc(d.description || '') + '</p>';
+  if (dono) h += _mkHtmlDono(d, lista);
+  else h += _mkHtmlPrivado(d) + _mkHtmlProposta(d);
+  el.innerHTML = h;
+  _mkReporProposta(keep);
+  _mkReporEdicao(keepEd);
+  _mkPrecoVer();
+  refreshLucide();
+}
+// Dados privados: morada, contactos e ficheiros (só para quem pode enviar proposta)
+function _mkHtmlPrivado(d) {
+  const pr = d.privado;
+  const eleg = d.elegibilidade || null;
+  if (pr) {
+    const tel = pr.owner_phone ? String(pr.owner_phone).replace(/[^\d+]/g, '') : '';
+    const docs = Array.isArray(pr.docs) ? pr.docs : [];
+    return '<section class="mk-bloco mk-privado"><h3 class="mk-h3"><i data-lucide="lock-open"></i>' + _mkEsc(t('mkPrivadoTitulo')) + '</h3>' +
+      '<dl class="tn-facts">' +
+      (pr.address ? '<div><dt>' + _mkEsc(t('mkMorada')) + '</dt><dd>' + _mkEsc(pr.address) + '</dd></div>' : '') +
+      (pr.owner_name ? '<div><dt>' + _mkEsc(t('mkCliente')) + '</dt><dd>' + _mkEsc(pr.owner_name) + '</dd></div>' : '') +
+      (pr.owner_email ? '<div><dt>' + _mkEsc(t('mkEmail')) + '</dt><dd><a href="mailto:' + _mkEsc(pr.owner_email) + '">' + _mkEsc(pr.owner_email) + '</a></dd></div>' : '') +
+      (pr.owner_phone ? '<div><dt>' + _mkEsc(t('mkTelefone')) + '</dt><dd><a href="tel:' + _mkEsc(tel) + '">' + _mkEsc(pr.owner_phone) + '</a></dd></div>' : '') +
+      '</dl>' +
+      '<h4 class="mk-h4">' + _mkEsc(t('mkDocs')) + '</h4>' +
+      (docs.length ? _mkListaDocs(docs, false) : '<p class="mk-nota-s">' + _mkEsc(t('mkSemDocs')) + '</p>') +
+      '<p class="tn-note"><i data-lucide="shield"></i>' + _mkEsc(t('mkPrivadoNota')) + '</p></section>';
+  }
+  let txt = '', btn = '';
+  const motivo = d.estado && d.estado !== 'open' ? 'fechado' : !_isLoggedIn() ? 'login' : (eleg && eleg.motivo) || '';
+  if (motivo === 'login') { txt = t('mkEntrarVer'); btn = '<button type="button" class="mk-btn mk-btn-pri" onclick="_mkEntrar()"><i data-lucide="log-in"></i><span>' + _mkEsc(t('mkEntrar')) + '</span></button>'; }
+  else if (motivo === 'email') { txt = t('mkMotivoEmail'); btn = '<button type="button" class="mk-btn mk-btn-pri" onclick="_mkProvarEmail()"><i data-lucide="mail-check"></i><span>' + _mkEsc(t('mkConfirmarEmail')) + '</span></button>'; }
+  else if (motivo === 'sem_ficha') { txt = t('mkMotivoSemFicha'); btn = '<button type="button" class="mk-btn mk-btn-pri" onclick="_mkFicha()"><i data-lucide="building-2"></i><span>' + _mkEsc(t('mkReclamar')) + '</span></button>'; }
+  else if (motivo === 'area') txt = t('mkMotivoArea');
+  else if (motivo === 'fechado') txt = t('mkMotivoFechado');
+  else if (d.estado && d.estado !== 'open') txt = t('mkMotivoFechado');
+  if (!txt) return '';
+  return '<section class="mk-bloco mk-fechado"><h3 class="mk-h3"><i data-lucide="lock"></i>' + _mkEsc(t('mkPrivadoTitulo')) + '</h3><p class="mk-motivo">' + _mkEsc(txt) + '</p>' + btn + '</section>';
+}
+function _mkListaDocs(docs, retiravel) {
+  return '<ul class="tn-file-list">' + docs.map(f =>
+    '<li class="tn-file"><i data-lucide="' + _tnIcone(_mkNomeF(f)) + '"></i><a class="tn-file-name" href="' + _mkEsc(_mkDocUrl(f)) + '" target="_blank" rel="noopener">' + _mkEsc(_mkNomeF(f)) + '</a>' +
+    (_mkTamF(f) != null ? '<span class="tn-file-size">' + _tnTam(_mkTamF(f)) + '</span>' : '') +
+    (retiravel ? '<button type="button" class="tn-icon-btn" onclick="_mkRetirarFicheiroPost(' + Number(f.id) + ')" aria-label="' + _mkEsc(t('tnRemove')) + '" title="' + _mkEsc(t('tnRemove')) + '"><i data-lucide="x"></i></button>' : '') +
+    '</li>').join('') + '</ul>';
+}
+function _mkEntrar() {
+  window._hxPendingTender = { mk: 'post', id: _mkPostId };
+  openLogin();
+}
+function _mkProvarEmail() {
+  _emailPorProvar({ body: JSON.stringify({ code: 'EMAIL_NOT_PROVEN' }) }, () => { _mkCarregarMe(true); _mkCarregarPost(); }, 'mkEmailProva');
+}
+function _mkFicha() {
+  closeMkPost();
+  try { startCompanyFlow(); } catch (_) {}
+}
+
+// ── Proposta (empresa) ──
+function _mkHtmlProposta(d) {
+  const eleg = d.elegibilidade || null;
+  const minhas = _mkMinhasPropostas(d);
+  if (!eleg || !eleg.pode) {
+    // sem poder enviar (fechado, por ex.) mas com propostas feitas: mostra o estado
+    if (!minhas.length) return '';
+    return '<section class="mk-bloco"><h3 class="mk-h3">' + _mkEsc(t('mkPropEstado')) + '</h3>' + minhas.map(p => _mkHtmlMinhaResumo(p)).join('') + '</section>';
+  }
+  const emps = Array.isArray(eleg.empresas) ? eleg.empresas : [];
+  if (!emps.length) return '';
+  if (_mkEmpSel == null || !emps.some(e => String(e.id) === String(_mkEmpSel))) {
+    const comProp = emps.find(e => minhas.some(p => String(p.company_id) === String(e.id)));
+    _mkEmpSel = (comProp || emps[0]).id;
+  }
+  const p = minhas.find(x => String(x.company_id) === String(_mkEmpSel)) || null;
+  const aberto = (d.estado || 'open') === 'open';
+  const L = _mkL();
+  let h = '<section class="mk-bloco mk-propbox" id="mkPropBox"><h3 class="mk-h3"><i data-lucide="send"></i>' + _mkEsc(t('mkPropTitulo')) + '</h3>';
+  if (emps.length > 1) {
+    h += '<div class="form-row"><label for="mkPEmp">' + _mkEsc(t('mkPropEmpresa')) + '</label><select id="mkPEmp" class="contact-input" onchange="_mkEscolherEmpresa(this.value)">' +
+      emps.map(e => '<option value="' + _mkEsc(e.id) + '"' + (String(e.id) === String(_mkEmpSel) ? ' selected' : '') + '>' + _mkEsc(e.name) + '</option>').join('') + '</select></div>';
+  } else h += '<p class="mk-emp">' + _mkEsc(t('mkPropEmpresa')) + ': <b>' + _mkEsc(emps[0].name) + '</b></p>';
+  if (p) h += _mkHtmlMinhaResumo(p);
+  const editavel = aberto && (!p || p.status === 'submitted' || p.status === 'withdrawn');
+  if (!editavel) {
+    if (!aberto && !p) h += '<p class="mk-motivo">' + _mkEsc(t('mkMotivoFechado')) + '</p>';
+    return h + '</section>';
+  }
+  const ivas = [['acresce', 'mkIvaAcresce'], ['incluido', 'mkIvaIncluido'], ['isento', 'mkIvaIsento']];
+  const uns = [['dias', 'mkDias'], ['semanas', 'mkSemanas'], ['meses', 'mkMeses']];
+  const v = p || {};
+  const preco = v.price_cents != null ? String(Number(v.price_cents) / 100) : '';
+  h += '<div class="tn-grid2"><div class="form-row"><label for="mkPPreco">' + _mkEsc(t('mkPreco')) + ' <span class="req">*</span></label>' +
+      '<input id="mkPPreco" class="contact-input mk-in-grande" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="' + _mkEsc(preco) + '" oninput="_mkPrecoVer()" aria-describedby="mkPPrecoVer"/>' +
+      '<small class="mk-ajuda mk-preco-lido" id="mkPPrecoVer" aria-live="polite"></small></div>' +
+    '<div class="form-row"><label for="mkPIva">' + _mkEsc(t('mkIva')) + '</label><select id="mkPIva" class="contact-input">' +
+      ivas.map(([k, n]) => '<option value="' + k + '"' + ((v.vat || 'acresce') === k ? ' selected' : '') + '>' + _mkEsc(t(n)) + '</option>').join('') + '</select></div></div>' +
+    '<div class="form-row"><label for="mkPInclui">' + _mkEsc(t('mkInclui')) + ' <span class="req">*</span></label>' +
+      '<textarea id="mkPInclui" class="contact-input" maxlength="4000" rows="4" placeholder="' + _mkEsc(t('mkIncluiPh')) + '">' + _mkEsc(v.included || '') + '</textarea></div>' +
+    '<div class="tn-grid3"><div class="form-row"><label for="mkPDur">' + _mkEsc(t('mkDuracao')) + ' <span class="req">*</span></label>' +
+      '<div class="mk-dur"><input id="mkPDur" class="contact-input" type="number" inputmode="numeric" min="1" max="999" value="' + _mkEsc(v.duration_value || '') + '"/>' +
+      '<select id="mkPDurU" class="contact-input">' + uns.map(([k, n]) => '<option value="' + k + '"' + ((v.duration_unit || 'dias') === k ? ' selected' : '') + '>' + _mkEsc(t(n)) + '</option>').join('') + '</select></div></div>' +
+    '<div class="form-row"><label for="mkPIni">' + _mkEsc(t('mkInicioPossivel')) + ' <small>(' + _mkEsc(t('mkOpcional')) + ')</small></label>' +
+      '<input id="mkPIni" class="contact-input" type="date" min="' + _tnDia(0) + '" value="' + _mkEsc(v.start_date ? String(v.start_date).slice(0, 10) : '') + '"/></div>' +
+    '<div class="form-row"><label for="mkPVal">' + _mkEsc(t('mkValidade')) + '</label>' +
+      '<input id="mkPVal" class="contact-input" type="number" inputmode="numeric" min="1" max="365" value="' + _mkEsc(v.validity_days || 30) + '"/></div></div>' +
+    '<div class="form-row"><label for="mkPNotas">' + _mkEsc(t('mkNotas')) + ' <small>(' + _mkEsc(t('mkOpcional')) + ')</small></label>' +
+      '<textarea id="mkPNotas" class="contact-input" maxlength="2000" rows="3">' + _mkEsc(v.notes || '') + '</textarea></div>';
+  // anexos: com a proposta já gravada vão logo; antes disso ficam na fila
+  const maxF = L.ficheirosProposta || 5;
+  const prontos = p && Array.isArray(p.files) ? p.files.map(f => ({ id: f.id, name: _mkNomeF(f), size: _mkTamF(f) })) : [];
+  const nF = p ? prontos.length + _mkUps.length : _mkPropFila.length;
+  h += '<div class="tn-files"><div class="tn-files-head"><strong>' + _mkEsc(t('mkAnexos')) + ' <small>(' + _mkEsc(t('mkOpcional')) + ')</small></strong><span>' + _mkEsc(_tnFmt(t('mkAnexosNota'), { n: maxF })) + '</span></div>' +
+    (nF < maxF ? _mkZona('mkPropZona', p ? '_mkFicheirosProposta' : '_mkFilaProposta', nF, maxF, L.mbDoc || 25, _TN_ACCEPT, 'tnFilesAdd') : '') +
+    (p ? _tnListaFicheiros(prontos, _mkUps, '_mkRetirarFicheiroProposta', true)
+       : (_mkPropFila.length ? '<ul class="tn-file-list">' + _mkPropFila.map((f, i) => '<li class="tn-file"><i data-lucide="' + _tnIcone(f.name) + '"></i><span class="tn-file-name">' + _mkEsc(f.name) + '</span><span class="tn-file-size">' + _tnTam(f.size) + '</span>' +
+           '<button type="button" class="tn-icon-btn" onclick="_mkTirarFila(' + i + ')" aria-label="' + _mkEsc(t('tnRemove')) + '"><i data-lucide="x"></i></button></li>').join('') + '</ul>' : '')) +
+    '</div>' +
+    '<p class="tn-note"><i data-lucide="eye-off"></i>' + _mkEsc(t('mkSoCliente')) + '</p>' +
+    '<div class="tn-actions mk-acoes">' +
+      (p && p.status === 'submitted' ? '<button type="button" class="mk-btn mk-btn-sec mk-perigo" onclick="_mkRetirarProposta(' + Number(p.id) + ')">' + _mkEsc(t('mkRetirarProp')) + '</button>' : '<span></span>') +
+      '<button type="button" class="mk-btn mk-btn-pri" id="mkPEnviar" onclick="_mkEnviarProposta()"><i data-lucide="send"></i><span>' + _mkEsc(t(p && p.status === 'submitted' ? 'mkAtualizarProp' : 'mkEnviarProp')) + '</span></button>' +
+    '</div></section>';
+  return h;
+}
+function _mkHtmlMinhaResumo(p) {
+  const msg = p.status === 'accepted' ? '<div class="tn-banner tn-banner-win"><i data-lucide="party-popper"></i><span>' + _mkEsc(t('mkGanhou')) + '</span></div>'
+    : p.status === 'declined' ? '<div class="tn-banner tn-banner-off"><i data-lucide="info"></i><span>' + _mkEsc(t('mkPerdeu')) + '</span></div>' : '';
+  return '<div class="mk-minha">' + _mkPropChip(p.status) +
+    (p.company_name ? '<b>' + _mkEsc(p.company_name) + '</b>' : '') +
+    (p.price_cents != null ? '<span class="mk-preco-p">' + _mkEsc(_tnEuros(p.price_cents)) + '</span>' : '') +
+    (p.updated_at || p.submitted_at ? '<span class="mk-nota-s">' + _mkEsc(_tnData(p.updated_at || p.submitted_at, true)) + '</span>' : '') + '</div>' + msg;
+}
+function _mkZona(id, aoEscolher, n, max, mb, accept, rotulo) {
+  // sem armazenamento de ficheiros no servidor (config.anexos = false) não se oferece o envio
+  if (_mkCfg && _mkCfg.anexos === false) return '';
+  return '<label class="tn-drop" id="' + id + '" ondragover="event.preventDefault();this.classList.add(\'tn-drop-on\')" ' +
+    'ondragleave="this.classList.remove(\'tn-drop-on\')" ondrop="event.preventDefault();this.classList.remove(\'tn-drop-on\');' + aoEscolher + '(event.dataTransfer.files)">' +
+    '<input type="file" multiple accept="' + _mkEsc(accept) + '" onchange="' + aoEscolher + '(this.files);this.value=\'\'"/>' +
+    '<i data-lucide="' + (accept === 'image/*' ? 'image-plus' : 'upload') + '"></i><span class="tn-drop-main">' + _mkEsc(t(rotulo)) + '</span>' +
+    '<span class="tn-drop-sub">' + n + '/' + max + ' · ' + _mkEsc(_tnFmt(t('tnFilesMax'), { mb })) + '</span></label>';
+}
+function _mkLerProposta() {
+  const g = (id) => { const e = document.getElementById(id); return e ? e.value : null; };
+  if (!document.getElementById('mkPPreco')) return null;
+  return { emp: _mkEmpSel, price: g('mkPPreco'), vat: g('mkPIva'), included: g('mkPInclui'), dur: g('mkPDur'), durU: g('mkPDurU'), ini: g('mkPIni'), val: g('mkPVal'), notes: g('mkPNotas') };
+}
+function _mkReporProposta(v) {
+  if (!v || String(v.emp) !== String(_mkEmpSel)) return;
+  const s = (id, x) => { const e = document.getElementById(id); if (e && x != null) e.value = x; };
+  s('mkPPreco', v.price); s('mkPIva', v.vat); s('mkPInclui', v.included); s('mkPDur', v.dur); s('mkPDurU', v.durU); s('mkPIni', v.ini); s('mkPVal', v.val); s('mkPNotas', v.notes);
+}
+function _mkEscolherEmpresa(id) {
+  _mkEmpSel = id;
+  _mkPropFila = []; _mkUps = [];
+  _mkRenderPost();
+}
+// "1.250,50" / "1,250.50" / "1250.5" / "1 250" / "12,000" → número em euros.
+// Com vírgula e ponto, o último é o decimal; um só separador seguido de grupos
+// de 3 algarismos é de milhares; senão é o decimal.
+function _mkNumero(s) {
+  s = String(s || '').replace(/[\s\u00a0\u202f€]/g, '');
+  if (!s || !/^\d[\d.,]*$/.test(s)) return NaN;
+  const v = s.lastIndexOf(','), p = s.lastIndexOf('.');
+  if (v >= 0 && p >= 0) {
+    const dec = v > p ? ',' : '.';
+    s = s.split(dec === ',' ? '.' : ',').join('');
+    if (s.split(dec).length > 2) return NaN;
+    s = s.replace(dec, '.');
+  } else if (v >= 0 || p >= 0) {
+    const sep = v >= 0 ? ',' : '.';
+    if (/^[1-9]\d{0,2}([.,]\d{3})+$/.test(s)) s = s.split(sep).join('');
+    else if (s.split(sep).length === 2) s = s.replace(sep, '.');
+    else return NaN;
+  }
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+// Mostra ao lado do campo o preço tal como vai ser lido ("= 1 450,50 €")
+function _mkPrecoVer() {
+  const i = document.getElementById('mkPPreco'), o = document.getElementById('mkPPrecoVer');
+  if (!i || !o) return;
+  const n = _mkNumero(i.value);
+  o.textContent = n > 0 ? '= ' + _tnEuros(Math.round(n * 100)) : '';
+}
+async function _mkEnviarProposta() {
+  const v = _mkLerProposta();
+  if (!v || !_mkPost) return;
+  const price = _mkNumero(v.price);
+  if (!(price > 0)) { showToast(t('mkErrPreco'), 'error'); document.getElementById('mkPPreco').focus(); return; }
+  // um preço muito baixo é quase sempre um engano de formato: pede-se confirmação
+  if (price < 10 && !confirm(_tnFmt(t('mkConfirmPrecoBaixo'), { v: _tnEuros(Math.round(price * 100)) }))) { document.getElementById('mkPPreco').focus(); return; }
+  if (String(v.included || '').trim().length < 10) { showToast(t('mkErrInclui'), 'error'); document.getElementById('mkPInclui').focus(); return; }
+  const dur = parseInt(v.dur, 10);
+  if (!(dur >= 1 && dur <= 999)) { showToast(t('mkErrDuracao'), 'error'); document.getElementById('mkPDur').focus(); return; }
+  if (_mkUps.some(u => u.estado !== 'erro')) { showToast(t('mkErrEnvios'), 'error'); return; }
+  const val = parseInt(v.val, 10);
+  const corpo = {
+    company_id: _mkEmpSel, price, vat: v.vat || 'acresce', included: String(v.included).trim(),
+    duration_value: dur, duration_unit: v.durU || 'dias', start_date: v.ini || null,
+    validity_days: val >= 1 && val <= 365 ? val : 30, notes: String(v.notes || '').trim(),
+  };
+  const antes = _mkMinhasPropostas(_mkPost).find(x => String(x.company_id) === String(_mkEmpSel));
+  const btn = document.getElementById('mkPEnviar');
+  if (btn) btn.disabled = true;
+  const postId = _mkPostId;
+  let r;
+  try { r = await apiFetch('/obras/' + postId + '/proposta', { method: 'PUT', body: corpo }); }
+  catch (e) {
+    if (btn) btn.disabled = false;
+    if (_emailPorProvar(e, () => _mkEnviarProposta(), 'mkEmailProva')) return;
+    showToast(_mkErroTxt(e), 'error');
+    return;
+  }
+  const prop = (r && (r.proposta || r.proposal)) || r || {};
+  const pid = prop.id;
+  // anexos escolhidos antes de a proposta existir
+  if (pid && _mkPropFila.length) {
+    const fila = _mkPropFila.slice();
+    _mkPropFila = [];
+    const base = '/obras/' + postId + '/proposta/' + pid;
+    for (const f of fila) {
+      try { await _mkSubir(base, 'doc', f, f.name, f.type, null); }
+      catch (e) { showToast(_mkEsc(f.name) + ': ' + (e.message || t('tnUpErr')), 'error'); }
+    }
+  }
+  showToast(t(antes && antes.status === 'submitted' ? 'mkPropAtualizada' : 'mkPropEnviada'));
+  _mkMinhas = null;
+  if (_mkPostId === postId) await _mkCarregarPost();
+}
+async function _mkRetirarProposta(pid) {
+  if (!confirm(t('mkConfirmRetirar'))) return;
+  try {
+    await apiFetch('/obras/' + _mkPostId + '/proposta/' + Number(pid) + '/withdraw', { method: 'POST' });
+    showToast(t('mkPropRetirada'));
+    _mkMinhas = null;
+    await _mkCarregarPost();
+  } catch (e) { showToast(e.message || t('tnErrGeneric'), 'error'); }
+}
+function _mkVerificarDocs(lista, max, ja) {
+  const L = _mkL();
+  const ok = [];
+  for (const f of Array.from(lista || [])) {
+    const ext = (String(f.name).split('.').pop() || '').toLowerCase();
+    if (!_TN_EXT.includes(ext)) { showToast(_tnFmt(t('tnErrType'), { name: f.name }), 'error'); continue; }
+    if (f.size > (L.mbDoc || 25) * 1048576) { showToast(_tnFmt(t('tnErrSize'), { name: f.name, mb: L.mbDoc || 25 }), 'error'); continue; }
+    if (ja + ok.length >= max) { showToast(_tnFmt(t('mkErrMax'), { n: max }), 'error'); break; }
+    ok.push(f);
+  }
+  return ok;
+}
+function _mkFilaProposta(lista) {
+  const max = _mkL().ficheirosProposta || 5;
+  _mkPropFila = _mkPropFila.concat(_mkVerificarDocs(lista, max, _mkPropFila.length));
+  _mkRenderPost();
+}
+function _mkTirarFila(i) { _mkPropFila.splice(i, 1); _mkRenderPost(); }
+async function _mkFicheirosProposta(lista) {
+  const p = _mkMinhasPropostas(_mkPost).find(x => String(x.company_id) === String(_mkEmpSel));
+  if (!p) return _mkFilaProposta(lista);
+  const max = _mkL().ficheirosProposta || 5;
+  const ja = (Array.isArray(p.files) ? p.files.length : 0) + _mkUps.filter(u => u.estado !== 'erro').length;
+  const ok = _mkVerificarDocs(lista, max, ja);
+  await _mkSubirVarios('/obras/' + _mkPostId + '/proposta/' + p.id, 'doc', ok);
+}
+async function _mkRetirarFicheiroProposta(fid) {
+  const p = _mkMinhasPropostas(_mkPost).find(x => String(x.company_id) === String(_mkEmpSel));
+  if (!p) return;
+  try { await apiFetch('/obras/' + _mkPostId + '/proposta/' + p.id + '/files/' + Number(fid), { method: 'DELETE' }); await _mkCarregarPost(); }
+  catch (e) { showToast(e.message || t('tnErrGeneric'), 'error'); }
+}
+
+// ── Envio de ficheiros (pré-assinado → PUT direto ao Blob → done) ──
+// O mesmo percurso dos concursos (_tnPut); o servidor confirma o conteúdo.
+async function _mkSubir(base, kind, blob, nome, mime, up) {
+  mime = mime || blob.type || 'application/octet-stream';
+  const r = await apiFetch(base + '/files', { method: 'POST', body: { kind, filename: nome, name: nome, mime, size: blob.size } });
+  const fid = (r.file && r.file.id) || r.id;
+  const envio = r.upload || { url: r.url, headers: r.headers };
+  if (up) up.id = fid;
+  try {
+    await _tnPut(envio, blob, (r.file && r.file.mime) || r.mime || mime, (pct) => {
+      if (!up) return;
+      up.pct = pct;
+      const bar = document.querySelector('[data-tnup="' + up.key + '"] .tn-bar i');
+      if (bar) bar.style.width = pct + '%';
+    });
+    if (up) { up.estado = 'verifica'; _mkRenderPost(); }
+    const d = await apiFetch(base + '/files/' + fid + '/done', { method: 'POST' });
+    return d.file || d;
+  } catch (e) {
+    if (fid) apiFetch(base + '/files/' + fid, { method: 'DELETE' }).catch(() => {});
+    throw e;
+  }
+}
+// Vários ficheiros, um de cada vez, com a barra de progresso na lista do anúncio
+async function _mkSubirVarios(base, kind, lista) {
+  const postId = _mkPostId;
+  for (const f of lista) {
+    const up = { key: Math.random().toString(36).slice(2), name: f.name, size: f.size, pct: 0, estado: 'envio' };
+    _mkUps.push(up);
+    _mkRenderPost();
+    try {
+      let blob = f, nome = f.name, mime = f.type;
+      if (kind === 'photo') { blob = await _mkReencodar(f); nome = _mkNomeJpg(f.name); mime = 'image/jpeg'; }
+      await _mkSubir(base, kind, blob, nome, mime, up);
+      _mkUps.splice(_mkUps.indexOf(up), 1);
+    } catch (e) {
+      up.estado = 'erro';
+      up.erro = e.message || t('tnUpErr');
+    }
+    if (_mkPostId !== postId) return;
+    _mkRenderPost();
+  }
+  if (_mkPostId === postId) await _mkCarregarPost();
+}
+function _mkEsquecerUp(key) {
+  const n = _mkUps.length;
+  _mkUps = _mkUps.filter(u => u.key !== key);
+  if (n !== _mkUps.length) _mkRenderPost();
+}
+// Fotografia → canvas → JPEG (máx. 1600 px, qualidade 0,85). Desenhar num
+// canvas deixa para trás o EXIF todo (GPS incluído); a orientação já vem
+// aplicada pelo browser ao descodificar a imagem.
+function _mkReencodar(f) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w0 = img.naturalWidth, h0 = img.naturalHeight;
+        const k = Math.min(1, _MK_FOTO_PX / Math.max(w0, h0));
+        const w = Math.max(1, Math.round(w0 * k)), h = Math.max(1, Math.round(h0 * k));
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        c.toBlob(b => (b ? resolve(b) : reject(new Error(_tnFmt(t('mkErrFotoLer'), { name: f.name })))), 'image/jpeg', 0.85);
+      } catch (e) { URL.revokeObjectURL(url); reject(new Error(_tnFmt(t('mkErrFotoLer'), { name: f.name }))); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(_tnFmt(t('mkErrFotoLer'), { name: f.name }))); };
+    img.src = url;
+  });
+}
+const _mkNomeJpg = (n) => (String(n || 'foto').replace(/\.[^.]+$/, '').replace(/[^\w\-. ]+/g, '').trim().slice(0, 80) || 'foto') + '.jpg';
+function _mkVerificarFotos(lista, max, ja) {
+  const ok = [];
+  for (const f of Array.from(lista || [])) {
+    if (!/^image\//.test(f.type || '') && !/\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(f.name)) { showToast(_tnFmt(t('mkErrFotoTipo'), { name: f.name }), 'error'); continue; }
+    if (f.size > 40 * 1048576) { showToast(_tnFmt(t('tnErrSize'), { name: f.name, mb: 40 }), 'error'); continue; }
+    if (ja + ok.length >= max) { showToast(_tnFmt(t('mkErrMax'), { n: max }), 'error'); break; }
+    ok.push(f);
+  }
+  return ok;
+}
+
+// ── Vista do autor do anúncio ──
+function _mkHtmlDono(d, lista) {
+  const est = d.estado || 'open';
+  const pr = d.privado || {};
+  const L = _mkL();
+  const vivos = (lista || []).filter(p => p.status !== 'withdrawn');
+  const vi = Number(d.vistas) || 0;
+  let h = '<section class="mk-bloco mk-dono"><h3 class="mk-h3"><i data-lucide="user"></i>' + _mkEsc(t('mkSeuAnuncio')) + '</h3>';
+  if (est === 'removed') h += '<div class="tn-banner tn-banner-off"><i data-lucide="info"></i><span>' + _mkEsc(t('mkRetiradoMotivo')) + ' ' + _mkEsc(d.removed_reason || '—') + '</span></div>';
+  if (vi) h += '<p class="mk-vistas-l"><i data-lucide="eye"></i>' + _mkEsc(vi === 1 ? t('mkVistas1') : _tnFmt(t('mkVistas'), { n: vi })) + '</p>';
+  if (est === 'awarded') {
+    const g = (lista || []).find(p => p.status === 'accepted');
+    if (g) h += '<div class="tn-banner tn-banner-win"><i data-lucide="check-circle"></i><span>' + _mkEsc(_tnFmt(t('mkAdjudicadoA'), { c: g.company_name })) + '</span></div>';
+  }
+  // dados privados do próprio (morada e telefone só as empresas veem); a administração vê também quem publicou
+  const adm = d.souDono === false;
+  if (pr.address || pr.owner_phone || adm) {
+    h += '<dl class="tn-facts">' +
+      (adm && pr.owner_name ? '<div><dt>' + _mkEsc(t('mkCliente')) + '</dt><dd>' + _mkEsc(pr.owner_name) + '</dd></div>' : '') +
+      (adm && pr.owner_email ? '<div><dt>' + _mkEsc(t('mkEmail')) + '</dt><dd><a href="mailto:' + _mkEsc(pr.owner_email) + '">' + _mkEsc(pr.owner_email) + '</a></dd></div>' : '') +
+      (pr.address ? '<div><dt>' + _mkEsc(t('mkMorada')) + '</dt><dd>' + _mkEsc(pr.address) + '</dd></div>' : '') +
+      (pr.owner_phone ? '<div><dt>' + _mkEsc(t('mkTelefone')) + '</dt><dd>' + _mkEsc(pr.owner_phone) + '</dd></div>' : '') + '</dl>';
+  }
+  const ativo = est === 'open' || est === 'expired';
+  // prolongamentos que ainda cabem na vida máxima do anúncio (a contar da publicação)
+  const pubEm = Date.parse(d.published_at), fimEm = Date.parse(d.expires_at);
+  const vidaMax = (Number(L.vidaMaxDias) || 90) * 864e5;
+  const cabem = _MK_PROLONGAR.filter(n => !(pubEm > 0) || Math.max(fimEm || 0, Date.now()) + n * 864e5 <= pubEm + vidaMax);
+  if (ativo && !_mkEdit) {
+    h += '<div class="tn-panel-actions mk-acoes-dono">' +
+      (cabem.length ? '<button type="button" class="mk-btn mk-btn-sec" onclick="_mkVerProlongar=!_mkVerProlongar;_mkRenderPost()"><i data-lucide="calendar-plus"></i><span>' + _mkEsc(t('mkProlongar')) + '</span></button>' : '') +
+      '<button type="button" class="mk-btn mk-btn-sec" onclick="_mkEdit=true;_mkRenderPost()"><i data-lucide="pencil"></i><span>' + _mkEsc(t('mkEditar')) + '</span></button>' +
+      (est === 'open' ? '<button type="button" class="mk-btn mk-btn-sec mk-perigo" onclick="_mkFecharAnuncio()"><i data-lucide="lock"></i><span>' + _mkEsc(t('mkFecharAnuncio')) + '</span></button>' : '') +
+      '</div>';
+    if (_mkVerProlongar && cabem.length) h += '<div class="mk-prolongar">' + cabem.map(n => '<button type="button" class="mk-btn" onclick="_mkProlongar(' + n + ',this)">' + _mkEsc(_tnFmt(t('mkMaisDias'), { n })) + '</button>').join('') + '</div>';
+  }
+  if (_mkEdit) {
+    h += '<div class="mk-editar" id="mkEditar">' +
+      '<div class="form-row"><label for="mkEDesc">' + _mkEsc(t('mkCampoDesc')) + '</label><textarea id="mkEDesc" class="contact-input" rows="6" maxlength="8000">' + _mkEsc(d.description || '') + '</textarea></div>' +
+      '<div class="tn-grid2"><div class="form-row"><label for="mkEOrc">' + _mkEsc(t('mkCampoOrc')) + '</label><input id="mkEOrc" class="contact-input" maxlength="60" value="' + _mkEsc(d.budget || '') + '"/></div>' +
+      '<div class="form-row"><label for="mkETel">' + _mkEsc(t('mkCampoTel')) + '</label><input id="mkETel" class="contact-input" type="tel" maxlength="40" value="' + _mkEsc(pr.owner_phone || '') + '"/></div></div>' +
+      '<div class="form-row"><label for="mkEMor">' + _mkEsc(t('mkCampoMorada')) + '</label><input id="mkEMor" class="contact-input" maxlength="200" value="' + _mkEsc(pr.address || '') + '"/></div>' +
+      '<div class="tn-actions"><button type="button" class="mk-btn mk-btn-sec" onclick="_mkEdit=false;_mkRenderPost()">' + _mkEsc(t('mkCancelar')) + '</button>' +
+      '<button type="button" class="mk-btn mk-btn-pri" onclick="_mkGuardarEdicao(this)">' + _mkEsc(t('mkGuardar')) + '</button></div></div>';
+  }
+  // fotografias e ficheiros do projeto (só enquanto está aberto)
+  const fotos = Array.isArray(d.fotos) ? d.fotos : [];
+  const docs = Array.isArray(pr.docs) ? pr.docs : [];
+  if (est === 'open') {
+    const upsF = _mkUps.filter(u => u.kind === 'photo'), upsD = _mkUps.filter(u => u.kind === 'doc');
+    h += '<div class="tn-files"><div class="tn-files-head"><strong>' + _mkEsc(t('mkFotosTitulo')) + '</strong><span>' + _mkEsc(_tnFmt(t('mkFotosNota'), { n: L.fotos })) + '</span></div>' +
+      (fotos.length + upsF.length < L.fotos ? _mkZona('mkDonoFotos', '_mkFotosDono', fotos.length, L.fotos, L.mbFoto, 'image/*', 'mkFotosAdd') : '') +
+      (upsF.length ? _tnListaFicheiros([], upsF, '', false) : '') + '</div>' +
+      '<div class="tn-files"><div class="tn-files-head"><strong>' + _mkEsc(t('mkDocsTitulo')) + '</strong><span>' + _mkEsc(t('mkDocsNota')) + '</span></div>' +
+      (docs.length + upsD.length < L.docs ? _mkZona('mkDonoDocs', '_mkDocsDono', docs.length, L.docs, L.mbDoc, _TN_ACCEPT, 'tnFilesAdd') : '') +
+      (docs.length ? _mkListaDocs(docs, true) : '') + (upsD.length ? _tnListaFicheiros([], upsD, '', false) : '') + '</div>';
+  } else if (docs.length) {
+    h += '<h4 class="mk-h4">' + _mkEsc(t('mkDocs')) + '</h4>' + _mkListaDocs(docs, false);
+  }
+  h += '</section>';
+  // propostas recebidas, da mais barata para a mais cara
+  h += '<section class="mk-bloco"><h3 class="mk-h3"><i data-lucide="inbox"></i>' + _mkEsc(t('mkDonoTitulo')) + (vivos.length ? ' (' + vivos.length + ')' : '') + '</h3>';
+  if (!vivos.length) h += '<p class="mk-motivo">' + _mkEsc(t(est === 'open' ? 'mkSemPropostas' : 'mkSemPropostasFim')) + '</p>';
+  else {
+    const ord = [...vivos].sort((a, b) => (Number(a.price_cents) || 0) - (Number(b.price_cents) || 0));
+    const minimo = Number(ord[0].price_cents);
+    const ivas = { incluido: t('mkIvaIncluido'), acresce: t('mkIvaAcresce'), isento: t('mkIvaIsento') };
+    const uns = { dias: 'mkDias', semanas: 'mkSemanas', meses: 'mkMeses' };
+    // só o autor decide (a administração vê, mas não escolhe por ele); fechar o
+    // anúncio só trava propostas novas — ainda se escolhe uma das recebidas
+    const decide = (est === 'open' || est === 'expired' || est === 'closed') && d.souDono !== false;
+    h += '<div class="tn-props mk-props">' + ord.map(p => {
+      const fs = Array.isArray(p.files) ? p.files : [];
+      return '<article class="tn-prop' + (p.status === 'accepted' ? ' tn-prop-win' : p.status === 'declined' ? ' tn-prop-off' : '') + '">' +
+        '<header>' + (p.company_id ? '<a class="mk-prop-emp" href="/?company=' + Number(p.company_id) + '" target="_blank" rel="noopener" title="' + _mkEsc(t('mkVerFicha')) + '">' + _mkEsc(p.company_name) + '</a>' : '<strong>' + _mkEsc(p.company_name) + '</strong>') + _mkPropChip(p.status) + '</header>' +
+        '<div class="tn-prop-price">' + _mkEsc(_tnEuros(p.price_cents)) + '<small>' + _mkEsc(ivas[p.vat] || '') + '</small>' +
+          (vivos.length > 1 && Number(p.price_cents) === minimo ? '<span class="tn-badge">' + _mkEsc(t('mkMaisBaixa')) + '</span>' : '') + '</div>' +
+        (p.included ? '<div class="mk-prop-inclui"><b>' + _mkEsc(t('mkInclui')) + '</b><p>' + _mkEsc(p.included) + '</p></div>' : '') +
+        '<dl class="tn-prop-dl">' +
+          (p.duration_value ? '<dt>' + _mkEsc(t('mkDuracao')) + '</dt><dd>' + _mkEsc(p.duration_value + ' ' + t(uns[p.duration_unit] || 'mkDias')) + '</dd>' : '') +
+          (p.start_date ? '<dt>' + _mkEsc(t('mkInicioPossivel')) + '</dt><dd>' + _mkEsc(_tnData(p.start_date)) + '</dd>' : '') +
+          (p.validity_days ? '<dt>' + _mkEsc(t('mkValidade')) + '</dt><dd>' + _mkEsc(p.validity_days) + '</dd>' : '') +
+          '<dt>' + _mkEsc(t('mkRecebida')) + '</dt><dd>' + _mkEsc(_tnData(p.updated_at || p.submitted_at, true)) + '</dd></dl>' +
+        (p.notes ? '<p class="tn-prop-notes">' + _mkEsc(p.notes) + '</p>' : '') +
+        (fs.length ? _mkListaDocs(fs, false) : '') +
+        '<footer class="mk-prop-pe">' +
+          (p.status === 'submitted' && decide ? '<button type="button" class="mk-btn mk-btn-pri" onclick="_mkDecidir(' + Number(p.id) + ',\'accepted\')"><i data-lucide="check"></i><span>' + _mkEsc(t('mkAceitar')) + '</span></button>' +
+            '<button type="button" class="mk-btn mk-btn-sec" onclick="_mkDecidir(' + Number(p.id) + ',\'declined\')">' + _mkEsc(t('mkRecusar')) + '</button>' : '') +
+          (p.company_id ? '<button type="button" class="mk-btn mk-btn-sec" onclick="_mkMensagem(' + Number(p.company_id) + ')"><i data-lucide="message-circle"></i><span>' + _mkEsc(t('mkMensagem')) + '</span></button>' : '') +
+        '</footer></article>';
+    }).join('') + '</div>';
+  }
+  h += '</section>';
+  return h;
+}
+function _mkLerEdicao() {
+  if (!document.getElementById('mkEDesc')) return null;
+  const g = (id) => (document.getElementById(id) || {}).value;
+  return { desc: g('mkEDesc'), orc: g('mkEOrc'), tel: g('mkETel'), mor: g('mkEMor') };
+}
+function _mkReporEdicao(v) {
+  if (!v || !document.getElementById('mkEDesc')) return;
+  const s = (id, x) => { const e = document.getElementById(id); if (e && x != null) e.value = x; };
+  s('mkEDesc', v.desc); s('mkEOrc', v.orc); s('mkETel', v.tel); s('mkEMor', v.mor);
+}
+async function _mkGuardarEdicao(btn) {
+  const v = _mkLerEdicao();
+  if (!v) return;
+  if (String(v.desc || '').trim().length < 30) { showToast(t('mkErrDesc'), 'error'); return; }
+  if (btn) btn.disabled = true;
+  try {
+    await apiFetch('/obras/' + _mkPostId, { method: 'PATCH', body: { description: String(v.desc).trim(), budget: String(v.orc || '').trim(), phone: String(v.tel || '').trim(), address: String(v.mor || '').trim() } });
+    _mkEdit = false;
+    showToast(t('mkGuardado'));
+    await _mkCarregarPost();
+  } catch (e) { showToast(e.message || t('tnErrGeneric'), 'error'); if (btn) btn.disabled = false; }
+}
+async function _mkProlongar(n, btn) {
+  if (btn) btn.disabled = true;
+  try {
+    await apiFetch('/obras/' + _mkPostId, { method: 'PATCH', body: { extendDays: n } });
+    _mkVerProlongar = false;
+    showToast(t('mkProlongado'));
+    _mkMeus = null; _mkLista = null;
+    await _mkCarregarPost();
+  } catch (e) { showToast(_mkErroTxt(e), 'error'); if (btn) btn.disabled = false; }
+}
+async function _mkFecharAnuncio() {
+  if (!confirm(t('mkConfirmFechar'))) return;
+  try {
+    await apiFetch('/obras/' + _mkPostId + '/close', { method: 'POST' });
+    showToast(t('mkFechado'));
+    _mkMeus = null; _mkLista = null;
+    await _mkCarregarPost();
+  } catch (e) { showToast(e.message || t('tnErrGeneric'), 'error'); }
+}
+async function _mkDecidir(pid, dec) {
+  const p = ((_mkPost && _mkPost.propostas) || []).find(x => Number(x.id) === Number(pid));
+  if (!confirm(_tnFmt(t(dec === 'accepted' ? 'mkConfirmAceitar' : 'mkConfirmRecusar'), { c: p ? p.company_name : '' }))) return;
+  try {
+    await apiFetch('/obras/' + _mkPostId + '/proposals/' + Number(pid) + '/decision', { method: 'POST', body: { decision: dec } });
+    _mkMeus = null; _mkLista = null;
+    await _mkCarregarPost();
+  } catch (e) { showToast(e.message || t('tnErrGeneric'), 'error'); }
+}
+// Mensagem à empresa: o formulário de contacto da ficha (se está no catálogo
+// em memória) ou a conversa já existente com ela
+function _mkMensagem(cid) {
+  const c = Array.isArray(companies) ? companies.find(x => Number(x.id) === Number(cid)) : null;
+  if (c) { selectedId = c.id; openContactModal(); return; }
+  openMyChatsCom(Number(cid));
+}
+async function _mkFotosDono(lista) {
+  const L = _mkL();
+  const ja = ((_mkPost && _mkPost.fotos) || []).length + _mkUps.filter(u => u.kind === 'photo' && u.estado !== 'erro').length;
+  const ok = _mkVerificarFotos(lista, L.fotos, ja);
+  await _mkSubirDono('photo', ok);
+}
+async function _mkDocsDono(lista) {
+  const L = _mkL();
+  const ja = (((_mkPost && _mkPost.privado) || {}).docs || []).length + _mkUps.filter(u => u.kind === 'doc' && u.estado !== 'erro').length;
+  await _mkSubirDono('doc', _mkVerificarDocs(lista, L.docs, ja));
+}
+async function _mkSubirDono(kind, lista) {
+  const postId = _mkPostId;
+  for (const f of lista) {
+    const up = { key: Math.random().toString(36).slice(2), name: f.name, size: f.size, pct: 0, estado: 'envio', kind };
+    _mkUps.push(up);
+    _mkRenderPost();
+    try {
+      let blob = f, nome = f.name, mime = f.type;
+      if (kind === 'photo') { blob = await _mkReencodar(f); nome = _mkNomeJpg(f.name); mime = 'image/jpeg'; }
+      await _mkSubir('/obras/' + postId, kind, blob, nome, mime, up);
+      _mkUps.splice(_mkUps.indexOf(up), 1);
+    } catch (e) { up.estado = 'erro'; up.erro = e.message || t('tnUpErr'); }
+    if (_mkPostId !== postId) return;
+    _mkRenderPost();
+  }
+  if (_mkPostId === postId) await _mkCarregarPost();
+}
+async function _mkRetirarFicheiroPost(fid) {
+  try { await apiFetch('/obras/' + _mkPostId + '/files/' + Number(fid), { method: 'DELETE' }); await _mkCarregarPost(); }
+  catch (e) { showToast(e.message || t('tnErrGeneric'), 'error'); }
+}
+
+// ── Fotografia em grande ──
+function _mkAbrirFoto(i) {
+  const fotos = (_mkPost && _mkPost.fotos) || [];
+  if (!fotos.length) return;
+  _mkLb = (i + fotos.length) % fotos.length;
+  const ov = document.getElementById('mkFotoOverlay');
+  const box = document.getElementById('mkFoto');
+  if (!ov || !box) return;
+  box.innerHTML = '<img src="' + _mkEsc(_mkFotoUrl(fotos[_mkLb])) + '" alt="' + _mkEsc(_tnFmt(t('mkFotoN'), { i: _mkLb + 1, n: fotos.length })) + '"/>' +
+    (fotos.length > 1 ? '<button type="button" class="mk-lb-nav mk-lb-ant" onclick="_mkAbrirFoto(' + (_mkLb - 1) + ')" aria-label="' + _mkEsc(t('mkAnterior')) + '"><i data-lucide="chevron-left"></i></button>' +
+      '<button type="button" class="mk-lb-nav mk-lb-seg" onclick="_mkAbrirFoto(' + (_mkLb + 1) + ')" aria-label="' + _mkEsc(t('mkSeguinte')) + '"><i data-lucide="chevron-right"></i></button>' +
+      '<span class="mk-lb-n">' + (_mkLb + 1) + ' / ' + fotos.length + '</span>' : '');
+  ov.classList.add('open');
+  refreshLucide();
+}
+function _mkFecharFoto() {
+  _mkLb = -1;
+  const ov = document.getElementById('mkFotoOverlay');
+  if (ov) ov.classList.remove('open');
+}
+
+// ── Publicar um trabalho (assistente em 4 passos) ───────────────────────────────
+function _mkPubNovo() {
+  return { passo: 1, area: '', activities: [], title: '', description: '', budget: '', start_wish: '', concelho: '', address: '', phone: '', days: 30, fotos: [], docs: [] };
+}
+function _mkRascunhoLer() {
+  try {
+    const r = JSON.parse(localStorage.getItem(_MK_RASCUNHO) || 'null');
+    if (!r || typeof r !== 'object') return null;
+    const p = Object.assign(_mkPubNovo(), r);
+    if (!SECTOR_HIERARCHY[p.area]) { p.area = ''; p.activities = []; }
+    p.activities = (p.activities || []).filter(k => _mkSubs(p.area).includes(k));
+    if (!_MK_DIAS.includes(Number(p.days))) p.days = 30;
+    p.passo = Math.min(4, Math.max(1, Number(p.passo) || 1));
+    p.fotos = []; p.docs = [];
+    return p;
+  } catch (_) { return null; }
+}
+function _mkRascunhoGuardar() {
+  if (!_mkPub) return;
+  const P = _mkPub;
+  const vazio = !P.area && !P.title && !P.description;
+  try {
+    if (vazio) localStorage.removeItem(_MK_RASCUNHO);
+    else localStorage.setItem(_MK_RASCUNHO, JSON.stringify({ passo: P.passo, area: P.area, activities: P.activities, title: P.title, description: P.description, budget: P.budget, start_wish: P.start_wish, concelho: P.concelho, address: P.address, phone: P.phone, days: P.days }));
+  } catch (_) {}
+}
+async function openMkPublish() {
+  try { closeMobileNavPanel(); } catch (_) {}
+  try { closeAvatarMenu(); } catch (_) {}
+  if (!_mkPub) {
+    const r = _mkRascunhoLer();
+    _mkPub = r || _mkPubNovo();
+    if (r && (r.title || r.area)) setTimeout(() => showToast(t('mkRascunho')), 300);
+  }
+  const ov = document.getElementById('mkPubOverlay');
+  if (ov) ov.classList.add('open');
+  _mkPubRender();
+  await _mkConfig();
+  if (_mkPub && ov && ov.classList.contains('open')) _mkPubRender();
+}
+function closeMkPublish() {
+  const ov = document.getElementById('mkPubOverlay');
+  if (!ov || !ov.classList.contains('open')) return;
+  if (_mkPub && _mkPub.enviando) return;   // a meio dos envios não fecha
+  _mkPubLer();
+  _mkRascunhoGuardar();
+  ov.classList.remove('open');
+}
+function _mkPubLer() {
+  const P = _mkPub;
+  if (!P) return;
+  const g = (id) => { const e = document.getElementById(id); return e ? e.value : null; };
+  [['mkWTit', 'title'], ['mkWDesc', 'description'], ['mkWOrc', 'budget'], ['mkWConc', 'concelho'], ['mkWMor', 'address'], ['mkWTel', 'phone']].forEach(([id, k]) => {
+    const v = g(id);
+    if (v != null) P[k] = v;
+  });
+}
+function _mkPubRender() {
+  const el = document.getElementById('mkPub');
+  if (!el || !_mkPub) return;
+  const P = _mkPub, L = _mkL();
+  const passos = [t('mkPasso1'), t('mkPasso2'), t('mkPasso3'), t('mkPasso4')];
+  let h = '<h2 class="legal-title" id="mkPubTitle">' + _mkEsc(t('mkPubTitulo')) + '</h2>';
+  if (P.enviando) {
+    const E = P.enviando;
+    const pct = E.n ? Math.round(E.i / E.n * 100) : 100;
+    el.innerHTML = h + '<div class="mk-enviando"><i data-lucide="upload-cloud"></i><p>' + _mkEsc(_tnFmt(t('mkEnviandoFotos'), { i: Math.min(E.i + 1, E.n), n: E.n })) + '</p>' +
+      '<span class="tn-bar mk-bar-grande"><i style="width:' + pct + '%"></i></span></div>';
+    refreshLucide();
+    return;
+  }
+  h += '<ol class="tn-steps">' + passos.map((n, i) =>
+    '<li class="' + (i + 1 === P.passo ? 'on' : i + 1 < P.passo ? 'done' : '') + '"><span>' + (i + 1 < P.passo ? '<i data-lucide="check"></i>' : (i + 1)) + '</span>' + _mkEsc(n) + '</li>').join('') + '</ol>';
+  if (P.passo === 1) {
+    const sc = (translations[currentLang] || translations.pt).sectors || {};
+    h += '<p class="mk-q">' + _mkEsc(t('mkQualArea')) + '</p><div class="sm-areas mk-areas mk-areas-pub">' +
+      Object.keys(SECTOR_HIERARCHY).map(g => '<button type="button" class="sm-area' + (P.area === g ? ' on' : '') + '" aria-pressed="' + (P.area === g) + '" onclick="_mkPubArea(\'' + g + '\')"><i data-lucide="' + (_mspIcones[g] || 'box') + '"></i><span>' + _mkEsc(_mkAreaNome(g)) + '</span></button>').join('') + '</div>';
+    if (P.area) {
+      h += '<p class="mk-q" id="mkWAtivQ">' + _mkEsc(t('mkQuaisAtividades')) + '</p><div class="sm-chips mk-subs">' +
+        _mkSubs(P.area).map(k => '<button type="button" class="sm-chip' + (P.activities.includes(k) ? ' on' : '') + '" aria-pressed="' + P.activities.includes(k) + '" onclick="_mkPubSub(\'' + k + '\')">' + _mkEsc(_smNomeSub(k, sc)) + '</button>').join('') + '</div>';
+    }
+  } else if (P.passo === 2) {
+    h += '<div class="form-row"><label for="mkWTit">' + _mkEsc(t('mkCampoTitulo')) + ' <span class="req">*</span></label><input id="mkWTit" class="contact-input mk-in-grande" maxlength="140" placeholder="' + _mkEsc(t('mkTituloPh')) + '" value="' + _mkEsc(P.title) + '"/></div>' +
+      '<div class="form-row"><label for="mkWDesc">' + _mkEsc(t('mkCampoDesc')) + ' <span class="req">*</span></label><textarea id="mkWDesc" class="contact-input" rows="6" maxlength="8000" placeholder="' + _mkEsc(t('mkDescPh')) + '">' + _mkEsc(P.description) + '</textarea></div>' +
+      '<p class="mk-q">' + _mkEsc(t('mkCampoInicio')) + ' <span class="req">*</span></p><div class="mk-opcoes">' +
+        _MK_INICIOS.map(k => '<button type="button" class="mk-opcao' + (P.start_wish === k ? ' on' : '') + '" aria-pressed="' + (P.start_wish === k) + '" onclick="_mkPubInicio(\'' + k + '\')">' + _mkEsc(t(_MK_INI_KEY[k])) + '</button>').join('') + '</div>' +
+      '<div class="tn-grid2"><div class="form-row"><label for="mkWConc">' + _mkEsc(t('mkCampoConcelho')) + ' <span class="req">*</span></label><input id="mkWConc" class="contact-input" list="mkConcelhos" autocomplete="off" maxlength="80" placeholder="' + _mkEsc(t('mkConcelhoPh')) + '" value="' + _mkEsc(P.concelho) + '"/>' +
+        '<datalist id="mkConcelhos">' + _mkDatalist() + '</datalist></div>' +
+      '<div class="form-row"><label for="mkWOrc">' + _mkEsc(t('mkCampoOrc')) + ' <small>(' + _mkEsc(t('mkOpcional')) + ')</small></label><input id="mkWOrc" class="contact-input" maxlength="60" placeholder="' + _mkEsc(t('mkOrcPh')) + '" value="' + _mkEsc(P.budget) + '"/></div></div>' +
+      '<div class="tn-grid2"><div class="form-row"><label for="mkWMor">' + _mkEsc(t('mkCampoMorada')) + ' <small>(' + _mkEsc(t('mkOpcional')) + ')</small></label><input id="mkWMor" class="contact-input" maxlength="200" autocomplete="street-address" value="' + _mkEsc(P.address) + '"/><small class="mk-ajuda"><i data-lucide="lock"></i>' + _mkEsc(t('mkMoradaNota')) + '</small></div>' +
+      '<div class="form-row"><label for="mkWTel">' + _mkEsc(t('mkCampoTel')) + ' <small>(' + _mkEsc(t('mkOpcional')) + ')</small></label><input id="mkWTel" class="contact-input" type="tel" maxlength="40" autocomplete="tel" value="' + _mkEsc(P.phone) + '"/><small class="mk-ajuda"><i data-lucide="lock"></i>' + _mkEsc(t('mkTelNota')) + '</small></div></div>';
+  } else if (P.passo === 3) {
+    h += '<div class="tn-files"><div class="tn-files-head"><strong>' + _mkEsc(t('mkFotosTitulo')) + ' <small>(' + _mkEsc(t('mkOpcional')) + ')</small></strong><span>' + _mkEsc(_tnFmt(t('mkFotosNota'), { n: L.fotos })) + '</span></div>' +
+      (P.fotos.length < L.fotos ? _mkZona('mkWFotos', '_mkPubFotos', P.fotos.length, L.fotos, L.mbFoto, 'image/*', 'mkFotosAdd') : '') +
+      (P.fotos.length ? '<div class="mk-thumbs">' + P.fotos.map((f, i) => '<span class="mk-thumb"><img src="' + _mkEsc(f.url) + '" alt=""/><button type="button" class="mk-foto-x" onclick="_mkPubTirar(\'fotos\',' + i + ')" aria-label="' + _mkEsc(t('tnRemove')) + '"><i data-lucide="x"></i></button></span>').join('') + '</div>' : '') +
+      '</div>' +
+      '<div class="tn-files"><div class="tn-files-head"><strong>' + _mkEsc(t('mkDocsTitulo')) + ' <small>(' + _mkEsc(t('mkOpcional')) + ')</small></strong><span>' + _mkEsc(t('mkDocsNota')) + '</span></div>' +
+      (P.docs.length < L.docs ? _mkZona('mkWDocs', '_mkPubDocs', P.docs.length, L.docs, L.mbDoc, _TN_ACCEPT, 'tnFilesAdd') : '') +
+      (P.docs.length ? '<ul class="tn-file-list">' + P.docs.map((f, i) => '<li class="tn-file"><i data-lucide="' + _tnIcone(f.name) + '"></i><span class="tn-file-name">' + _mkEsc(f.name) + '</span><span class="tn-file-size">' + _tnTam(f.size) + '</span>' +
+        '<button type="button" class="tn-icon-btn" onclick="_mkPubTirar(\'docs\',' + i + ')" aria-label="' + _mkEsc(t('tnRemove')) + '"><i data-lucide="x"></i></button></li>').join('') + '</ul>' : '') +
+      '</div>';
+  } else {
+    h += '<p class="mk-q">' + _mkEsc(t('mkQuantoTempo')) + '</p><div class="mk-opcoes mk-dias">' +
+      (L.dias || _MK_DIAS).map(n => '<button type="button" class="mk-opcao' + (Number(P.days) === n ? ' on' : '') + '" aria-pressed="' + (Number(P.days) === n) + '" onclick="_mkPubDias(' + n + ')">' + _mkEsc(_tnFmt(t('mkNDias'), { n })) + '</button>').join('') + '</div>' +
+      '<h3 class="mk-h3">' + _mkEsc(t('mkResumo')) + '</h3><dl class="tn-review">' +
+      '<dt>' + _mkEsc(t('mkArea')) + '</dt><dd>' + _mkEsc(_mkAreaNome(P.area)) + ' — ' + _mkEsc(P.activities.map(k => _tnSetorNome(k)).join(', ')) + '</dd>' +
+      '<dt>' + _mkEsc(t('mkCampoTitulo')) + '</dt><dd>' + _mkEsc(P.title) + '<span class="tn-review-desc">' + _mkEsc(P.description) + '</span></dd>' +
+      '<dt>' + _mkEsc(t('mkLocal')) + '</dt><dd>' + _mkEsc(P.concelho) + (P.address ? '<span class="tn-review-desc"><i data-lucide="lock"></i> ' + _mkEsc(P.address) + '</span>' : '') + '</dd>' +
+      '<dt>' + _mkEsc(t('mkInicio')) + '</dt><dd>' + _mkEsc(t(_MK_INI_KEY[P.start_wish] || 'mkIniFlexivel')) + '</dd>' +
+      (P.budget ? '<dt>' + _mkEsc(t('mkOrcamento')) + '</dt><dd>' + _mkEsc(P.budget) + '</dd>' : '') +
+      (P.fotos.length || P.docs.length ? '<dt>' + _mkEsc(t('mkPasso3')) + '</dt><dd>' + _mkEsc([P.fotos.length ? _tnFmt(t(P.fotos.length === 1 ? 'mkResumoFotos1' : 'mkResumoFotos'), { n: P.fotos.length }) : '', P.docs.length ? _tnFmt(t(P.docs.length === 1 ? 'mkResumoDocs1' : 'mkResumoDocs'), { n: P.docs.length }) : ''].filter(Boolean).join(' · ')) + '</dd>' : '') +
+      '</dl><p class="tn-note"><i data-lucide="info"></i>' + _mkEsc(_tnFmt(t('mkPubNota'), { n: L.porDia || 3 })) + '</p>';
+  }
+  h += '<div class="tn-actions mk-acoes">' +
+    (P.passo > 1 ? '<button type="button" class="mk-btn mk-btn-sec" onclick="_mkPubPasso(' + (P.passo - 1) + ')"><i data-lucide="arrow-left"></i><span>' + _mkEsc(t('mkAnterior')) + '</span></button>' : '<span></span>') +
+    (P.passo < 4
+      ? '<button type="button" class="mk-btn mk-btn-pri" onclick="_mkPubSeguinte()"><span>' + _mkEsc(t('mkSeguinte')) + '</span><i data-lucide="arrow-right"></i></button>'
+      : '<button type="button" class="mk-btn mk-btn-pri" id="mkWPublicar" onclick="_mkPublicar()"' + (P.publicando ? ' disabled' : '') + '><i data-lucide="send"></i><span>' + _mkEsc(t(P.publicando ? 'loadingGeneric' : 'mkPublicarAgora')) + '</span></button>') +
+    '</div>';
+  el.innerHTML = h;
+  refreshLucide();
+}
+let _mkDatalistHtml = '';
+function _mkDatalist() {
+  if (!_mkDatalistHtml) _mkDatalistHtml = _MK_CONCELHOS.map(c => '<option value="' + _mkEsc(c) + '"></option>').join('');
+  return _mkDatalistHtml;
+}
+function _mkPubArea(g) {
+  const P = _mkPub;
+  if (P.area !== g) { P.area = g; P.activities = []; }
+  // uma área com uma só atividade escolhe-a logo
+  const subs = _mkSubs(g);
+  if (subs.length === 1) P.activities = subs.slice();
+  _mkRascunhoGuardar();
+  _mkPubRender();
+  setTimeout(() => { const q = document.getElementById('mkWAtivQ'); if (q && q.scrollIntoView) q.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 50);
+}
+function _mkPubSub(k) {
+  const P = _mkPub;
+  const i = P.activities.indexOf(k);
+  if (i >= 0) P.activities.splice(i, 1);
+  else if (P.activities.length >= 8) { showToast(t('mkErrAtivMax'), 'error'); return; }
+  else P.activities.push(k);
+  _mkRascunhoGuardar();
+  _mkPubRender();
+}
+function _mkPubInicio(k) { _mkPubLer(); _mkPub.start_wish = k; _mkPubRender(); }
+function _mkPubDias(n) { _mkPub.days = n; _mkPubRender(); }
+function _mkPubValidar(passo) {
+  const P = _mkPub;
+  const foco = (id) => setTimeout(() => { const e = document.getElementById(id); if (e) e.focus(); }, 30);
+  if (passo === 1) {
+    if (!P.area) { showToast(t('mkErrArea'), 'error'); return false; }
+    if (!P.activities.length) { showToast(t('mkErrAtiv'), 'error'); return false; }
+  }
+  if (passo === 2) {
+    if (String(P.title).trim().length < 5) { showToast(t('mkErrTitulo'), 'error'); foco('mkWTit'); return false; }
+    if (String(P.description).trim().length < 30) { showToast(t('mkErrDesc'), 'error'); foco('mkWDesc'); return false; }
+    if (!P.start_wish) { showToast(t('mkErrInicio'), 'error'); return false; }
+    if (String(P.concelho).trim().length < 2) { showToast(t('mkErrConcelho'), 'error'); foco('mkWConc'); return false; }
+  }
+  if (passo === 4 && !_MK_DIAS.includes(Number(P.days))) { showToast(t('mkErrDias'), 'error'); return false; }
+  return true;
+}
+function _mkPubPasso(n) {
+  _mkPubLer();
+  _mkPub.passo = n;
+  _mkRascunhoGuardar();
+  _mkPubRender();
+  try { const m = document.querySelector('#mkPubOverlay .modal'); if (m) m.scrollTop = 0; } catch (_) {}
+}
+function _mkPubSeguinte() {
+  _mkPubLer();
+  if (!_mkPubValidar(_mkPub.passo)) return;
+  _mkPubPasso(_mkPub.passo + 1);
+}
+function _mkPubFotos(lista) {
+  const P = _mkPub, L = _mkL();
+  _mkVerificarFotos(lista, L.fotos, P.fotos.length).forEach(f => P.fotos.push({ file: f, name: f.name, size: f.size, url: URL.createObjectURL(f) }));
+  _mkPubRender();
+}
+function _mkPubDocs(lista) {
+  const P = _mkPub, L = _mkL();
+  _mkVerificarDocs(lista, L.docs, P.docs.length).forEach(f => P.docs.push(f));
+  _mkPubRender();
+}
+function _mkPubTirar(qual, i) {
+  const arr = _mkPub[qual];
+  const [f] = arr.splice(i, 1);
+  if (f && f.url) { try { URL.revokeObjectURL(f.url); } catch (_) {} }
+  _mkPubRender();
+}
+async function _mkPublicar() {
+  const P = _mkPub;
+  if (!P || P.publicando) return;
+  _mkPubLer();
+  for (const n of [1, 2, 4]) if (!_mkPubValidar(n)) { if (n !== 4) _mkPubPasso(n); return; }
+  if (!_isLoggedIn()) {
+    _mkRascunhoGuardar();
+    window._hxPendingTender = { mk: 'publicar' };
+    showToast(t('mkLoginPrimeiro'));
+    openLogin();
+    return;
+  }
+  const corpo = {
+    title: String(P.title).trim(), description: String(P.description).trim(), area: P.area, activities: P.activities.slice(),
+    concelho: String(P.concelho).trim(), address: String(P.address || '').trim(), phone: String(P.phone || '').trim(),
+    budget: String(P.budget || '').trim(), start_wish: P.start_wish, days: Number(P.days),
+  };
+  P.publicando = true;
+  _mkPubRender();
+  let r;
+  try { r = await apiFetch('/obras', { method: 'POST', body: corpo }); }
+  catch (e) {
+    // o servidor não conhece o lugar: tenta-se com as coordenadas daqui
+    if (_mkCodigo(e) === 'LOCAL_DESCONHECIDO') {
+      try {
+        const g = await _tnGeocodificar(corpo.concelho);
+        if (g && Number.isFinite(+g.lat)) r = await apiFetch('/obras', { method: 'POST', body: Object.assign({ lat: +g.lat, lng: +g.lng }, corpo) });
+      } catch (e2) { e = e2; }
+    }
+    if (!r) {
+      P.publicando = false;
+      _mkPubRender();
+      if (_emailPorProvar(e, () => _mkPublicar(), 'mkEmailProva')) return;
+      showToast(_mkErroTxt(e), 'error');
+      // concelho que o servidor não conhece: volta-se ao campo, no passo 2
+      if (_mkErroCampo(e, 'campo') === 'concelho' || _mkCodigo(e) === 'LOCAL_DESCONHECIDO') {
+        _mkPubPasso(2);
+        setTimeout(() => { const c = document.getElementById('mkWConc'); if (c) { c.focus(); try { c.select(); } catch (_) {} } }, 60);
+      }
+      return;
+    }
+  }
+  const id = Number(r.id || (r.post && r.post.id));
+  try { localStorage.removeItem(_MK_RASCUNHO); } catch (_) {}
+  // fotografias e ficheiros, um de cada vez, já com o anúncio publicado
+  const fila = P.fotos.map(f => ({ kind: 'photo', f: f.file })).concat(P.docs.map(f => ({ kind: 'doc', f })));
+  let falhas = 0;
+  if (id && fila.length) {
+    P.enviando = { i: 0, n: fila.length };
+    _mkPubRender();
+    for (const it of fila) {
+      try {
+        let blob = it.f, nome = it.f.name, mime = it.f.type;
+        if (it.kind === 'photo') { blob = await _mkReencodar(it.f); nome = _mkNomeJpg(it.f.name); mime = 'image/jpeg'; }
+        await _mkSubir('/obras/' + id, it.kind, blob, nome, mime, null);
+      } catch (_) { falhas++; }
+      P.enviando.i++;
+      _mkPubRender();
+    }
+  }
+  P.fotos.forEach(f => { try { URL.revokeObjectURL(f.url); } catch (_) {} });
+  P.enviando = null; P.publicando = false;
+  _mkPub = null;
+  const ov = document.getElementById('mkPubOverlay');
+  if (ov) ov.classList.remove('open');
+  showToast(t(falhas ? 'mkAlgunsFalharam' : 'mkPublicado'), falhas ? 'error' : undefined);
+  _mkLista = null; _mkMeus = null;
+  if (_mkVisivel()) { _mkRender(); _mkCarregarAba(); }
+  if (id) openMkPost(id);
+}
+
+// ── Administração: separador "Marketplace" ──────────────────────────────────────
+async function adminLoadObras(estado) {
+  if (estado != null) _mkAdmEstado = estado;
+  const body = document.getElementById('adminBody');
+  if (!body) return;
+  const pills = [['todos', 'mkAdmTodos'], ['abertos', 'mkAdmAbertos'], ['removidos', 'mkAdmRetirados']];
+  body.innerHTML = '<div class="mk-adm-bar">' + pills.map(([v, k]) => '<button type="button" class="rq-filtro' + (_mkAdmEstado === v ? ' on' : '') + '" onclick="adminLoadObras(\'' + v + '\')">' + _mkEsc(t(k)) + '</button>').join('') + '</div>' +
+    '<div id="mkAdmLista"><p class="mk-carregar">' + _mkEsc(t('loadingGeneric')) + '</p></div>';
+  try {
+    const r = await apiFetch('/obras/admin?estado=' + encodeURIComponent(_mkAdmEstado || 'todos'));
+    const rows = Array.isArray(r) ? r : (r.posts || []);
+    const el = document.getElementById('mkAdmLista');
+    if (!el) return;
+    if (!rows.length) { el.innerHTML = '<p class="mk-carregar">' + _mkEsc(t('mkAdmVazio')) + '</p>'; return; }
+    el.innerHTML = '<ul class="mk-adm">' + rows.map(p => {
+      const est = p.estado || p.status || 'open';
+      return '<li><span class="mk-adm-main"><button type="button" class="mk-adm-tit" onclick="openMkPost(' + Number(p.id) + ')">' + _mkEsc(p.title) + '</button>' +
+        '<span>' + _mkEsc([p.owner_email, _mkLocal(p), _tnData(p.published_at, true)].filter(Boolean).join(' · ')) + '</span>' +
+        (p.removed_reason ? '<span class="mk-adm-mot">“' + _mkEsc(p.removed_reason) + '”</span>' : '') + '</span>' +
+        '<span class="mk-adm-lado">' + _mkEstadoChip(est) + '<span class="mk-nprop">' + _mkEsc(_mkNProp(p.propostas)) + '</span>' +
+        (est !== 'removed' ? '<button type="button" class="mk-btn mk-btn-sec mk-perigo" onclick="_mkAdmRetirar(' + Number(p.id) + ',this)">' + _mkEsc(t('mkAdmRetirar')) + '</button>' : '') + '</span></li>';
+    }).join('') + '</ul>';
+    refreshLucide();
+  } catch (e) {
+    const el = document.getElementById('mkAdmLista');
+    if (el) el.innerHTML = '<p class="mk-erro">' + _mkEsc(e.message || t('tnErrGeneric')) + '</p>';
+  }
+}
+async function _mkAdmRetirar(id, btn) {
+  const motivo = prompt(t('mkAdmMotivo'));
+  if (motivo == null) return;
+  if (String(motivo).trim().length < 3) { showToast(t('mkAdmMotivo'), 'error'); return; }
+  if (btn) btn.disabled = true;
+  try {
+    await apiFetch('/obras/' + Number(id) + '/remove', { method: 'POST', body: { reason: String(motivo).trim() } });
+    showToast(t('mkAdmRetirado'));
+    _mkLista = null;
+    adminLoadObras();
+  } catch (e) { showToast(e.message || t('tnErrGeneric'), 'error'); if (btn) btn.disabled = false; }
+}
+
+// ── Ligações com o resto da app ─────────────────────────────────────────────────
+// Depois de entrar (pedido guardado em window._hxPendingTender, ver _tnRetomar)
+function _mkRetomar(p) {
+  _mkMe = null;
+  if (p.mk === 'publicar') { openMkPublish(); return; }
+  if (p.mk === 'post' && p.id) {
+    _mkCarregarMe(true).then(() => { if (_mkVisivel()) _mkRender(); });
+    if (_mkPostId === Number(p.id)) _mkCarregarPost();
+    else openMkPost(p.id);
+  }
+}
+// Entrou ou saiu da conta: as abas e o que se pode ver mudam
+function _mkAoMudarConta() {
+  const uid = _mkUid();
+  // a mesma conta com a página aberta: nada muda (updateNavAuth corre várias vezes)
+  if (_mkVisivel() && uid === _mkContaUid) return;
+  if (_mkMe && _mkMe.uid !== uid) _mkMe = null;
+  _mkMeus = null; _mkMinhas = null;
+  if (!_mkVisivel()) return;
+  _mkContaUid = uid;
+  // as abas e o filtro "Só na minha área" dependem das empresas da conta: espera-se por elas
+  const depois = () => {
+    if (!_mkVisivel() || _mkContaUid !== uid) return;
+    _mkRender();
+    if (_mkAba === 'lista') _mkCarregar(true); else _mkCarregarAba();
+    if (_mkPostId && document.getElementById('mkPostOverlay').classList.contains('open')) _mkCarregarPost();
+  };
+  if (uid) _mkCarregarMe(true).then(depois); else depois();
+}
+function _mkRelang() {
+  try {
+    if (_mkVisivel()) { _mkMetaPagina(true); _mkRender(); }
+    if (document.getElementById('mkPostOverlay').classList.contains('open')) _mkRenderPost();
+    if (document.getElementById('mkPubOverlay').classList.contains('open')) { _mkPubLer(); _mkPubRender(); }
+    if (_mkLb >= 0) _mkAbrirFoto(_mkLb);
+  } catch (_) {}
+}
+// Voltar/avançar do browser: /marketplace (e ?p=ID) ↔ o resto do site
+window.addEventListener('popstate', () => {
+  try {
+    if (location.pathname === '/marketplace') {
+      if (!_mkVisivel()) { showTab('marketplace'); _mkMetaPagina(true); _mkRender(); _mkCarregarAba(); }
+      const p = new URLSearchParams(location.search).get('p');
+      const aberto = document.getElementById('mkPostOverlay').classList.contains('open');
+      _mkPostEmpurrado = false;
+      if (p && /^\d+$/.test(p)) { if (!aberto || _mkPostId !== Number(p)) openMkPost(Number(p), { semHistorico: true }); }
+      else if (aberto) closeMkPost(true);
+    } else if (_mkVisivel() || document.getElementById('mkPostOverlay').classList.contains('open')) {
+      closeMkPost(true);
+      closeMkPublish();
+      showTab('search');
+      _mkMetaPagina(false);
+    }
+  } catch (_) {}
+});
+// Esc: a fotografia em grande, depois o assistente, depois o anúncio
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const topo = _topmostOpenModal();
+    if (!topo || !['mkFotoOverlay', 'mkPubOverlay', 'mkPostOverlay'].includes(topo.id)) return;
+    if (topo.id === 'mkFotoOverlay') _mkFecharFoto();
+    else if (topo.id === 'mkPubOverlay') closeMkPublish();
+    else closeMkPost();
+  } else if (_mkLb >= 0 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    _mkAbrirFoto(_mkLb + (e.key === 'ArrowLeft' ? -1 : 1));
+  }
+});
+// Arranque em /marketplace (o index.html já pôs a classe hx-mkt antes de pintar)
+document.addEventListener('DOMContentLoaded', () => {
+  if (location.pathname !== '/marketplace') return;
+  setTimeout(() => {
+    try {
+      openMarketplace({ semHistorico: true });
+      history.replaceState(Object.assign({}, history.state || {}, { mk: 1 }), '', location.pathname + location.search);
+      const p = new URLSearchParams(location.search).get('p');
+      if (p && /^\d+$/.test(p)) openMkPost(Number(p), { semHistorico: true });
+    } catch (_) {}
+  }, 150);
+});
+Object.assign(window, {
+  openMarketplace, closeMarketplace, openMkPost, closeMkPost, openMkPublish, closeMkPublish, adminLoadObras,
+  _mkVerAba, _mkFiltroArea, _mkFiltroAtividade, _mkFiltro, _mkFiltroQ, _mkFiltroMinha, _mkOrdenar, _mkCarregar,
+  _mkRenderCorpo, _mkCarregarMeus, _mkCarregarMinhas, _mkEntrar, _mkProvarEmail, _mkFicha, _mkEscolherEmpresa,
+  _mkEnviarProposta, _mkPrecoVer, _mkRetirarProposta, _mkFilaProposta, _mkTirarFila, _mkFicheirosProposta, _mkRetirarFicheiroProposta,
+  _mkRenderPost, _mkGuardarEdicao, _mkProlongar, _mkFecharAnuncio, _mkDecidir, _mkMensagem, _mkFotosDono, _mkDocsDono,
+  _mkRetirarFicheiroPost, _mkAbrirFoto, _mkFecharFoto, _mkPubArea, _mkPubSub, _mkPubInicio, _mkPubDias, _mkPubPasso,
+  _mkPubSeguinte, _mkPubFotos, _mkPubDocs, _mkPubTirar, _mkPublicar, _mkAdmRetirar, _mkRetomar, _mkRelang,
+  _mkEsquecerUp, _mkAoMudarConta,
+});

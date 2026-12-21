@@ -206,6 +206,25 @@ const tenderLimiter = rateLimit({
   message: { error: 'Demasiados pedidos. Tente novamente mais tarde.' },
   skip: _skipRateLimit,
 });
+// Marketplace (routes/obras.js): escritas (anúncios, anexos, propostas) e, à
+// parte, a publicação de anúncios (cada uma avisa até 40 empresas por email).
+// Na BD há ainda o teto por conta (3 anúncios publicados em 24 h).
+const obrasLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Demasiados pedidos. Tente novamente mais tarde.' },
+  skip: _skipRateLimit,
+});
+const obrasPublishLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 6,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Demasiados anúncios publicados. Tente novamente mais tarde.' },
+  skip: _skipRateLimit,
+});
 const tenderPublishLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
   max: 6,
@@ -895,6 +914,101 @@ const MIGRATIONS = [
   `ALTER TABLE companies ADD COLUMN IF NOT EXISTS alvara_declarado BOOLEAN NOT NULL DEFAULT false`,
   // O registo de visitas deixou de guardar um identificador do browser; os antigos apagam-se
   `UPDATE site_visits SET visitor = NULL WHERE visitor IS NOT NULL`,
+  // v20: Marketplace (anúncios de trabalhos — routes/obras.js). Quem precisa de
+  // uma obra publica-a (fica visível a todos); só as empresas com ficha
+  // reclamada e aprovada na mesma área, com o email da conta provado, veem a
+  // morada, os contactos e os documentos e enviam proposta. As propostas são
+  // fechadas: só o dono do anúncio (e a Hivex) vê preços e conteúdo.
+  // Fotos e documentos no Vercel Blob PRIVADO (prefixo obras/), como os concursos.
+  `CREATE TABLE IF NOT EXISTS obra_posts (
+     id BIGSERIAL PRIMARY KEY,
+     owner_user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+     owner_name  TEXT NOT NULL,
+     owner_email TEXT NOT NULL,
+     owner_phone TEXT,
+     title       TEXT NOT NULL,
+     description TEXT NOT NULL,
+     area        TEXT NOT NULL,
+     activities  TEXT[] NOT NULL DEFAULT '{}',
+     concelho    TEXT NOT NULL,
+     distrito    TEXT,
+     country     TEXT NOT NULL DEFAULT 'pt',
+     address     TEXT,
+     lat DOUBLE PRECISION,
+     lng DOUBLE PRECISION,
+     lat_pub DOUBLE PRECISION,
+     lng_pub DOUBLE PRECISION,
+     budget      TEXT,
+     start_wish  TEXT CHECK (start_wish IN ('urgente','1mes','3meses','flexivel')),
+     days        INT NOT NULL,
+     status      TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','awarded','closed','removed')),
+     published_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+     expires_at   TIMESTAMPTZ NOT NULL,
+     closed_at    TIMESTAMPTZ,
+     awarded_proposal_id BIGINT,
+     removed_at   TIMESTAMPTZ,
+     removed_reason TEXT,
+     expiry_notified_at TIMESTAMPTZ,
+     purged_at    TIMESTAMPTZ,
+     created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+     updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_obra_posts_status ON obra_posts(status, expires_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_obra_posts_owner ON obra_posts(owner_user_id, created_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_obra_posts_activities ON obra_posts USING GIN (activities)`,
+  `CREATE INDEX IF NOT EXISTS idx_obra_posts_area ON obra_posts(area)`,
+  `CREATE TABLE IF NOT EXISTS obra_proposals (
+     id BIGSERIAL PRIMARY KEY,
+     post_id BIGINT NOT NULL REFERENCES obra_posts(id) ON DELETE CASCADE,
+     company_id BIGINT REFERENCES companies(id) ON DELETE SET NULL,
+     company_name TEXT NOT NULL,
+     user_id BIGINT REFERENCES users(id) ON DELETE SET NULL,
+     price_cents BIGINT NOT NULL CHECK (price_cents > 0 AND price_cents <= 10000000000),
+     vat TEXT NOT NULL DEFAULT 'acresce' CHECK (vat IN ('incluido','acresce','isento')),
+     included TEXT NOT NULL,
+     duration_value INT NOT NULL CHECK (duration_value BETWEEN 1 AND 999),
+     duration_unit TEXT NOT NULL CHECK (duration_unit IN ('dias','semanas','meses')),
+     start_date DATE,
+     validity_days INT DEFAULT 30,
+     notes TEXT,
+     status TEXT NOT NULL DEFAULT 'submitted' CHECK (status IN ('submitted','accepted','declined','withdrawn')),
+     submitted_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+     updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+     decided_at   TIMESTAMPTZ,
+     UNIQUE (post_id, company_id)
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_obra_proposals_post ON obra_proposals(post_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_obra_proposals_company ON obra_proposals(company_id)`,
+  // proposal_id NULL = foto ou documento do anúncio; NOT NULL = anexo de uma proposta
+  `CREATE TABLE IF NOT EXISTS obra_files (
+     id BIGSERIAL PRIMARY KEY,
+     post_id BIGINT NOT NULL REFERENCES obra_posts(id) ON DELETE CASCADE,
+     proposal_id BIGINT REFERENCES obra_proposals(id) ON DELETE CASCADE,
+     kind TEXT NOT NULL CHECK (kind IN ('photo','doc')),
+     pathname TEXT NOT NULL UNIQUE,
+     filename TEXT NOT NULL,
+     mime TEXT NOT NULL,
+     size_bytes BIGINT NOT NULL DEFAULT 0,
+     status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','ready','deleted')),
+     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_obra_files_post ON obra_files(post_id)`,
+  // Primeira vez que cada empresa viu os dados privados (o dono vê "N empresas viram os detalhes")
+  `CREATE TABLE IF NOT EXISTS obra_views (
+     post_id BIGINT NOT NULL REFERENCES obra_posts(id) ON DELETE CASCADE,
+     company_id BIGINT NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+     user_id BIGINT,
+     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+     UNIQUE (post_id, company_id)
+   )`,
+  // Avisos "Novo trabalho na sua área" já enviados (teto de 3 por conta em 24 h)
+  `CREATE TABLE IF NOT EXISTS obra_notices (
+     user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+     post_id BIGINT NOT NULL REFERENCES obra_posts(id) ON DELETE CASCADE,
+     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+     UNIQUE (user_id, post_id)
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_obra_notices_user ON obra_notices(user_id, created_at DESC)`,
 ];
 
 // Version sentinel: bump this integer WHENEVER a statement is added to
@@ -903,7 +1017,7 @@ const MIGRATIONS = [
 // on mismatch (or missing table) they run everything and store the new
 // version. Unlike the old column-existence sentinel this can never skip DROP
 // migrations, because the version is written only after a full run.
-const SCHEMA_VERSION = 19; // v19: companies.alvara_declarado; visitas sem identificador
+const SCHEMA_VERSION = 20; // v20: Marketplace (obra_posts, obra_proposals, obra_files, obra_views, obra_notices)
 
 async function ensureSchema() {
   if (_migrated) return;
@@ -991,6 +1105,9 @@ app.post('/api/quote-requests', rfqLimiter);            // RFQ email fan-out gua
 app.use(['/api/tenders', '/api/tender-invites'], (req, res, next) =>
   (req.method === 'GET' ? next() : tenderLimiter(req, res, next)));   // concursos: escritas
 app.post('/api/tenders/:id/publish', tenderPublishLimiter);          // concursos: convites por email
+app.use('/api/obras', (req, res, next) =>
+  (req.method === 'GET' ? next() : obrasLimiter(req, res, next)));   // marketplace: escritas
+app.post('/api/obras', obrasPublishLimiter);                          // marketplace: publicar (avisos por email)
 
 // Funil de utilização (sem cookies): o browser envia só o NOME do evento e
 // soma-se 1 ao contador do dia. Nada identifica o visitante; bots e
@@ -1015,6 +1132,7 @@ app.post('/api/ev', eventLimiter, async (req, res) => {
 
 app.use('/api', marketplaceRouter);
 app.use('/api', require('./routes/tenders'));
+app.use('/api', require('./routes/obras'));
 app.use('/api', require('./routes/pedidos'));
 app.use('/api', require('./routes/billing').router);
 app.use('/api/companies', companiesRouter);

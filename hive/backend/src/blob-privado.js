@@ -89,14 +89,16 @@ async function urlDeEnvio({ pathname, mime, maxBytes, validadeMs = 15 * 60 * 100
 }
 
 // Confirma um envio: o ficheiro existe, com que tamanho, e os primeiros bytes
-// (até 4 KB) para confirmar o tipo pelo conteúdo e não só pela extensão.
-// Devolve null se o ficheiro não chegou ao Blob.
-async function verificar(pathname) {
+// (até 4 KB, ou `bytes` se pedido — as fotos leem-se inteiras para procurar
+// metadados de localização) para confirmar o tipo pelo conteúdo e não só pela
+// extensão. Devolve null se o ficheiro não chegou ao Blob.
+async function verificar(pathname, { bytes = 4096 } = {}) {
+  const n = Math.max(1, Math.floor(Number(bytes) || 4096));
   const { get } = sdk();
   let r;
   try {
     r = await get(pathname, {
-      ..._cred(), access: 'private', useCache: false, headers: { Range: 'bytes=0-4095' },
+      ..._cred(), access: 'private', useCache: false, headers: { Range: `bytes=0-${n - 1}` },
     });
   } catch (e) {
     // 416: ficheiro de 0 bytes (o Range não cabe) — é um envio vazio, não um erro
@@ -111,14 +113,14 @@ async function verificar(pathname) {
   const leitor = r.stream.getReader();
   const partes = [];
   let total = 0;
-  while (total < 4096) {
+  while (total < n) {
     const { done, value } = await leitor.read();
     if (done) break;
     partes.push(Buffer.from(value));
     total += value.length;
   }
   try { await leitor.cancel(); } catch (_) {}
-  return { size, contentType: r.blob.contentType || '', amostra: Buffer.concat(partes).subarray(0, 4096) };
+  return { size, contentType: r.blob.contentType || '', amostra: Buffer.concat(partes).subarray(0, n) };
 }
 
 // Link temporário de download (por omissão 10 minutos). `descarregar` força o
