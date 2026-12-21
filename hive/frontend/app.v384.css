@@ -6303,3 +6303,14 @@ html.hx-mkt #tab-marketplace .mk-wrap{max-width:none;padding:22px 40px 64px}
 }
 /* as 9 áreas numa só linha no computador */
 @media (min-width:1025px){#tab-marketplace .mk-areas{grid-template-columns:repeat(9,minmax(0,1fr))}#tab-marketplace .mk-areas .sm-area{font-size:18px;padding:12px 4px}}
+/* Botão do Marketplace v3 (pedido do dono): maior e mais visível — laranja da marca sobre o azul-escuro */
+.mk-logo-btn{height:68px;padding:0 30px 0 24px;margin-left:30px;gap:12px;font-size:26px;font-weight:800;border:0;border-radius:14px;background:linear-gradient(135deg,#fb923c,#f97316 55%,#ea580c);color:#fff;box-shadow:0 6px 20px rgba(249,115,22,.45),inset 0 1px 0 rgba(255,255,255,.25);text-shadow:0 1px 1px rgba(0,0,0,.18)}
+.mk-logo-btn:hover{background:linear-gradient(135deg,#fdba74,#fb923c 55%,#f97316);transform:translateY(-1px);box-shadow:0 10px 26px rgba(249,115,22,.55)}
+.mk-logo-btn svg{width:30px;height:30px}
+html.hx-mkt .mk-logo-btn{background:linear-gradient(135deg,#fb923c,#f97316 55%,#ea580c);outline:3px solid rgba(255,255,255,.85);outline-offset:3px}
+@media (max-width:1100px){.mk-logo-btn{height:58px;font-size:22px;padding:0 22px 0 18px;margin-left:20px}.mk-logo-btn svg{width:26px;height:26px}}
+/* telemóveis: o separador da barra de baixo também em laranja */
+@media (max-width:768px){.nav-links .nav-link.nav-mk{color:#f97316 !important;font-weight:800}.nav-links .nav-link.nav-mk svg{width:24px !important;height:24px !important}}
+/* barra laranja do Marketplace — só nos telemóveis, e não dentro do próprio Marketplace */
+.mk-mob-bar{display:none}
+@media (max-width:768px){.mk-mob-bar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;flex-shrink:0;border:0;margin:0;padding:0 16px;background:linear-gradient(135deg,#fb923c,#f97316 55%,#ea580c);color:#fff;font-family:inherit;font-size:21px;font-weight:800;cursor:pointer;position:relative;z-index:5;text-shadow:0 1px 1px rgba(0,0,0,.18)}.mk-mob-bar svg{width:26px;height:26px}.mk-mob-bar .mk-mob-seta{width:22px;height:22px;margin-left:2px}html.hx-mkt .mk-mob-bar{display:none}}
