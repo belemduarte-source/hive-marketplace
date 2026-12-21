@@ -22369,7 +22369,7 @@ function closeMarketplace() {
   closeMkPublish();
   // entrou-se a partir do site: volta-se à entrada anterior (o popstate esconde a página),
   // para o "voltar" do browser não reabrir o Marketplace; quem chegou por link fica em '/'
-  const voltar = window._mkEmpurrou && location.pathname === '/marketplace' && !/[?&]p=/.test(location.search) && history.state && history.state.mk;
+  const voltar = window._mkEmpurrou && location.pathname === '/marketplace' && history.state && history.state.mk;
   window._mkEmpurrou = false;
   if (voltar) { try { history.back(); return; } catch (_) {} }
   if (location.pathname === '/marketplace') history.replaceState({}, '', '/');
@@ -23679,7 +23679,12 @@ document.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => {
     try {
       openMarketplace({ semHistorico: true });
-      history.replaceState(Object.assign({}, history.state || {}, { mk: 1 }), '', location.pathname + location.search);
+      // Chegou-se por link: mete-se o início do site por baixo, para o "voltar"
+      // do browser (e o botão Voltar) mostrarem o resto da Hivex em vez de sair
+      const aqui = location.pathname + location.search;
+      history.replaceState({}, '', '/');
+      history.pushState({ mk: 1 }, '', aqui);
+      window._mkEmpurrou = true;
       const p = new URLSearchParams(location.search).get('p');
       if (p && /^\d+$/.test(p)) openMkPost(Number(p), { semHistorico: true });
     } catch (_) {}

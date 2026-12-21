@@ -188,7 +188,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v382.css"/>
+  <link rel="stylesheet" href="app.v383.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -306,6 +306,8 @@
         </svg>
         <span class="hx-brand-name">Hivex</span>
       </a>
+      <!-- Marketplace: ao lado do logótipo (pedido do dono) -->
+      <button type="button" class="mk-logo-btn" onclick="openMarketplace()" aria-label="Marketplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span data-i18n="mkNav">Marketplace</span></button>
     </div>
   </div>
   <div class="nav-links">
@@ -422,7 +424,6 @@
 
     <!-- 3 & 4. PT + AJUDA side by side -->
     <div class="nav-right-bottom">
-      <button type="button" class="mk-nav-btn" onclick="openMarketplace()" aria-label="Marketplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span data-i18n="mkNav">Marketplace</span></button>
       <div class="lang-switcher" id="langSwitcher">
         <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()" aria-label="Idioma / Language" aria-haspopup="true">
           <img id="langFlag" class="lang-flag" src="https://flagcdn.com/pt.svg" alt="PT"/>
@@ -2163,7 +2164,7 @@
      vetoriais OpenFreeMap sem chave, clustering nativo e 3D) entra nesta fila
      pelo <head>, e só nos computadores (ver hx-sem-mapa). -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v382.js"></script>
+<script defer src="app.v383.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->

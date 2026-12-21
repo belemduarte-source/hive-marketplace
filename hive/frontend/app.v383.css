@@ -6159,6 +6159,7 @@ html.hx-mkt #tab-marketplace{display:block;flex:1 1 auto;min-height:0;overflow-y
 .mk-lb-seg{right:8px}
 .mk-lb-n{position:absolute;bottom:-34px;left:0;right:0;text-align:center;color:#e2e8f0;font-size:var(--fs-sm)}
 /* entradas: cabeçalho do computador, cartão de boas-vindas, ecrã sem mapa */
+/* (botão antigo ao lado da língua — passou para junto do logótipo) */
 .nav-right .mk-nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 12px;border:1.5px solid rgba(255,255,255,.15);border-radius:var(--rad-sm);background:transparent;color:#cbd5e1;font-family:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 .nav-right .mk-nav-btn:hover{border-color:var(--primary);color:#fff}
 .nav-right .mk-nav-btn svg{width:17px;height:17px}
@@ -6230,3 +6231,75 @@ html.hx-mkt .nav-right .mk-nav-btn{border-color:var(--primary);color:#fff}
 .mk-linha-main>.mk-retirado-motivo{color:#b91c1c;overflow-wrap:anywhere}
 [data-theme="dark"] .mk-linha-main>.mk-retirado-motivo{color:#fca5a5}
 .mk-preco-lido{font-size:var(--fs-sm);font-weight:700;color:var(--text);min-height:1.4em}
+
+/* ═══ MARKETPLACE — v2 (pedido do dono): botão grande ao lado do logótipo,
+   página a toda a largura, letra e ícones bastante maiores ═══ */
+.mk-logo-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 24px;margin-left:26px;border:2px solid var(--primary);border-radius:12px;background:rgba(37,99,235,.18);color:#fff;font-family:inherit;font-size:20px;font-weight:700;letter-spacing:.2px;cursor:pointer;white-space:nowrap;flex:0 0 auto;transition:background .15s}
+.mk-logo-btn:hover{background:var(--primary)}
+.mk-logo-btn svg{width:24px;height:24px;flex-shrink:0}
+html.hx-mkt .mk-logo-btn{background:var(--primary)}
+@media (max-width:768px){.mk-logo-btn{display:none}}
+/* a toda a largura */
+html.hx-mkt #tab-marketplace .mk-wrap{max-width:none;padding:22px 40px 64px}
+/* voltar: um botão a sério */
+#tab-marketplace .mk-voltar{gap:10px;font-size:19px;font-weight:700;padding:10px 20px 10px 14px;min-height:52px;border:2px solid var(--primary);border-radius:12px;background:var(--surface);margin-bottom:10px}
+#tab-marketplace .mk-voltar:hover{background:var(--primary-light)}
+#tab-marketplace .mk-voltar svg{width:24px;height:24px}
+/* cabeçalho da página */
+#tab-marketplace .mk-titulo{font-size:48px}
+#tab-marketplace .mk-sub{font-size:22px}
+#tab-marketplace .mk-publicar{font-size:21px;min-height:62px;padding:0 32px}
+#tab-marketplace .mk-btn{font-size:18px;min-height:54px}
+#tab-marketplace .mk-btn svg{width:22px;height:22px}
+#tab-marketplace .mk-publicar svg{width:26px;height:26px}
+/* separadores */
+#tab-marketplace .mk-abas button{font-size:20px;min-height:58px;padding:14px 20px}
+#tab-marketplace .mk-abas button svg{width:24px;height:24px}
+/* áreas e atividades */
+#tab-marketplace .mk-areas{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#tab-marketplace .mk-areas .sm-area{min-height:118px;font-size:19px;gap:10px}
+#tab-marketplace .mk-areas .sm-area svg{width:38px;height:38px}
+#tab-marketplace .mk-subs .sm-chip{font-size:18px;min-height:48px;padding:10px 18px}
+/* filtros */
+#tab-marketplace .mk-rot{font-size:16px}
+#tab-marketplace .mk-campo select,#tab-marketplace .mk-busca input{height:56px;font-size:19px;min-width:200px}
+#tab-marketplace .mk-busca input{padding-left:48px}
+#tab-marketplace .mk-busca svg{width:22px;height:22px;bottom:17px;left:14px}
+#tab-marketplace .mk-toggle{font-size:19px}
+#tab-marketplace .mk-toggle input{width:26px;height:26px}
+/* cartões */
+#tab-marketplace .mk-total{font-size:19px}
+#tab-marketplace .mk-grelha{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+#tab-marketplace .mk-card-sem svg{width:64px;height:64px}
+#tab-marketplace .mk-card-corpo{gap:10px;padding:18px 20px 20px}
+#tab-marketplace .mk-card-tit{font-size:23px}
+#tab-marketplace .mk-card-local{font-size:18px}
+#tab-marketplace .mk-card-local svg{width:20px;height:20px}
+#tab-marketplace .mk-chip{font-size:16px;padding:4px 12px}
+#tab-marketplace .mk-card-orc{font-size:18px}
+#tab-marketplace .mk-prazo,#tab-marketplace .mk-nprop{font-size:17px}
+#tab-marketplace .mk-prazo svg,#tab-marketplace .mk-nprop svg{width:19px;height:19px}
+#tab-marketplace .mk-card-foto em{font-size:15px}
+/* listas (os meus anúncios / as minhas propostas) e estados vazios */
+#tab-marketplace .mk-linha{min-height:78px;padding:16px 20px}
+#tab-marketplace .mk-linha-ic{width:54px;height:54px}
+#tab-marketplace .mk-linha-ic svg{width:28px;height:28px}
+#tab-marketplace .mk-linha-main>strong{font-size:22px}
+#tab-marketplace .mk-linha-main>span:not(.mk-linha-meta),#tab-marketplace .mk-preco-p{font-size:18px}
+#tab-marketplace .mk-vistas,#tab-marketplace .mk-vistas-l{font-size:16px}
+#tab-marketplace .mk-vazio>svg{width:64px;height:64px}
+#tab-marketplace .mk-vazio p{font-size:22px}
+#tab-marketplace .mk-vazio .mk-vazio-sub,#tab-marketplace .mk-carregar{font-size:19px}
+@media (max-width:768px){
+  html.hx-mkt #tab-marketplace .mk-wrap{padding:14px 14px 48px}
+  #tab-marketplace .mk-titulo{font-size:34px}
+  #tab-marketplace .mk-sub{font-size:19px}
+  #tab-marketplace .mk-publicar{width:100%}
+  #tab-marketplace .mk-areas{grid-template-columns:repeat(3,1fr);gap:8px}
+  #tab-marketplace .mk-areas .sm-area{min-height:100px;font-size:16px}
+  #tab-marketplace .mk-areas .sm-area svg{width:32px;height:32px}
+  #tab-marketplace .mk-grelha{grid-template-columns:1fr}
+  #tab-marketplace .mk-campo select,#tab-marketplace .mk-busca input{min-width:0}
+}
+/* as 9 áreas numa só linha no computador */
+@media (min-width:1025px){#tab-marketplace .mk-areas{grid-template-columns:repeat(9,minmax(0,1fr))}#tab-marketplace .mk-areas .sm-area{font-size:18px;padding:12px 4px}}
