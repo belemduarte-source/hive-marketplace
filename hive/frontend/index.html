@@ -188,7 +188,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v384.css"/>
+  <link rel="stylesheet" href="app.v385.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -306,8 +306,8 @@
         </svg>
         <span class="hx-brand-name">Hivex</span>
       </a>
-      <!-- Marketplace: ao lado do logótipo (pedido do dono) -->
-      <button type="button" class="mk-logo-btn" onclick="openMarketplace()" aria-label="Marketplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span data-i18n="mkNav">Marketplace</span></button>
+      <!-- Menu principal (22/12/2026): o Marketplace passou a uma entrada do menu -->
+      <div class="px-menu" role="navigation" aria-label="Menu"><button type="button" class="on" data-px="find" onclick="pxEncontrar()" data-i18n="pxFind">Encontrar empresas</button><button type="button" data-px="mk" onclick="openMarketplace()" data-i18n="mkNav">Marketplace</button><button type="button" data-px="co" onclick="pxParaEmpresas()" data-i18n="pxForCo">Para empresas</button></div>
     </div>
   </div>
   <div class="nav-links">
@@ -455,8 +455,8 @@
     </div>
   </div>
 </nav>
-<!-- Marketplace nos telemóveis: barra laranja por baixo do cabeçalho (o botão ao lado do logótipo não cabe) -->
-<button type="button" class="mk-mob-bar" onclick="openMarketplace()" aria-label="Marketplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span data-i18n="mkNav">Marketplace</span><svg class="mk-mob-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<!-- Marketplace nos telemóveis: barra discreta por baixo do cabeçalho (o botão ao lado do logótipo não cabe) -->
+<button type="button" class="mk-mob-bar" onclick="openMarketplace()" aria-label="Marketplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span data-i18n="pxMkMob">Marketplace: publique a sua obra</span><svg class="mk-mob-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 <script>/* O botão de idioma do cabeçalho (telemóvel deitado, tablet, computador) já com a língua certa no 1.º paint; o bundle só a acerta quando chega. Bandeiras = cc do setLanguage. */(function(){try{var l=localStorage.getItem('hive_lang'),f={en:'gb',fr:'fr',es:'es',de:'de'}[l];if(f){document.getElementById('langFlag').src='https://flagcdn.com/'+f+'.svg';document.getElementById('langCode').textContent=l.toUpperCase();}}catch(e){}})();</script>
 
 <!-- MOBILE NAV DRAWER -->
@@ -2166,7 +2166,7 @@
      vetoriais OpenFreeMap sem chave, clustering nativo e 3D) entra nesta fila
      pelo <head>, e só nos computadores (ver hx-sem-mapa). -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v384.js"></script>
+<script defer src="app.v385.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->

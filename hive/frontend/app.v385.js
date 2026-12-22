@@ -248,6 +248,7 @@ const translations = {
     tnMenu:'Concursos',
     // Marketplace (anúncios de trabalhos)
     mkNav:"Marketplace",
+    pxFind:"Encontrar empresas", pxForCo:"Para empresas", pxMkMob:"Marketplace: publique a sua obra",
     mkTitulo:"Marketplace",
     mkSub:"Publique o trabalho que precisa e receba propostas de empresas.",
     mkPublicar:"Publicar um trabalho",
@@ -1309,6 +1310,7 @@ const translations = {
     tnMenu:'Tenders',
     // Marketplace (anúncios de trabalhos)
     mkNav:"Marketplace",
+    pxFind:"Find companies", pxForCo:"For businesses", pxMkMob:"Marketplace: post your job",
     mkTitulo:"Marketplace",
     mkSub:"Post the job you need done and get quotes from companies.",
     mkPublicar:"Post a job",
@@ -2361,6 +2363,7 @@ const translations = {
     tnMenu:'Appels d’offres',
     // Marketplace (anúncios de trabalhos)
     mkNav:"Marketplace",
+    pxFind:"Trouver un pro", pxForCo:"Espace pros", pxMkMob:"Marketplace : publiez votre chantier",
     mkTitulo:"Marketplace",
     mkSub:"Publiez les travaux dont vous avez besoin et recevez des devis d’entreprises.",
     mkPublicar:"Publier des travaux",
@@ -3417,6 +3420,7 @@ const translations = {
     tnMenu:'Concursos',
     // Marketplace (anúncios de trabalhos)
     mkNav:"Marketplace",
+    pxFind:"Buscar empresas", pxForCo:"Para empresas", pxMkMob:"Marketplace: publique su obra",
     mkTitulo:"Marketplace",
     mkSub:"Publique el trabajo que necesita y reciba presupuestos de empresas.",
     mkPublicar:"Publicar un trabajo",
@@ -4465,6 +4469,7 @@ const translations = {
     tnMenu:'Ausschreibungen',
     // Marketplace (anúncios de trabalhos)
     mkNav:"Marketplace",
+    pxFind:"Firmen finden", pxForCo:"Für Firmen", pxMkMob:"Marketplace: Auftrag veröffentlichen",
     mkTitulo:"Marketplace",
     mkSub:"Stellen Sie Ihren Auftrag ein und erhalten Sie Angebote von Unternehmen.",
     mkPublicar:"Auftrag einstellen",
@@ -11935,6 +11940,20 @@ function _featCardHtml(c) {
       : servicos.length ? '<ul class="feat-servicos">' + servicos.map(s => '<li>' + escHtml(s) + '</li>').join('') + '</ul>' : '') +
     '<div class="feat-foot cc-foot">' + _ccAcoesHtml(c, true) + '</div>' + _ccTelHtml(c) +
   '</div>';
+}
+
+// Menu do cabeçalho (computador): "Encontrar empresas" volta ao mapa (sai do
+// Marketplace se lá estiver); "Para empresas" leva ao perfil quem já gere uma
+// empresa e os restantes a encontrar/registar a sua.
+function pxEncontrar() {
+  if (document.documentElement.classList.contains('hx-mkt') || location.pathname === '/marketplace') { closeMarketplace(); return; }
+  showTab('search');
+}
+function pxParaEmpresas() {
+  let me = null;
+  try { me = JSON.parse(localStorage.getItem('hive_user') || 'null'); } catch (_) {}
+  const temEmpresa = me && (companies || []).some(c => c.created_by != null && c.created_by === Number(me.id));
+  if (temEmpresa) openProfilePanel(); else startCompanyFlow();
 }
 
 // "Destaque a sua empresa": quem já tem empresa vai ao perfil (onde pede o

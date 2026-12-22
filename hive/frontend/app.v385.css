@@ -6314,3 +6314,87 @@ html.hx-mkt .mk-logo-btn{background:linear-gradient(135deg,#fb923c,#f97316 55%,#
 /* barra laranja do Marketplace — só nos telemóveis, e não dentro do próprio Marketplace */
 .mk-mob-bar{display:none}
 @media (max-width:768px){.mk-mob-bar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;flex-shrink:0;border:0;margin:0;padding:0 16px;background:linear-gradient(135deg,#fb923c,#f97316 55%,#ea580c);color:#fff;font-family:inherit;font-size:21px;font-weight:800;cursor:pointer;position:relative;z-index:5;text-shadow:0 1px 1px rgba(0,0,0,.18)}.mk-mob-bar svg{width:26px;height:26px}.mk-mob-bar .mk-mob-seta{width:22px;height:22px;margin-left:2px}html.hx-mkt .mk-mob-bar{display:none}}
+
+/* ═══ Visual sóbrio (22/12/2026, aprovado pelo dono): cabeçalho claro no computador,
+   uma só cor de ação (azul), áreas e pinos a uma cor, menu Encontrar empresas ·
+   Marketplace · Para empresas no lugar do botão laranja, assistente discreto. ═══ */
+:root{--px-ink:#0f172a;--px-ink2:#475569;--px-line:#e2e8f0;--px-soft:#f8fafc;--px-blue:#2563eb;--px-blue-soft:#eff6ff}
+@media (min-width:1025px){
+html:not([data-theme="dark"]) nav.nav-map-grid{background:#fff !important;border-bottom:1px solid var(--px-line) !important;box-shadow:none !important}
+html:not([data-theme="dark"]) nav.nav-map-grid .hx-brand-name{color:var(--px-ink) !important}
+html:not([data-theme="dark"]) nav.nav-map-grid .ub-input{background:var(--px-soft) !important;border:1px solid var(--px-line) !important}
+html:not([data-theme="dark"]) nav.nav-map-grid #searchUnified{color:var(--px-ink) !important}
+html:not([data-theme="dark"]) nav.nav-map-grid #searchUnified::placeholder{color:#94a3b8 !important}
+html:not([data-theme="dark"]) nav.nav-map-grid .btn-locate{color:#64748b !important}
+html:not([data-theme="dark"]) body nav .ub-input > svg{color:#94a3b8 !important;stroke:#94a3b8 !important;opacity:1 !important}
+html:not([data-theme="dark"]) nav.nav-map-grid .lang-btn,html:not([data-theme="dark"]) nav.nav-map-grid .theme-toggle{background:#fff !important;border:1px solid var(--px-line) !important;color:var(--px-ink) !important}
+html:not([data-theme="dark"]) nav.nav-map-grid .nav-ad{border:1px solid var(--px-line) !important;box-shadow:none !important}
+html:not([data-theme="dark"]) body nav .nav-right,html:not([data-theme="dark"]) body nav .nav-right-bottom{background:#fff !important}
+nav.nav-map-grid .btn-login{background:#fff !important;color:var(--px-ink) !important;border:1px solid #cbd5e1 !important;box-shadow:none !important;font-weight:600 !important}
+html[data-theme="dark"] nav.nav-map-grid .btn-login{background:transparent !important;color:#e2e8f0 !important;border-color:#334155 !important}
+.px-menu{display:flex;align-items:center;gap:2px;margin-left:16px;min-width:0}
+.px-menu button{all:unset;cursor:pointer;font:600 16px/1 Inter,system-ui,sans-serif;color:var(--px-ink2);padding:9px 10px;border-radius:10px;white-space:nowrap}
+.px-menu button:hover{background:#f1f5f9;color:var(--px-ink)}
+.px-menu button:focus-visible{outline:2px solid var(--px-blue);outline-offset:2px}
+.px-menu button.on{color:var(--px-blue);background:var(--px-blue-soft)}
+.hx-mkt .px-menu button.on{color:var(--px-ink2);background:transparent}
+.hx-mkt .px-menu button[data-px="mk"]{color:var(--px-blue);background:var(--px-blue-soft)}
+html[data-theme="dark"] .px-menu button{color:#cbd5e1}
+html[data-theme="dark"] .px-menu button:hover{background:#1e293b;color:#fff}
+html[data-theme="dark"] .px-menu button.on,html[data-theme="dark"].hx-mkt .px-menu button[data-px="mk"]{color:#93c5fd;background:rgba(37,99,235,.18)}
+html[data-theme="dark"].hx-mkt .px-menu button.on{color:#cbd5e1;background:transparent}
+}
+@media (min-width:1025px) and (max-width:1400px){.px-menu{margin-left:12px}.px-menu button{font-size:14.5px;padding:9px 8px}}
+@media (max-width:1024px){.px-menu{display:none}}
+.mk-logo-btn{display:none !important}
+/* Áreas a uma só cor; as escolhidas a azul */
+.cat-item[data-group]{--c:#475569 !important}
+@media (min-width:1025px){
+html:not([data-theme="dark"]) body #tab-search .unified-bar,html:not([data-theme="dark"]) body #tab-search .ub-sectors-wrap{background:#fff !important;background-image:none !important;border-color:var(--px-line) !important}
+html:not([data-theme="dark"]) body #tab-search .unified-bar{border-bottom:1px solid var(--px-line) !important;box-shadow:none !important}
+html:not([data-theme="dark"]) body #tab-search .cat-pergunta{color:var(--px-ink) !important}
+html:not([data-theme="dark"]) body #tab-search .cat-dica{color:var(--px-ink2) !important}
+html:not([data-theme="dark"]) #sectorFilters .cat-item:not(.cat-item-master){background:#fff !important;border:1px solid var(--px-line) !important;box-shadow:none !important;color:var(--px-ink) !important}
+html:not([data-theme="dark"]) #sectorFilters .cat-item:not(.cat-item-master) .cat-label{color:var(--px-ink) !important;font-weight:600 !important}
+html:not([data-theme="dark"]) #sectorFilters .cat-item:not(.cat-item-master) .cat-arrow{color:#94a3b8 !important}
+#sectorFilters .cat-ico{background:#f1f5f9 !important;color:#334155 !important;box-shadow:none !important}
+html[data-theme="dark"] #sectorFilters .cat-ico{background:rgba(255,255,255,.08) !important;color:#cbd5e1 !important}
+html:not([data-theme="dark"]) #sectorFilters .cat-item:not(.cat-item-master):hover{border-color:#cbd5e1 !important;background:#fff !important}
+#sectorFilters .cat-item.active:not(.cat-item-master),#sectorFilters .cat-item:not(.cat-item-master):has(.cat-cnt:not([hidden])){background:var(--px-blue-soft) !important;border:1.5px solid var(--px-blue) !important;color:var(--px-blue) !important}
+html[data-theme="dark"] #sectorFilters .cat-item.active:not(.cat-item-master),html[data-theme="dark"] #sectorFilters .cat-item:not(.cat-item-master):has(.cat-cnt:not([hidden])){background:rgba(37,99,235,.18) !important}
+#sectorFilters .cat-item.active .cat-label,#sectorFilters .cat-item:has(.cat-cnt:not([hidden])) .cat-label{color:var(--px-blue) !important}
+html[data-theme="dark"] #sectorFilters .cat-item.active .cat-label,html[data-theme="dark"] #sectorFilters .cat-item:has(.cat-cnt:not([hidden])) .cat-label{color:#93c5fd !important}
+#sectorFilters .cat-item.active .cat-ico,#sectorFilters .cat-item:has(.cat-cnt:not([hidden])) .cat-ico{background:var(--px-blue) !important;color:#fff !important}
+#sectorFilters .cat-cnt{background:var(--px-blue) !important;color:#fff !important;border:0 !important;box-shadow:none !important}
+html:not([data-theme="dark"]) #sectorFilters .cat-item-master,html:not([data-theme="dark"]) #sectorFilters .cat-clear-btn,html:not([data-theme="dark"]) #sectorFilters .cat-dd-ver{background:#fff !important;border:1px solid var(--px-line) !important;color:var(--px-ink) !important}
+html:not([data-theme="dark"]) #sectorFilters .cat-item-master .cat-label{color:var(--px-ink) !important}
+}
+/* Assistente "Encontramos as melhores empresas": cartão discreto */
+html body #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta{background:var(--surface,#fff) !important;background-image:none !important;box-shadow:none !important;border:1px solid var(--px-line) !important;padding:12px 16px !important;border-radius:12px !important}
+html[data-theme="dark"] body #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta{border-color:#334155 !important}
+html body #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta:hover{background:var(--bg,#f8fafc) !important;transform:none !important}
+html body #searchPane > .filter-sidebar .filter-recs-cta .frc-title{color:var(--text,#0f172a) !important;font-weight:600 !important;font-size:17px !important}
+html body #searchPane > .filter-sidebar .filter-recs-cta .frc-sub{color:var(--text-secondary,#475569) !important;font-weight:500 !important;font-size:14px !important}
+html body #searchPane > .filter-sidebar .filter-recs-cta .frc-badge{background:var(--px-blue-soft) !important;color:var(--px-blue) !important}
+html[data-theme="dark"] body #searchPane > .filter-sidebar .filter-recs-cta .frc-badge{background:rgba(37,99,235,.18) !important;color:#93c5fd !important}
+html body #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-arrow{background:transparent !important;color:var(--px-blue) !important;box-shadow:none !important;width:auto !important;height:auto !important}
+html[data-theme="dark"] body #searchPane:not(.vista-lista) > .filter-sidebar .filter-recs-cta .frc-arrow{color:#93c5fd !important}
+/* Aviso "Selecione uma área" no mapa: fora */
+#mapEmptyHint{display:none !important}
+/* Pinos a uma só cor (o laranja fica para os grupos e as destacadas) */
+.hx-pin{filter:drop-shadow(0 3px 5px rgba(15,23,42,.35)) !important}
+.hx-pin > div:last-child{background:#1e3a8a !important}
+/* Telemóveis e tablets: cabeçalho claro; Marketplace numa barra discreta */
+@media (max-width:1024px){
+html:not([data-theme="dark"]) nav{background:#fff !important;border-bottom:1px solid var(--px-line) !important}
+html:not([data-theme="dark"]) nav .hx-brand-name{color:var(--px-ink) !important}
+html:not([data-theme="dark"]) body nav #authArea .btn-login,html:not([data-theme="dark"]) body nav .btn-login,html:not([data-theme="dark"]) body nav .mobile-top-login{background:#fff !important;color:var(--px-ink) !important;border:1px solid #cbd5e1 !important;box-shadow:none !important}
+html:not([data-theme="dark"]) body nav .btn-login svg,html:not([data-theme="dark"]) body nav .mobile-top-login svg{color:var(--px-blue) !important}
+}
+@media (max-width:768px){
+body .mk-mob-bar{background:var(--surface,#fff) !important;background-image:none !important;color:var(--px-ink) !important;border-bottom:1px solid var(--px-line) !important;font-size:16px !important;font-weight:600 !important;text-shadow:none !important;height:50px !important;justify-content:flex-start !important}
+body .mk-mob-bar svg{color:var(--px-blue) !important;width:22px !important;height:22px !important}
+body .mk-mob-bar .mk-mob-seta{margin-left:auto !important}
+html[data-theme="dark"] body .mk-mob-bar{background:#0f172a !important;color:#e2e8f0 !important;border-color:#334155 !important}
+}
+@media (max-width:768px){body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
