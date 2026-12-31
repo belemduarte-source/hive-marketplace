@@ -2198,7 +2198,7 @@
     .mobile-nav-link.active svg{opacity:1;color:#2563eb}
     .mobile-nav-divider{height:1px;background:rgba(255,255,255,.1);margin:8px 0}
     .mobile-nav-logo{color:#2563eb;font-size:22px;font-weight:700;letter-spacing:.05em;margin-bottom:16px;padding:0 16px}
-    @media (max-width:768px){.hamburger{display:flex !important;margin-left:0 !important;margin-right:8px !important}}
+    @media (max-width:768px){.hamburger{display:flex !important;margin-left:8px !important;margin-right:8px !important}}
 
     /* ── IMPROVEMENT 3: Filter loading spinner ── */
     .filter-loading{position:absolute;inset:0;background:rgba(245,247,250,.75);display:none;align-items:center;justify-content:center;z-index:50;border-radius:var(--radius);backdrop-filter:blur(2px)}
@@ -3498,7 +3498,16 @@
          4) barra inferior: Início · Mapa · Mensagens · Menu (idioma vive na gaveta) */
       .nav-menu{display:flex !important}
       .nav-link.nav-lang{display:none !important}
-      .hamburger,#mobileLangBtn{display:none !important}
+      #mobileLangBtn{display:none !important}
+      /* "Entrar" e o menu cabem sempre na linha do logótipo: em ecrãs estreitos encolhe o botão */
+      .mobile-top-actions{flex:1 1 0 !important;min-width:0}
+      #mobileTopAuth{min-width:0}
+      .mobile-top-login{max-width:100%}
+      .mobile-top-login span{overflow:hidden;text-overflow:ellipsis}
+      .mobile-top-actions:has(.mobile-top-avatar){margin-right:8px}
+      @media (max-width:400px){.mobile-top-login{padding:10px !important;font-size:14px !important}.mobile-top-login svg{display:none}}
+      /* com sessão, o avatar já abre o mesmo menu */
+      .mobile-top-actions:has(.mobile-top-avatar) + .hamburger{display:none !important}
       /* 5) botão Pesquisar redundante na pílula (a pesquisa filtra ao escrever) */
       .ub-btn{display:none !important}
       /* 6) cartões mais magros: sem estrela de favorito (vive na ficha) */

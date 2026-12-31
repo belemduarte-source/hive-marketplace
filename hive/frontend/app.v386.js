@@ -820,6 +820,7 @@ const translations = {
     valName:'Por favor insira o nome da empresa.',
     valSector:'Por favor selecione o setor de atividade.',
     valAddress:'Por favor insira a morada.',
+    valCidade:'Indique a cidade ou vila.', regSemLocal:'Não encontrámos esta morada no mapa. Confirme a morada, o código postal e a cidade.',
     valEmail:'Por favor insira o email de contacto.',
     valTags:'Por favor insira pelo menos uma especialidade.',
     toastRegistered: name => `"${name}" registada com sucesso! Visível no mapa.`,
@@ -1883,6 +1884,7 @@ const translations = {
     valName:'Please enter the company name.',
     valSector:'Please select the activity sector.',
     valAddress:'Please enter the address.',
+    valCidade:'Enter the city or town.', regSemLocal:'We could not find this address on the map. Check the address, postcode and city.',
     valEmail:'Please enter the contact email.',
     valTags:'Please enter at least one specialty.',
     toastRegistered: name => `"${name}" successfully registered! Visible on the map.`,
@@ -2939,6 +2941,7 @@ const translations = {
     valName:"Veuillez saisir le nom de l'entreprise.",
     valSector:"Veuillez sélectionner le secteur d'activité.",
     valAddress:"Veuillez saisir l'adresse.",
+    valCidade:'Indiquez la ville.', regSemLocal:'Adresse introuvable sur la carte. Vérifiez l’adresse, le code postal et la ville.',
     valEmail:"Veuillez saisir l'e-mail de contact.",
     valTags:'Veuillez saisir au moins une spécialité.',
     toastRegistered: name => `"${name}" enregistrée avec succès ! Visible sur la carte.`,
@@ -3991,6 +3994,7 @@ const translations = {
     valName:'Por favor introduzca el nombre de la empresa.',
     valSector:'Por favor seleccione el sector de actividad.',
     valAddress:'Por favor introduzca la dirección.',
+    valCidade:'Indique la ciudad o el pueblo.', regSemLocal:'No hemos encontrado esta dirección en el mapa. Compruebe la dirección, el código postal y la ciudad.',
     valEmail:'Por favor introduzca el email de contacto.',
     valTags:'Por favor introduzca al menos una especialidad.',
     toastRegistered: name => `"${name}" registrada con éxito. Visible en el mapa.`,
@@ -5040,6 +5044,7 @@ const translations = {
     valName:'Bitte Unternehmensnamen eingeben.',
     valSector:'Bitte Tätigkeitsbereich auswählen.',
     valAddress:'Bitte Adresse eingeben.',
+    valCidade:'Bitte Stadt oder Ort angeben.', regSemLocal:'Diese Adresse wurde auf der Karte nicht gefunden. Bitte Adresse, Postleitzahl und Ort prüfen.',
     valEmail:'Bitte Kontakt-E-Mail eingeben.',
     valTags:'Bitte mindestens einen Fachbereich eingeben.',
     toastRegistered: name => `„${name}" wurde erfolgreich registriert und erscheint jetzt auf der Karte.`,
@@ -7805,40 +7810,8 @@ const SECTOR_ICONS = {
   chave_na_mao_comercial:'key-round'
 };
 
-// Cities by country (with districts and sub-localities)
+// Cidades sugeridas no registo; em Portugal são os 308 concelhos (_MK_CONCELHOS)
 const CITIES_BY_COUNTRY = {
-  pt: [
-    // LISBOA
-    'Lisboa', 'Alcântara', 'Almada', 'Amadora', 'Cascais', 'Loures', 'Mafra', 'Odivelas', 'Oeiras', 'Sintra', 'Queluz', 'Ericeira',
-    // PORTO
-    'Porto', 'Vila do Conde', 'Maia', 'Matosinhos', 'Gaia', 'Avintes', 'Espinho', 'Santa Maria da Feira', 'Santo Tirso',
-    // BRAGA
-    'Braga', 'Guimarães', 'Barcelos', 'Famalicão', 'Valpaços', 'Arcos de Valdevez',
-    // AVEIRO (com Arouca!)
-    'Aveiro', 'Arouca', 'Ovar', 'Oliveira de Azeméis', 'Ílhavo', 'Vagos', 'Murtosa', 'São João da Madeira', 'Estarreja',
-    // COVILHÃ & BEIRA INTERIOR
-    'Covilhã', 'Guarda', 'Castelo Branco', 'Pinhel', 'Sabugal', 'Belmonte',
-    // COIMBRA
-    'Coimbra', 'Cantanhede', 'Condeixa', 'Figueira da Foz', 'Buarcos', 'Sousela',
-    // VISEU & SERRA DA ESTRELA
-    'Viseu', 'Seia', 'Gouveia', 'Fornos de Algodres', 'Mangualde',
-    // LEIRIA
-    'Leiria', 'Caldas da Rainha', 'Batalha', 'Fátima', 'Alcobaça', 'Nazaré', 'Peniche', 'Óbidos',
-    // SANTARÉM
-    'Santarém', 'Torres Novas', 'Abrantes', 'Tomar', 'Almerim', 'Almeirim',
-    // SETÚBAL
-    'Setúbal', 'Barreiro', 'Alcochete', 'Moita', 'Caparica', 'Seixal', 'Sesimbra',
-    // ÉVORA
-    'Évora', 'Arraiolos', 'Montemor-o-Novo', 'Portel', 'Estremoz',
-    // BEJA
-    'Beja', 'Serpa', 'Moura', 'Castro Verde', 'Barrancos',
-    // FARO
-    'Faro', 'Olhão', 'Silves', 'Portimão', 'Lagos', 'Albufeira', 'Loulé', 'Vilamoura', 'Quarteira', 'Tavira', 'Altura',
-    // AÇORES
-    'Ponta Delgada', 'Angra do Heroísmo', 'Horta',
-    // MADEIRA
-    'Funchal', 'Câmara de Lobos', 'Santa Cruz', 'Machico', 'Porto Santo'
-  ],
   es: ['Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Bilbao', 'Málaga', 'Murcia', 'Palma', 'Las Palmas', 'Alicante', 'Córdoba', 'Valladolid', 'Vigo', 'Gijón', 'Ávila', 'Salamanca', 'Segovia', 'Toledo', 'Cuenca', 'Teruel'],
   fr: ['Paris', 'Marseille', 'Lyon', 'Toulouse', 'Nice', 'Nantes', 'Strasbourg', 'Bordeaux', 'Lille', 'Rennes', 'Le Havre', 'Saint-Étienne', 'Toulon', 'Grenoble', 'Dijon', 'Angers', 'Villeurbanne', 'Le Mans', 'Aix-en-Provence', 'Brest'],
   it: ['Roma', 'Milano', 'Napoli', 'Torino', 'Palermo', 'Genova', 'Bologna', 'Firenze', 'Bari', 'Catania', 'Venezia', 'Verona', 'Messina', 'Padova', 'Trieste', 'Brescia', 'Parma', 'Taranto', 'Prato', 'Reggio Calabria'],
@@ -7848,7 +7821,7 @@ const CITIES_BY_COUNTRY = {
   be: ['Bruxelas', 'Antuérpia', 'Gand', 'Charleroi', 'Liège', 'Brujas', 'Namur', 'Leuven', 'Mons', 'Tournai', 'Ostend', 'Arlon', 'Seraing', 'Verviers', 'Mechelen', 'Hasselt', 'Waterloo', 'Ypres', 'Eupen', 'Marche-en-Famenne'],
   ch: ['Zurique', 'Genebra', 'Basileia', 'Berna', 'Lausana', 'Lucerna', 'Saint-Gallen', 'Winterthur', 'Schaffhausen', 'Neuchâtel', 'Bellinzona', 'Friburgo', 'Solothurn', 'Liestal', 'Appenzell', 'Chur', 'Glarus', 'Altdorf', 'Sarnen', 'Stans'],
   at: ['Viena', 'Graz', 'Linz', 'Salzburgo', 'Insbruck', 'Klagenfurt', 'Villach', 'Wels', 'Sant. Pölten', 'Steyr', 'Eisenstadt', 'Feldkirch', 'Dornbirn', 'Wiener Neustadt', 'Wr. Neustadt', 'Stockerau', 'Tulln', 'Krems', 'Enns', 'Traun'],
-  other: ['Outro']
+  other: []
 };
 
 // Localities/Areas by City
@@ -8832,6 +8805,7 @@ function _flyToPlace(hit) {
   // Em móvel/rede lenta o catálogo internacional não está pré-carregado —
   // voar para outro país traz as empresas dele a pedido.
   try { if (hit.cc && hit.cc !== 'pt') garantirPais(hit.cc); } catch (_) {}
+  if (_ccLugar) _pesqRaioDoLugar();
   showToast(hit.aviso || hit.label);
 }
 
@@ -9816,7 +9790,7 @@ function fuzzyMatchToken(needle, haystack) {
 function handleUnifiedSearch(val) {
   try { _renderSearchSuggest(val); } catch (_) {}
   _suqPedido++; _pesqVez++;      // uma resposta atrasada do mapa já não mexe no que se está a escrever
-  _ccLugar = null;   // o texto mudou: o lugar anterior já não é o da caixa
+  _pesqTiraLugar();   // o texto mudou: o lugar anterior já não é o da caixa
   if (!val || !val.trim()) { _pesqNova(''); _keywordFilter = ''; applyFilters(); return; }
   val = val.trim();
   // Known Portuguese city patterns — a place, do NOT use as keyword filter
@@ -10228,12 +10202,31 @@ function _pesqNova(val) {
     if (window._geoToque && _geoInProgress) { const g = ++_geoGen; _geoCleanup(g); }
     window._geoToque = false;
   }
-  if (_pesqRaioAntes) {
-    const s = document.getElementById('radiusSlider');
-    if (s && parseInt(s.value, 10) === _pesqRaioAntes.posto) _pesqPoeRaio(_pesqRaioAntes.antes);
-    _pesqRaioAntes = null;
-  }
+  _pesqRepoeRaio();
   return _suqPedido;
+}
+function _pesqRepoeRaio() {
+  if (!_pesqRaioAntes) return;
+  const s = document.getElementById('radiusSlider');
+  if (s && parseInt(s.value, 10) === _pesqRaioAntes.posto) _pesqPoeRaio(_pesqRaioAntes.antes);
+  _pesqRaioAntes = null;
+}
+// Computador: ao pesquisar um lugar, "Todo" passa a 25 km (como no telemóvel) ou, se aí
+// houver menos de 3 empresas, a 50 ou 100. Uma distância escolhida pela pessoa não muda.
+function _pesqRaioDoLugar() {
+  if (_semMapa() || getRadiusKm() < 99999) return;
+  const ks = [...activeSectors], perto = ks.length ? companies.filter(c => _pesqDoOficio(c, ks)) : companies;
+  const km = perto.map(c => calculateDistance(_ccLugar.lat, _ccLugar.lng, +c.lat, +c.lng)).filter(Number.isFinite);
+  const sv = [35, 50, 65].find(v => km.filter(k => k <= sliderToKm(v)).length >= 3);
+  if (sv == null) return;
+  _pesqPoeRaio(sv);
+  _pesqRaioAntes = { antes: 100, posto: sv, lugar: true };
+  applyFilters();
+}
+// O lugar pesquisado deixou de contar: a distância que ele pôs também não
+function _pesqTiraLugar() {
+  _ccLugar = null;
+  if (_pesqRaioAntes && _pesqRaioAntes.lugar) _pesqRepoeRaio();
 }
 // telemóvel e tablet: os mosaicos das áreas e o que fica guardado acompanham
 function _pesqAreasSm() {
@@ -10554,7 +10547,14 @@ function getFiltered() {
       const cmp = _nameCollator.compare;
       res.sort((a,b) => featFirst(a,b) || cmp(a.name, b.name));
     }
-    else res.sort((a,b) => featFirst(a,b) || b.rating - a.rating);
+    else {
+      // com um lugar pesquisado (ou a localização do visitante), as mais perto primeiro
+      const g = !_ccLugar && _ccTemGps() ? userLocationMarker.getLatLng() : _ccLugar;
+      if (g) {
+        const km = new Map(res.map(c => [c, calculateDistance(g.lat, g.lng, c.lat, c.lng)]));
+        res.sort((a,b) => featFirst(a,b) || km.get(a) - km.get(b));
+      } else res.sort((a,b) => featFirst(a,b) || b.rating - a.rating);
+    }
   }
 
   return res;
@@ -12060,6 +12060,9 @@ function openRegister() {
     updatedCitySelect.parentNode.replaceChild(newCitySelect, updatedCitySelect);
 
     newCitySelect.addEventListener('change', function() {
+      // "braga" ou "evora" passam ao nome da lista
+      const igual = [...(this.list ? this.list.options : [])].find(o => _normTxt(o.value) === _normTxt(this.value));
+      if (igual) this.value = igual.value;
       const selectedCity = this.value;
       renderRegisterZoneSelect(selectedCity); // Update localities based on city
     });
@@ -12152,9 +12155,10 @@ function renderRegisterCitySelect(country) {
   const sel = document.getElementById('regCity');
   if (!sel) return;
 
-  const cities = CITIES_BY_COUNTRY[country] || ['Selecione um país primeiro'];
-  sel.innerHTML = '<option value="">Selecione uma cidade</option>' +
-    cities.map(c => `<option value="${c}">${c}</option>`).join('');
+  // Campo livre com sugestões: os 308 concelhos em Portugal, as cidades conhecidas nos outros
+  sel.value = '';
+  const lista = document.getElementById('regCidades');
+  if (lista) lista.innerHTML = country === 'pt' ? _mkDatalist() : (CITIES_BY_COUNTRY[country] || []).map(c => `<option value="${escHtml(c)}"></option>`).join('');
 }
 
 // Portuguese NIF (Número de Identificação Fiscal) checksum check — mirrors
@@ -12193,7 +12197,7 @@ function submitRegister() {
   const cae     = document.getElementById('regCae').value.trim();
   const address = document.getElementById('regAddress').value.trim();
   const country = document.getElementById('regCountry').value;
-  const city    = document.getElementById('regCity').value;
+  const city    = document.getElementById('regCity').value.trim();
   const postalCode = document.getElementById('regPostalCode').value.trim();
   const email   = document.getElementById('regEmail').value.trim();
   const phone   = document.getElementById('regPhone').value.trim();
@@ -12219,7 +12223,7 @@ function submitRegister() {
   if (!certidao)       { failField('regCertidao',   t('valCertidao')); return; }
   if (certidao.replace(/[\s-]/g, '').length < 8) { failField('regCertidao', t('valCertidaoFormat')); return; }
   if (!country)        { failField('regCountry',    'Selecione um país'); return; }
-  if (!city)           { failField('regCity',       'Selecione uma cidade'); return; }
+  if (!city)           { failField('regCity',       t('valCidade')); return; }
   if (!postalCode)     { failField('regPostalCode', 'Introduza o código postal'); return; }
   if (!address)        { failField('regAddress',    t('valAddress')); return; }
   if (!email)          { failField('regEmail',      t('valEmail'));   return; }
@@ -12253,7 +12257,6 @@ function submitRegister() {
   const idx    = nextCompanyId % defaultEmojis.length;
   const tr     = translations[currentLang];
   const zone   = document.getElementById('regZone').value;
-  const defaultCoords = zoneCoords[zone] || LISBON;
 
   // GEOCODING STRATEGY (precise → coarse). Constrain every query to Portugal
   // (countrycodes=pt) + validate the result falls inside PT bounds — that's what
@@ -12265,7 +12268,7 @@ function submitRegister() {
   const _inPT = (la, lo) => la >= 32.0 && la <= 42.3 && lo >= -31.6 && lo <= -6.0;
   const _ccGeo = (country || 'pt') === 'uk' ? 'gb' : (country || 'pt');   // procura no país da ficha
   const _geo = (q) =>
-    fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=${encodeURIComponent(_ccGeo)}&q=${encodeURIComponent(q)}`)
+    fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1${_ccGeo === 'other' ? '' : '&countrycodes=' + encodeURIComponent(_ccGeo)}&q=${encodeURIComponent(q.replace(/, other$/, ''))}`)
       .then(r => r.json())
       .then(d => {
         if (d && d.length) {
@@ -12287,14 +12290,18 @@ function submitRegister() {
       await _geo(`${postalCode}, ${city}, ${country}`) ||         // 3) postcode + city
       await _geo(`${postalCode}, ${country}`);                    // 4) postcode only
     // Edição sem resultado: na mesma cidade, o pino antigo vale mais do que um centro aproximado.
-    if (!result && _orig && Number.isFinite(_orig.lat) && (_orig.local === city + '|' + country || !LOCALITY_COORDS[city])) {
+    if (!result && _orig && Number.isFinite(_orig.lat) && _orig.local === city + '|' + country) {
       result = { lat: _orig.lat, lng: _orig.lng };
     }
     if (!result) {
       // 5) last resort: city centroid + small jitter (~200m) so multiple
       //    companies in the same town don't stack on one pixel.
-      const base = LOCALITY_COORDS[city] || zoneCoords[zone] || LISBON;
-      result = { lat: base[0] + (Math.random() - 0.5) * 0.004, lng: base[1] + (Math.random() - 0.5) * 0.004 };
+      const cat = _tnGeoCatalogo(city, 1);
+      const base = (country === 'pt' && LOCALITY_COORDS[city]) || (cat && cat.cc === country && [cat.lat, cat.lng]);
+      const centro = base ? { lat: base[0], lng: base[1] } : await _geo(`${city}, ${country}`);
+      // Sem saber onde fica, pede-se outra morada: um pino em Lisboa por omissão estava sempre errado.
+      if (!centro) { regGoStep(1); failField('regAddress', t('regSemLocal')); return; }
+      result = { lat: centro.lat + (Math.random() - 0.5) * 0.004, lng: centro.lng + (Math.random() - 0.5) * 0.004 };
     }
     processRegistration(result.lat, result.lng);
   })().catch(e => {
@@ -16513,11 +16520,11 @@ function regNextStep(fromStep) {
     if (!name) { failField('regName', t('valName')); return; }
     if (_regSelectedSectors.length === 0) { showToast(t('valSector')); return; }
     const country = document.getElementById('regCountry')?.value;
-    const city = document.getElementById('regCity')?.value;
+    const city = document.getElementById('regCity')?.value.trim();
     const address = document.getElementById('regAddress')?.value.trim();
     const postal = document.getElementById('regPostalCode')?.value.trim();
     if (!country) { failField('regCountry', 'Selecione um país'); return; }
-    if (!city) { failField('regCity', 'Selecione uma cidade'); return; }
+    if (!city) { failField('regCity', t('valCidade')); return; }
     if (!postal) { failField('regPostalCode', 'Introduza o código postal'); return; }
     if (!address) { failField('regAddress', t('valAddress')); return; }
   } else if (fromStep === 2) {
@@ -16872,7 +16879,7 @@ async function profileEditCompany(companyId) {
   const _garante = (sel, v, txt) => { if (!sel) return; if (v && ![...sel.options].some(o => o.value === v)) sel.add(new Option(txt || v, v)); sel.value = v || ''; };
   _garante(countryEl, _cc, _cc.toUpperCase());
   renderRegisterCitySelect(_cc);
-  _garante(_cid, full.city);
+  if (_cid) _cid.value = full.city || '';
   window._regOriginal = { chave: [full.address, full.postal_code, full.city, _cc].map(x => String(x || '').trim()).join('|'), lat: full.lat == null ? NaN : Number(full.lat), lng: Number(full.lng), local: String(full.city || '').trim() + '|' + _cc };
   setVal('regPostalCode', full.postal_code);
   setVal('regAddress',    full.address);
@@ -18796,7 +18803,7 @@ function flyToCountry(cc) {
   const v = _COUNTRY_VIEWS[cc];
   if (!v || typeof map === 'undefined' || !map) return;
   window._countryFilter = cc;
-  _ccLugar = null;
+  _pesqTiraLugar();
   try { renderCountryPills(); } catch (_) {}
   // Em móvel/rede lenta o catálogo internacional não é pré-carregado — traz
   // este país a pedido (não bloqueia a animação do mapa).
@@ -19646,7 +19653,7 @@ document.addEventListener('click', (e) => {
 // Limpa o filtro por país (linha 'Todos os países' do dropdown)
 function clearCountryFilter() {
   window._countryFilter = null;
-  _ccLugar = null;
+  _pesqTiraLugar();
   try { renderCountryPills(); } catch (_) {}
   try { if (map) { map.setView([45, -25], 3, { animate: true }); currentMapCenter = [45, -25]; invalidateDistanceCache(); } } catch (_) {}
   try { applyFilters.now(); } catch (_) { applyFilters(); }
