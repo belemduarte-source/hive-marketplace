@@ -123,7 +123,8 @@ async function ambiente() {
     if (a.proc) await para(a.proc);
     web.closeAllConnections(); web.close(); c.servidor.close();
     await db.end();
-    await adm.query(`DROP DATABASE ${nome} WITH (FORCE)`); await adm.end();
+    // Sem FORCE, que cortaria ligações ainda a fechar: o Postgres espera até 5 s por elas
+    await adm.query(`DROP DATABASE ${nome}`); await adm.end();
   };
   a.reinicia = async () => { if (a.proc) await para(a.proc); a.proc = await arrancaApi(url, portaApi, portaSmtp, portaSite); return a.proc.registo(); };
   try {
