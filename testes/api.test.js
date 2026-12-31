@@ -72,7 +72,7 @@ test('5. emails de orçamento que falham são reenviados no dia seguinte, até 3
   await sql(`UPDATE quote_request_recipients SET created_at = NOW() - INTERVAL '1 hour' WHERE status = 'failed'`);
   await sql(`INSERT INTO email_optouts (email) VALUES ('empresa103@teste.example')`);
   assert.deepEqual(await reenvia(), { tentados: 2, enviados: 0 });
-  assert.equal(ok(await p('admin', 'GET', '/admin/marketplace-health?dias=30')).canais.orcamentos.falhados, 3);
+  assert.equal(ok(await p('admin', 'GET', '/admin/marketplace-health?days=30')).canais.orcamentos.falhados, 3);
   a.correio.ligado = true;
   assert.deepEqual(await reenvia(), { tentados: 2, enviados: 2 });
   assert.deepEqual((await est()).map(x => [x.id, x.status, x.attempts]), [[101, 'sent', 3], [102, 'sent', 3], [103, 'failed', 1]]);
