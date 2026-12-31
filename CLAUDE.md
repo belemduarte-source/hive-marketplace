@@ -8,7 +8,7 @@ Marketplace de empresas de construção e serviços. Responder ao dono em portug
 
 ## Estrutura
 - `hive/frontend/` — site estático em JavaScript simples (sem framework): `index.html`, `app.vNNN.js`, `app.vNNN.css`, `sw.js`, `api.js`.
-- `hive/backend/src/` — API Express (`app.js`, `routes/*.js`), servida pelo Vercel em `/api/*`. Base de dados Postgres no Neon.
+- `hive/backend/src/` — API Express (`app.js`, `routes/*.js`), servida pelo Vercel em `/api/*`. Base de dados Postgres no Supabase (até 31/12/2026 no Neon).
 - `hive/vercel.json` — rotas, cabeçalhos de cache e tarefas diárias (cron). O projeto Vercel tem a raiz em `hive/`.
 - `hive/scripts/` — `bump-assets.js` e scripts de manutenção de dados.
 - `testes/` — testes automáticos (fora de `hive/`, nunca vão para o site).
@@ -103,7 +103,9 @@ node hive/frontend/serve.js
 - **Emails a empresas que não pediram nada** são sensíveis: não alargar quem recebe convites ou avisos sem o dono.
 
 ## Base de dados de produção
-- O plano do Neon tem limites; trabalho pesado pode esgotá-los e deitar o site abaixo. Antes de alterações em massa, perguntar ao dono. Um erro 402 do Neon é para parar e avisar.
+- O plano gratuito do Supabase tem limites (500 MB de base, 5 GB de saída por mês); acima do tamanho a base passa a só de leitura. Antes de alterações em massa, perguntar ao dono. Erros de quota ou de só leitura são para parar e avisar.
+- A aplicação usa o "Transaction pooler" (porta 6543), sem `?sslmode=`. A função do Vercel corre em `cdg1` (`vercel.json`), junto da base.
+- O Supabase expõe o esquema `public` numa API aberta que a Hivex não usa: está fechada (`scripts/mudar-bd.js`). Não dar permissões a `anon` nem a `authenticated`.
 - Scripts contra produção: no máximo 4 ligações em paralelo, fora das horas de tráfego.
 - Os scripts em `hive/scripts/impic/`, o `claim-campaign.js`, o `encolher-logos.js` e o `regeo-cp7.js` ligam-se à base de produção (`DATABASE_URL` ou `.env.diag` na raiz). Os de `impic/` só gravam com `--gravar` (ver o README dessa pasta) e a campanha só envia emails às empresas com `--enviar`; o `regeo-cp7.js` grava logo, sem ensaio.
 - Testes não fazem pedidos de escrita ao site real (formulários, contas, mensagens, rotas de cron): só pedidos GET.
