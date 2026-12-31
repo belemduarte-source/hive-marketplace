@@ -28,9 +28,15 @@ async function apiFetch(path, options = {}) {
     if (tok) headers['Authorization'] = 'Bearer ' + tok;
   }
   let res;
+  // Uma API pendurada deixava o ecrã à espera para sempre. O limite conta só até a
+  // resposta começar e só em leituras: não corta envios de ficheiros nem descargas lentas.
+  const leitura = !options.method || options.method === 'GET';
+  const corta = leitura && !options.signal ? new AbortController() : null;
+  const relogio = corta ? setTimeout(() => corta.abort(), options.timeout || 20000) : 0;
   try {
     res = await fetch(API_BASE + path, {
       credentials: 'include',
+      ...(corta ? { signal: corta.signal } : {}),
       ...options,
       headers, // after ...options so our headers always win
       body: options.body ? JSON.stringify(options.body) : undefined,
@@ -42,7 +48,7 @@ async function apiFetch(path, options = {}) {
     e.status = 0;
     e.cause  = netErr;
     throw e;
-  }
+  } finally { clearTimeout(relogio); }
   // Read body as text first so non-JSON 5xx responses still surface usefully.
   const raw = await res.text();
   let data = {};

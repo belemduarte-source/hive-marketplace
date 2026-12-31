@@ -688,7 +688,7 @@ const translations = {
     sortBy:'Ordenar Por', sortRating:'Melhor Avaliação', sortReviews:'Mais Avaliados', sortName:'Nome A–Z',
     sectorArea:'Área de Atividade', minRating:'Avaliação',
     ratingAny:'Qualquer avaliação', ratingOrMore:'ou mais',
-    searchRadius:'Raio de Pesquisa', radiusAll:'Todo', featured:'Destaque', ignoreRadius:'Não Usar Raio de Pesquisa', nearbyTitle:'Empresas Próximas', nearbyRefCentro:'Distâncias ao centro do mapa', nearbySoDestacadas:'As empresas nesta zona estão nas Destacadas acima', contactYourName:'O seu nome', contactYourEmail:'O seu email (para a empresa responder)', contactNameReq:'Indique o seu nome', contactEmailReq:'Indique um email válido', retryBtn:'Tentar novamente', clearFiltersBtn:'Limpar filtros', resultsCount:'empresas encontradas', chatToday:'Hoje', chatYesterday:'Ontem', alertSaveBtn:'Avisar-me de novas', alertSaved:'Alerta criado! Receberá um email quando houver novas empresas.', alertsTitle:'Os meus alertas', alertDeleted:'Alerta removido', pushBtn:'Ativar notificações', pushOn:'Notificações ativas neste dispositivo', rvVerified:'contacto verificado', navHow:'Como funciona', dpCompare:'Comparar', dpMission:'Missão', dpVision:'Visão', allCountries:'Todos os países', profFilterPh:'Filtrar por nome ou cidade…', profShowMore:'Mostrar mais', profShowing:'A mostrar', dpStreetTitle:'Vista de Rua (Street View)', svOpenExternal:'Abrir no Google Maps ↗', svFallback:'Se a vista não carregar, ', svFallbackLink:'abra no Google Maps', claimLink:'É a sua empresa? Reclame esta ficha', claimTitle:'Reclamar ficha da empresa', claimIntro:'Para provar que gere esta empresa, enviamos um código de 6 dígitos para o email público da ficha. Com a ficha reclamada pode editar os dados, responder a avaliações e ver estatísticas.', claimSendBtn:'Enviar código para o email da ficha', claimSentTo:'Código enviado para', claimVerifyBtn:'Confirmar código', claimSuccess:'Ficha reclamada! Já pode editar os dados e ver as mensagens.', claimNeedLogin:'Inicie sessão para reclamar a ficha', claimCodeInvalid:'Introduza o código de 6 dígitos', rfqCta:'Pedir Orçamentos Grátis', rfqTitle:'Pedir orçamentos', rfqIntro:"Descreva o trabalho. Enviamos o pedido a um máximo de 10 empresas perto da obra, que respondem para o seu email.", rfqSector:'Área de atividade', rfqDesc:'Descrição do trabalho', rfqDescPh:'Ex.: Remodelação completa de casa de banho (~4 m²): substituição de loiças, azulejos e canalização.', rfqCity:'Localidade', rfqTimeline:'Prazo desejado', rfqBudget:'Orçamento indicativo', rfqPhone:'Telefone (opcional)', rfqEmail:'O seu email', rfqSend:'Enviar pedido às empresas', rfqSentA:'Pedido enviado a', rfqSentB:'empresas! As propostas chegarão ao seu email.', rfqDescShort:'Descreva o trabalho com mais detalhe (mínimo 20 caracteres)', rfqCityReq:'Indique a localidade', tlFlex:'Flexível', tlUrgent:'Urgente', tl1m:'No próximo mês', tl3m:'Nos próximos 3 meses', budNS:'Ainda não sei', inboxBtn:'Mensagens de clientes', inboxTitle:'Mensagens de clientes', inboxEmpty:'Ainda não há mensagens.', inboxReplyPh:'Escreva a sua resposta…', inboxReplySend:'Responder', inboxReplySent:'Resposta enviada ao cliente', inboxYou:'Você', featureBtn:'Pedir destaque', featureSent:'Pedido de destaque enviado ao administrador',
+    searchRadius:'Raio de Pesquisa', radiusAll:'Todo', featured:'Destaque', ignoreRadius:'Não Usar Raio de Pesquisa', nearbyTitle:'Empresas Próximas', nearbyRefCentro:'Distâncias ao centro do mapa', nearbySoDestacadas:'As empresas nesta zona estão nas Destacadas acima', contactYourName:'O seu nome', contactYourEmail:'O seu email (para a empresa responder)', contactNameReq:'Indique o seu nome', contactEmailReq:'Indique um email válido', retryBtn:'Tentar novamente', errCarga:'Sem ligação ao servidor. Tente novamente em instantes.', errCargaCod:'Não foi possível carregar as empresas (erro {c}). Tente novamente.', clearFiltersBtn:'Limpar filtros', resultsCount:'empresas encontradas', chatToday:'Hoje', chatYesterday:'Ontem', alertSaveBtn:'Avisar-me de novas', alertSaved:'Alerta criado! Receberá um email quando houver novas empresas.', alertsTitle:'Os meus alertas', alertDeleted:'Alerta removido', pushBtn:'Ativar notificações', pushOn:'Notificações ativas neste dispositivo', rvVerified:'contacto verificado', navHow:'Como funciona', dpCompare:'Comparar', dpMission:'Missão', dpVision:'Visão', allCountries:'Todos os países', profFilterPh:'Filtrar por nome ou cidade…', profShowMore:'Mostrar mais', profShowing:'A mostrar', dpStreetTitle:'Vista de Rua (Street View)', svOpenExternal:'Abrir no Google Maps ↗', svFallback:'Se a vista não carregar, ', svFallbackLink:'abra no Google Maps', claimLink:'É a sua empresa? Reclame esta ficha', claimTitle:'Reclamar ficha da empresa', claimIntro:'Para provar que gere esta empresa, enviamos um código de 6 dígitos para o email público da ficha. Com a ficha reclamada pode editar os dados, responder a avaliações e ver estatísticas.', claimSendBtn:'Enviar código para o email da ficha', claimSentTo:'Código enviado para', claimVerifyBtn:'Confirmar código', claimSuccess:'Ficha reclamada! Já pode editar os dados e ver as mensagens.', claimNeedLogin:'Inicie sessão para reclamar a ficha', claimCodeInvalid:'Introduza o código de 6 dígitos', rfqCta:'Pedir Orçamentos Grátis', rfqTitle:'Pedir orçamentos', rfqIntro:"Descreva o trabalho. Enviamos o pedido a um máximo de 10 empresas perto da obra, que respondem para o seu email.", rfqSector:'Área de atividade', rfqDesc:'Descrição do trabalho', rfqDescPh:'Ex.: Remodelação completa de casa de banho (~4 m²): substituição de loiças, azulejos e canalização.', rfqCity:'Localidade', rfqTimeline:'Prazo desejado', rfqBudget:'Orçamento indicativo', rfqPhone:'Telefone (opcional)', rfqEmail:'O seu email', rfqSend:'Enviar pedido às empresas', rfqSentA:'Pedido enviado a', rfqSentB:'empresas! As propostas chegarão ao seu email.', rfqDescShort:'Descreva o trabalho com mais detalhe (mínimo 20 caracteres)', rfqCityReq:'Indique a localidade', tlFlex:'Flexível', tlUrgent:'Urgente', tl1m:'No próximo mês', tl3m:'Nos próximos 3 meses', budNS:'Ainda não sei', inboxBtn:'Mensagens de clientes', inboxTitle:'Mensagens de clientes', inboxEmpty:'Ainda não há mensagens.', inboxReplyPh:'Escreva a sua resposta…', inboxReplySend:'Responder', inboxReplySent:'Resposta enviada ao cliente', inboxYou:'Você', featureBtn:'Pedir destaque', featureSent:'Pedido de destaque enviado ao administrador',
     topRated:'Top Rated', verified:'Verificado', newEntry:'Novo Registo',
     specialties:'Especialidades',
     mapLive:'Mapa em tempo real', mapCity:'Lisboa, Portugal',
@@ -1751,7 +1751,7 @@ const translations = {
     sortBy:'Sort By', sortRating:'Best Rating', sortReviews:'Most Reviewed', sortName:'Name A–Z',
     sectorArea:'Activity Area', minRating:'Rating',
     ratingAny:'Any rating', ratingOrMore:'or more',
-    searchRadius:'Search Radius', radiusAll:'All', featured:'Featured', ignoreRadius:'Don\'t Use Search Radius', nearbyTitle:'Nearby Companies', nearbyRefCentro:'Distances from the map centre', nearbySoDestacadas:'The companies in this area are in Featured above', contactYourName:'Your name', contactYourEmail:'Your email (so the company can reply)', contactNameReq:'Enter your name', contactEmailReq:'Enter a valid email', retryBtn:'Try again', clearFiltersBtn:'Clear filters', resultsCount:'companies found', chatToday:'Today', chatYesterday:'Yesterday', alertSaveBtn:'Alert me to new ones', alertSaved:'Alert created! You will get an email when new companies appear.', alertsTitle:'My alerts', alertDeleted:'Alert removed', pushBtn:'Enable notifications', pushOn:'Notifications active on this device', rvVerified:'verified contact', navHow:'How it works', dpCompare:'Compare', dpMission:'Mission', dpVision:'Vision', allCountries:'All countries', profFilterPh:'Filter by name or city…', profShowMore:'Show more', profShowing:'Showing', dpStreetTitle:'Street View', svOpenExternal:'Open in Google Maps ↗', svFallback:'If the view does not load, ', svFallbackLink:'open it in Google Maps', claimLink:'Is this your business? Claim this listing', claimTitle:'Claim this listing', claimIntro:'To prove you manage this business we send a 6-digit code to the listing\u2019s public email. Once claimed, you can edit the details, reply to reviews and see analytics.', claimSendBtn:'Send code to the listing email', claimSentTo:'Code sent to', claimVerifyBtn:'Confirm code', claimSuccess:'Listing claimed! You can now edit it and see messages.', claimNeedLogin:'Sign in to claim this listing', claimCodeInvalid:'Enter the 6-digit code', rfqCta:'Get Free Quotes', rfqTitle:'Request quotes', rfqIntro:"Describe the job. We send it to up to 10 companies near the site, and they reply to your email.", rfqSector:'Activity area', rfqDesc:'Job description', rfqDescPh:'E.g.: Full bathroom renovation (~4 m²): new fixtures, tiles and plumbing.', rfqCity:'Town/City', rfqTimeline:'Desired timeline', rfqBudget:'Indicative budget', rfqPhone:'Phone (optional)', rfqEmail:'Your email', rfqSend:'Send request to companies', rfqSentA:'Request sent to', rfqSentB:'companies! Proposals will arrive by email.', rfqDescShort:'Describe the job in more detail (min. 20 characters)', rfqCityReq:'Enter the town/city', tlFlex:'Flexible', tlUrgent:'Urgent', tl1m:'Next month', tl3m:'Within 3 months', budNS:'Not sure yet', inboxBtn:'Client messages', inboxTitle:'Client messages', inboxEmpty:'No messages yet.', inboxReplyPh:'Write your reply…', inboxReplySend:'Reply', inboxReplySent:'Reply sent to the client', inboxYou:'You', featureBtn:'Request featuring', featureSent:'Feature request sent to the admin',
+    searchRadius:'Search Radius', radiusAll:'All', featured:'Featured', ignoreRadius:'Don\'t Use Search Radius', nearbyTitle:'Nearby Companies', nearbyRefCentro:'Distances from the map centre', nearbySoDestacadas:'The companies in this area are in Featured above', contactYourName:'Your name', contactYourEmail:'Your email (so the company can reply)', contactNameReq:'Enter your name', contactEmailReq:'Enter a valid email', retryBtn:'Try again', errCarga:'Cannot reach the server. Please try again in a moment.', errCargaCod:'Could not load the companies (error {c}). Please try again.', clearFiltersBtn:'Clear filters', resultsCount:'companies found', chatToday:'Today', chatYesterday:'Yesterday', alertSaveBtn:'Alert me to new ones', alertSaved:'Alert created! You will get an email when new companies appear.', alertsTitle:'My alerts', alertDeleted:'Alert removed', pushBtn:'Enable notifications', pushOn:'Notifications active on this device', rvVerified:'verified contact', navHow:'How it works', dpCompare:'Compare', dpMission:'Mission', dpVision:'Vision', allCountries:'All countries', profFilterPh:'Filter by name or city…', profShowMore:'Show more', profShowing:'Showing', dpStreetTitle:'Street View', svOpenExternal:'Open in Google Maps ↗', svFallback:'If the view does not load, ', svFallbackLink:'open it in Google Maps', claimLink:'Is this your business? Claim this listing', claimTitle:'Claim this listing', claimIntro:'To prove you manage this business we send a 6-digit code to the listing\u2019s public email. Once claimed, you can edit the details, reply to reviews and see analytics.', claimSendBtn:'Send code to the listing email', claimSentTo:'Code sent to', claimVerifyBtn:'Confirm code', claimSuccess:'Listing claimed! You can now edit it and see messages.', claimNeedLogin:'Sign in to claim this listing', claimCodeInvalid:'Enter the 6-digit code', rfqCta:'Get Free Quotes', rfqTitle:'Request quotes', rfqIntro:"Describe the job. We send it to up to 10 companies near the site, and they reply to your email.", rfqSector:'Activity area', rfqDesc:'Job description', rfqDescPh:'E.g.: Full bathroom renovation (~4 m²): new fixtures, tiles and plumbing.', rfqCity:'Town/City', rfqTimeline:'Desired timeline', rfqBudget:'Indicative budget', rfqPhone:'Phone (optional)', rfqEmail:'Your email', rfqSend:'Send request to companies', rfqSentA:'Request sent to', rfqSentB:'companies! Proposals will arrive by email.', rfqDescShort:'Describe the job in more detail (min. 20 characters)', rfqCityReq:'Enter the town/city', tlFlex:'Flexible', tlUrgent:'Urgent', tl1m:'Next month', tl3m:'Within 3 months', budNS:'Not sure yet', inboxBtn:'Client messages', inboxTitle:'Client messages', inboxEmpty:'No messages yet.', inboxReplyPh:'Write your reply…', inboxReplySend:'Reply', inboxReplySent:'Reply sent to the client', inboxYou:'You', featureBtn:'Request featuring', featureSent:'Feature request sent to the admin',
     topRated:'Top Rated', verified:'Verified', newEntry:'New Entry',
     specialties:'Specialties',
     mapLive:'Live map', mapCity:'Lisbon, Portugal',
@@ -2804,7 +2804,7 @@ const translations = {
     sortBy:'Trier Par', sortRating:'Meilleure Évaluation', sortReviews:'Plus Évalués', sortName:'Nom A–Z',
     sectorArea:"Secteur d'Activité", minRating:'Évaluation',
     ratingAny:'Toute évaluation', ratingOrMore:'ou plus',
-    searchRadius:'Rayon de Recherche', radiusAll:'Tout', featured:'En Vedette', ignoreRadius:'Ne pas utiliser le rayon', nearbyTitle:'Entreprises à Proximité', nearbyRefCentro:'Distances depuis le centre de la carte', nearbySoDestacadas:'Les entreprises de cette zone sont dans les Mises en avant ci-dessus', contactYourName:'Votre nom', contactYourEmail:'Votre email (pour la réponse de l\'entreprise)', contactNameReq:'Indiquez votre nom', contactEmailReq:'Indiquez un email valide', retryBtn:'Réessayer', clearFiltersBtn:'Effacer les filtres', resultsCount:'entreprises trouvées', chatToday:"Aujourd'hui", chatYesterday:'Hier', alertSaveBtn:'M’alerter des nouveautés', alertSaved:'Alerte créée !', alertsTitle:'Mes alertes', alertDeleted:'Alerte supprimée', pushBtn:'Activer les notifications', pushOn:'Notifications actives', rvVerified:'contact vérifié', navHow:'Comment ça marche', dpCompare:'Comparer', dpMission:'Mission', dpVision:'Vision', allCountries:'Tous les pays', profFilterPh:'Filtrer par nom ou ville…', profShowMore:'Afficher plus', profShowing:'Affichage de', dpStreetTitle:'Vue de la rue (Street View)', svOpenExternal:'Ouvrir dans Google Maps ↗', svFallback:'Si la vue ne se charge pas, ', svFallbackLink:'ouvrez-la dans Google Maps', claimLink:'C\u2019est votre entreprise ? Revendiquez cette fiche', claimTitle:'Revendiquer la fiche', claimIntro:'Pour prouver que vous gérez cette entreprise, nous envoyons un code à 6 chiffres à l\u2019email public de la fiche. Une fois revendiquée, vous pouvez la modifier, répondre aux avis et voir les statistiques.', claimSendBtn:'Envoyer le code à l\u2019email de la fiche', claimSentTo:'Code envoyé à', claimVerifyBtn:'Confirmer le code', claimSuccess:'Fiche revendiquée !', claimNeedLogin:'Connectez-vous pour revendiquer la fiche', claimCodeInvalid:'Saisissez le code à 6 chiffres', rfqCta:'Devis Gratuits', rfqTitle:'Demander des devis', rfqIntro:"Décrivez les travaux. Nous envoyons la demande à 10 entreprises au plus, près du chantier, qui vous répondent par e-mail.", rfqSector:'Domaine d\u2019activité', rfqDesc:'Description des travaux', rfqDescPh:'Ex. : Rénovation complète de salle de bain (~4 m²).', rfqCity:'Localité', rfqTimeline:'Délai souhaité', rfqBudget:'Budget indicatif', rfqPhone:'Téléphone (optionnel)', rfqEmail:'Votre email', rfqSend:'Envoyer la demande', rfqSentA:'Demande envoyée à', rfqSentB:'entreprises ! Les propositions arriveront par email.', rfqDescShort:'Décrivez les travaux plus en détail (min. 20 caractères)', rfqCityReq:'Indiquez la localité', tlFlex:'Flexible', tlUrgent:'Urgent', tl1m:'Le mois prochain', tl3m:'Sous 3 mois', budNS:'Je ne sais pas encore', inboxBtn:'Messages clients', inboxTitle:'Messages clients', inboxEmpty:'Pas encore de messages.', inboxReplyPh:'Écrivez votre réponse…', inboxReplySend:'Répondre', inboxReplySent:'Réponse envoyée', inboxYou:'Vous', featureBtn:'Demander la mise en avant', featureSent:'Demande envoyée à l\u2019administrateur',
+    searchRadius:'Rayon de Recherche', radiusAll:'Tout', featured:'En Vedette', ignoreRadius:'Ne pas utiliser le rayon', nearbyTitle:'Entreprises à Proximité', nearbyRefCentro:'Distances depuis le centre de la carte', nearbySoDestacadas:'Les entreprises de cette zone sont dans les Mises en avant ci-dessus', contactYourName:'Votre nom', contactYourEmail:'Votre email (pour la réponse de l\'entreprise)', contactNameReq:'Indiquez votre nom', contactEmailReq:'Indiquez un email valide', retryBtn:'Réessayer', errCarga:'Connexion au serveur impossible. Réessayez dans un instant.', errCargaCod:'Impossible de charger les entreprises (erreur {c}). Veuillez réessayer.', clearFiltersBtn:'Effacer les filtres', resultsCount:'entreprises trouvées', chatToday:"Aujourd'hui", chatYesterday:'Hier', alertSaveBtn:'M’alerter des nouveautés', alertSaved:'Alerte créée !', alertsTitle:'Mes alertes', alertDeleted:'Alerte supprimée', pushBtn:'Activer les notifications', pushOn:'Notifications actives', rvVerified:'contact vérifié', navHow:'Comment ça marche', dpCompare:'Comparer', dpMission:'Mission', dpVision:'Vision', allCountries:'Tous les pays', profFilterPh:'Filtrer par nom ou ville…', profShowMore:'Afficher plus', profShowing:'Affichage de', dpStreetTitle:'Vue de la rue (Street View)', svOpenExternal:'Ouvrir dans Google Maps ↗', svFallback:'Si la vue ne se charge pas, ', svFallbackLink:'ouvrez-la dans Google Maps', claimLink:'C\u2019est votre entreprise ? Revendiquez cette fiche', claimTitle:'Revendiquer la fiche', claimIntro:'Pour prouver que vous gérez cette entreprise, nous envoyons un code à 6 chiffres à l\u2019email public de la fiche. Une fois revendiquée, vous pouvez la modifier, répondre aux avis et voir les statistiques.', claimSendBtn:'Envoyer le code à l\u2019email de la fiche', claimSentTo:'Code envoyé à', claimVerifyBtn:'Confirmer le code', claimSuccess:'Fiche revendiquée !', claimNeedLogin:'Connectez-vous pour revendiquer la fiche', claimCodeInvalid:'Saisissez le code à 6 chiffres', rfqCta:'Devis Gratuits', rfqTitle:'Demander des devis', rfqIntro:"Décrivez les travaux. Nous envoyons la demande à 10 entreprises au plus, près du chantier, qui vous répondent par e-mail.", rfqSector:'Domaine d\u2019activité', rfqDesc:'Description des travaux', rfqDescPh:'Ex. : Rénovation complète de salle de bain (~4 m²).', rfqCity:'Localité', rfqTimeline:'Délai souhaité', rfqBudget:'Budget indicatif', rfqPhone:'Téléphone (optionnel)', rfqEmail:'Votre email', rfqSend:'Envoyer la demande', rfqSentA:'Demande envoyée à', rfqSentB:'entreprises ! Les propositions arriveront par email.', rfqDescShort:'Décrivez les travaux plus en détail (min. 20 caractères)', rfqCityReq:'Indiquez la localité', tlFlex:'Flexible', tlUrgent:'Urgent', tl1m:'Le mois prochain', tl3m:'Sous 3 mois', budNS:'Je ne sais pas encore', inboxBtn:'Messages clients', inboxTitle:'Messages clients', inboxEmpty:'Pas encore de messages.', inboxReplyPh:'Écrivez votre réponse…', inboxReplySend:'Répondre', inboxReplySent:'Réponse envoyée', inboxYou:'Vous', featureBtn:'Demander la mise en avant', featureSent:'Demande envoyée à l\u2019administrateur',
     topRated:'Mieux Noté', verified:'Vérifié', newEntry:'Nouveau Enregistrement',
     specialties:'Spécialités',
     mapLive:'Carte en direct', mapCity:'Lisbonne, Portugal',
@@ -3859,7 +3859,7 @@ const translations = {
     sortBy:'Ordenar Por', sortRating:'Mejor Valoradas', sortReviews:'Más Valoradas', sortName:'Nombre A–Z',
     sectorArea:'Área de Actividad', minRating:'Valoración',
     ratingAny:'Cualquier valoración', ratingOrMore:'o más',
-    searchRadius:'Radio de Búsqueda', radiusAll:'Todo', featured:'Destacados', ignoreRadius:'No Usar Radio de Búsqueda', nearbyTitle:'Empresas Cercanas', nearbyRefCentro:'Distancias al centro del mapa', nearbySoDestacadas:'Las empresas de esta zona están en Destacadas arriba', contactYourName:'Su nombre', contactYourEmail:'Su email (para que la empresa responda)', contactNameReq:'Indique su nombre', contactEmailReq:'Indique un email válido', retryBtn:'Intentar de nuevo', clearFiltersBtn:'Borrar filtros', resultsCount:'empresas encontradas', chatToday:'Hoy', chatYesterday:'Ayer', alertSaveBtn:'Avisarme de nuevas', alertSaved:'¡Alerta creada!', alertsTitle:'Mis alertas', alertDeleted:'Alerta eliminada', pushBtn:'Activar notificaciones', pushOn:'Notificaciones activas', rvVerified:'contacto verificado', navHow:'Cómo funciona', dpCompare:'Comparar', dpMission:'Misión', dpVision:'Visión', allCountries:'Todos los países', profFilterPh:'Filtrar por nombre o ciudad…', profShowMore:'Mostrar más', profShowing:'Mostrando', dpStreetTitle:'Vista de calle (Street View)', svOpenExternal:'Abrir en Google Maps ↗', svFallback:'Si la vista no carga, ', svFallbackLink:'ábrala en Google Maps', claimLink:'¿Es su empresa? Reclame esta ficha', claimTitle:'Reclamar ficha de la empresa', claimIntro:'Para demostrar que gestiona esta empresa, enviamos un código de 6 dígitos al email público de la ficha. Una vez reclamada, puede editar los datos, responder a reseñas y ver estadísticas.', claimSendBtn:'Enviar código al email de la ficha', claimSentTo:'Código enviado a', claimVerifyBtn:'Confirmar código', claimSuccess:'¡Ficha reclamada!', claimNeedLogin:'Inicie sesión para reclamar la ficha', claimCodeInvalid:'Introduzca el código de 6 dígitos', rfqCta:'Pedir Presupuestos Gratis', rfqTitle:'Pedir presupuestos', rfqIntro:"Describa el trabajo. Lo enviamos a un máximo de 10 empresas cerca de la obra, que responden a su email.", rfqSector:'Área de actividad', rfqDesc:'Descripción del trabajo', rfqDescPh:'Ej.: Reforma completa de baño (~4 m²).', rfqCity:'Localidad', rfqTimeline:'Plazo deseado', rfqBudget:'Presupuesto indicativo', rfqPhone:'Teléfono (opcional)', rfqEmail:'Su email', rfqSend:'Enviar solicitud', rfqSentA:'Solicitud enviada a', rfqSentB:'empresas. Las propuestas llegarán por email.', rfqDescShort:'Describa el trabajo con más detalle (mín. 20 caracteres)', rfqCityReq:'Indique la localidad', tlFlex:'Flexible', tlUrgent:'Urgente', tl1m:'El próximo mes', tl3m:'En 3 meses', budNS:'Aún no lo sé', inboxBtn:'Mensajes de clientes', inboxTitle:'Mensajes de clientes', inboxEmpty:'Aún no hay mensajes.', inboxReplyPh:'Escriba su respuesta…', inboxReplySend:'Responder', inboxReplySent:'Respuesta enviada', inboxYou:'Usted', featureBtn:'Pedir destacado', featureSent:'Solicitud enviada al administrador',
+    searchRadius:'Radio de Búsqueda', radiusAll:'Todo', featured:'Destacados', ignoreRadius:'No Usar Radio de Búsqueda', nearbyTitle:'Empresas Cercanas', nearbyRefCentro:'Distancias al centro del mapa', nearbySoDestacadas:'Las empresas de esta zona están en Destacadas arriba', contactYourName:'Su nombre', contactYourEmail:'Su email (para que la empresa responda)', contactNameReq:'Indique su nombre', contactEmailReq:'Indique un email válido', retryBtn:'Intentar de nuevo', errCarga:'Sin conexión con el servidor. Inténtelo de nuevo en unos instantes.', errCargaCod:'No se han podido cargar las empresas (error {c}). Inténtelo de nuevo.', clearFiltersBtn:'Borrar filtros', resultsCount:'empresas encontradas', chatToday:'Hoy', chatYesterday:'Ayer', alertSaveBtn:'Avisarme de nuevas', alertSaved:'¡Alerta creada!', alertsTitle:'Mis alertas', alertDeleted:'Alerta eliminada', pushBtn:'Activar notificaciones', pushOn:'Notificaciones activas', rvVerified:'contacto verificado', navHow:'Cómo funciona', dpCompare:'Comparar', dpMission:'Misión', dpVision:'Visión', allCountries:'Todos los países', profFilterPh:'Filtrar por nombre o ciudad…', profShowMore:'Mostrar más', profShowing:'Mostrando', dpStreetTitle:'Vista de calle (Street View)', svOpenExternal:'Abrir en Google Maps ↗', svFallback:'Si la vista no carga, ', svFallbackLink:'ábrala en Google Maps', claimLink:'¿Es su empresa? Reclame esta ficha', claimTitle:'Reclamar ficha de la empresa', claimIntro:'Para demostrar que gestiona esta empresa, enviamos un código de 6 dígitos al email público de la ficha. Una vez reclamada, puede editar los datos, responder a reseñas y ver estadísticas.', claimSendBtn:'Enviar código al email de la ficha', claimSentTo:'Código enviado a', claimVerifyBtn:'Confirmar código', claimSuccess:'¡Ficha reclamada!', claimNeedLogin:'Inicie sesión para reclamar la ficha', claimCodeInvalid:'Introduzca el código de 6 dígitos', rfqCta:'Pedir Presupuestos Gratis', rfqTitle:'Pedir presupuestos', rfqIntro:"Describa el trabajo. Lo enviamos a un máximo de 10 empresas cerca de la obra, que responden a su email.", rfqSector:'Área de actividad', rfqDesc:'Descripción del trabajo', rfqDescPh:'Ej.: Reforma completa de baño (~4 m²).', rfqCity:'Localidad', rfqTimeline:'Plazo deseado', rfqBudget:'Presupuesto indicativo', rfqPhone:'Teléfono (opcional)', rfqEmail:'Su email', rfqSend:'Enviar solicitud', rfqSentA:'Solicitud enviada a', rfqSentB:'empresas. Las propuestas llegarán por email.', rfqDescShort:'Describa el trabajo con más detalle (mín. 20 caracteres)', rfqCityReq:'Indique la localidad', tlFlex:'Flexible', tlUrgent:'Urgente', tl1m:'El próximo mes', tl3m:'En 3 meses', budNS:'Aún no lo sé', inboxBtn:'Mensajes de clientes', inboxTitle:'Mensajes de clientes', inboxEmpty:'Aún no hay mensajes.', inboxReplyPh:'Escriba su respuesta…', inboxReplySend:'Responder', inboxReplySent:'Respuesta enviada', inboxYou:'Usted', featureBtn:'Pedir destacado', featureSent:'Solicitud enviada al administrador',
     topRated:'Top Rated', verified:'Verificado', newEntry:'Nuevo Registro',
     specialties:'Especialidades',
     mapLive:'Mapa en tiempo real', mapCity:'Lisboa, Portugal',
@@ -4908,7 +4908,7 @@ const translations = {
     sortBy:'Sortieren nach', sortRating:'Beste Bewertung', sortReviews:'Meiste Bewertungen', sortName:'Name A–Z',
     sectorArea:'Tätigkeitsbereich', minRating:'Bewertung',
     ratingAny:'Beliebige Bewertung', ratingOrMore:'oder mehr',
-    searchRadius:'Suchradius', radiusAll:'Alle', featured:'Empfohlen', ignoreRadius:'Suchradius nicht verwenden', nearbyTitle:'Unternehmen in der Nähe', nearbyRefCentro:'Entfernungen zur Kartenmitte', nearbySoDestacadas:'Die Firmen in diesem Bereich stehen oben bei den Hervorgehobenen', contactYourName:'Ihr Name', contactYourEmail:'Ihre E-Mail (für die Antwort der Firma)', contactNameReq:'Geben Sie Ihren Namen an', contactEmailReq:'Geben Sie eine gültige E-Mail an', retryBtn:'Erneut versuchen', clearFiltersBtn:'Filter zurücksetzen', resultsCount:'Unternehmen gefunden', chatToday:'Heute', chatYesterday:'Gestern', alertSaveBtn:'Bei neuen benachrichtigen', alertSaved:'Alarm erstellt!', alertsTitle:'Meine Alarme', alertDeleted:'Alarm entfernt', pushBtn:'Benachrichtigungen aktivieren', pushOn:'Benachrichtigungen aktiv', rvVerified:'verifizierter Kontakt', navHow:'So funktioniert es', dpCompare:'Vergleichen', dpMission:'Mission', dpVision:'Vision', allCountries:'Alle Länder', profFilterPh:'Nach Name oder Stadt filtern…', profShowMore:'Mehr anzeigen', profShowing:'Zeige', dpStreetTitle:'Straßenansicht (Street View)', svOpenExternal:'In Google Maps öffnen ↗', svFallback:'Wenn die Ansicht nicht lädt, ', svFallbackLink:'in Google Maps öffnen', claimLink:'Ist das Ihr Unternehmen? Eintrag übernehmen', claimTitle:'Eintrag übernehmen', claimIntro:'Zum Nachweis senden wir einen 6-stelligen Code an die öffentliche E-Mail des Eintrags. Danach können Sie Daten bearbeiten, auf Bewertungen antworten und Statistiken sehen.', claimSendBtn:'Code an die Eintrags-E-Mail senden', claimSentTo:'Code gesendet an', claimVerifyBtn:'Code bestätigen', claimSuccess:'Eintrag übernommen!', claimNeedLogin:'Zum Übernehmen bitte anmelden', claimCodeInvalid:'6-stelligen Code eingeben', rfqCta:'Kostenlose Angebote', rfqTitle:'Angebote anfragen', rfqIntro:"Beschreiben Sie die Arbeit. Wir senden die Anfrage an bis zu 10 Firmen in der Nähe, die Ihnen per E-Mail antworten.", rfqSector:'Tätigkeitsbereich', rfqDesc:'Beschreibung der Arbeit', rfqDescPh:'z. B.: Komplette Badsanierung (~4 m²).', rfqCity:'Ort', rfqTimeline:'Gewünschter Zeitrahmen', rfqBudget:'Ungefähres Budget', rfqPhone:'Telefon (optional)', rfqEmail:'Ihre E-Mail', rfqSend:'Anfrage senden', rfqSentA:'Anfrage gesendet an', rfqSentB:'Firmen! Angebote kommen per E-Mail.', rfqDescShort:'Bitte ausführlicher beschreiben (mind. 20 Zeichen)', rfqCityReq:'Ort angeben', tlFlex:'Flexibel', tlUrgent:'Dringend', tl1m:'Im nächsten Monat', tl3m:'In 3 Monaten', budNS:'Weiß noch nicht', inboxBtn:'Kundennachrichten', inboxTitle:'Kundennachrichten', inboxEmpty:'Noch keine Nachrichten.', inboxReplyPh:'Antwort schreiben…', inboxReplySend:'Antworten', inboxReplySent:'Antwort gesendet', inboxYou:'Sie', featureBtn:'Hervorhebung anfragen', featureSent:'Anfrage an den Administrator gesendet',
+    searchRadius:'Suchradius', radiusAll:'Alle', featured:'Empfohlen', ignoreRadius:'Suchradius nicht verwenden', nearbyTitle:'Unternehmen in der Nähe', nearbyRefCentro:'Entfernungen zur Kartenmitte', nearbySoDestacadas:'Die Firmen in diesem Bereich stehen oben bei den Hervorgehobenen', contactYourName:'Ihr Name', contactYourEmail:'Ihre E-Mail (für die Antwort der Firma)', contactNameReq:'Geben Sie Ihren Namen an', contactEmailReq:'Geben Sie eine gültige E-Mail an', retryBtn:'Erneut versuchen', errCarga:'Keine Verbindung zum Server. Bitte versuchen Sie es gleich noch einmal.', errCargaCod:'Die Firmen konnten nicht geladen werden (Fehler {c}). Bitte versuchen Sie es erneut.', clearFiltersBtn:'Filter zurücksetzen', resultsCount:'Unternehmen gefunden', chatToday:'Heute', chatYesterday:'Gestern', alertSaveBtn:'Bei neuen benachrichtigen', alertSaved:'Alarm erstellt!', alertsTitle:'Meine Alarme', alertDeleted:'Alarm entfernt', pushBtn:'Benachrichtigungen aktivieren', pushOn:'Benachrichtigungen aktiv', rvVerified:'verifizierter Kontakt', navHow:'So funktioniert es', dpCompare:'Vergleichen', dpMission:'Mission', dpVision:'Vision', allCountries:'Alle Länder', profFilterPh:'Nach Name oder Stadt filtern…', profShowMore:'Mehr anzeigen', profShowing:'Zeige', dpStreetTitle:'Straßenansicht (Street View)', svOpenExternal:'In Google Maps öffnen ↗', svFallback:'Wenn die Ansicht nicht lädt, ', svFallbackLink:'in Google Maps öffnen', claimLink:'Ist das Ihr Unternehmen? Eintrag übernehmen', claimTitle:'Eintrag übernehmen', claimIntro:'Zum Nachweis senden wir einen 6-stelligen Code an die öffentliche E-Mail des Eintrags. Danach können Sie Daten bearbeiten, auf Bewertungen antworten und Statistiken sehen.', claimSendBtn:'Code an die Eintrags-E-Mail senden', claimSentTo:'Code gesendet an', claimVerifyBtn:'Code bestätigen', claimSuccess:'Eintrag übernommen!', claimNeedLogin:'Zum Übernehmen bitte anmelden', claimCodeInvalid:'6-stelligen Code eingeben', rfqCta:'Kostenlose Angebote', rfqTitle:'Angebote anfragen', rfqIntro:"Beschreiben Sie die Arbeit. Wir senden die Anfrage an bis zu 10 Firmen in der Nähe, die Ihnen per E-Mail antworten.", rfqSector:'Tätigkeitsbereich', rfqDesc:'Beschreibung der Arbeit', rfqDescPh:'z. B.: Komplette Badsanierung (~4 m²).', rfqCity:'Ort', rfqTimeline:'Gewünschter Zeitrahmen', rfqBudget:'Ungefähres Budget', rfqPhone:'Telefon (optional)', rfqEmail:'Ihre E-Mail', rfqSend:'Anfrage senden', rfqSentA:'Anfrage gesendet an', rfqSentB:'Firmen! Angebote kommen per E-Mail.', rfqDescShort:'Bitte ausführlicher beschreiben (mind. 20 Zeichen)', rfqCityReq:'Ort angeben', tlFlex:'Flexibel', tlUrgent:'Dringend', tl1m:'Im nächsten Monat', tl3m:'In 3 Monaten', budNS:'Weiß noch nicht', inboxBtn:'Kundennachrichten', inboxTitle:'Kundennachrichten', inboxEmpty:'Noch keine Nachrichten.', inboxReplyPh:'Antwort schreiben…', inboxReplySend:'Antworten', inboxReplySent:'Antwort gesendet', inboxYou:'Sie', featureBtn:'Hervorhebung anfragen', featureSent:'Anfrage an den Administrator gesendet',
     topRated:'Top-Bewertet', verified:'Verifiziert', newEntry:'Neu eingetragen',
     specialties:'Fachbereiche',
     mapLive:'Live-Karte', mapCity:'Lissabon, Portugal',
@@ -7154,6 +7154,7 @@ async function loadCompaniesFromDB(opts) {
   const scoped = !(opts && opts.full) && !_fullCatalogueLoaded;
   let loadErrMsg = null; // set on failure; injected into the map hint AFTER the render pipeline (which overwrites the hint)
   let veioDaRede = true; // dados desta corrida vieram da rede (vs snapshot local) — lido depois do try
+  let semApi = false;     // a API falhou e o ecrã mostra a cópia local: não insistir com o catálogo todo
   let _tNaoPTherdado = 0; // idade dos dados não-PT no snapshot a escrever (0 = sem dados não-PT)
   try {
     // The catalogue is Portugal-only. Scoping this fetch by the VISITOR's
@@ -7275,17 +7276,15 @@ async function loadCompaniesFromDB(opts) {
         snapOff.rows.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
         snapOff.rows.forEach(row => companies.push(dbRowToCompany(row)));
         nextCompanyId = computeNextCompanyId(companies, nextCompanyId);
-        _offlineBanner(true);
-        try { renderSectorFilters(); updateMarkers(); applyFilters.now(); } catch (_) {}
-        return;
+        _offlineBanner(true); semApi = true;
       }
     } catch (_) {}
-    companies.length = 0;
+    if (!companies.length) {
     // Distinguish between actual network failure (no connection) and a server
     // error response — the latter is much more actionable to debug.
     const msg = (e.status === 0 || e.status === undefined)
-      ? 'Sem ligação ao servidor. Tente novamente em instantes.'
-      : `Não foi possível carregar as empresas (erro ${e.status}). Tente novamente.`;
+      ? t('errCarga')
+      : t('errCargaCod').replace('{c}', e.status);
     showToast(msg);
     loadErrMsg = msg;
     if (e.status && e.status >= 500) console.error('Companies API error:', e.message, e.body || '');
@@ -7309,6 +7308,7 @@ async function loadCompaniesFromDB(opts) {
         });
       });
       if (companies.length > 0) nextCompanyId = computeNextCompanyId(companies, nextCompanyId);
+    }
     }
   }
   // Drop any markers from a previous load so re-loads start clean. We do this
@@ -7366,6 +7366,8 @@ async function loadCompaniesFromDB(opts) {
     if (window._mapEverShown) _maybeFocusVisitorCountry();
   } catch (_) {}
 
+  _erroCarga(companies.length === 0 ? loadErrMsg : null);
+
   // Dead-end fix: on failure give the user a retry button right on the map
   // instead of requiring a full page reload. Injected here (after the render
   // pipeline) because applyFilters.now() above rewrites the hint contents.
@@ -7386,7 +7388,7 @@ async function loadCompaniesFromDB(opts) {
   // ingest pipeline is idempotent, so the merge is just a full re-ingest.
   // `!opts.refresh` é essencial: sem isso um refresh agendava outro refresh,
   // em ciclo infinito de pedidos.
-  if (scoped && !loadErrMsg && !(opts && opts.refresh)) {
+  if (scoped && !loadErrMsg && !semApi && !(opts && opts.refresh)) {
     // O catálogo completo são 44k+ empresas em ~48 pedidos: lê-lo em cada visita
     // esgota a quota da base de dados. O mapa traz os países que mostra
     // (_garantirPaisesAVista) e a pesquisa fora deles vai ao servidor.
@@ -7394,7 +7396,7 @@ async function loadCompaniesFromDB(opts) {
     // envelhecer nem mostrar empresas removidas.
     if (!veioDaRede) setTimeout(() => { loadCompaniesFromDB({ refresh: true }).catch(() => {}); }, 3000);
   }
-  if (!loadErrMsg) { _garantirPaisesAVista(); _juntarMinhas(); }
+  if (!loadErrMsg && !semApi) { _garantirPaisesAVista(); _juntarMinhas(); }
 }
 
 // Garante que as empresas de um país estão carregadas (usado quando o
@@ -7440,6 +7442,7 @@ async function _juntarMinhas() {
   if (!companies.length || !localStorage.getItem('hive_user')) return;
   const rows = await apiFetch('/companies/mine').catch(() => null);
   if (!Array.isArray(rows) || !companies.length) return;
+  window._minhasFichas = rows;
   let mudou = false;
   for (const row of rows) {
     if (row.status !== 'approved') continue;
@@ -7462,6 +7465,7 @@ async function _juntarMinhas() {
 // the map empty-hint). Retries un-scoped so it can't fail into a smaller set.
 async function retryLoadCompanies(btn) {
   if (btn) { btn.disabled = true; btn.textContent = '…'; }
+  window._cargaFalhou = false; _smAtualizarBotao();   // volta a "A carregar" enquanto tenta
   try { await loadCompaniesFromDB(); } finally { if (btn) btn.disabled = false; }
 }
 window.retryLoadCompanies = retryLoadCompanies;
@@ -12259,17 +12263,22 @@ function submitRegister() {
   const fullAddress = `${address}, ${postalCode}, ${city}, ${country}`;
   // Bounds cover mainland + Madeira + Azores.
   const _inPT = (la, lo) => la >= 32.0 && la <= 42.3 && lo >= -31.6 && lo <= -6.0;
+  const _ccGeo = (country || 'pt') === 'uk' ? 'gb' : (country || 'pt');   // procura no país da ficha
   const _geo = (q) =>
-    fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pt&q=${encodeURIComponent(q)}`)
+    fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=${encodeURIComponent(_ccGeo)}&q=${encodeURIComponent(q)}`)
       .then(r => r.json())
       .then(d => {
         if (d && d.length) {
           const la = parseFloat(d[0].lat), lo = parseFloat(d[0].lon);
-          if (_inPT(la, lo)) return { lat: la, lng: lo };
+          if (_ccGeo !== 'pt' || _inPT(la, lo)) return { lat: la, lng: lo };
         }
         return null;
       })
       .catch(() => null);
+
+  // Editar sem mudar a morada: o pino fica onde está.
+  const _orig = window._editingCompanyId ? window._regOriginal : null;
+  if (_orig && Number.isFinite(_orig.lat) && _orig.chave === [address, postalCode, city, country].join('|')) { processRegistration(_orig.lat, _orig.lng); return; }
 
   (async () => {
     let result =
@@ -12277,6 +12286,10 @@ function submitRegister() {
       await _geo(`${address}, ${city}, ${country}`) ||            // 2) street + city (no postcode)
       await _geo(`${postalCode}, ${city}, ${country}`) ||         // 3) postcode + city
       await _geo(`${postalCode}, ${country}`);                    // 4) postcode only
+    // Edição sem resultado: na mesma cidade, o pino antigo vale mais do que um centro aproximado.
+    if (!result && _orig && Number.isFinite(_orig.lat) && (_orig.local === city + '|' + country || !LOCALITY_COORDS[city])) {
+      result = { lat: _orig.lat, lng: _orig.lng };
+    }
     if (!result) {
       // 5) last resort: city centroid + small jitter (~200m) so multiple
       //    companies in the same town don't stack on one pixel.
@@ -16677,7 +16690,9 @@ function openProfilePanel() {
   // user.id is a string (BIGINT JSON-roundtrip); c.created_by is a number after
   // dbRowToCompany. Coerce both sides so the filter actually matches.
   const myId = Number(user.id);
-  const myCompanies = companies.filter(c => c.created_by != null && c.created_by === myId);
+  const myCompanies = companies.filter(c => c.created_by != null && c.created_by === myId)
+    .concat((window._minhasFichas || []).filter(r => r.status !== 'approved' && Number(r.created_by) === myId)
+      .map(r => Object.assign(dbRowToCompany(r), { status: r.status })));
   // A conta admin é dona de milhares de fichas importadas — construir um
   // cartão DOM para todas congelava/crashava o browser. A lista é agora
   // paginada (15 + "Mostrar mais") com filtro, e as estatísticas 30d só se
@@ -16838,6 +16853,7 @@ async function profileEditCompany(companyId) {
   // Helpers
   const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? '' : v; };
 
+  openRegister();   // primeiro abre (limpa o formulário e troca os <select>), só depois se preenche
   // Pre-fill identity fields
   setVal('regName',      full.name);
   setVal('regNif',       full.nif);
@@ -16851,7 +16867,13 @@ async function profileEditCompany(companyId) {
 
   // Pre-fill location
   const countryEl = document.getElementById('regCountry');
-  if (countryEl) { countryEl.value = full.country || 'pt'; countryEl.dispatchEvent(new Event('change')); }
+  const _cc = full.country || 'pt', _cid = document.getElementById('regCity');
+  // Valor da ficha que não esteja na lista entra como opção: editar nunca pode perder dados.
+  const _garante = (sel, v, txt) => { if (!sel) return; if (v && ![...sel.options].some(o => o.value === v)) sel.add(new Option(txt || v, v)); sel.value = v || ''; };
+  _garante(countryEl, _cc, _cc.toUpperCase());
+  renderRegisterCitySelect(_cc);
+  _garante(_cid, full.city);
+  window._regOriginal = { chave: [full.address, full.postal_code, full.city, _cc].map(x => String(x || '').trim()).join('|'), lat: full.lat == null ? NaN : Number(full.lat), lng: Number(full.lng), local: String(full.city || '').trim() + '|' + _cc };
   setVal('regPostalCode', full.postal_code);
   setVal('regAddress',    full.address);
 
@@ -16868,8 +16890,6 @@ async function profileEditCompany(companyId) {
   setVal('regBusinessHours',   full.business_hours);
   setVal('regPortfolioImages', (full.portfolio_images || []).join(', '));
 
-  // Open the modal — already pre-populated, no flicker
-  openRegister();
 
   // openRegister's wrapper synchronously resets _editingCompanyId to null and
   // schedules a label restore (~50 ms). Set the edit state AFTER, and queue
@@ -18932,7 +18952,7 @@ function _renderSearchSuggest(val) {
   }
   box.innerHTML =
     combos.map(o => '<div class="ss-item" data-v="' + escHtml(o.v) + '" onmousedown="suggestPickTexto(this.dataset.v)"><span class="ss-ico">🛠️</span>' + escHtml(o.label) + '<span class="ss-n">' + o.n + '</span></div>').join('') +
-    cities.map(c => '<div class="ss-item" onmousedown="suggestPickCity(\'' + escHtml(c.label).replace(/'/g, '&#39;') + '\',' + c.lat + ',' + c.lng + ')"><span class="ss-ico">📍</span>' + escHtml(c.label) + '<span class="ss-n">' + c.n + '</span></div>').join('') +
+    cities.map(c => '<div class="ss-item" data-l="' + escHtml(c.label) + '" onmousedown="suggestPickCity(this.dataset.l,' + Number(c.lat) + ',' + Number(c.lng) + ')"><span class="ss-ico">📍</span>' + escHtml(c.label) + '<span class="ss-n">' + c.n + '</span></div>').join('') +
     sectors.map(s => '<div class="ss-item" onmousedown="suggestPickSector(\'' + s.k + '\')"><span class="ss-ico">🛠️</span>' + escHtml(s.label) + '</div>').join('') +
     comps.map(c => '<div class="ss-item" onmousedown="suggestPickCompany(' + c.id + ')"><span class="ss-ico">🏢</span>' + escHtml(c.name) + '</div>').join('');
   box.style.display = 'block';
@@ -19542,12 +19562,13 @@ window.openHow = openHow;
 
 /* ══ PERFIL: lista de empresas paginada (corrige crash com milhares) ══ */
 function _profCardHtml(c) {
+  const estado = c.status || 'approved';   // a lista pública só traz aprovadas e não diz o estado
   return `
         <div class="profile-company-card">
           <div class="profile-company-emoji logo-mono" style="cursor:pointer" onclick="closeProfilePanel();showTab('search');setTimeout(()=>openDetail(${c.id}),300)">${companyMonogram(c)}</div>
           <div class="profile-company-info" style="cursor:pointer;flex:1" onclick="closeProfilePanel();showTab('search');setTimeout(()=>openDetail(${c.id}),300)">
             <div class="profile-company-name">${escHtml(c.name)}</div>
-            <div class="profile-company-city">${escHtml(c.city||'Portugal')} · <span style="color:${c.status==='approved'?'var(--green)':c.status==='pending'?'#f59e0b':c.status==='removed'?'var(--muted)':'var(--red)'};font-weight:700;font-size:11px">${c.status==='approved'?t('statusApproved'):c.status==='pending'?t('statusPending'):c.status==='removed'?t('statusRemoved'):t('statusRejected')}</span></div>
+            <div class="profile-company-city">${escHtml(c.city||'Portugal')} · <span style="color:${estado==='approved'?'var(--green)':estado==='pending'?'#f59e0b':estado==='removed'?'var(--muted)':'var(--red)'};font-weight:700;font-size:11px">${estado==='approved'?t('statusApproved'):estado==='pending'?t('statusPending'):estado==='removed'?t('statusRemoved'):t('statusRejected')}</span></div>
             <div class="profile-company-stats" data-cid="${c.id}" style="font-size:11px;color:var(--text-secondary);margin-top:3px"></div>
           </div>
           <button onclick="profileEditCompany(${c.id})" style="background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--text-secondary);cursor:pointer;white-space:nowrap;font-family:inherit;flex-shrink:0" title="${t('profileEditTitle')}">✏️</button>
@@ -20045,6 +20066,22 @@ function _ctUseTemplate(i) {
   if (msg && window._ctTplTextos) { msg.value = window._ctTplTextos[i] || ''; msg.focus(); }
 }
 window._ctUseTemplate = _ctUseTemplate;
+
+// Falha ao carregar o catálogo: a mesma faixa, com botão, em todas as larguras.
+function _erroCarga(msg) {
+  let b = document.getElementById('erroCarga');
+  if (!b && msg) {
+    b = document.createElement('div');
+    b.id = 'erroCarga'; b.className = 'offline-banner'; b.setAttribute('role', 'alert');
+    document.body.appendChild(b);
+  }
+  window._cargaFalhou = !!msg;
+  if (b) {
+    b.style.display = msg ? '' : 'none';
+    if (msg) b.innerHTML = escHtml(msg) + ' <button type="button" onclick="retryLoadCompanies(this)" style="margin-left:8px;padding:6px 14px;font:inherit;font-weight:700">' + escHtml(t('retryBtn')) + '</button>';
+  }
+  _smAtualizarBotao();
+}
 
 // barra de offline + recuperação ao voltar a rede
 function _offlineBanner(mostrar) {
@@ -21590,8 +21627,8 @@ function _smAtualizarBotao() {
   if (!b) return;
   const carregado = Array.isArray(companies) && companies.length > 0;
   const n = _smFiltrados ? _smFiltrados.length : 0;
-  b.disabled = !carregado;
-  b.textContent = !carregado ? t('smACarregar') : n === 0 ? t('smVer0') : n === 1 ? t('smVer1') : _tnFmt(t('smVerN'), { n: n.toLocaleString(_tnLocale()) });
+  b.disabled = !carregado && !window._cargaFalhou;
+  b.textContent = !carregado && window._cargaFalhou ? t('retryBtn') : !carregado ? t('smACarregar') : n === 0 ? t('smVer0') : n === 1 ? t('smVer1') : _tnFmt(t('smVerN'), { n: n.toLocaleString(_tnLocale()) });
   b.classList.toggle('sm-ver-zero', carregado && n === 0);
 }
 function _smOrdenar() {
@@ -21753,6 +21790,7 @@ function _smMostrar(tela) {
   else { _smAtualizarBotao(); const b = document.getElementById('smRaios'); if (b) b.innerHTML = _smHtmlRaios(); }
 }
 function _smVerResultados() {
+  if (window._cargaFalhou) { retryLoadCompanies(); return; }
   _ev('lista');
   if (_smTela !== 'resultados') { try { history.pushState({ sm: 'resultados' }, ''); } catch (_) {} }
   _smMostrar('resultados');
