@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Hivex (hivex.pt) — regras do projeto
 
 Marketplace de empresas de construção e serviços. Responder ao dono em português (europeu), em linguagem simples.
@@ -7,9 +11,68 @@ Marketplace de empresas de construção e serviços. Responder ao dono em portug
 - `hive/backend/src/` — API Express (`app.js`, `routes/*.js`), servida pelo Vercel em `/api/*`. Base de dados Postgres no Neon.
 - `hive/vercel.json` — rotas, cabeçalhos de cache e tarefas diárias (cron). O projeto Vercel tem a raiz em `hive/`.
 - `hive/scripts/` — `bump-assets.js` e scripts de manutenção de dados.
+- `mobile/` — app Android/iOS (Capacitor) que abre o site real: o que se publica no site chega à app sem nova versão nas lojas. Só mudanças nativas (ícone, plugins) obrigam a nova versão. Ver `mobile/README.md`.
+- Na raiz, os `*.ps1`, os `*.html`, `fix-addTestCompanies.js`, `TESTING-GUIDE.md` e `TODO.md` são restos da primeira versão: ignorar.
+
+## Comandos
+Não há passo de build nem lint. Para correr tudo localmente, com uma base de dados descartável:
+
+```bash
+docker run -d --name hivex-db -e POSTGRES_PASSWORD=hivex -e POSTGRES_DB=hive_db -p 127.0.0.1:5432:5432 postgres:17-alpine
+cd hive/backend
+npm install                 # o `npm ci` falha: o package-lock.json está desatualizado
+cp .env.example .env        # e mudar os valores indicados em baixo
+npm run seed                # opcional: cerca de 700 empresas de exemplo
+npm run dev                 # API em http://localhost:4000; cria as tabelas ao arrancar
+
+# noutro terminal, a partir da raiz: site em http://localhost:9091
+node hive/frontend/serve.js
+```
+
+- **`.env`:** `DATABASE_URL=postgresql://postgres:hivex@localhost:5432/hive_db`, `CORS_ORIGIN=http://localhost:9091`, e apagar as linhas `SMTP_*` para não sair nenhum email.
+- **`npm run seed` só numa base vazia, antes do primeiro `npm run dev`.** Acaba sempre com o erro `column "type" of relation "users" does not exist`: as empresas já entraram, só não cria o administrador. Numa base onde a API já arrancou, estraga a tabela `users` e é preciso recriar a base.
+- **Administrador local:** criar conta no site e correr `UPDATE users SET is_admin = TRUE, email_proven_at = NOW() WHERE email = '…'`.
+- **Ligar o site à API local:** o `serve.js` não encaminha `/api`, e o site abre sem empresas. Pôr `<script>window.API_BASE='http://localhost:4000/api'</script>` antes do `api.js` no `index.html`, sem fazer commit disso. A cada carregamento, o `serve.js` apaga o que o site guardou no browser (`localStorage`, IndexedDB); a sessão fica, porque está no cookie. Só para ver o aspeto, sem API: `python3 -m http.server 9091` em `hive/frontend` mostra empresas de demonstração.
+- **Testes da API:** `node test-suite.js` em `hive/backend`, com a API a correr. Escreve na base de dados, por isso só local. O normal hoje é 40/48: as 8 falhas são expectativas antigas do teste. Para correr um só grupo, comentar os outros dentro de `run()` (o login precisa do registo antes).
+- **Antes do push:** `node --check` nos `.js` alterados. É o que o CI faz a todo o JavaScript, incluindo os scripts dentro do `index.html`; em `main` testa ainda o site real, dois minutos depois do push.
+- O `hive/scripts/audit.js` está desatualizado (só lê os scripts dentro do `index.html`): as falhas que dá não contam.
+
+## Arquitetura
+
+### Publicação e rotas (`hive/vercel.json`)
+- Toda a API é uma só função: `hive/api/index.js` exporta a app de `backend/src/app.js`. A mesma função gera `/sitemap*.xml` e as páginas para motores de busca e partilhas (`/c/:id-slug`, `/e/:id`, `/s/:setor/:cidade`). Qualquer outro caminho sem extensão de ficheiro devolve o `index.html`.
+- **Página nova:** excluir o caminho na expressão do cabeçalho de cache imutável, senão o HTML fica 1 ano guardado no browser. Se for gerada no servidor, precisa também de rota em `app.js`, entrada em `rewrites` e exclusão na regra que devolve o `index.html`.
+- **Domínio externo novo** (script, imagem, pedido, iframe): acrescentar à Content-Security-Policy. Localmente não há CSP, por isso a falha só aparece em produção.
+- A cache de 1 ano apanha tudo em `hive/frontend/` exceto `index.html`, `sw.js`, `manifest.json` e `api.js`. O bump só trata dos `app.vNNN`: imagens e outros ficheiros que mudem precisam de nome novo ou de `?v=`.
+- O Vercel instala o `hive/package.json`; o `hive/backend/package.json` serve para correr localmente. Uma dependência nova entra nos dois.
+- Só vão para a função ficheiros alcançados por `require`: ler outros com `fs.readFileSync` funciona localmente e falha em produção.
+
+### Backend (`hive/backend/src/`)
+- **Nomes que enganam em `routes/`:** a página Marketplace é `obras.js` (`/api/obras`). O `marketplace.js` trata de outras coisas: reclamar fichas, pedidos de orçamento, mensagens, pesquisas guardadas e notificações. Os concursos são `tenders.js`, de que o `obras.js` reutiliza partes (`_interno`).
+- **Dono de uma ficha:** `companies.created_by = 7` é a conta da plataforma (constante `PLATAFORMA`, repetida em vários ficheiros): ficha importada e ainda não reclamada. Reclamada = preenchido e diferente de 7.
+- **Contas:** `email_verified` nasce TRUE e não prova nada; o email só está provado com `email_proven_at` (`requireEmailProvado`). O `is_admin` do token pode estar desatualizado: usar `requireAdmin` ou, em rotas partilhadas com o dono da ficha, `ensureAdminFlag(req)`.
+- **Sessão:** cookie `hive_token` no site; `Authorization: Bearer` na app das lojas, que envia `X-Hivex-Native: 1`.
+- Trabalho depois de responder (emails, avisos) passa por `adiar()` (`adiar.js`), porque o Vercel congela a função a seguir à resposta. As rotas de cron verificam `eCron(req)`.
+- Os limites de pedidos por rota estão todos em `app.js` e não atuam localmente.
+- Anexos privados: `blob-privado.js`. O browser envia-os diretamente para o Vercel Blob com um URL assinado, porque um pedido à função não pode passar de 4,5 MB.
+- Email, Stripe, Blob, notificações e IA ficam desligados sem as suas variáveis de ambiente; várias não estão no `.env.example`.
+
+### Frontend (`hive/frontend/app.vNNN.js`)
+- Um só ficheiro com mais de 23 000 linhas e tudo em funções globais, chamadas por `onclick`; as primeiras ~5 270 são traduções. Índice das secções: `grep -nE '^(//|/\*) ?(──|══)' hive/frontend/app.v*.js`.
+- **Fluxo principal:** `loadCompaniesFromDB()` enche o array global `companies` (primeiro a cópia local em IndexedDB ou só Portugal, depois o catálogo todo em fundo; em telemóveis não: os outros países entram a pedido, com `garantirPais()`) → `applyFilters()` → mapa e listas.
+- A lista chega sem valores vazios nem campos que só a ficha usa (`compactRow` em `routes/companies.js`) e o `dbRowToCompany()` repõe os valores por omissão: um campo novo trata-se nos dois.
+- Várias funções são substituídas mais abaixo no ficheiro (`showTab`, `openRegister`, `updateNavAuth`, `loadCompaniesFromDB`…): antes de mudar uma, procurar também `nome = `. Para acrescentar algo à ficha, usar `_addOpenDetailHook`/`_addCloseDetailHook`.
+- Prefixos: `mk` Marketplace, `tn` concursos, `sm` pesquisa sem mapa, `msp` filtros no telemóvel, `dp` ficha da empresa, `reg` registo. `_semMapa()` diz se a página está sem mapa.
+
+### Cópias que têm de mudar juntas
+- Áreas e atividades: `SECTOR_HIERARCHY` (frontend), `backend/src/areas.js` e `scripts/impic/hierarquia.json`.
+- Endereço da ficha: `_companySlug` (frontend) e `hivexSlugify` (`app.js`).
+- Nomes e moradas legíveis: `_nomeLegivel`/`_moradaLegivel` (frontend) e `texto-legivel.js`.
+- Distritos: `normalizar()` e `SQL_NORM`, ambos em `distritos.js`.
 
 ## Publicar
 - Cada push para `main` publica o site automaticamente (Vercel). Depois de cada alteração: commit e push para `main`.
+- No GitHub, a branch por omissão ainda é `hive`, parada desde maio de 2026: trabalhar sempre em `main` e abrir PRs com `--base main`.
 - **Antes de começar e antes de cada push: `git pull --rebase origin main`.** Há mais de uma pessoa a trabalhar no código.
 - **Depois de editar `app.vNNN.js` ou `app.vNNN.css`, correr `node hive/scripts/bump-assets.js`** (a partir da raiz do repositório) antes do commit. Estes ficheiros têm cache imutável de 1 ano: sem o bump, quem já visitou o site nunca recebe a alteração. O script muda o número da versão dos dois ficheiros, atualiza o `index.html` e a cache do `sw.js`.
 - Se o pull trouxer outro bump (outro `app.vNNN.js`), juntar as alterações no ficheiro mais recente, apagar o antigo e voltar a correr o bump.
@@ -18,11 +81,11 @@ Marketplace de empresas de construção e serviços. Responder ao dono em portug
 - Depois de publicar, confirmar no site real (`https://www.hivex.pt`, `/api/health`) que a versão nova está a ser servida.
 
 ## Código
-- `app.vNNN.js`, `app.vNNN.css` e `index.html` usam fins de linha CRLF: mantê-los.
-- Textos do site em 5 línguas (pt, en, fr, es, de): objeto `translations` no `app.vNNN.js`, `t('chave')` e atributos `data-i18n`. Qualquer texto novo leva as 5 línguas.
+- Fins de linha: tudo em LF no git. Num Windows com `autocrlf` os ficheiros aparecem em CRLF na pasta de trabalho e voltam a LF no commit; não os converter à mão.
+- Textos do site em 5 línguas (pt, en, fr, es, de): objeto `translations` no `app.vNNN.js`, `t('chave')` e atributos `data-i18n`. Qualquer texto novo leva as 5 línguas: uma chave em falta mostra o português, sem erro. Um segundo bloco mais abaixo (`const extra`) repete algumas chaves e ganha ao primeiro.
 - Comentários no código em português, como o resto do projeto.
 - Ids BIGINT chegam do Postgres como texto: comparar com `String()`/`Number()`.
-- `MIGRATIONS` em `backend/src/app.js` corre inteira sempre que `SCHEMA_VERSION` sobe: cada passo tem de poder correr várias vezes sem estragar dados.
+- `MIGRATIONS` em `backend/src/app.js` é o esquema verdadeiro da base de dados (o `seed/schema.sql` está desatualizado). Tabela ou coluna nova = passo novo em `MIGRATIONS` + subir `SCHEMA_VERSION`. A lista corre inteira sempre que `SCHEMA_VERSION` sobe: cada passo tem de poder correr várias vezes sem estragar dados.
 - Todo o texto vindo de utilizadores ou da base de dados é escapado antes de ir para o HTML.
 
 ## Regras do dono (não desfazer sem perguntar)
@@ -38,6 +101,7 @@ Marketplace de empresas de construção e serviços. Responder ao dono em portug
 ## Base de dados de produção
 - O plano do Neon tem limites; trabalho pesado pode esgotá-los e deitar o site abaixo. Antes de alterações em massa, perguntar ao dono. Um erro 402 do Neon é para parar e avisar.
 - Scripts contra produção: no máximo 4 ligações em paralelo, fora das horas de tráfego.
+- Os scripts em `hive/scripts/impic/`, o `claim-campaign.js` e o `regeo-cp7.js` ligam-se à base de produção (`DATABASE_URL` ou `.env.diag` na raiz). Os de `impic/` só gravam com `--gravar` (ver o README dessa pasta) e a campanha só envia emails às empresas com `--enviar`; o `regeo-cp7.js` grava logo, sem ensaio.
 - Testes não fazem pedidos de escrita ao site real (formulários, contas, mensagens, rotas de cron): só pedidos GET.
 
 ## Segredos
