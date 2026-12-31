@@ -15,8 +15,7 @@
  * Sanidade: novo ponto a ≤35 km e >50 m do antigo. Cada update fica em
  * regeo-log.jsonl (id, antes, depois, fonte) para reversão.
  *
- * Uso (porta 5432 bloqueada → driver HTTP do Neon):
- *   npm i @neondatabase/serverless   (onde correr o script)
+ * Uso (`npm install` em hive/ antes; no Supabase, o endereço do pooler, porta 6543):
  *   DATABASE_URL=postgres://... node hive/scripts/regeo-cp7.js
  *   (sem DATABASE_URL no ambiente, lê .env.diag na raiz do workspace)
  *
@@ -25,14 +24,7 @@
 const fs = require('fs');
 const path = require('path');
 
-function dbUrl() {
-  if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
-  const f = path.resolve(__dirname, '..', '..', '.env.diag');
-  const m = fs.readFileSync(f, 'utf8').match(/DATABASE_URL=(.+)/);
-  return m[1].trim().replace(/^"|"$/g, '');
-}
-const { neon } = require('@neondatabase/serverless');
-const sql = neon(dbUrl());
+const { sql } = require('./ligacao');
 
 const LOG = path.join(process.cwd(), 'regeo-log.jsonl');
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));

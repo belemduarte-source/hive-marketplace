@@ -1,9 +1,10 @@
 {
+  "regions": ["cdg1"],
   "version": 2,
   "outputDirectory": "frontend",
   "git": {
     "deploymentEnabled": {
-      "melhorias-fase-1": false
+      "melhorias-fase-1": false, "bd-supabase": false
     }
   },
   "crons": [

@@ -27,7 +27,7 @@
  * resposta automática a apontar para o formulário (ou usar um CAMPAIGN_FROM
  * noreply@ real).
  *
- * Uso (porta 5432 bloqueada → driver HTTP do Neon; DATABASE_URL e SMTP_* vêm
+ * Uso (`npm install` em hive/ antes; DATABASE_URL (pooler, porta 6543) e SMTP_* vêm
  * do .env.diag na raiz do workspace quando não estão no ambiente):
  *   node hive/scripts/claim-campaign.js              # dry-run: contagens + exemplo
  *   node hive/scripts/claim-campaign.js --empresa 61611   # exemplo com essa ficha
@@ -61,11 +61,7 @@ const crypto = require('crypto');
   }
 })();
 
-let neon;
-try { ({ neon } = require('@neondatabase/serverless')); }
-catch (_) { ({ neon } = require(path.resolve(__dirname, '..', 'backend', 'node_modules', '@neondatabase', 'serverless'))); }
-const sql = neon(process.env.DATABASE_URL);
-const q = (text, params = []) => sql.query(text, params);
+const { q } = require('./ligacao');
 const { createTransporter, deliver, esc } = require('../backend/src/email');
 
 // ── Argumentos ───────────────────────────────────────────────────────────────
