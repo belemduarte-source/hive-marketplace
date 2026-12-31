@@ -3,7 +3,7 @@
   "outputDirectory": "frontend",
   "git": {
     "deploymentEnabled": {
-      "melhorias-fase-1": false
+      "melhorias-fase-1": false, "pesquisa-no-servidor": false
     }
   },
   "crons": [

@@ -1016,6 +1016,21 @@ const MIGRATIONS = [
   `ALTER TABLE tender_proposals ADD COLUMN IF NOT EXISTS vat_rate NUMERIC(4,2)`,
   // v22: tentativas de envio de cada pedido de orçamento (o reenvio diário para à terceira)
   `ALTER TABLE quote_request_recipients ADD COLUMN IF NOT EXISTS attempts INT NOT NULL DEFAULT 0`,
+
+  // ── Pesquisa no servidor (pesquisa.js) ──
+  // Sem acentos nem pontuação: tem de dar o mesmo que norm() em pesquisa.js.
+  // Só índices sobre expressões: nenhuma coluna nova, a tabela não é reescrita.
+  `CREATE OR REPLACE FUNCTION hivex_norm(text) RETURNS text
+     LANGUAGE sql IMMUTABLE PARALLEL SAFE
+     AS $f$ SELECT btrim(regexp_replace(lower(regexp_replace(normalize(coalesce($1, ''), NFD), '[\\u0300-\\u036f]', '', 'g')), '[^[:alnum:]]+', ' ', 'g')) $f$`,
+  `CREATE OR REPLACE FUNCTION hivex_procura(text, text, text[]) RETURNS text
+     LANGUAGE sql IMMUTABLE PARALLEL SAFE
+     AS $f$ SELECT public.hivex_norm(coalesce($1, '') || ' ' || coalesce($2, '') || ' ' || public.hivex_arr2txt($3)) $f$`,
+  `CREATE INDEX IF NOT EXISTS idx_companies_procura_trgm ON companies USING GIN (hivex_procura(name, cae, tags) gin_trgm_ops)`,
+  `CREATE INDEX IF NOT EXISTS idx_companies_nome_norm_trgm ON companies USING GIN (hivex_norm(name) gin_trgm_ops)`,
+  `CREATE INDEX IF NOT EXISTS idx_companies_cidade_norm ON companies (hivex_norm(city))`,
+  `CREATE INDEX IF NOT EXISTS idx_companies_cidade_curta ON companies (hivex_norm(split_part(city, '(', 1)))`,
+  `CREATE INDEX IF NOT EXISTS idx_companies_cidade_trgm ON companies USING GIN (hivex_norm(city) gin_trgm_ops)`,
 ];
 
 // Version sentinel: bump this integer WHENEVER a statement is added to
@@ -1024,7 +1039,7 @@ const MIGRATIONS = [
 // on mismatch (or missing table) they run everything and store the new
 // version. Unlike the old column-existence sentinel this can never skip DROP
 // migrations, because the version is written only after a full run.
-const SCHEMA_VERSION = 22; // v22: vat_rate nas propostas, attempts nos pedidos
+const SCHEMA_VERSION = 23; // v23: índices da pesquisa no servidor
 // v20: Marketplace (obra_posts, obra_proposals, obra_files, obra_views, obra_notices)
 
 async function ensureSchema() {

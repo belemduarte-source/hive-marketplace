@@ -178,19 +178,20 @@ router.get('/totals', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
-// Serve o logo de uma empresa como imagem cacheável (a lista envia apenas o
-// URL). O ?v= no URL versiona o cache imutável — logo novo = URL novo.
-// GET /api/companies/search?q= — autocomplete server-side (pg_trgm).
+// Pesquisa, mapa, contagens e terras: o site pede só o que mostra (ver ../pesquisa.js)
+require('../pesquisa').montar(router, { COLS: COLS_COMPACTAS, compactRow });
+
+// GET /api/companies/search?q= — sugestões de nomes (sem acentos, com gralhas).
 // Tem de estar ANTES de GET /:id (sem regex), senão "search" era lido como id.
 router.get('/search', async (req, res, next) => {
   try {
-    const q = String(req.query.q || '').trim().slice(0, 80);
+    const q = require('../pesquisa').norm(String(req.query.q || '').slice(0, 80));
     if (q.length < 2) return res.json([]);
     const { rows } = await pool.query(
       `SELECT id, name, city, country, sector
          FROM companies
-        WHERE status = 'approved' AND (name ILIKE '%' || $1 || '%' OR name % $1)
-        ORDER BY similarity(name, $1) DESC, rating DESC NULLS LAST
+        WHERE status = 'approved' AND (hivex_norm(name) LIKE '%' || $1 || '%' OR name % $1)
+        ORDER BY (hivex_norm(name) LIKE $1 || '%') DESC, similarity(name, $1) DESC, rating DESC NULLS LAST
         LIMIT 10`, [q]);
     res.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
     res.json(rows);
