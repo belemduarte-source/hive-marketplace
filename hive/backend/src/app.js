@@ -1014,6 +1014,8 @@ const MIGRATIONS = [
   // v22: taxa das propostas com "acresce IVA", para as comparar pelo total (NULL = não indicada)
   `ALTER TABLE obra_proposals ADD COLUMN IF NOT EXISTS vat_rate NUMERIC(4,2)`,
   `ALTER TABLE tender_proposals ADD COLUMN IF NOT EXISTS vat_rate NUMERIC(4,2)`,
+  // v22: tentativas de envio de cada pedido de orçamento (o reenvio diário para à terceira)
+  `ALTER TABLE quote_request_recipients ADD COLUMN IF NOT EXISTS attempts INT NOT NULL DEFAULT 0`,
 ];
 
 // Version sentinel: bump this integer WHENEVER a statement is added to
@@ -1022,7 +1024,7 @@ const MIGRATIONS = [
 // on mismatch (or missing table) they run everything and store the new
 // version. Unlike the old column-existence sentinel this can never skip DROP
 // migrations, because the version is written only after a full run.
-const SCHEMA_VERSION = 22; // v22: vat_rate nas propostas
+const SCHEMA_VERSION = 22; // v22: vat_rate nas propostas, attempts nos pedidos
 // v20: Marketplace (obra_posts, obra_proposals, obra_files, obra_views, obra_notices)
 
 async function ensureSchema() {

@@ -351,9 +351,88 @@ router.get('/claims/mine', requireAuth, async (req, res, next) => {
 const AREAS_IRMAS = [['picheleiros', 'canalizacao_saneamento']];
 
 // ── QUOTE REQUESTS (RFQ) ──────────────────────────────────────────────────────
+// Envia o pedido a uma empresa (linha de quote_request_recipients). Serve o envio
+// logo a seguir ao pedido e o reenvio diário; cada tentativa fica contada antes de
+// começar, para um envio que pare a meio também contar.
+const RFQ_TENTATIVAS = 3;
+async function _enviarPedido(id) {
+  const { rows } = await pool.query(
+    `UPDATE quote_request_recipients r SET attempts = r.attempts + 1
+       FROM quote_requests q, companies c
+      WHERE r.id = $1 AND r.status <> 'sent' AND r.attempts < $2 AND q.id = r.request_id AND c.id = r.company_id
+      RETURNING r.id, r.email, r.company_id, q.client_name, q.client_email, q.client_phone, q.description, q.city,
+                q.timeline, q.budget_range, c.name AS company_name, c.created_by`, [id, RFQ_TENTATIVAS]);
+  const r = rows[0];
+  if (!r) return false;
+  const reclamada = r.created_by != null && Number(r.created_by) !== 7;
+  const optout = `https://www.hivex.pt/api/quote-requests/optout?e=${encodeURIComponent(r.email)}&t=${_optoutToken(r.email)}`;
+  try {
+    const envio = await sendBrandedEmail({
+      to: r.email,
+      replyTo: r.client_email,
+      subject: `[Hivex] Novo pedido de orçamento${r.city ? ' em ' + r.city : ''} — ${r.client_name}`,
+      title: 'Hivex — Novo pedido de orçamento',
+      headers: {
+        'List-Unsubscribe': `<${optout}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
+      bodyHtml: `
+        <p>A empresa <strong>${esc(r.company_name)}</strong> recebeu um novo pedido de orçamento através do Hivex Marketplace:</p>
+        <table style="width:100%;border-collapse:collapse;margin:14px 0">
+          <tr style="background:#f9fafb"><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb;width:32%">Cliente</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(r.client_name)}${r.client_phone ? ' · ' + esc(r.client_phone) : ''}</td></tr>
+          <tr><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb">Local</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(r.city || '—')}</td></tr>
+          <tr style="background:#f9fafb"><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb">Prazo desejado</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(r.timeline || 'a definir')}</td></tr>
+          <tr><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb">Orçamento indicativo</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(r.budget_range || 'a definir')}</td></tr>
+        </table>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px 18px;margin-bottom:18px"><p style="margin:0;white-space:pre-wrap">${esc(r.description)}</p></div>
+        ${reclamada ? `
+        <p style="text-align:center;margin:24px 0"><a href="https://www.hivex.pt/?pedidos=recebidos" style="display:inline-block;background:#2563eb;color:#fff;padding:13px 30px;border-radius:8px;text-decoration:none;font-weight:700">Ver e responder na Hivex</a></p>
+        <p>Também pode <strong>responder diretamente a este email</strong>: a resposta vai para o cliente (${esc(r.client_email)}).</p>` : `
+        <p><strong>Responda diretamente a este email</strong> para enviar a sua proposta ao cliente (${esc(r.client_email)}).</p>
+        ${companyReplyCtaHtml({ id: r.company_id, name: r.company_name, created_by: r.created_by })}`}
+        <p style="color:#9ca3af;font-size:12px;margin-bottom:0">Recebeu este pedido porque a ${esc(r.company_name)} está na Hivex na área pedida por este cliente. É um pedido do cliente, não publicidade. <a href="${optout}" style="color:#9ca3af">Não quero receber pedidos de orçamento por email</a>.</p>`,
+    });
+    if (envio === null) throw new Error('nenhum fornecedor de email configurado');
+  } catch (e) {
+    await pool.query(`UPDATE quote_request_recipients SET status = 'failed' WHERE id = $1`, [r.id]).catch(() => {});
+    throw e;
+  }
+  await pool.query(`UPDATE quote_request_recipients SET status = 'sent', sent_at = NOW() WHERE id = $1`, [r.id]);
+  return true;
+}
+// `empresas` vem da mais próxima para a mais distante
+function _respostaPedido(empresas) {
+  const km = (c) => Math.max(1, Math.round(c.km));
+  return {
+    ok: true, notified: empresas.length, maxKm: empresas.length ? km(empresas[empresas.length - 1]) : null,
+    empresas: empresas.map(c => ({ id: Number(c.id), name: nomeLegivel(c.name, c.country), city: c.city || null, km: km(c) })),
+  };
+}
+// Reenvio diário dos pedidos que falharam ou ficaram a meio, só dos últimos 2 dias e
+// só às mesmas empresas; quem entretanto recusou emails já não recebe.
+async function reenviarPedidos() {
+  const { rows } = await pool.query(
+    `SELECT r.id FROM quote_request_recipients r JOIN companies c ON c.id = r.company_id
+      WHERE r.status IN ('failed', 'pending') AND r.attempts < $1
+        AND r.created_at BETWEEN NOW() - INTERVAL '48 hours' AND NOW() - INTERVAL '10 minutes'
+        AND c.status = 'approved'
+        AND NOT EXISTS (SELECT 1 FROM email_optouts o WHERE o.email = lower(trim(r.email)))
+      ORDER BY r.id LIMIT 30`, [RFQ_TENTATIVAS]);
+  // No máximo 40 s: o mesmo cron ainda tem as outras tarefas do dia
+  const fim = Date.now() + 40000;
+  let enviados = 0;
+  for (const r of rows) {
+    if (Date.now() > fim) break;
+    try { if (await _enviarPedido(r.id)) enviados++; }
+    catch (e) { console.error(`[rfq] reenvio ${r.id}:`, e.message); }
+  }
+  return { tentados: rows.length, enviados };
+}
+
 // POST /api/quote-requests — guest-friendly (name+email) or logged in.
 // Broadcasts to the nearest matching companies (same sector, ≤10 companies).
 router.post('/quote-requests', optionalAuth, async (req, res, next) => {
+  let db = null; // ligação da transação, enquanto estiver aberta
   try {
     const b = req.body || {};
     if (b.website) return res.json({ ok: true, notified: 0 }); // honeypot
@@ -378,16 +457,41 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
     if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
       return res.status(422).json({ error: 'Não reconhecemos a localidade. Escreva a cidade, vila ou freguesia.', code: 'LOCAL_DESCONHECIDO' });
     }
+    const provada = req.user ? await emailProvado(req.user.id) : false;
+
+    // Pedido e destinatários entram juntos ou não entra nada. Os pedidos do mesmo
+    // email passam um de cada vez, para o segundo já ver o primeiro.
+    db = await pool.connect();
+    await db.query('BEGIN');
+    await db.query(`SELECT pg_advisory_xact_lock(hashtext('rfq'), hashtext(lower($1)))`, [email]);
+    const recusa = async (codigo, error) => { await db.query('ROLLBACK'); return res.status(codigo).json({ error }); };
+
+    // O mesmo pedido outra vez em 10 minutos (rede lenta, segundo toque): a resposta
+    // é a do primeiro e as empresas não recebem outro email.
+    const { rows: iguais } = await db.query(
+      `SELECT id FROM quote_requests
+        WHERE lower(client_email) = lower($1) AND sector = $2 AND description = $3 AND city IS NOT DISTINCT FROM $4
+          AND created_at > NOW() - INTERVAL '10 minutes' ORDER BY id DESC LIMIT 1`, [email, sector, description, city]);
+    if (iguais[0]) {
+      const { rows: ja } = await db.query(
+        `SELECT c.id, c.name, c.city, c.country,
+                6371 * acos(least(1, greatest(-1, sin(radians($2::float8)) * sin(radians(c.lat::float8))
+                  + cos(radians($2::float8)) * cos(radians(c.lat::float8)) * cos(radians(c.lng::float8 - $3::float8))))) AS km
+           FROM quote_request_recipients r JOIN companies c ON c.id = r.company_id
+          WHERE r.request_id = $1 ORDER BY km, c.id`, [iguais[0].id, lat, lng]);
+      await db.query('COMMIT');
+      return res.status(200).json({ ..._respostaPedido(ja), repetido: true });
+    }
+
     // Limites na BD (os de IP contam-se em cada instância): cada pedido envia até 11 emails
-    const { rows: hoje } = await pool.query(
+    const { rows: hoje } = await db.query(
       `SELECT COUNT(*) FILTER (WHERE lower(client_email) = lower($1))::int AS meus,
               COUNT(*) FILTER (WHERE client_user_id IS NULL OR client_user_id NOT IN (SELECT id FROM users WHERE email_proven_at IS NOT NULL))::int AS todos
          FROM quote_requests WHERE created_at > NOW() - INTERVAL '24 hours' AND notified_count > 0`, [email]);
-    const provada = req.user ? await emailProvado(req.user.id) : false;
-    if (hoje[0].meus >= 8) return res.status(429).json({ error: 'Já fez vários pedidos hoje. Tente novamente amanhã.' });
-    if (!provada && hoje[0].todos >= 300) return res.status(429).json({ error: 'Estamos a receber demasiados pedidos. Tente novamente mais tarde.' });
+    if (hoje[0].meus >= 8) return await recusa(429, 'Já fez vários pedidos hoje. Tente novamente amanhã.');
+    if (!provada && hoje[0].todos >= 300) return await recusa(429, 'Estamos a receber demasiados pedidos. Tente novamente mais tarde.');
 
-    const { rows: reqRows } = await pool.query(
+    const { rows: reqRows } = await db.query(
       `INSERT INTO quote_requests (client_user_id, client_name, client_email, client_phone, sector, description, city, lat, lng, timeline, budget_range)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`,
       [req.user ? req.user.id : null, name, email, phone, sector, description, city,
@@ -405,7 +509,7 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
     const { SQL_CONVIDAVEL } = require('./tenders');
     const areas = AREAS_IRMAS.find(g => g.includes(sector)) || [sector];
     const ilhas = lng < -15 && lng > -32 && lat > 32 && lat < 40.5;
-    const { rows: matches } = await pool.query(
+    const { rows: matches } = await db.query(
       `SELECT * FROM (
         SELECT c.id, c.name, c.city, c.country, lower(trim(c.email)) AS email, c.created_by,
                6371 * acos(least(1, greatest(-1, sin(radians($2::float8)) * sin(radians(c.lat::float8))
@@ -429,57 +533,21 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
       picked.push(c);
       if (picked.length >= 10) break;
     }
-    const maxKm = picked.length ? Math.max(1, Math.round(picked[picked.length - 1].km)) : null;
+    const resposta = _respostaPedido(picked), maxKm = resposta.maxKm;
     if (picked.length) {
-      await pool.query(
+      const { rows: envios } = await db.query(
         `INSERT INTO quote_request_recipients (request_id, company_id, email)
-         SELECT $1, unnest($2::bigint[]), unnest($3::text[]) ON CONFLICT DO NOTHING`,
+         SELECT $1, unnest($2::bigint[]), unnest($3::text[]) RETURNING id, company_id`,
         [requestId, picked.map(c => c.id), picked.map(c => c.email)]);
+      for (const c of picked) c.envio = envios.find(e => String(e.company_id) === String(c.id)).id;
     }
+    await db.query(`UPDATE quote_requests SET notified_count = $1 WHERE id = $2`, [picked.length, requestId]);
+    await db.query('COMMIT');
+    db.release(); db = null;
 
-    const budgetLabel = budget || 'a definir';
-    const timelineLabel = timeline || 'a definir';
     for (const co of picked) {
       const reclamada = co.created_by != null && Number(co.created_by) !== 7;
-      const optout = `https://www.hivex.pt/api/quote-requests/optout?e=${encodeURIComponent(co.email)}&t=${_optoutToken(co.email)}`;
-      deferEmail(async () => {
-        try {
-          const envio = await sendBrandedEmail({
-            to: co.email,
-            replyTo: email,
-            subject: `[Hivex] Novo pedido de orçamento${city ? ' em ' + city : ''} — ${name}`,
-            title: 'Hivex — Novo pedido de orçamento',
-            headers: {
-              'List-Unsubscribe': `<${optout}>`,
-              'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
-            },
-            bodyHtml: `
-              <p>A empresa <strong>${esc(co.name)}</strong> recebeu um novo pedido de orçamento através do Hivex Marketplace:</p>
-              <table style="width:100%;border-collapse:collapse;margin:14px 0">
-                <tr style="background:#f9fafb"><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb;width:32%">Cliente</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(name)}${phone ? ' · ' + esc(phone) : ''}</td></tr>
-                <tr><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb">Local</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(city || '—')}</td></tr>
-                <tr style="background:#f9fafb"><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb">Prazo desejado</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(timelineLabel)}</td></tr>
-                <tr><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb">Orçamento indicativo</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(budgetLabel)}</td></tr>
-              </table>
-              <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px 18px;margin-bottom:18px"><p style="margin:0;white-space:pre-wrap">${esc(description)}</p></div>
-              ${reclamada ? `
-              <p style="text-align:center;margin:24px 0"><a href="https://www.hivex.pt/?pedidos=recebidos" style="display:inline-block;background:#2563eb;color:#fff;padding:13px 30px;border-radius:8px;text-decoration:none;font-weight:700">Ver e responder na Hivex</a></p>
-              <p>Também pode <strong>responder diretamente a este email</strong>: a resposta vai para o cliente (${esc(email)}).</p>` : `
-              <p><strong>Responda diretamente a este email</strong> para enviar a sua proposta ao cliente (${esc(email)}).</p>
-              ${companyReplyCtaHtml(co)}`}
-              <p style="color:#9ca3af;font-size:12px;margin-bottom:0">Recebeu este pedido porque a ${esc(co.name)} está na Hivex na área pedida por este cliente. É um pedido do cliente, não publicidade. <a href="${optout}" style="color:#9ca3af">Não quero receber pedidos de orçamento por email</a>.</p>`,
-          });
-          if (envio === null) throw new Error('nenhum fornecedor de email configurado');
-          await pool.query(
-            `UPDATE quote_request_recipients SET status = 'sent', sent_at = NOW() WHERE request_id = $1 AND company_id = $2`,
-            [requestId, co.id]);
-        } catch (e) {
-          await pool.query(
-            `UPDATE quote_request_recipients SET status = 'failed' WHERE request_id = $1 AND company_id = $2`,
-            [requestId, co.id]).catch(() => {});
-          throw e;
-        }
-      }, `RFQ ${requestId} → company ${co.id}`);
+      deferEmail(() => _enviarPedido(co.envio), `RFQ ${requestId} → company ${co.id}`);
       // Aviso no telemóvel de quem gere a ficha (Web Push; FCM na app nativa
       // quando estiver configurado) — quem responde primeiro costuma ganhar
       if (reclamada) {
@@ -488,8 +556,6 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
         `push RFQ ${requestId} → company ${co.id}`);
       }
     }
-
-    await pool.query(`UPDATE quote_requests SET notified_count = $1 WHERE id = $2`, [picked.length, requestId]);
 
     // Confirmation to the client (sem empresas para avisar, o ecrã já o diz).
     if (picked.length) {
@@ -506,11 +572,11 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
       }), `RFQ ${requestId} confirmation`);
     }
 
-    res.status(201).json({
-      ok: true, notified: picked.length, maxKm,
-      empresas: picked.map(c => ({ id: Number(c.id), name: nomeLegivel(c.name, c.country), city: c.city || null, km: Math.max(1, Math.round(c.km)) })),
-    });
-  } catch (e) { next(e); }
+    res.status(201).json(resposta);
+  } catch (e) {
+    if (db) await db.query('ROLLBACK').catch(() => {});
+    next(e);
+  } finally { if (db) db.release(); }
 });
 
 // GET /api/quote-requests/mine — "Os meus orçamentos": os pedidos do cliente
@@ -807,6 +873,9 @@ router.get('/messages/purge', async (req, res) => {
   // vercel.json — não mexe no limite de crons do plano).
   let pedidos = null;
   try { pedidos = await sendReviewRequests(); } catch (e) { console.error('[review-requests]', e.message); }
+  // Pedidos de orçamento cujo email a uma empresa falhou
+  let orcamentosReenviados = null;
+  try { orcamentosReenviados = await reenviarPedidos(); } catch (e) { console.error('[rfq] reenvio:', e.message); }
   // Concursos: resumos de prazo, convites por enviar e retenção dos anexos.
   let concursos = null;
   try { concursos = await require('./tenders').manutencaoConcursos(); } catch (e) { console.error('[concursos] manutenção:', e.message); }
@@ -821,7 +890,7 @@ router.get('/messages/purge', async (req, res) => {
   // envio 1 hora; depois disso a linha só guardava o email de quem o pediu.
   let codigosApagados = null;
   try { codigosApagados = await purgeLoginCodes(); } catch (e) { console.error('[auth] retenção dos códigos:', e.message); }
-  res.json({ ok: true, pedidosAvaliacao: pedidos, concursos, obras, orcamentosApagados, codigosApagados });
+  res.json({ ok: true, pedidosAvaliacao: pedidos, orcamentosReenviados, concursos, obras, orcamentosApagados, codigosApagados });
 });
 async function purgeQuoteRequests() {
   const r = await pool.query(`DELETE FROM quote_requests WHERE created_at < NOW() - INTERVAL '12 months'`);

@@ -138,6 +138,7 @@ const translations = {
     sdDiaUnid:'d',
     sdOrcSemEmpresas1:'1 não chegou a nenhuma empresa',
     sdConvFalhados1:'1 não chegou a ser enviado (erro no email)',
+    sdOrcFalhados:'{n} emails de pedidos não chegaram às empresas', sdOrcFalhados1:'1 email de pedido não chegou à empresa',
     sdConcAbertos1:'1 ainda a receber propostas',
     sdConcRecusas1:'1 convite respondeu «não vamos concorrer»',
     sdConcComPropostaN1:'{a} de 1 concurso',
@@ -1202,6 +1203,7 @@ const translations = {
     sdDiaUnid:'d',
     sdOrcSemEmpresas1:'1 reached no company',
     sdConvFalhados1:'1 was never sent (email error)',
+    sdOrcFalhados:'{n} request emails did not reach the companies', sdOrcFalhados1:'1 request email did not reach the company',
     sdConcAbertos1:'1 still taking proposals',
     sdConcRecusas1:'1 invitation answered “We won’t bid”',
     sdConcComPropostaN1:'{a} of 1 tender',
@@ -2257,6 +2259,7 @@ const translations = {
     sdDiaUnid:'j',
     sdOrcSemEmpresas1:'1 n’a atteint aucune entreprise',
     sdConvFalhados1:'1 n’a jamais été envoyée (erreur d’email)',
+    sdOrcFalhados:'{n} emails de demande ne sont pas parvenus aux entreprises', sdOrcFalhados1:'1 email de demande n’est pas parvenu à l’entreprise',
     sdConcAbertos1:'1 reçoit encore des propositions',
     sdConcRecusas1:'1 invitation a répondu « Nous ne soumissionnerons pas »',
     sdConcComPropostaN1:'{a} sur 1 appel d’offres',
@@ -3316,6 +3319,7 @@ const translations = {
     sdDiaUnid:'d',
     sdOrcSemEmpresas1:'1 no llegó a ninguna empresa',
     sdConvFalhados1:'1 no llegó a enviarse (error de email)',
+    sdOrcFalhados:'{n} emails de solicitudes no llegaron a las empresas', sdOrcFalhados1:'1 email de solicitud no llegó a la empresa',
     sdConcAbertos1:'1 aún recibe propuestas',
     sdConcRecusas1:'1 invitación respondió «No nos presentaremos»',
     sdConcComPropostaN1:'{a} de 1 concurso',
@@ -4367,6 +4371,7 @@ const translations = {
     sdDiaUnid:'T',
     sdOrcSemEmpresas1:'1 hat kein Unternehmen erreicht',
     sdConvFalhados1:'1 wurde nie versendet (E-Mail-Fehler)',
+    sdOrcFalhados:'{n} Anfrage-E-Mails haben die Firmen nicht erreicht', sdOrcFalhados1:'1 Anfrage-E-Mail hat die Firma nicht erreicht',
     sdConcAbertos1:'1 nimmt noch Angebote an',
     sdConcRecusas1:'1 Einladung mit „Wir bieten nicht“ beantwortet',
     sdConcComPropostaN1:'{a} von 1 Ausschreibung',
@@ -21958,6 +21963,7 @@ function _sdCanalHtml(c, k, rot, slot) {
   const den = k === 'orcamentos' ? c.enviados : c.pedidos;
   const avisos = [];
   if (k === 'orcamentos' && c.sem_empresas > 0) avisos.push(_sdN(c.sem_empresas, 'sdOrcSemEmpresas'));
+  if (k === 'orcamentos' && c.falhados > 0) avisos.push(_sdN(c.falhados, 'sdOrcFalhados'));
   if (k === 'convites' && c.falhados > 0) avisos.push(_sdN(c.falhados, 'sdConvFalhados'));
   let corpo;
   if (!c.pedidos) corpo = '<div class="sd-valor sd-valor-vazio">—</div><div class="sd-rotulo">' + escHtml(t('sdSemPedidos')) + '</div>';
