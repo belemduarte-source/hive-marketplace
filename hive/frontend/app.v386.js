@@ -6110,7 +6110,12 @@ function lpOpenCompany(companyId) {
 (function _carregarTotais() {
   try {
     apiFetch('/companies/totals').then(t => {
-      if (t && t.total > 0) { window._hxTotals = t; try { updateLandingStats(); } catch (_) {} }
+      if (t && t.total > 0) {
+        window._hxTotals = t;
+        try { updateLandingStats(); } catch (_) {}
+        try { renderCountryPills(); if (window._mapEverShown) _maybeFocusVisitorCountry(); } catch (_) {}
+        _garantirPaisesAVista();
+      }
     }).catch(() => {});
   } catch (_) {}
 })();
@@ -6684,6 +6689,7 @@ function _saveFavs() {
 // locally. Called once after login (and on page load if a session is already
 // active). Safe to call repeatedly.
 async function syncFavouritesFromServer() {
+  _juntarMinhas();
   if (!_isLoggedIn()) return;
   try {
     // If there are local-only favourites, push them up first so we don't
@@ -6756,12 +6762,23 @@ function _updateFavBadge() {
   else { badge.hidden = true; }
 }
 
+const _favPedidas = new Set();
 function openMyFavourites() {
   const ov = document.getElementById('favOverlay');
   if (!ov) return;
   const body = document.getElementById('favBody');
   if (!body) return;
   const ids = [..._favIds];
+  // guardadas de um país ainda por carregar: vêm uma a uma, e a lista redesenha-se
+  const faltam = ids.filter(id => !_favPedidas.has(id) && !companies.some(c => Number(c.id) === id)).slice(0, 20);
+  if (faltam.length) {
+    faltam.forEach(id => _favPedidas.add(id));
+    Promise.all(faltam.map(id => api.getCompany(id).catch(() => null))).then(fs => {
+      fs = fs.filter(f => f && f.id && !companies.some(c => c.id === Number(f.id)));
+      fs.forEach(f => companies.push(dbRowToCompany(f)));
+      if (fs.length && ov.classList.contains('open')) openMyFavourites();
+    });
+  }
   if (ids.length === 0) {
     body.innerHTML = '<div style="text-align:center;color:var(--muted);padding:32px 12px;font-size:13px">Nenhuma empresa guardada ainda.<br><span style="font-size:12px">Toque na ☆ de uma empresa na pesquisa para a guardar aqui.</span></div>';
   } else {
@@ -7235,11 +7252,14 @@ async function loadCompaniesFromDB(opts) {
     if (veioDaRede) { try { _idbCatalogo('put', data, { tNaoPT: _tNaoPTherdado }); } catch (_) {} }
     // Clear only now that fresh data is in hand — clearing before the await
     // would let a failed background refresh wipe what's already on screen.
+    const _novos = new Set((data || []).map(r => Number(r.id)));
+    const _deFora = companies.filter(c => String(c.country || 'pt').toLowerCase() !== 'pt' && !_novos.has(c.id));
     companies.length = 0;
     if (data && data.length > 0) {
       // Sort featured companies to top client-side (avoids full-table-scan ORDER BY in DB)
       data.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
       data.forEach(row => companies.push(dbRowToCompany(row)));
+      _deFora.forEach(c => companies.push(c));   // países já trazidos pelo mapa
       nextCompanyId = computeNextCompanyId(companies, nextCompanyId);
     }
   } catch(e) {
@@ -7367,45 +7387,14 @@ async function loadCompaniesFromDB(opts) {
   // `!opts.refresh` é essencial: sem isso um refresh agendava outro refresh,
   // em ciclo infinito de pedidos.
   if (scoped && !loadErrMsg && !(opts && opts.refresh)) {
-    // O catálogo completo são 47k+ empresas — ~32MB em ~48 pedidos. Em
-    // telemóvel ou rede lenta/poupança de dados isso é castigo puro: o
-    // mercado principal (PT) já está carregado e a pesquisa fora de PT vai ao
-    // servidor. Nesses casos carrega-se só a pedido (ver flyToCountry).
-    if (_deveCarregarCatalogoTodo()) {
-      setTimeout(() => { loadCompaniesFromDB({ full: true }).catch(() => {}); }, 2500);
-    } else if (!veioDaRede) {
-      // Móvel/rede lenta que pintou a partir do snapshot: refresca só PT
-      // (barato) para o snapshot não envelhecer nem mostrar empresas removidas.
-      setTimeout(() => { loadCompaniesFromDB({ refresh: true }).catch(() => {}); }, 3000);
-    }
+    // O catálogo completo são 44k+ empresas em ~48 pedidos: lê-lo em cada visita
+    // esgota a quota da base de dados. O mapa traz os países que mostra
+    // (_garantirPaisesAVista) e a pesquisa fora deles vai ao servidor.
+    // Pintou a partir da cópia local: refresca só PT (barato), para ela não
+    // envelhecer nem mostrar empresas removidas.
+    if (!veioDaRede) setTimeout(() => { loadCompaniesFromDB({ refresh: true }).catch(() => {}); }, 3000);
   }
-  // Países carregados a pedido (garantirPais) vivem só em memória, não no
-  // snapshot — um rebuild scoped apagava-os do mapa enquanto o utilizador os
-  // via (corrida real: tocar num país antes do refresh dos 3s). Recarrega-os.
-  if (scoped && !loadErrMsg && _paisesCarregados.size > 1) {
-    for (const cc of [..._paisesCarregados]) {
-      if (cc === 'pt') continue;
-      _paisesCarregados.delete(cc);
-      try { garantirPais(cc); } catch (_) {}
-    }
-  }
-}
-
-// Vale a pena pré-carregar o catálogo internacional inteiro em fundo?
-// Não em móvel, 2G real ou modo de poupança de dados.
-// NÃO se salta por effectiveType '3g': o Chrome rotula '3g' ligações
-// perfeitamente normais (basta RTT alto), e saltar por isso deixava o desktop
-// "às vezes" só com empresas PT — o sintoma reportado pelo utilizador.
-function _deveCarregarCatalogoTodo() {
-  try {
-    const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (c) {
-      if (c.saveData) return false;
-      if (/(^|-)2g$/.test(c.effectiveType || '')) return false; // slow-2g, 2g
-    }
-    if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) return false;
-  } catch (_) {}
-  return true;
+  if (!loadErrMsg) { _garantirPaisesAVista(); _juntarMinhas(); }
 }
 
 // Garante que as empresas de um país estão carregadas (usado quando o
@@ -7423,17 +7412,57 @@ async function garantirPais(cc) {
     const novos = lista.map(dbRowToCompany).filter(c => !vistos.has(c.id));
     if (!novos.length) return;
     companies.push(...novos);
+    _suggestIndex = null;   // as terras deste país passam a aparecer nas sugestões
     novos.forEach(c => { try { addCompanyMarker(c); } catch (_) {} });
     try { applyFilters.now ? applyFilters.now() : applyFilters(); } catch (_) {}
   } catch (_) { _paisesCarregados.delete(cc); }
 }
 window.garantirPais = garantirPais;
 
+// Computador: traz os países que o mapa está a mostrar. Ao afastar tudo, vêm todos.
+// As zonas de cada país vêm de /companies/totals; sem mapa não faz nada.
+let _paisesVistaT = null;
+function _garantirPaisesAVista() {
+  clearTimeout(_paisesVistaT);
+  _paisesVistaT = setTimeout(() => {
+    const P = window._hxTotals && window._hxTotals.paises, v = _nearbyViewBounds();
+    if (!P || !v || !companies.length) return;
+    for (const cc in P) {
+      const [, sul, oeste, norte, este] = P[cc];
+      if (sul <= v.n && norte >= v.s && oeste <= v.e && este >= v.w) garantirPais(cc);
+    }
+  }, 400);
+}
+
+// As fichas de quem tem sessão chegam frescas e de qualquer país: a lista pública
+// pode ter até 6 h e só traz os países à vista.
+async function _juntarMinhas() {
+  if (!companies.length || !localStorage.getItem('hive_user')) return;
+  const rows = await apiFetch('/companies/mine').catch(() => null);
+  if (!Array.isArray(rows) || !companies.length) return;
+  let mudou = false;
+  for (const row of rows) {
+    if (row.status !== 'approved') continue;
+    const nova = dbRowToCompany(row), velha = companies.find(c => c.id === nova.id);
+    if (velha && velha.lat === nova.lat && velha.lng === nova.lng) { Object.assign(velha, nova, { description: velha.description }); continue; }
+    if (velha) {
+      companies.splice(companies.indexOf(velha), 1);
+      try { markerClusterGroup.removeLayer(markerMap[nova.id]); } catch (_) {}
+      delete markerMap[nova.id];
+      _visibleMarkerIds.delete(nova.id);
+    }
+    companies.push(nova);
+    try { addCompanyMarker(nova); } catch (_) {}
+    mudou = true;
+  }
+  if (mudou) applyFilters();
+}
+
 // Retry handler for the "couldn't load companies" dead end (button lives in
 // the map empty-hint). Retries un-scoped so it can't fail into a smaller set.
 async function retryLoadCompanies(btn) {
   if (btn) { btn.disabled = true; btn.textContent = '…'; }
-  try { await loadCompaniesFromDB({ full: true }); } finally { if (btn) btn.disabled = false; }
+  try { await loadCompaniesFromDB(); } finally { if (btn) btn.disabled = false; }
 }
 window.retryLoadCompanies = retryLoadCompanies;
 
@@ -10367,7 +10396,7 @@ function submitUnifiedSearch(val) {
 }
 function _suqResto(val, pedido) {
   // primeiro em Portugal ("Queluz", "Rio Tinto" iam parar ao Brasil), depois no mundo
-  _pesqGeoLugar(val).then(hit => {
+  _pesqGeoLugar(val).then(async hit => {
     if (pedido !== _suqPedido) return;   // entretanto houve outra pesquisa
     // Uma vila/aldeia homónima noutro ponto do mundo não ganha a uma empresa do
     // catálogo com esse nome ("Orestes" voava para o Indiana); cidades ganham ("Paris").
@@ -10391,21 +10420,27 @@ function _suqResto(val, pedido) {
     const companyMatch = (typeof companies !== 'undefined' ? companies : []).some(c => {
       try { return fuzzySearch(val, c); } catch (_) { return false; }
     });
-    if (!companyMatch && /[,\d]/.test(val)) {
+    if (companyMatch) { _pesqPorNome(val); return; }
+    const rows = await apiFetch('/companies/search?q=' + encodeURIComponent(val)).catch(() => []);
+    const paises = new Set((Array.isArray(rows) ? rows : []).filter(r => _normTxt(r.name).includes(_normTxt(val))).map(r => String(r.country || 'pt').toLowerCase()));
+    if (paises.size) await Promise.all([...paises].map(garantirPais));
+    if (pedido !== _suqPedido) return;
+    if (paises.size) { _pesqPorNome(val); return; }
+    if (/[,\d]/.test(val)) {
       // parece uma morada: o geocoder geral encontra ruas (ou diz que não)
       _keywordFilter = '';
       applyFilters();
       _geocodeLocationNominatim(val);
       return;
     }
-    if (!companyMatch && hit && hit.falhou) {
+    if (hit && hit.falhou) {
       // sem resposta do geocoder não se sabe se era um lugar: não filtra por nome
       _keywordFilter = '';
       applyFilters();
       showToast(t('toastLocationError'));
       return;
     }
-    if (!companyMatch) showToast(t('toastPlaceNotFound'));
+    showToast(t('toastPlaceNotFound'));
     _pesqPorNome(val);
   });
 }
@@ -11108,6 +11143,7 @@ function _updateViewCount(filtered) {
   el.textContent = n.toLocaleString('pt-PT') + ' ' + t(n === 1 ? 'resultCompany' : 'resultCompanies');
 }
 try { if (map) map.on('moveend', _scheduleNearbyRefresh); } catch (_) {}
+try { if (map) map.on('moveend', _garantirPaisesAVista); } catch (_) {}
 
 function renderNearbyPanel(filtered, fromMapMove) {
   const listEl = document.getElementById('nearbyList');
@@ -18675,7 +18711,7 @@ try { renderLpFeatured(); } catch (_) {}
       pulled = false; busy = true; py = null;
       try {
         showToast('🔄 ' + t('refreshing'));
-        await loadCompaniesFromDB({ full: true });
+        await loadCompaniesFromDB({ refresh: true });
       } catch (_) {} finally { busy = false; }
     });
   }
@@ -18731,6 +18767,9 @@ function _visitorCC() {
 function _countryCounts() {
   const by = {};
   (companies || []).forEach(c => { const k = (c.country || 'pt').toLowerCase(); by[k] = (by[k] || 0) + 1; });
+  // em memória só estão os países já vistos: os números certos são os do servidor
+  const P = (window._hxTotals && window._hxTotals.paises) || {};
+  for (const cc in P) by[cc] = Math.max(by[cc] || 0, P[cc][0]);
   return by;
 }
 function flyToCountry(cc) {
@@ -19020,7 +19059,7 @@ updateNavAuth = function () {
   try { _refreshMsgBadge(); } catch (_) {}
 };
 setTimeout(() => { try { _refreshMsgBadge(); } catch (_) {} }, 2500);
-setInterval(() => { try { if (localStorage.getItem('hive_user')) _refreshMsgBadge(); } catch (_) {} }, 120000);
+setInterval(() => { try { if (!document.hidden && localStorage.getItem('hive_user')) _refreshMsgBadge(); } catch (_) {} }, 120000);
 
 // Enter/Espaço abrem o cartão de proximidade focado (tab navega entre eles)
 document.addEventListener('keydown', (e) => {
@@ -20019,7 +20058,7 @@ function _offlineBanner(mostrar) {
   }
   if (b) b.style.display = mostrar ? '' : 'none';
 }
-window.addEventListener('online', () => { _offlineBanner(false); try { loadCompaniesFromDB({ full: true }); } catch (_) {} });
+window.addEventListener('online', () => { _offlineBanner(false); try { loadCompaniesFromDB({ refresh: companies.length > 0 }); } catch (_) {} });
 window.addEventListener('offline', () => { if (!companies.length) _offlineBanner(true); });
 
 // Enter na pesquisa: faz a pesquisa explícita (submitUnifiedSearch: um lugar

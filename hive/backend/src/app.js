@@ -1171,7 +1171,7 @@ const SITEMAP_BASE = 'https://www.hivex.pt';
 const SITEMAP_PAGE_SIZE = 40000;
 const _smSend = (res, body) => {
   res.set('Content-Type', 'application/xml');
-  res.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
+  res.set('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=86400, stale-if-error=604800');
   res.send(`<?xml version="1.0" encoding="UTF-8"?>\n` + body);
 };
 
