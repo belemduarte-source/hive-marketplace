@@ -384,6 +384,7 @@ router.post('/claims/:id/aprovar', async (req, res, next) => {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
+    await client.query('SELECT 1 FROM companies WHERE id = (SELECT company_id FROM claims WHERE id = $1) FOR UPDATE', [req.params.id]);
     const { rows } = await client.query(
       `SELECT cl.*, u.email AS user_email FROM claims cl LEFT JOIN users u ON u.id = cl.user_id
         WHERE cl.id = $1 FOR UPDATE OF cl`, [req.params.id]);

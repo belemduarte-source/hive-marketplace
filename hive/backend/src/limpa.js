@@ -38,6 +38,9 @@ function ficha(b) {
   if (o.sector != null) o.sector = setor(o.sector);
   if (o.sectors != null) o.sectors = Array.isArray(o.sectors) ? o.sectors.slice(0, 30).map(setor).filter(Boolean) : undefined;
   if (o.tags != null) o.tags = Array.isArray(o.tags) ? o.tags.slice(0, 20).map(x => texto(x, 60).replace(/["`]/g, '')).filter(Boolean) : undefined;
+  // Nome de terra: letras, algarismos, espaços e a pontuação que as terras usam. O
+  // apóstrofo passa a tipográfico (L’Aquila), que não fecha um texto em JavaScript.
+  for (const k of ['city', 'zone']) if (o[k] != null) o[k] = o[k].replace(/'/g, '’').replace(/[^\p{L}\p{M}\p{N} ’.,()\/-]/gu, '').trim();
   if (o.country != null) o.country = /^[a-z]{2}$/i.test(String(o.country).trim()) ? String(o.country).trim().toLowerCase() : undefined;
   if (o.emoji != null) o.emoji = String(o.emoji).replace(/[\u0000-\u007f]/g, '').slice(0, 16) || undefined;
   if (o.color != null) o.color = cor(o.color) || undefined;

@@ -19,7 +19,7 @@ const express = require('express');
 const router = express.Router();
 const crypto = require('crypto');
 const pool = require('../db');
-const { requireAuth, optionalAuth, ensureAdminFlag } = require('../middleware/auth');
+const { requireAuth, optionalAuth, ensureAdminFlag, requireEmailProvado } = require('../middleware/auth');
 const { sendBrandedEmail, esc } = require('../email');
 const { pushToUser } = require('../push');
 const { nomeLegivel } = require('../texto-legivel');
@@ -742,7 +742,7 @@ async function _emailConvite(t, conv, token, nFicheiros) {
   });
 }
 
-router.post('/tenders/:id(\\d+)/publish', requireAuth, async (req, res, next) => {
+router.post('/tenders/:id(\\d+)/publish', requireAuth, requireEmailProvado, async (req, res, next) => {
   try {
     const t0 = await _meuConcurso(req, req.params.id);
     if (!t0) throw _erro(404, 'Concurso não encontrado');

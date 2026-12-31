@@ -239,19 +239,20 @@ router.post('/claims/:companyId/guest/verify', async (req, res, next) => {
       return res.status(400).json({ error: 'Introduza o código de 6 dígitos.' });
     }
     const { rows } = await pool.query(
-      `SELECT id, code, attempts FROM claims
+      `SELECT id FROM claims
         WHERE company_id = $1 AND user_id IS NULL AND status = 'codigo' AND verified_at IS NULL AND expires_at > NOW()
         ORDER BY created_at DESC LIMIT 1`, [companyId]);
-    const cl = rows[0];
-    if (!cl) return res.status(400).json({ error: 'O código expirou. Peça um novo.' });
-    if (cl.attempts >= 5) {
-      await pool.query(`DELETE FROM claims WHERE id = $1`, [cl.id]);
+    if (!rows[0]) return res.status(400).json({ error: 'O código expirou. Peça um novo.' });
+    // gasta a tentativa ANTES de comparar, num só passo: pedidos em paralelo não passam do limite
+    const cl = (await pool.query(
+      `UPDATE claims SET attempts = attempts + 1 WHERE id = $1 AND attempts < 5 RETURNING id, code`, [rows[0].id])).rows[0];
+    if (!cl) {
+      await pool.query(`DELETE FROM claims WHERE id = $1`, [rows[0].id]);
       return res.status(429).json({ error: 'Demasiadas tentativas. Peça um novo código.' });
     }
     const certo = String(cl.code).length === code.length &&
       crypto.timingSafeEqual(Buffer.from(String(cl.code)), Buffer.from(code));
     if (!certo) {
-      await pool.query(`UPDATE claims SET attempts = attempts + 1 WHERE id = $1`, [cl.id]);
       return res.status(400).json({ error: 'Código errado. Confirme o código no email da empresa.' });
     }
     const { rows: cos } = await pool.query(

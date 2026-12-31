@@ -17,38 +17,6 @@ router.get('/', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
-// POST /api/favourites/:companyId — add a favourite (idempotent)
-router.post('/:companyId', async (req, res, next) => {
-  const cid = parseInt(req.params.companyId, 10);
-  if (!Number.isFinite(cid)) return res.status(400).json({ error: 'companyId inválido' });
-  try {
-    await pool.query(
-      `INSERT INTO user_favourites (user_id, company_id)
-         VALUES ($1, $2)
-       ON CONFLICT DO NOTHING`,
-      [req.user.id, cid]
-    );
-    res.json({ ok: true });
-  } catch (e) {
-    // foreign-key violation = company doesn't exist
-    if (e.code === '23503') return res.status(404).json({ error: 'Empresa não encontrada' });
-    next(e);
-  }
-});
-
-// DELETE /api/favourites/:companyId — remove a favourite
-router.delete('/:companyId', async (req, res, next) => {
-  const cid = parseInt(req.params.companyId, 10);
-  if (!Number.isFinite(cid)) return res.status(400).json({ error: 'companyId inválido' });
-  try {
-    await pool.query(
-      'DELETE FROM user_favourites WHERE user_id = $1 AND company_id = $2',
-      [req.user.id, cid]
-    );
-    res.json({ ok: true });
-  } catch (e) { next(e); }
-});
-
 // POST /api/favourites/bulk — merge a batch of company ids (used on first
 // login, to lift any localStorage favourites the user accumulated while
 // browsing logged-out).
@@ -86,6 +54,38 @@ router.post('/bulk', async (req, res, next) => {
     }
     next(e);
   }
+});
+
+// POST /api/favourites/:companyId — add a favourite (idempotent)
+router.post('/:companyId', async (req, res, next) => {
+  const cid = parseInt(req.params.companyId, 10);
+  if (!Number.isFinite(cid)) return res.status(400).json({ error: 'companyId inválido' });
+  try {
+    await pool.query(
+      `INSERT INTO user_favourites (user_id, company_id)
+         VALUES ($1, $2)
+       ON CONFLICT DO NOTHING`,
+      [req.user.id, cid]
+    );
+    res.json({ ok: true });
+  } catch (e) {
+    // foreign-key violation = company doesn't exist
+    if (e.code === '23503') return res.status(404).json({ error: 'Empresa não encontrada' });
+    next(e);
+  }
+});
+
+// DELETE /api/favourites/:companyId — remove a favourite
+router.delete('/:companyId', async (req, res, next) => {
+  const cid = parseInt(req.params.companyId, 10);
+  if (!Number.isFinite(cid)) return res.status(400).json({ error: 'companyId inválido' });
+  try {
+    await pool.query(
+      'DELETE FROM user_favourites WHERE user_id = $1 AND company_id = $2',
+      [req.user.id, cid]
+    );
+    res.json({ ok: true });
+  } catch (e) { next(e); }
 });
 
 module.exports = router;

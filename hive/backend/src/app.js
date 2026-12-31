@@ -88,7 +88,7 @@ const corsOptions = {
     if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
       return cb(null, true);
     }
-    cb(new Error('Not allowed by CORS'));
+    cb(Object.assign(new Error('Origem não permitida'), { status: 403 }));
   },
   credentials: true,
 };
@@ -1032,7 +1032,7 @@ async function ensureSchema() {
       // Fast path: schema already at the current version → skip the full run.
       try {
         const { rows } = await pool.query('SELECT version FROM schema_version LIMIT 1');
-        if (rows[0] && Number(rows[0].version) === SCHEMA_VERSION) {
+        if (rows[0] && Number(rows[0].version) >= SCHEMA_VERSION) {
           _migrated = true;
           return;
         }
@@ -1047,36 +1047,49 @@ async function ensureSchema() {
         }
       }
 
-      // Every migration is idempotent (IF NOT EXISTS / IF EXISTS) so we just
-      // run them all. Each statement is wrapped so one failure doesn't block
-      // the rest.
-      let okCount = 0, failCount = 0;
-      for (const stmt of MIGRATIONS) {
-        try {
-          await pool.query(stmt);
-          okCount++;
-        } catch (err) {
-          failCount++;
-          console.error('Migration step failed:', err.message, '\n  →', stmt.slice(0, 120));
+      // Uma instância de cada vez: as outras esperam aqui e encontram a versão já gravada.
+      // Tranca de transação, porque a de sessão não funciona através do pooler do Neon.
+      const tranca = await pool.connect();
+      try {
+        await tranca.query('BEGIN');
+        await tranca.query('SELECT pg_advisory_xact_lock(72021)');
+        const ja = await pool.query('SELECT version FROM schema_version LIMIT 1').catch(() => ({ rows: [] }));
+        if (ja.rows[0] && Number(ja.rows[0].version) >= SCHEMA_VERSION) { _migrated = true; return; }
+
+        // Every migration is idempotent (IF NOT EXISTS / IF EXISTS) so we just
+        // run them all. Each statement is wrapped so one failure doesn't block
+        // the rest.
+        let okCount = 0, failCount = 0;
+        for (const stmt of MIGRATIONS) {
+          try {
+            await pool.query(`SET LOCAL lock_timeout = '2s'; ${stmt}`);   // não faz esperar as leituras
+            okCount++;
+          } catch (err) {
+            failCount++;
+            console.error('Migration step failed:', err.message, '\n  →', stmt.slice(0, 120));
+          }
         }
-      }
-      console.log(`Schema migrations: ${okCount} OK, ${failCount} failed`);
-      // Nada correu (a BD caiu a meio): também não fica marcado.
-      if (okCount === 0) return;
-      // Record the version only after a clean run — a partial run keeps the
-      // old version so the next cold start retries everything.
-      if (failCount === 0) {
-        try {
-          await pool.query(`CREATE TABLE IF NOT EXISTS schema_version (version INT NOT NULL)`);
-          await pool.query(
-            `INSERT INTO schema_version (version)
-             SELECT $1 WHERE NOT EXISTS (SELECT 1 FROM schema_version)`, [SCHEMA_VERSION]);
-          await pool.query(`UPDATE schema_version SET version = $1`, [SCHEMA_VERSION]);
-        } catch (e) {
-          console.error('schema_version write failed:', e.message);
+        console.log(`Schema migrations: ${okCount} OK, ${failCount} failed`);
+        // Nada correu (a BD caiu a meio): também não fica marcado.
+        if (okCount === 0) return;
+        // Record the version only after a clean run — a partial run keeps the
+        // old version so the next cold start retries everything.
+        if (failCount === 0) {
+          try {
+            await pool.query(`CREATE TABLE IF NOT EXISTS schema_version (version INT NOT NULL)`);
+            await pool.query(
+              `INSERT INTO schema_version (version)
+               SELECT $1 WHERE NOT EXISTS (SELECT 1 FROM schema_version)`, [SCHEMA_VERSION]);
+            await pool.query(`UPDATE schema_version SET version = $1`, [SCHEMA_VERSION]);
+          } catch (e) {
+            console.error('schema_version write failed:', e.message);
+          }
         }
+        _migrated = true;
+      } finally {
+        await tranca.query('ROLLBACK').catch(() => {});
+        tranca.release();
       }
-      _migrated = true;
     } catch (e) {
       console.error('Schema migration error:', e.message);
     } finally {
@@ -1102,8 +1115,10 @@ app.post('/api/companies/:id/event', eventLimiter);     // analytics ping flood 
 app.post('/api/companies/:id/contact', contactLimiter); // guest-contact spam guard
 app.post('/api/claims/:companyId', claimLimiter);       // claim-code email guard
 app.post('/api/claims/:companyId/guest', claimLimiter); // claim sem conta — mesmo orçamento
+app.post('/api/claims/:companyId/guest/verify', authLimiter); // tentativas de adivinhar o código
 app.post('/api/claims/:companyId/pedido', claimLimiter); // pedido sem prova — mesmo orçamento
 app.post('/api/auth/code/request', codeLimiter);       // código de acesso por email
+app.post('/api/companies/send-email-code', codeLimiter); // código para o email da empresa
 app.post('/api/quote-requests', rfqLimiter);            // RFQ email fan-out guard
 app.use(['/api/tenders', '/api/tender-invites'], (req, res, next) =>
   (req.method === 'GET' ? next() : tenderLimiter(req, res, next)));   // concursos: escritas
@@ -1579,7 +1594,7 @@ app.post('/api/assistant', assistantLimiter, async (req, res) => {
   // Auth: explicit gateway key if set, otherwise the Vercel OIDC token that the
   // platform auto-injects into functions (uses the team's free Gateway credits,
   // no manual key needed).
-  const key = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
+  const key = process.env.ASSISTENTE_LIGADO === '1' && (process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN);
   if (!key) return res.status(503).json({ error: 'O assistente não está configurado.' });
   try {
     const pool = require('./db');

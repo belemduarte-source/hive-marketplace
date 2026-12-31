@@ -20588,6 +20588,8 @@ async function _tnPublicar(btn) {
     _tnPasso = 4;
     _tnRender();
   } catch (e) {
+    if (btn) btn.disabled = false;
+    if (_emailPorProvar(e, () => _tnPublicar(btn), 'mkEmailProva')) return;
     showToast(e.message || t('tnErrGeneric'), 'error');
     if (btn) btn.disabled = false;
   }

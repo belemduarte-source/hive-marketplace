@@ -1066,7 +1066,8 @@ router.put('/obras/:id(\\d{1,15})/proposta', requireAuth, async (req, res, next)
     const { rows } = await pool.query(
       `INSERT INTO obra_proposals (post_id, company_id, company_name, user_id, price_cents, vat, included,
                                    duration_value, duration_unit, start_date, validity_days, notes)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::date, $11, $12)
+       SELECT a.id, $2::bigint, $3::text, $4::bigint, $5::bigint, $6::text, $7::text, $8::int, $9::text, $10::date, $11::int, $12::text
+         FROM (SELECT id FROM obra_posts WHERE id = $1 AND status = 'open' AND expires_at > NOW() FOR SHARE) a
        ON CONFLICT (post_id, company_id) DO UPDATE SET
          company_name = EXCLUDED.company_name, user_id = EXCLUDED.user_id, price_cents = EXCLUDED.price_cents,
          vat = EXCLUDED.vat, included = EXCLUDED.included, duration_value = EXCLUDED.duration_value,
@@ -1078,7 +1079,7 @@ router.put('/obras/:id(\\d{1,15})/proposta', requireAuth, async (req, res, next)
        RETURNING *`,
       [p.id, empresa.id, empresa.name, req.user.id, cents, iva, inclui, dur, unidade, inicio, validade, notas]);
     const pr = rows[0];
-    if (!pr) throw _erro(409, 'A proposta já foi analisada pelo cliente e não pode ser alterada.');
+    if (!pr) throw _erro(409, 'Este anúncio já não aceita propostas.');
     if (primeira) {
       adiar(() => sendBrandedEmail({
         to: p.owner_email,
