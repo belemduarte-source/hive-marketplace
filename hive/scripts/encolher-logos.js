@@ -2,6 +2,8 @@
 /*
  * Reduz os logótipos já guardados na base (WebP, até 256 px).
  *
+ * Antes, uma vez:  cd hive && npm install && npm install --no-save @neondatabase/serverless
+ *
  *   node hive/scripts/encolher-logos.js                      ensaio: mede numa amostra, não grava
  *   node hive/scripts/encolher-logos.js --gravar --copia=PASTA   grava, guardando antes os originais
  *   node hive/scripts/encolher-logos.js --repor=FICHEIRO     volta a pôr os originais da cópia
@@ -35,7 +37,9 @@ function ligar() {
     const pool = new Pool({ connectionString: url, max: 1 });
     return { q: async (t, p) => (await pool.query(t, p)).rows, fim: () => pool.end() };
   }
-  const { neon } = require('@neondatabase/serverless');
+  let neon;
+  try { ({ neon } = require('@neondatabase/serverless')); }
+  catch (_) { throw new Error('Falta o driver do Neon: correr `cd hive && npm install --no-save @neondatabase/serverless`.'); }
   const sql = neon(url);
   return { q: (t, p = []) => sql.query(t, p), fim: async () => {} };
 }
