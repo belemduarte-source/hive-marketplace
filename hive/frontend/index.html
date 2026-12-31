@@ -188,7 +188,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v389.css"/>
+  <link rel="stylesheet" href="app.v390.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -1768,9 +1768,10 @@
     <button class="welcome-close" onclick="closeWelcome()" aria-label="Explorar o mapa">×</button>
     <h1 class="welcome-title" data-i18n-html="lpHeroTitle">Encontre os melhores<br><span class="hero-accent">profissionais</span> de construção</h1>
     <p class="welcome-sub" data-i18n="lpHeroSub">Peça orçamentos grátis a várias empresas, em minutos.</p>
-    <div class="welcome-proof">
-      <span><b id="wProofCompanies">55 526</b> <span data-i18n="trustCompanies">empresas</span></span><span class="wp-dot">·</span>
-      <span><b id="wProofCountries">31</b> <span data-i18n="proofCountries">países</span></span><span class="wp-dot">·</span>
+    <!-- sem números fixos: aparece quando o servidor disser quantas empresas há -->
+    <div class="welcome-proof" id="wProof" hidden>
+      <span><b id="wProofCompanies"></b> <span data-i18n="trustCompanies">empresas</span></span><span class="wp-dot">·</span>
+      <span><b id="wProofCountries"></b> <span data-i18n="proofCountries">países</span></span><span class="wp-dot">·</span>
       <span><b>16</b> <span data-i18n="proofSpecialties">especialidades</span></span>
     </div>
     <form class="welcome-search" onsubmit="welcomeSearch();return false">
@@ -2167,7 +2168,7 @@
      vetoriais OpenFreeMap sem chave, clustering nativo e 3D) entra nesta fila
      pelo <head>, e só nos computadores (ver hx-sem-mapa). -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v389.js"></script>
+<script defer src="app.v390.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->

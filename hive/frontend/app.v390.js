@@ -6137,7 +6137,7 @@ function updateLandingStats() {
     // espelha também no cartão de boas-vindas (fusão Início+Mapa)
     const wc = document.getElementById('wProofCompanies');
     const wn = document.getElementById('wProofCountries');
-    // Fonte única: os totais do servidor (/companies/totals); sem eles ficam os números do HTML
+    // Fonte única: os totais do servidor (/companies/totals); sem eles não se mostram números
     const T = window._hxTotals;
     const paises = (T && T.countries) || Object.keys((_facetas && _facetas.paises) || {}).length;
     if (total) {
@@ -6145,9 +6145,15 @@ function updateLandingStats() {
       if (pc) pc.textContent = nTxt;
       if (wc) wc.textContent = nTxt;
     }
-    if (paises > 5) {
+    if (paises) {
       if (pn) pn.textContent = paises;
       if (wn) wn.textContent = paises;
+    }
+    const prova = document.getElementById('wProof');
+    if (prova) {
+      prova.hidden = !(total > 10);   // um catálogo a começar não se anuncia
+      const bloco = wn && wn.parentElement;   // "1 países" não diz nada
+      if (bloco) { bloco.hidden = paises < 2; if (bloco.nextElementSibling) bloco.nextElementSibling.hidden = paises < 2; }
     }
   } catch (_) {}
 

@@ -11,6 +11,8 @@ const pedido = (x) => p(null, 'POST', '/quote-requests', { ...PEDIDO, ...x });
 
 test('1. tabelas criadas sem falhas, e repetir não estraga dados', async () => {
   assert.match(a.primeiroArranque, /Schema migrations: \d+ OK, 0 failed/);
+  // a conta da plataforma fica reservada e a numeração não repete a de uma base anterior
+  assert.deepEqual(a.baseNova, { plataforma: 'plataforma@hivex.invalid', contas: 100000, empresas: 100000 });
   const conta = () => sql(`SELECT (SELECT COUNT(*) FROM users)::int AS u, (SELECT string_agg(c::text, '|' ORDER BY id) FROM companies c) AS c`);
   const [antes] = await conta();
   await sql('UPDATE schema_version SET version = 1');

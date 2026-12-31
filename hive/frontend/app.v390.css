@@ -6376,3 +6376,6 @@ body .mk-mob-bar svg{color:#93c5fd !important;width:22px !important;height:22px 
 body .mk-mob-bar .mk-mob-seta{margin-left:auto !important}
 body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* o display:flex da faixa passava por cima do atributo hidden */
+.welcome-proof[hidden], .welcome-proof span[hidden] { display: none !important; }
