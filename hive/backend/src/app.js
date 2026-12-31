@@ -1031,6 +1031,13 @@ const MIGRATIONS = [
   `CREATE INDEX IF NOT EXISTS idx_companies_cidade_norm ON companies (hivex_norm(city))`,
   `CREATE INDEX IF NOT EXISTS idx_companies_cidade_curta ON companies (hivex_norm(split_part(city, '(', 1)))`,
   `CREATE INDEX IF NOT EXISTS idx_companies_cidade_trgm ON companies USING GIN (hivex_norm(city) gin_trgm_ops)`,
+
+  // Mensagens, pedidos de orçamento e páginas /s/: liam a tabela inteira
+  `CREATE INDEX IF NOT EXISTS idx_messages_conversa ON messages (company_id, lower(client_email), created_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_messages_cliente_min ON messages (lower(client_email), created_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_qr_criado ON quote_requests (created_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_qr_cliente_min ON quote_requests (lower(client_email))`,
+  `CREATE INDEX IF NOT EXISTS idx_companies_setor_cidade ON companies (sector, (replace(lower(city), '-', ' '))) WHERE status = 'approved'`,
 ];
 
 // Version sentinel: bump this integer WHENEVER a statement is added to
@@ -1039,7 +1046,7 @@ const MIGRATIONS = [
 // on mismatch (or missing table) they run everything and store the new
 // version. Unlike the old column-existence sentinel this can never skip DROP
 // migrations, because the version is written only after a full run.
-const SCHEMA_VERSION = 23; // v23: índices da pesquisa no servidor
+const SCHEMA_VERSION = 24; // v23: pesquisa no servidor; v24: mensagens, orçamentos e /s/
 // v20: Marketplace (obra_posts, obra_proposals, obra_files, obra_views, obra_notices)
 
 async function ensureSchema() {

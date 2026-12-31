@@ -1,9 +1,11 @@
-# Vigia a produção de 10 em 10 minutos. Quando o workflow falha, o GitHub
-# envia email ao dono do repositório — alerta de indisponibilidade gratuito.
+# Vigia a produção uma vez por hora. Quando o workflow falha, o GitHub envia
+# email ao dono do repositório — alerta de indisponibilidade gratuito.
+# Não apertar o intervalo: cada verificação acorda a base de dados por 5 minutos
+# e de 10 em 10 gastava quase todas as horas de computação do plano gratuito.
 name: health
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 jobs:
