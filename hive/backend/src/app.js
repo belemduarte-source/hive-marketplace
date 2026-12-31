@@ -1016,6 +1016,37 @@ const MIGRATIONS = [
   `ALTER TABLE tender_proposals ADD COLUMN IF NOT EXISTS vat_rate NUMERIC(4,2)`,
   // v22: tentativas de envio de cada pedido de orçamento (o reenvio diário para à terceira)
   `ALTER TABLE quote_request_recipients ADD COLUMN IF NOT EXISTS attempts INT NOT NULL DEFAULT 0`,
+
+  // ── Base criada de raiz ───────────────────────────────────────────────────
+  // A conta 7 é a dona das fichas importadas (PLATAFORMA). Numa base nova o
+  // sétimo registo ficaria com ela. Endereço num domínio que não existe e sem
+  // palavra-passe: ninguém entra nesta conta.
+  `INSERT INTO users (id, name, email, email_verified)
+   VALUES (7, 'Hivex', 'plataforma@hivex.invalid', TRUE) ON CONFLICT DO NOTHING`,
+  // Numa base vazia os números começam em 100 000: sessões, favoritas e ligações
+  // guardadas de uma base anterior não podem apontar para outra conta ou empresa
+  `SELECT setval('users_id_seq', 100000)
+    WHERE NOT EXISTS (SELECT 1 FROM users WHERE id <> 7) AND (SELECT last_value FROM users_id_seq) < 100000`,
+  `SELECT setval('companies_id_seq', 100000)
+    WHERE NOT EXISTS (SELECT 1 FROM companies) AND (SELECT last_value FROM companies_id_seq) < 100000`,
+
+  // No Supabase o esquema public é servido por uma API aberta com a chave pública.
+  // A Hivex não a usa (liga-se como dona das tabelas): fecha-se toda. Manter no
+  // fim da lista, para apanhar também as tabelas novas.
+  `DO $$
+   DECLARE t record;
+   BEGIN
+     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+       FOR t IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' LOOP
+         EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t.tablename);
+       END LOOP;
+       REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated;
+       REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM anon, authenticated;
+       ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM anon, authenticated;
+       ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, authenticated;
+       ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON FUNCTIONS FROM anon, authenticated;
+     END IF;
+   END $$`,
 ];
 
 // Version sentinel: bump this integer WHENEVER a statement is added to
@@ -1024,7 +1055,7 @@ const MIGRATIONS = [
 // on mismatch (or missing table) they run everything and store the new
 // version. Unlike the old column-existence sentinel this can never skip DROP
 // migrations, because the version is written only after a full run.
-const SCHEMA_VERSION = 22; // v22: vat_rate nas propostas, attempts nos pedidos
+const SCHEMA_VERSION = 23; // v23: conta da plataforma, numeração e API pública do Supabase
 // v20: Marketplace (obra_posts, obra_proposals, obra_files, obra_views, obra_notices)
 
 async function ensureSchema() {

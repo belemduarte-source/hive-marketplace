@@ -129,9 +129,13 @@ async function ambiente() {
   a.reinicia = async () => { if (a.proc) await para(a.proc); a.proc = await arrancaApi(url, portaApi, portaSmtp, portaSite); return a.proc.registo(); };
   try {
     a.primeiroArranque = await a.reinicia();
+    // o que uma base criada de raiz traz, antes de os testes lhe meterem dados
+    a.baseNova = (await db.query(`SELECT (SELECT email FROM users WHERE id = 7) AS plataforma,
+      (SELECT last_value::int FROM users_id_seq) AS contas, (SELECT last_value::int FROM companies_id_seq) AS empresas`)).rows[0];
     const hash = await bcrypt.hash(SENHA, 4);
     for (const [k, id] of Object.entries(CONTAS)) {
-      await db.query(`INSERT INTO users (id, name, email, password_hash, email_verified, is_admin, email_proven_at) VALUES ($1, $2, $3, $4, TRUE, $5, $6)`,
+      await db.query(`INSERT INTO users (id, name, email, password_hash, email_verified, is_admin, email_proven_at) VALUES ($1, $2, $3, $4, TRUE, $5, $6)
+        ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, email = EXCLUDED.email, password_hash = EXCLUDED.password_hash, email_proven_at = EXCLUDED.email_proven_at`,
         [id, 'Conta ' + k, k.toLowerCase() + '@teste.example', hash, k === 'admin', k === 'porProvar' ? null : new Date()]);
     }
     for (const [id, nomeE, dono, setor, cidade, pais, lat, lng, nif] of EMPRESAS) {
