@@ -4720,6 +4720,9 @@ a.tn-file-name:hover{text-decoration:underline}
 .tn-prop-off{opacity:.6}
 .tn-prop-price{font-size:var(--fs-lg);font-weight:700;color:var(--text);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .tn-prop-price small{font-size:var(--fs-xs);font-weight:500;color:var(--muted)}
+.tn-prop-price .iva-total{flex-basis:100%;font-size:var(--fs-sm);color:var(--text-secondary)}
+.iva-taxa{margin-top:8px}
+.iva-taxa[hidden]{display:none}
 .tn-prop-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:var(--fs-xs);margin:0}
 .tn-prop-dl dt{color:var(--muted)}
 .tn-prop-dl dd{margin:0;color:var(--text);min-width:0;overflow-wrap:anywhere}

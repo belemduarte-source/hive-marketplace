@@ -1011,6 +1011,9 @@ const MIGRATIONS = [
   `CREATE INDEX IF NOT EXISTS idx_obra_notices_user ON obra_notices(user_id, created_at DESC)`,
   // v21: quem pediu para não receber os avisos de trabalhos novos do Marketplace
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS obras_avisos_off TIMESTAMPTZ`,
+  // v22: taxa das propostas com "acresce IVA", para as comparar pelo total (NULL = não indicada)
+  `ALTER TABLE obra_proposals ADD COLUMN IF NOT EXISTS vat_rate NUMERIC(4,2)`,
+  `ALTER TABLE tender_proposals ADD COLUMN IF NOT EXISTS vat_rate NUMERIC(4,2)`,
 ];
 
 // Version sentinel: bump this integer WHENEVER a statement is added to
@@ -1019,7 +1022,7 @@ const MIGRATIONS = [
 // on mismatch (or missing table) they run everything and store the new
 // version. Unlike the old column-existence sentinel this can never skip DROP
 // migrations, because the version is written only after a full run.
-const SCHEMA_VERSION = 21; // v21: users.obras_avisos_off
+const SCHEMA_VERSION = 22; // v22: vat_rate nas propostas
 // v20: Marketplace (obra_posts, obra_proposals, obra_files, obra_views, obra_notices)
 
 async function ensureSchema() {

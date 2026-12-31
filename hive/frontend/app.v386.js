@@ -329,6 +329,7 @@ const translations = {
     mkPropEmpresa:"Empresa",
     mkPropEstado:"A sua proposta",
     mkPreco:"Preço (€)",
+    mkIvaTaxa:"Taxa de IVA (%)", mkIvaTotal:"Total com IVA: {v}", mkErrTaxa:"Indique a taxa de IVA (por exemplo, 23).",
     mkIva:"IVA",
     mkIvaAcresce:"Acresce IVA",
     mkIvaIncluido:"IVA incluído",
@@ -1392,6 +1393,7 @@ const translations = {
     mkPropEmpresa:"Company",
     mkPropEstado:"Your quote",
     mkPreco:"Price (€)",
+    mkIvaTaxa:"VAT rate (%)", mkIvaTotal:"Total incl. VAT: {v}", mkErrTaxa:"Enter the VAT rate (for example, 23).",
     mkIva:"VAT",
     mkIvaAcresce:"Plus VAT",
     mkIvaIncluido:"VAT included",
@@ -2446,6 +2448,7 @@ const translations = {
     mkPropEmpresa:"Entreprise",
     mkPropEstado:"Votre devis",
     mkPreco:"Prix (€)",
+    mkIvaTaxa:"Taux de TVA (%)", mkIvaTotal:"Total TVA comprise : {v}", mkErrTaxa:"Indiquez le taux de TVA (par exemple, 23).",
     mkIva:"TVA",
     mkIvaAcresce:"Hors TVA",
     mkIvaIncluido:"TVA comprise",
@@ -3504,6 +3507,7 @@ const translations = {
     mkPropEmpresa:"Empresa",
     mkPropEstado:"Su presupuesto",
     mkPreco:"Precio (€)",
+    mkIvaTaxa:"Tipo de IVA (%)", mkIvaTotal:"Total con IVA: {v}", mkErrTaxa:"Indique el tipo de IVA (por ejemplo, 23).",
     mkIva:"IVA",
     mkIvaAcresce:"IVA no incluido",
     mkIvaIncluido:"IVA incluido",
@@ -4554,6 +4558,7 @@ const translations = {
     mkPropEmpresa:"Unternehmen",
     mkPropEstado:"Ihr Angebot",
     mkPreco:"Preis (€)",
+    mkIvaTaxa:"MwSt.-Satz (%)", mkIvaTotal:"Gesamt inkl. MwSt.: {v}", mkErrTaxa:"Geben Sie den MwSt.-Satz an (zum Beispiel 23).",
     mkIva:"MwSt.",
     mkIvaAcresce:"zzgl. MwSt.",
     mkIvaIncluido:"inkl. MwSt.",
@@ -20195,6 +20200,38 @@ function _tnEuros(c) {
   try { return (Number(c) / 100).toLocaleString(_tnLocale(), { style: 'currency', currency: 'EUR' }); }
   catch (_) { return (Number(c) / 100).toFixed(2) + ' €'; }
 }
+// Quanto o cliente paga, com IVA; null se a proposta diz "acresce IVA" sem dizer a taxa
+function _comIva(p) {
+  const n = Number(p.price_cents);
+  if (!(n > 0) || !p.vat) return null;
+  if (p.vat !== 'acresce') return n;
+  return p.vat_rate == null ? null : Math.round(n * (1 + Number(p.vat_rate) / 100));
+}
+// Da mais barata para a mais cara, com IVA. Sem taxa, conta o preço escrito, que é o mínimo
+// possível: por isso, se a primeira tiver o total conhecido, é mesmo a mais baixa.
+function _ordenaPropostas(lista) {
+  const v = p => _comIva(p) ?? (Number(p.price_cents) || Infinity);
+  const ord = [...lista].sort((a, b) => v(a) - v(b));
+  return { ord, minimo: ord.length > 1 ? _comIva(ord[0]) : null };
+}
+const _ivaTotalHtml = (p) => p.vat === 'acresce' && p.vat_rate != null ? '<small class="iva-total">' + escHtml(_tnFmt(t('mkIvaTotal'), { v: _tnEuros(_comIva(p)) })) + '</small>' : '';
+const _ivaRotulo = (nome, p) => nome + (p.vat === 'acresce' && p.vat_rate != null ? ' (' + Number(p.vat_rate).toLocaleString(_tnLocale()) + '%)' : '');
+// Campo da taxa: só aparece com "acresce IVA". `id` é o do <select> do IVA
+const _ivaTaxaHtml = (id, p) => '<div class="iva-taxa" id="' + id + 'TaxaL"' + ((p.vat || 'acresce') === 'acresce' ? '' : ' hidden') + '><label for="' + id + 'Taxa">' + escHtml(t('mkIvaTaxa')) + ' <span class="req">*</span></label>' +
+  '<input id="' + id + 'Taxa" class="contact-input" type="text" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="23" value="' + (p.vat_rate != null ? Number(p.vat_rate) : '') + '"/></div>';
+function _ivaTaxaVer(id) {
+  const s = document.getElementById(id), l = document.getElementById(id + 'TaxaL');
+  if (s && l) l.hidden = s.value !== 'acresce';
+}
+// A taxa escrita (número), null se não se aplica, false (com aviso) se falta ou não serve
+function _ivaTaxaLer(id, vat) {
+  if (vat !== 'acresce') return null;
+  const i = document.getElementById(id + 'Taxa'), n = _mkNumero(i && i.value.replace('%', ''));
+  if (n > 0 && n <= 30) return n;
+  showToast(t('mkErrTaxa'), 'error');
+  if (i) i.focus();
+  return false;
+}
 const _tnTam = (b) => { b = Number(b) || 0; return b >= 1048576 ? (b / 1048576).toFixed(1).replace(/\.0$/, '') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; };
 function _tnIcone(nome) {
   const e = (String(nome).split('.').pop() || '').toLowerCase();
@@ -20725,16 +20762,14 @@ function _tnRenderPainel() {
     h += '<h3 class="tn-h3">' + escHtml(_tnFmt(t('tnGrpProps'), { n: vivos.length })) + '</h3>';
     if (!vivos.length) h += '<p class="tn-empty">' + escHtml(t('tnNoProps')) + '</p>';
     else {
-      const precos = vivos.map(p => p.price_cents).filter(v => v != null);
-      const minimo = precos.length ? Math.min(...precos) : null;
-      const ord = [...vivos].sort((a, b) => (a.price_cents || 0) - (b.price_cents || 0));
+      const { ord, minimo } = _ordenaPropostas(vivos);
       h += '<div class="tn-props">' + ord.map(p => {
         const ivas = { incluido: t('tnVatIncl'), acresce: t('tnVatPlus'), isento: t('tnVatEx') };
         const est = { submitted: ['tnSubmitted', ''], accepted: ['tnAccepted', 'tn-chip-open'], declined: ['tnDeclined', 'tn-chip-closed'] }[p.status] || ['tnSubmitted', ''];
         return '<article class="tn-prop' + (p.status === 'accepted' ? ' tn-prop-win' : '') + '">' +
           '<header><strong>' + escHtml(p.company_name) + '</strong><span class="tn-chip ' + est[1] + '">' + escHtml(t(est[0])) + '</span></header>' +
-          '<div class="tn-prop-price">' + escHtml(_tnEuros(p.price_cents)) + '<small>' + escHtml(ivas[p.vat] || '') + '</small>' +
-          (minimo != null && p.price_cents === minimo && vivos.length > 1 ? '<span class="tn-badge">' + escHtml(t('tnLowest')) + '</span>' : '') + '</div>' +
+          '<div class="tn-prop-price">' + escHtml(_tnEuros(p.price_cents)) + '<small>' + escHtml(_ivaRotulo(ivas[p.vat] || '', p)) + '</small>' + _ivaTotalHtml(p) +
+          (minimo != null && _comIva(p) === minimo ? '<span class="tn-badge">' + escHtml(t('tnLowest')) + '</span>' : '') + '</div>' +
           '<dl class="tn-prop-dl"><dt>' + escHtml(t('tnDuration')) + '</dt><dd>' + escHtml(p.duration || '—') + '</dd>' +
           (p.validity_days ? '<dt>' + escHtml(t('tnValidity')) + '</dt><dd>' + escHtml(Number(p.validity_days) === 1 ? t('tnDays1') : _tnFmt(t('tnDays'), { n: p.validity_days })) + '</dd>' : '') +
           '<dt>' + escHtml(t('tnContact')) + '</dt><dd>' + escHtml(p.contact_name || '') + '<br><a href="mailto:' + escHtml(p.contact_email || '') + '">' + escHtml(p.contact_email || '') + '</a>' + (p.contact_phone ? '<br><a href="tel:' + escHtml(String(p.contact_phone).replace(/[^\d+]/g, '')) + '">' + escHtml(p.contact_phone) + '</a>' : '') + '</dd>' +
@@ -20881,8 +20916,8 @@ function _tnRenderConvite() {
     const p = P && P.status !== 'withdrawn' ? P : {};
     h += '<div class="tn-grid2"><div class="form-row"><label for="tnPPrice">' + escHtml(t('tnPropPrice')) + ' <span class="req">*</span></label>' +
       '<input id="tnPPrice" type="number" inputmode="decimal" min="1" step="0.01" class="contact-input" value="' + (p.price_cents != null ? (p.price_cents / 100) : '') + '"/></div>' +
-      '<div class="form-row"><label for="tnPVat">' + escHtml(t('tnPropVat')) + '</label><select id="tnPVat" class="contact-input">' +
-      [['acresce', 'tnVatPlus'], ['incluido', 'tnVatIncl'], ['isento', 'tnVatEx']].map(([k, n]) => '<option value="' + k + '"' + ((p.vat || 'acresce') === k ? ' selected' : '') + '>' + escHtml(t(n)) + '</option>').join('') + '</select></div></div>' +
+      '<div class="form-row"><label for="tnPVat">' + escHtml(t('tnPropVat')) + '</label><select id="tnPVat" class="contact-input" onchange="_ivaTaxaVer(this.id)">' +
+      [['acresce', 'tnVatPlus'], ['incluido', 'tnVatIncl'], ['isento', 'tnVatEx']].map(([k, n]) => '<option value="' + k + '"' + ((p.vat || 'acresce') === k ? ' selected' : '') + '>' + escHtml(t(n)) + '</option>').join('') + '</select>' + _ivaTaxaHtml('tnPVat', p) + '</div></div>' +
       '<div class="tn-grid2"><div class="form-row"><label for="tnPDur">' + escHtml(t('tnPropDuration')) + ' <span class="req">*</span></label>' +
       '<input id="tnPDur" class="contact-input" maxlength="80" placeholder="' + escHtml(t('tnPropDurationPh')) + '" value="' + escHtml(p.duration || '') + '"/></div>' +
       '<div class="form-row"><label for="tnPVal">' + escHtml(t('tnPropValidity')) + '</label>' +
@@ -20914,13 +20949,13 @@ function _tnRenderConvite() {
 }
 function _tnLerProposta() {
   const v = (id) => (document.getElementById(id) || {}).value || '';
-  return { price: v('tnPPrice'), vat: v('tnPVat'), duration: v('tnPDur').trim(), validity_days: v('tnPVal') ? Number(v('tnPVal')) : null,
+  return { price: v('tnPPrice'), vat: v('tnPVat'), vat_rate: v('tnPVatTaxa'), duration: v('tnPDur').trim(), validity_days: v('tnPVal') ? Number(v('tnPVal')) : null,
     notes: v('tnPNotes').trim(), contact_name: v('tnPName').trim(), contact_email: v('tnPEmail').trim(), contact_phone: v('tnPPhone').trim() };
 }
 function _tnReporProposta(b) {
   if (!b) return;
   const s = (id, val) => { const el = document.getElementById(id); if (el && val != null) el.value = val; };
-  s('tnPPrice', b.price); s('tnPVat', b.vat); s('tnPDur', b.duration); s('tnPVal', b.validity_days); s('tnPNotes', b.notes);
+  s('tnPPrice', b.price); s('tnPVat', b.vat); s('tnPVatTaxa', b.vat_rate); _ivaTaxaVer('tnPVat'); s('tnPDur', b.duration); s('tnPVal', b.validity_days); s('tnPNotes', b.notes);
   s('tnPName', b.contact_name); s('tnPEmail', b.contact_email); s('tnPPhone', b.contact_phone);
 }
 async function _tnFicheirosProposta(files) {
@@ -20946,6 +20981,8 @@ async function _tnRetirarFicheiroProposta(id) {
 async function _tnEnviarProposta(btn) {
   const b = _tnLerProposta();
   if (!(Number(String(b.price).replace(',', '.')) > 0)) { showToast(t('tnPropErrPrice'), 'error'); return; }
+  b.vat_rate = _ivaTaxaLer('tnPVat', b.vat);
+  if (b.vat_rate === false) return;
   if (b.duration.length < 2) { showToast(t('tnPropErrDuration'), 'error'); return; }
   if (b.contact_name.length < 2) { showToast(t('tnPropErrName'), 'error'); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.contact_email)) { showToast(t('tnPropErrEmail'), 'error'); return; }
@@ -22937,8 +22974,8 @@ function _mkHtmlProposta(d) {
   h += '<div class="tn-grid2"><div class="form-row"><label for="mkPPreco">' + _mkEsc(t('mkPreco')) + ' <span class="req">*</span></label>' +
       '<input id="mkPPreco" class="contact-input mk-in-grande" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="' + _mkEsc(preco) + '" oninput="_mkPrecoVer()" aria-describedby="mkPPrecoVer"/>' +
       '<small class="mk-ajuda mk-preco-lido" id="mkPPrecoVer" aria-live="polite"></small></div>' +
-    '<div class="form-row"><label for="mkPIva">' + _mkEsc(t('mkIva')) + '</label><select id="mkPIva" class="contact-input">' +
-      ivas.map(([k, n]) => '<option value="' + k + '"' + ((v.vat || 'acresce') === k ? ' selected' : '') + '>' + _mkEsc(t(n)) + '</option>').join('') + '</select></div></div>' +
+    '<div class="form-row"><label for="mkPIva">' + _mkEsc(t('mkIva')) + '</label><select id="mkPIva" class="contact-input" onchange="_ivaTaxaVer(this.id)">' +
+      ivas.map(([k, n]) => '<option value="' + k + '"' + ((v.vat || 'acresce') === k ? ' selected' : '') + '>' + _mkEsc(t(n)) + '</option>').join('') + '</select>' + _ivaTaxaHtml('mkPIva', v) + '</div></div>' +
     '<div class="form-row"><label for="mkPInclui">' + _mkEsc(t('mkInclui')) + ' <span class="req">*</span></label>' +
       '<textarea id="mkPInclui" class="contact-input" maxlength="4000" rows="4" placeholder="' + _mkEsc(t('mkIncluiPh')) + '">' + _mkEsc(v.included || '') + '</textarea></div>' +
     '<div class="tn-grid3"><div class="form-row"><label for="mkPDur">' + _mkEsc(t('mkDuracao')) + ' <span class="req">*</span></label>' +
@@ -22987,12 +23024,12 @@ function _mkZona(id, aoEscolher, n, max, mb, accept, rotulo) {
 function _mkLerProposta() {
   const g = (id) => { const e = document.getElementById(id); return e ? e.value : null; };
   if (!document.getElementById('mkPPreco')) return null;
-  return { emp: _mkEmpSel, price: g('mkPPreco'), vat: g('mkPIva'), included: g('mkPInclui'), dur: g('mkPDur'), durU: g('mkPDurU'), ini: g('mkPIni'), val: g('mkPVal'), notes: g('mkPNotas') };
+  return { emp: _mkEmpSel, price: g('mkPPreco'), vat: g('mkPIva'), taxa: g('mkPIvaTaxa'), included: g('mkPInclui'), dur: g('mkPDur'), durU: g('mkPDurU'), ini: g('mkPIni'), val: g('mkPVal'), notes: g('mkPNotas') };
 }
 function _mkReporProposta(v) {
   if (!v || String(v.emp) !== String(_mkEmpSel)) return;
   const s = (id, x) => { const e = document.getElementById(id); if (e && x != null) e.value = x; };
-  s('mkPPreco', v.price); s('mkPIva', v.vat); s('mkPInclui', v.included); s('mkPDur', v.dur); s('mkPDurU', v.durU); s('mkPIni', v.ini); s('mkPVal', v.val); s('mkPNotas', v.notes);
+  s('mkPPreco', v.price); s('mkPIva', v.vat); s('mkPIvaTaxa', v.taxa); _ivaTaxaVer('mkPIva'); s('mkPInclui', v.included); s('mkPDur', v.dur); s('mkPDurU', v.durU); s('mkPIni', v.ini); s('mkPVal', v.val); s('mkPNotas', v.notes);
 }
 function _mkEscolherEmpresa(id) {
   _mkEmpSel = id;
@@ -23034,13 +23071,15 @@ async function _mkEnviarProposta() {
   if (!(price > 0)) { showToast(t('mkErrPreco'), 'error'); document.getElementById('mkPPreco').focus(); return; }
   // um preço muito baixo é quase sempre um engano de formato: pede-se confirmação
   if (price < 10 && !confirm(_tnFmt(t('mkConfirmPrecoBaixo'), { v: _tnEuros(Math.round(price * 100)) }))) { document.getElementById('mkPPreco').focus(); return; }
+  const taxa = _ivaTaxaLer('mkPIva', v.vat || 'acresce');
+  if (taxa === false) return;
   if (String(v.included || '').trim().length < 10) { showToast(t('mkErrInclui'), 'error'); document.getElementById('mkPInclui').focus(); return; }
   const dur = parseInt(v.dur, 10);
   if (!(dur >= 1 && dur <= 999)) { showToast(t('mkErrDuracao'), 'error'); document.getElementById('mkPDur').focus(); return; }
   if (_mkUps.some(u => u.estado !== 'erro')) { showToast(t('mkErrEnvios'), 'error'); return; }
   const val = parseInt(v.val, 10);
   const corpo = {
-    company_id: _mkEmpSel, price, vat: v.vat || 'acresce', included: String(v.included).trim(),
+    company_id: _mkEmpSel, price, vat: v.vat || 'acresce', vat_rate: taxa, included: String(v.included).trim(),
     duration_value: dur, duration_unit: v.durU || 'dias', start_date: v.ini || null,
     validity_days: val >= 1 && val <= 365 ? val : 30, notes: String(v.notes || '').trim(),
   };
@@ -23265,8 +23304,7 @@ function _mkHtmlDono(d, lista) {
   h += '<section class="mk-bloco"><h3 class="mk-h3"><i data-lucide="inbox"></i>' + _mkEsc(t('mkDonoTitulo')) + (vivos.length ? ' (' + vivos.length + ')' : '') + '</h3>';
   if (!vivos.length) h += '<p class="mk-motivo">' + _mkEsc(t(est === 'open' ? 'mkSemPropostas' : 'mkSemPropostasFim')) + '</p>';
   else {
-    const ord = [...vivos].sort((a, b) => (Number(a.price_cents) || 0) - (Number(b.price_cents) || 0));
-    const minimo = Number(ord[0].price_cents);
+    const { ord, minimo } = _ordenaPropostas(vivos);
     const ivas = { incluido: t('mkIvaIncluido'), acresce: t('mkIvaAcresce'), isento: t('mkIvaIsento') };
     const uns = { dias: 'mkDias', semanas: 'mkSemanas', meses: 'mkMeses' };
     // só o autor decide (a administração vê, mas não escolhe por ele); fechar o
@@ -23276,8 +23314,8 @@ function _mkHtmlDono(d, lista) {
       const fs = Array.isArray(p.files) ? p.files : [];
       return '<article class="tn-prop' + (p.status === 'accepted' ? ' tn-prop-win' : p.status === 'declined' ? ' tn-prop-off' : '') + '">' +
         '<header>' + (p.company_id ? '<a class="mk-prop-emp" href="/?company=' + Number(p.company_id) + '" target="_blank" rel="noopener" title="' + _mkEsc(t('mkVerFicha')) + '">' + _mkEsc(p.company_name) + '</a>' : '<strong>' + _mkEsc(p.company_name) + '</strong>') + _mkPropChip(p.status) + '</header>' +
-        '<div class="tn-prop-price">' + _mkEsc(_tnEuros(p.price_cents)) + '<small>' + _mkEsc(ivas[p.vat] || '') + '</small>' +
-          (vivos.length > 1 && Number(p.price_cents) === minimo ? '<span class="tn-badge">' + _mkEsc(t('mkMaisBaixa')) + '</span>' : '') + '</div>' +
+        '<div class="tn-prop-price">' + _mkEsc(_tnEuros(p.price_cents)) + '<small>' + _mkEsc(_ivaRotulo(ivas[p.vat] || '', p)) + '</small>' + _ivaTotalHtml(p) +
+          (minimo != null && _comIva(p) === minimo ? '<span class="tn-badge">' + _mkEsc(t('mkMaisBaixa')) + '</span>' : '') + '</div>' +
         (p.included ? '<div class="mk-prop-inclui"><b>' + _mkEsc(t('mkInclui')) + '</b><p>' + _mkEsc(p.included) + '</p></div>' : '') +
         '<dl class="tn-prop-dl">' +
           (p.duration_value ? '<dt>' + _mkEsc(t('mkDuracao')) + '</dt><dd>' + _mkEsc(p.duration_value + ' ' + t(uns[p.duration_unit] || 'mkDias')) + '</dd>' : '') +
