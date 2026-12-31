@@ -56,6 +56,7 @@ node hive/frontend/serve.js
 - **Sessão:** cookie `hive_token` no site; `Authorization: Bearer` na app das lojas, que envia `X-Hivex-Native: 1`.
 - Trabalho depois de responder (emails, avisos) passa por `adiar()` (`adiar.js`), porque o Vercel congela a função a seguir à resposta. As rotas de cron verificam `eCron(req)`.
 - Os limites de pedidos por rota estão todos em `app.js` e não atuam localmente.
+- Logótipos: ficam na base, em WebP até 256 px (`logo.js`); `scripts/encolher-logos.js` reduz os antigos (ensaio por omissão). Não os passar para o Vercel Blob no plano gratuito: só permite 2 000 envios por mês e, ultrapassado o limite, bloqueia também o portefólio e os anexos durante 30 dias.
 - Anexos privados: `blob-privado.js`. O browser envia-os diretamente para o Vercel Blob com um URL assinado, porque um pedido à função não pode passar de 4,5 MB.
 - Email, Stripe, Blob, notificações e IA ficam desligados sem as suas variáveis de ambiente; várias não estão no `.env.example`.
 
@@ -104,7 +105,7 @@ node hive/frontend/serve.js
 ## Base de dados de produção
 - O plano do Neon tem limites; trabalho pesado pode esgotá-los e deitar o site abaixo. Antes de alterações em massa, perguntar ao dono. Um erro 402 do Neon é para parar e avisar.
 - Scripts contra produção: no máximo 4 ligações em paralelo, fora das horas de tráfego.
-- Os scripts em `hive/scripts/impic/`, o `claim-campaign.js` e o `regeo-cp7.js` ligam-se à base de produção (`DATABASE_URL` ou `.env.diag` na raiz). Os de `impic/` só gravam com `--gravar` (ver o README dessa pasta) e a campanha só envia emails às empresas com `--enviar`; o `regeo-cp7.js` grava logo, sem ensaio.
+- Os scripts em `hive/scripts/impic/`, o `claim-campaign.js`, o `encolher-logos.js` e o `regeo-cp7.js` ligam-se à base de produção (`DATABASE_URL` ou `.env.diag` na raiz). Os de `impic/` só gravam com `--gravar` (ver o README dessa pasta) e a campanha só envia emails às empresas com `--enviar`; o `regeo-cp7.js` grava logo, sem ensaio.
 - Testes não fazem pedidos de escrita ao site real (formulários, contas, mensagens, rotas de cron): só pedidos GET.
 
 ## Segredos

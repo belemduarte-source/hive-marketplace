@@ -117,7 +117,7 @@ async function ambiente() {
   const c = correio(), portaSmtp = await ouvir(c.servidor);
   const livre = net.createServer(), portaApi = await ouvir(livre); await new Promise(r => livre.close(r));
   const web = site(portaApi), portaSite = await ouvir(web);
-  const a = { db, correio: c, CRON, WH, SENHA, stripe: doBack('stripe'), web: `http://localhost:${portaSite}`, api: `http://127.0.0.1:${portaApi}/api` };
+  const a = { db, url, correio: c, CRON, WH, SENHA, stripe: doBack('stripe'), web: `http://localhost:${portaSite}`, api: `http://127.0.0.1:${portaApi}/api` };
   a.sql = async (q, p) => (await db.query(q, p)).rows;
   a.fecha = async () => {
     if (a.proc) await para(a.proc);

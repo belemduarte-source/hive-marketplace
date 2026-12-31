@@ -1,6 +1,7 @@
 // Cenários da API: o que dá dinheiro e o que não pode falhar. Correm por ordem, na mesma base.
 const { test, before, after } = require('node:test'), assert = require('node:assert/strict');
-const { ambiente, ate, CONTAS } = require('./ambiente');
+const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
+const { ambiente, ate, CONTAS, HIVE, BACK } = require('./ambiente');
 let a, p, sql;
 before(async () => { a = await ambiente(); ({ pede: p, sql } = a); });
 after(async () => { if (a) await a.fecha(); });
@@ -292,3 +293,36 @@ test('17. pesquisa no servidor: com muitas empresas o mapa devolve grupos', asyn
     assert.equal((await a.pede(null, 'GET', '/companies/pesquisa?n=5000')).corpo.itens.length, 10, 'nunca a tabela inteira');
   } finally { await a.sql(`DELETE FROM companies WHERE id > 2000 AND id <= 2700`); }
 });
+
+test('18. logótipos: entram reduzidos, e o script dos antigos ensaia, grava e repõe', async (t) => {
+  const sharp = require(require.resolve('sharp', { paths: [BACK] }));
+  // um PNG grande, como os que foram importados
+  const png = await sharp({ create: { width: 600, height: 600, channels: 4, background: '#f97316' } }).png({ compressionLevel: 0 }).toBuffer();
+  const grande = 'data:image/png;base64,' + png.toString('base64');
+  const logo = async (id) => (await a.sql('SELECT logo FROM companies WHERE id = $1', [id]))[0].logo;
+
+  const pequeno = await sharp(png).resize(120).png({ compressionLevel: 0 }).toBuffer();
+  const r = await a.pede('empresaA', 'PUT', '/companies/101', { logo: 'data:image/png;base64,' + pequeno.toString('base64') });
+  assert.equal(r.status, 200, r.texto);
+  assert.match(await logo(101), /^data:image\/webp;base64,/);
+
+  await a.sql('UPDATE companies SET logo = $1 WHERE id = 104', [grande]);
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'hivex-logos-'));
+  t.after(() => fs.rmSync(pasta, { recursive: true, force: true }));
+  const corre = (...args) => execFileSync(process.execPath, [path.join(HIVE, 'scripts', 'encolher-logos.js'), ...args], { env: { ...process.env, DATABASE_URL: a.url }, encoding: 'utf8' });
+
+  assert.match(corre(), /Nada foi gravado/);
+  assert.equal(await logo(104), grande);
+  assert.throws(() => corre('--gravar'), /--copia/);
+
+  corre('--gravar', '--copia=' + pasta);
+  const novo = await logo(104);
+  assert.match(novo, /^data:image\/webp;base64,/);
+  const meta = await sharp(Buffer.from(novo.split(',')[1], 'base64')).metadata();
+  assert.equal(meta.width, 256);
+  assert.ok(novo.length < grande.length / 10);
+
+  corre('--repor=' + path.join(pasta, fs.readdirSync(pasta)[0]));
+  assert.equal(await logo(104), grande);
+});
+

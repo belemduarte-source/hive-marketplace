@@ -1,4 +1,5 @@
 const express = require('express');
+const { encolherLogo } = require('../logo');
 const router = express.Router();
 const pool = require('../db');
 const { requireAuth, requireAdmin, optionalAuth, ensureAdminFlag } = require('../middleware/auth');
@@ -725,7 +726,7 @@ router.post('/', requireAuth, async (req, res, next) => {
     const yr = founded_year != null ? parseInt(founded_year, 10) : null;
     const foundedSafe = (yr && yr >= 1800 && yr <= new Date().getFullYear()) ? yr : null;
     // Company logo — accept only a reasonably-sized inline image data URL.
-    const logoSafe = limpa.imagemInline(logo, 400000) ? logo : null;
+    const logoSafe = limpa.imagemInline(logo, 400000) ? await encolherLogo(logo) : null;
 
     const { rows } = await pool.query(
       `INSERT INTO companies
@@ -831,8 +832,7 @@ router.put('/:id', requireAuth, async (req, res, next) => {
     // Logo semantics: valid data URL → replace; '' → remove; null/absent/invalid → keep.
     // (This was missing entirely — editing a company silently dropped the
     // uploaded logo, so pre-existing companies could never gain one.)
-    const logoSafe = (logo === '' || limpa.imagemInline(logo, 400000))
-      ? logo : null;
+    const logoSafe = logo === '' ? '' : limpa.imagemInline(logo, 400000) ? await encolherLogo(logo) : null;
 
     const { rows } = await pool.query(
       `UPDATE companies SET
