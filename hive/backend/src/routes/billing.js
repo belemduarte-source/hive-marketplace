@@ -82,15 +82,16 @@ async function webhookHandler(req, res) {
       const companyId = Number(sess.metadata && sess.metadata.companyId);
       const months = Number(sess.metadata && sess.metadata.months) || 1;
       if (companyId) {
-        await pool.query(
-          `UPDATE feature_orders SET status = 'paid', paid_at = NOW(),
-                  expires_at = NOW() + ($2 || ' months')::interval
-            WHERE stripe_session = $1`, [sess.id, String(months)]);
-        await pool.query(
-          `UPDATE companies SET featured = TRUE,
-                  featured_until = GREATEST(COALESCE(featured_until, NOW()), NOW()) + ($2 || ' months')::interval,
-                  updated_at = NOW()
-            WHERE id = $1`, [companyId, String(months)]);
+        // Uma só instrução: a encomenda só passa de 'pending' a 'paid' uma vez, e só
+        // nesse caso a ficha ganha os meses (o Stripe pode repetir o mesmo evento).
+        const { rowCount } = await pool.query(
+          `WITH paga AS (
+             UPDATE feature_orders SET status = 'paid', paid_at = NOW(), expires_at = NOW() + make_interval(months => months)
+              WHERE stripe_session = $1 AND status = 'pending' RETURNING company_id, months)
+           UPDATE companies c SET featured = TRUE, updated_at = NOW(),
+                  featured_until = GREATEST(COALESCE(c.featured_until, NOW()), NOW()) + make_interval(months => paga.months)
+             FROM paga WHERE c.id = paga.company_id`, [sess.id]);
+        if (!rowCount) return res.json({ received: true, repetido: true });
         const adminEmail = process.env.ADMIN_EMAIL || process.env.SMTP_USER;
         if (adminEmail) {
           require('../adiar').adiar(() => sendBrandedEmail({

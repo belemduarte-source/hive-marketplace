@@ -88,7 +88,7 @@ const corsOptions = {
     if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
       return cb(null, true);
     }
-    cb(new Error('Not allowed by CORS'));
+    cb(Object.assign(new Error('Origem não permitida'), { status: 403 }));
   },
   credentials: true,
 };
@@ -1011,6 +1011,63 @@ const MIGRATIONS = [
   `CREATE INDEX IF NOT EXISTS idx_obra_notices_user ON obra_notices(user_id, created_at DESC)`,
   // v21: quem pediu para não receber os avisos de trabalhos novos do Marketplace
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS obras_avisos_off TIMESTAMPTZ`,
+  // v22: taxa das propostas com "acresce IVA", para as comparar pelo total (NULL = não indicada)
+  `ALTER TABLE obra_proposals ADD COLUMN IF NOT EXISTS vat_rate NUMERIC(4,2)`,
+  `ALTER TABLE tender_proposals ADD COLUMN IF NOT EXISTS vat_rate NUMERIC(4,2)`,
+  // v22: tentativas de envio de cada pedido de orçamento (o reenvio diário para à terceira)
+  `ALTER TABLE quote_request_recipients ADD COLUMN IF NOT EXISTS attempts INT NOT NULL DEFAULT 0`,
+
+  // ── Pesquisa no servidor (pesquisa.js) ──
+  // Sem acentos nem pontuação: tem de dar o mesmo que norm() em pesquisa.js.
+  // Só índices sobre expressões: nenhuma coluna nova, a tabela não é reescrita.
+  `CREATE OR REPLACE FUNCTION hivex_norm(text) RETURNS text
+     LANGUAGE sql IMMUTABLE PARALLEL SAFE
+     AS $f$ SELECT btrim(regexp_replace(lower(regexp_replace(normalize(coalesce($1, ''), NFD), '[\\u0300-\\u036f]', '', 'g')), '[^[:alnum:]]+', ' ', 'g')) $f$`,
+  `CREATE OR REPLACE FUNCTION hivex_procura(text, text, text[]) RETURNS text
+     LANGUAGE sql IMMUTABLE PARALLEL SAFE
+     AS $f$ SELECT public.hivex_norm(coalesce($1, '') || ' ' || coalesce($2, '') || ' ' || public.hivex_arr2txt($3)) $f$`,
+  `CREATE INDEX IF NOT EXISTS idx_companies_procura_trgm ON companies USING GIN (hivex_procura(name, cae, tags) gin_trgm_ops)`,
+  `CREATE INDEX IF NOT EXISTS idx_companies_nome_norm_trgm ON companies USING GIN (hivex_norm(name) gin_trgm_ops)`,
+  `CREATE INDEX IF NOT EXISTS idx_companies_cidade_norm ON companies (hivex_norm(city))`,
+  `CREATE INDEX IF NOT EXISTS idx_companies_cidade_curta ON companies (hivex_norm(split_part(city, '(', 1)))`,
+  `CREATE INDEX IF NOT EXISTS idx_companies_cidade_trgm ON companies USING GIN (hivex_norm(city) gin_trgm_ops)`,
+
+  // Mensagens, pedidos de orçamento e páginas /s/: liam a tabela inteira
+  `CREATE INDEX IF NOT EXISTS idx_messages_conversa ON messages (company_id, lower(client_email), created_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_messages_cliente_min ON messages (lower(client_email), created_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_qr_criado ON quote_requests (created_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_qr_cliente_min ON quote_requests (lower(client_email))`,
+  `CREATE INDEX IF NOT EXISTS idx_companies_setor_cidade ON companies (sector, (replace(lower(city), '-', ' '))) WHERE status = 'approved'`,
+  // ── Base criada de raiz ───────────────────────────────────────────────────
+  // A conta 7 é a dona das fichas importadas (PLATAFORMA). Numa base nova o
+  // sétimo registo ficaria com ela. Endereço num domínio que não existe e sem
+  // palavra-passe: ninguém entra nesta conta.
+  `INSERT INTO users (id, name, email, email_verified)
+   VALUES (7, 'Hivex', 'plataforma@hivex.invalid', TRUE) ON CONFLICT DO NOTHING`,
+  // Numa base vazia os números começam em 100 000: sessões, favoritas e ligações
+  // guardadas de uma base anterior não podem apontar para outra conta ou empresa
+  `SELECT setval('users_id_seq', 100000)
+    WHERE NOT EXISTS (SELECT 1 FROM users WHERE id <> 7) AND (SELECT last_value FROM users_id_seq) < 100000`,
+  `SELECT setval('companies_id_seq', 100000)
+    WHERE NOT EXISTS (SELECT 1 FROM companies) AND (SELECT last_value FROM companies_id_seq) < 100000`,
+
+  // No Supabase o esquema public é servido por uma API aberta com a chave pública.
+  // A Hivex não a usa (liga-se como dona das tabelas): fecha-se toda. Manter no
+  // fim da lista, para apanhar também as tabelas novas.
+  `DO $$
+   DECLARE t record;
+   BEGIN
+     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+       FOR t IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' LOOP
+         EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t.tablename);
+       END LOOP;
+       REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated;
+       REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM anon, authenticated;
+       ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON TABLES FROM anon, authenticated;
+       ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, authenticated;
+       ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON FUNCTIONS FROM anon, authenticated;
+     END IF;
+   END $$`,
 ];
 
 // Version sentinel: bump this integer WHENEVER a statement is added to
@@ -1019,7 +1076,7 @@ const MIGRATIONS = [
 // on mismatch (or missing table) they run everything and store the new
 // version. Unlike the old column-existence sentinel this can never skip DROP
 // migrations, because the version is written only after a full run.
-const SCHEMA_VERSION = 21; // v21: users.obras_avisos_off
+const SCHEMA_VERSION = 25; // v23-24: pesquisa no servidor e índices; v25: base criada de raiz
 // v20: Marketplace (obra_posts, obra_proposals, obra_files, obra_views, obra_notices)
 
 async function ensureSchema() {
@@ -1032,7 +1089,7 @@ async function ensureSchema() {
       // Fast path: schema already at the current version → skip the full run.
       try {
         const { rows } = await pool.query('SELECT version FROM schema_version LIMIT 1');
-        if (rows[0] && Number(rows[0].version) === SCHEMA_VERSION) {
+        if (rows[0] && Number(rows[0].version) >= SCHEMA_VERSION) {
           _migrated = true;
           return;
         }
@@ -1047,36 +1104,49 @@ async function ensureSchema() {
         }
       }
 
-      // Every migration is idempotent (IF NOT EXISTS / IF EXISTS) so we just
-      // run them all. Each statement is wrapped so one failure doesn't block
-      // the rest.
-      let okCount = 0, failCount = 0;
-      for (const stmt of MIGRATIONS) {
-        try {
-          await pool.query(stmt);
-          okCount++;
-        } catch (err) {
-          failCount++;
-          console.error('Migration step failed:', err.message, '\n  →', stmt.slice(0, 120));
+      // Uma instância de cada vez: as outras esperam aqui e encontram a versão já gravada.
+      // Tranca de transação, porque a de sessão não funciona através do pooler do Neon.
+      const tranca = await pool.connect();
+      try {
+        await tranca.query('BEGIN');
+        await tranca.query('SELECT pg_advisory_xact_lock(72021)');
+        const ja = await pool.query('SELECT version FROM schema_version LIMIT 1').catch(() => ({ rows: [] }));
+        if (ja.rows[0] && Number(ja.rows[0].version) >= SCHEMA_VERSION) { _migrated = true; return; }
+
+        // Every migration is idempotent (IF NOT EXISTS / IF EXISTS) so we just
+        // run them all. Each statement is wrapped so one failure doesn't block
+        // the rest.
+        let okCount = 0, failCount = 0;
+        for (const stmt of MIGRATIONS) {
+          try {
+            await pool.query(`SET LOCAL lock_timeout = '2s'; ${stmt}`);   // não faz esperar as leituras
+            okCount++;
+          } catch (err) {
+            failCount++;
+            console.error('Migration step failed:', err.message, '\n  →', stmt.slice(0, 120));
+          }
         }
-      }
-      console.log(`Schema migrations: ${okCount} OK, ${failCount} failed`);
-      // Nada correu (a BD caiu a meio): também não fica marcado.
-      if (okCount === 0) return;
-      // Record the version only after a clean run — a partial run keeps the
-      // old version so the next cold start retries everything.
-      if (failCount === 0) {
-        try {
-          await pool.query(`CREATE TABLE IF NOT EXISTS schema_version (version INT NOT NULL)`);
-          await pool.query(
-            `INSERT INTO schema_version (version)
-             SELECT $1 WHERE NOT EXISTS (SELECT 1 FROM schema_version)`, [SCHEMA_VERSION]);
-          await pool.query(`UPDATE schema_version SET version = $1`, [SCHEMA_VERSION]);
-        } catch (e) {
-          console.error('schema_version write failed:', e.message);
+        console.log(`Schema migrations: ${okCount} OK, ${failCount} failed`);
+        // Nada correu (a BD caiu a meio): também não fica marcado.
+        if (okCount === 0) return;
+        // Record the version only after a clean run — a partial run keeps the
+        // old version so the next cold start retries everything.
+        if (failCount === 0) {
+          try {
+            await pool.query(`CREATE TABLE IF NOT EXISTS schema_version (version INT NOT NULL)`);
+            await pool.query(
+              `INSERT INTO schema_version (version)
+               SELECT $1 WHERE NOT EXISTS (SELECT 1 FROM schema_version)`, [SCHEMA_VERSION]);
+            await pool.query(`UPDATE schema_version SET version = $1`, [SCHEMA_VERSION]);
+          } catch (e) {
+            console.error('schema_version write failed:', e.message);
+          }
         }
+        _migrated = true;
+      } finally {
+        await tranca.query('ROLLBACK').catch(() => {});
+        tranca.release();
       }
-      _migrated = true;
     } catch (e) {
       console.error('Schema migration error:', e.message);
     } finally {
@@ -1102,8 +1172,10 @@ app.post('/api/companies/:id/event', eventLimiter);     // analytics ping flood 
 app.post('/api/companies/:id/contact', contactLimiter); // guest-contact spam guard
 app.post('/api/claims/:companyId', claimLimiter);       // claim-code email guard
 app.post('/api/claims/:companyId/guest', claimLimiter); // claim sem conta — mesmo orçamento
+app.post('/api/claims/:companyId/guest/verify', authLimiter); // tentativas de adivinhar o código
 app.post('/api/claims/:companyId/pedido', claimLimiter); // pedido sem prova — mesmo orçamento
 app.post('/api/auth/code/request', codeLimiter);       // código de acesso por email
+app.post('/api/companies/send-email-code', codeLimiter); // código para o email da empresa
 app.post('/api/quote-requests', rfqLimiter);            // RFQ email fan-out guard
 app.use(['/api/tenders', '/api/tender-invites'], (req, res, next) =>
   (req.method === 'GET' ? next() : tenderLimiter(req, res, next)));   // concursos: escritas
@@ -1171,7 +1243,7 @@ const SITEMAP_BASE = 'https://www.hivex.pt';
 const SITEMAP_PAGE_SIZE = 40000;
 const _smSend = (res, body) => {
   res.set('Content-Type', 'application/xml');
-  res.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
+  res.set('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=86400, stale-if-error=604800');
   res.send(`<?xml version="1.0" encoding="UTF-8"?>\n` + body);
 };
 
@@ -1579,7 +1651,7 @@ app.post('/api/assistant', assistantLimiter, async (req, res) => {
   // Auth: explicit gateway key if set, otherwise the Vercel OIDC token that the
   // platform auto-injects into functions (uses the team's free Gateway credits,
   // no manual key needed).
-  const key = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
+  const key = process.env.ASSISTENTE_LIGADO === '1' && (process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN);
   if (!key) return res.status(503).json({ error: 'O assistente não está configurado.' });
   try {
     const pool = require('./db');

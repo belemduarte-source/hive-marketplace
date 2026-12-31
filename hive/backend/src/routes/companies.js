@@ -1,4 +1,5 @@
 const express = require('express');
+const { encolherLogo } = require('../logo');
 const router = express.Router();
 const pool = require('../db');
 const { requireAuth, requireAdmin, optionalAuth, ensureAdminFlag } = require('../middleware/auth');
@@ -109,6 +110,8 @@ const LIST_COLS = `
 // exatamente os mesmos defaults. O JSON por descomprimir passa de ~5MB para
 // ~2,9MB (PT): download e parse bem mais leves em telemóveis.
 const SO_FICHA = new Set(['facebook', 'instagram', 'linkedin', 'postal_code', 'zone', 'status', 'created_at']);
+// Os mesmos campos nem chegam a sair da base (conta para a quota de transferência).
+const COLS_COMPACTAS = [...SO_FICHA].reduce((sql, k) => sql.replace(new RegExp('\\b' + k + ',\\s*'), ''), LIST_COLS);
 function compactRow(r) {
   const o = {};
   for (const k of Object.keys(r)) {
@@ -123,33 +126,73 @@ function compactRow(r) {
   return o;
 }
 
+// ── Catálogo por país ──
+// É o pedido mais pesado do site. Cada país sai da base no máximo uma vez por
+// MEMO_MS em cada instância e fica 6 h na CDN, igual para toda a gente; com a base
+// em baixo, serve-se a última resposta boa. Uma alteração chega à lista dos outros
+// em até 6 h; a própria empresa vê-a logo (ficha e /companies/mine).
+const CACHE_CATALOGO = 'public, max-age=0, s-maxage=21600, stale-while-revalidate=86400, stale-if-error=604800';
+const MEMO_MS = 10 * 60e3;
+const _memo = new Map(); // país → { corpo, t, aLer }
+async function _catalogoPais(cc) {
+  const m = _memo.get(cc) || {};
+  _memo.set(cc, m);
+  if (m.corpo && Date.now() - m.t < MEMO_MS) return m.corpo;
+  // pedidos ao mesmo tempo esperam pela mesma leitura
+  m.aLer = m.aLer || pool.query(
+    `SELECT ${COLS_COMPACTAS} FROM companies
+      WHERE status = 'approved' AND country = $1 ORDER BY created_at DESC, id DESC`, [cc])
+    .then(({ rows }) => { m.corpo = JSON.stringify(rows.map(compactRow)); m.t = Date.now(); })
+    .finally(() => { m.aLer = null; });
+  try { await m.aLer; } catch (e) { if (!m.corpo) throw e; }
+  return m.corpo;
+}
+// Só endereços conhecidos chegam à base: um parâmetro inventado fazia um endereço
+// novo, que a CDN não conhece, e com ele uma leitura completa.
+const PARAMS_LISTA = new Set(['country', 'compact', 'q', 'sector', 'lat', 'lng', 'radius', 'limit', 'offset']);
+
 // GET /api/companies/totals — números públicos do cartão de boas-vindas: total
 // real de empresas aprovadas e de países (em cache na CDN 1h). O cartão
 // mostrava quantas o browser tinha CARREGADO (só Portugal): descia de 44 611
 // para 6 842 ao abrir, a dizer na mesma "31 países".
 router.get('/totals', async (req, res, next) => {
   try {
+    // paises: { pt: [quantas, sul, oeste, norte, este] }. A zona deixa de fora 1% de
+    // cada lado, para uma morada mal localizada não esticar o país.
     const { rows } = await pool.query(
-      `SELECT COUNT(*)::int AS total, COUNT(DISTINCT lower(country))::int AS countries
-         FROM companies WHERE status = 'approved'`);
-    res.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
-    res.json(rows[0] || { total: 0, countries: 0 });
+      `SELECT lower(country) AS cc, COUNT(*)::int AS n,
+              percentile_cont(ARRAY[0.01, 0.99]) WITHIN GROUP (ORDER BY lat::float8) AS lat,
+              percentile_cont(ARRAY[0.01, 0.99]) WITHIN GROUP (ORDER BY lng::float8) AS lng
+         FROM companies WHERE status = 'approved' GROUP BY 1`);
+    const paises = {};
+    let total = 0, countries = 0;
+    for (const r of rows) {
+      total += r.n;
+      if (!r.cc) continue;
+      countries++;
+      if (r.lat && r.lat[0] != null && r.lng && r.lng[0] != null) {
+        paises[r.cc] = [r.n, r.lat[0], r.lng[0], r.lat[1], r.lng[1]].map(v => Math.round(v * 100) / 100);
+      }
+    }
+    res.set('Cache-Control', CACHE_CATALOGO);
+    res.json({ total, countries, paises });
   } catch (e) { next(e); }
 });
 
-// Serve o logo de uma empresa como imagem cacheável (a lista envia apenas o
-// URL). O ?v= no URL versiona o cache imutável — logo novo = URL novo.
-// GET /api/companies/search?q= — autocomplete server-side (pg_trgm).
+// Pesquisa, mapa, contagens e terras: o site pede só o que mostra (ver ../pesquisa.js)
+require('../pesquisa').montar(router, { COLS: COLS_COMPACTAS, compactRow });
+
+// GET /api/companies/search?q= — sugestões de nomes (sem acentos, com gralhas).
 // Tem de estar ANTES de GET /:id (sem regex), senão "search" era lido como id.
 router.get('/search', async (req, res, next) => {
   try {
-    const q = String(req.query.q || '').trim().slice(0, 80);
+    const q = require('../pesquisa').norm(String(req.query.q || '').slice(0, 80));
     if (q.length < 2) return res.json([]);
     const { rows } = await pool.query(
       `SELECT id, name, city, country, sector
          FROM companies
-        WHERE status = 'approved' AND (name ILIKE '%' || $1 || '%' OR name % $1)
-        ORDER BY similarity(name, $1) DESC, rating DESC NULLS LAST
+        WHERE status = 'approved' AND (hivex_norm(name) LIKE '%' || $1 || '%' OR name % $1)
+        ORDER BY (hivex_norm(name) LIKE $1 || '%') DESC, similarity(name, $1) DESC, rating DESC NULLS LAST
         LIMIT 10`, [q]);
     res.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
     res.json(rows);
@@ -182,7 +225,7 @@ router.get('/:id(\\d+)/og.png', async (req, res, next) => {
     const png = c && await desenhaOgEmpresa(_getSharp(), c.logo);
     if (!png) return res.redirect(302, OG_COVER);
     res.set('Content-Type', 'image/png');
-    res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    res.set('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, immutable');
     res.send(png);
   } catch (e) { next(e); }
 });
@@ -216,14 +259,26 @@ router.get('/:id(\\d+)/logo', async (req, res, next) => {
       } catch (_) { /* segue o original */ }
     }
     res.set('Content-Type', tipo);
-    res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    res.set('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, immutable');
     res.send(buf);
   } catch (e) { next(e); }
 });
 
-router.get('/', optionalAuth, async (req, res, next) => {
+router.get('/', async (req, res, next) => {
   try {
     const { country, q, sector, lat, lng, radius, limit, offset } = req.query;
+    const chaves = Object.keys(req.query);
+    const pag = offset == null ? 0 : Number(offset);
+    if (chaves.some(k => !PARAMS_LISTA.has(k) || typeof req.query[k] !== 'string') ||
+        !Number.isInteger(pag) || pag < 0 || pag % 1000) {
+      return res.status(400).json({ error: 'Pedido inválido' });
+    }
+    // O pedido do site: um país inteiro, compacto
+    if (chaves.length === 2 && req.query.compact === '1' && /^[a-z]{2}$/.test(country || '')) {
+      const corpo = await _catalogoPais(country);
+      res.set('Cache-Control', CACHE_CATALOGO);
+      return res.type('json').send(corpo);
+    }
     const params = [];
     const conditions = [`status = 'approved'`];
 
@@ -261,18 +316,11 @@ router.get('/', optionalAuth, async (req, res, next) => {
 
     const baseWhere = 'WHERE ' + conditions.join(' AND ');
 
-    // Optional pagination (capped at 500/page). Absent → no LIMIT, as before.
-    let pageClause = '';
-    const lim = parseInt(limit, 10);
-    if (Number.isFinite(lim) && lim > 0) {
-      params.push(Math.min(lim, 1000));
-      pageClause += ` LIMIT $${params.length}`;
-      const off = parseInt(offset, 10);
-      if (Number.isFinite(off) && off > 0) {
-        params.push(off);
-        pageClause += ` OFFSET $${params.length}`;
-      }
-    }
+    // Nunca a tabela inteira numa resposta: páginas de 1000 para percorrer o catálogo,
+    // 100 nas pesquisas (texto, área ou zona).
+    const pesquisa = chaves.some(k => k === 'q' || k === 'sector' || k === 'lat');
+    params.push(pesquisa ? Math.min(Math.max(parseInt(limit, 10) || 100, 1), 100) : 1000, pag);
+    const pageClause = ` LIMIT $${params.length - 1} OFFSET $${params.length}`;
 
     // Build the search clause + ordering per mode:
     //   modern → indexed search_doc + pg_trgm fuzzy match, ranked by relevance
@@ -291,7 +339,7 @@ router.get('/', optionalAuth, async (req, res, next) => {
     const orderClause = (mode) =>
       (qIdx && mode === 'modern')
         ? `ORDER BY ts_rank(search_doc, plainto_tsquery('portuguese', ${p})) DESC, rating DESC, created_at DESC`
-        : `ORDER BY created_at DESC`;
+        : `ORDER BY created_at DESC, id DESC`;   // as importações gravam lotes com a mesma data
     const buildSql = (mode) =>
       `SELECT ${LIST_COLS} FROM companies ${baseWhere}${searchClause(mode)} ${orderClause(mode)}${pageClause}`;
 
@@ -313,13 +361,7 @@ router.get('/', optionalAuth, async (req, res, next) => {
     // O código da certidão permanente é privado (abre o registo comercial todo):
     // não sai em nenhuma lista, só na ficha e só para quem a gere ou administra.
     // O número do alvará é público (pesquisável em impic.pt).
-    if (req.user) {
-      // Logged-in users (especially owners who just edited their listing) bypass
-      // the edge cache entirely and always see fresh data.
-      res.set('Cache-Control', 'private, max-age=0, no-store');
-    } else {
-      res.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600');
-    }
+    res.set('Cache-Control', pesquisa ? 'public, max-age=0, s-maxage=300, stale-while-revalidate=3600' : CACHE_CATALOGO);
     res.json(req.query.compact === '1' ? rows.map(compactRow) : rows);
   } catch (e) {
     next(e);
@@ -478,6 +520,17 @@ router.get('/check-nif', requireAuth, async (req, res, next) => {
   } catch (e) {
     next(e);
   }
+});
+
+// GET /api/companies/mine — as fichas da conta com sessão, em qualquer estado e país
+router.get('/mine', requireAuth, async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(
+      `SELECT ${LIST_COLS} FROM companies WHERE created_by = $1 AND status <> 'removed'
+        ORDER BY updated_at DESC LIMIT 50`, [req.user.id]);
+    res.set('Cache-Control', 'private, no-store');
+    res.json(rows);
+  } catch (e) { next(e); }
 });
 
 // GET /api/companies/:id — public, only approved.
@@ -673,7 +726,7 @@ router.post('/', requireAuth, async (req, res, next) => {
     const yr = founded_year != null ? parseInt(founded_year, 10) : null;
     const foundedSafe = (yr && yr >= 1800 && yr <= new Date().getFullYear()) ? yr : null;
     // Company logo — accept only a reasonably-sized inline image data URL.
-    const logoSafe = limpa.imagemInline(logo, 400000) ? logo : null;
+    const logoSafe = limpa.imagemInline(logo, 400000) ? await encolherLogo(logo) : null;
 
     const { rows } = await pool.query(
       `INSERT INTO companies
@@ -779,8 +832,7 @@ router.put('/:id', requireAuth, async (req, res, next) => {
     // Logo semantics: valid data URL → replace; '' → remove; null/absent/invalid → keep.
     // (This was missing entirely — editing a company silently dropped the
     // uploaded logo, so pre-existing companies could never gain one.)
-    const logoSafe = (logo === '' || limpa.imagemInline(logo, 400000))
-      ? logo : null;
+    const logoSafe = logo === '' ? '' : limpa.imagemInline(logo, 400000) ? await encolherLogo(logo) : null;
 
     const { rows } = await pool.query(
       `UPDATE companies SET

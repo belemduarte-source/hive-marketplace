@@ -19,7 +19,7 @@ const express = require('express');
 const router = express.Router();
 const crypto = require('crypto');
 const pool = require('../db');
-const { requireAuth, optionalAuth, ensureAdminFlag } = require('../middleware/auth');
+const { requireAuth, optionalAuth, ensureAdminFlag, requireEmailProvado } = require('../middleware/auth');
 const { sendBrandedEmail, esc } = require('../email');
 const { pushToUser } = require('../push');
 const { nomeLegivel } = require('../texto-legivel');
@@ -137,6 +137,18 @@ function _euros(cents) {
   catch (_) { return (Number(cents) / 100).toFixed(2) + ' €'; }
 }
 const IVA = { incluido: 'IVA incluído', acresce: 'acresce IVA', isento: 'isento de IVA' };
+// Taxa de uma proposta com "acresce IVA". Pode faltar (página aberta antes de o campo existir):
+// a proposta entra na mesma e só não recebe o selo "Mais baixa".
+function _taxaIva(v, iva) {
+  if (iva !== 'acresce' || v == null || v === '') return null;
+  const n = Number(String(v).replace('%', '').replace(',', '.').trim());
+  if (!Number.isFinite(n) || n <= 0 || n > 30) throw _erro(400, 'Indique a taxa de IVA (por exemplo, 23).', { campo: 'vat_rate' });
+  return Math.round(n * 100) / 100;
+}
+function _ivaTxt(iva, taxa, cents) {
+  if (iva !== 'acresce' || taxa == null) return IVA[iva] || '';
+  return `acresce IVA a ${String(Number(taxa)).replace('.', ',')}%; total ${_euros(Math.round(Number(cents) * (1 + Number(taxa) / 100)))}`;
+}
 
 function _nomeVisivel(nome) {
   return _txt(String(nome || '').replace(/[\\/<>:"|?*]/g, ''), 120) || 'ficheiro';
@@ -392,7 +404,7 @@ router.get('/tenders/mine', requireAuth, async (req, res, next) => {
               (SELECT COUNT(*) FROM tender_invites i WHERE i.tender_id = t.id AND i.declined_at IS NOT NULL)::int AS recusas,
               -- quem já respondeu com proposta, da mais barata para a mais cara
               (SELECT json_agg(json_build_object('company_name', i.company_name, 'price_cents', p.price_cents, 'status', p.status)
-                               ORDER BY p.price_cents NULLS LAST, p.id)
+                               ORDER BY p.price_cents * (1 + CASE WHEN p.vat = 'acresce' THEN COALESCE(p.vat_rate, 0) ELSE 0 END / 100) NULLS LAST, p.id)
                  FROM tender_proposals p JOIN tender_invites i ON i.id = p.invite_id
                 WHERE p.tender_id = t.id AND p.status <> 'withdrawn') AS respostas
          FROM tenders t WHERE t.owner_user_id = $1
@@ -460,7 +472,8 @@ async function _detalhe(id) {
       return {
         id: Number(p.id), invite_id: Number(p.invite_id), company_id: inv.company_id != null ? Number(inv.company_id) : null,
         company_name: inv.company_name || '', price_cents: p.price_cents != null ? Number(p.price_cents) : null,
-        vat: p.vat, duration: p.duration, validity_days: p.validity_days, notes: p.notes,
+        vat: p.vat, vat_rate: p.vat_rate != null ? Number(p.vat_rate) : null,
+        duration: p.duration, validity_days: p.validity_days, notes: p.notes,
         contact_name: p.contact_name, contact_email: p.contact_email, contact_phone: p.contact_phone,
         status: p.status, submitted_at: p.submitted_at, updated_at: p.updated_at, decided_at: p.decided_at,
         files: ficheirosPorConvite.get(String(p.invite_id)) || [],
@@ -742,7 +755,7 @@ async function _emailConvite(t, conv, token, nFicheiros) {
   });
 }
 
-router.post('/tenders/:id(\\d+)/publish', requireAuth, async (req, res, next) => {
+router.post('/tenders/:id(\\d+)/publish', requireAuth, requireEmailProvado, async (req, res, next) => {
   try {
     const t0 = await _meuConcurso(req, req.params.id);
     if (!t0) throw _erro(404, 'Concurso não encontrado');
@@ -918,7 +931,7 @@ router.post('/tenders/:id(\\d+)/proposals/:pid(\\d+)/decision', requireAuth, asy
         title: aceite ? 'Hivex — Proposta aceite' : 'Hivex — Resultado do concurso',
         bodyHtml: aceite ? `
           <p style="margin-top:0">Olá, equipa da <strong>${esc(p.company_name)}</strong>,</p>
-          <p><strong>${esc(t.owner_name)}</strong> aceitou a vossa proposta para <strong>${esc(t.title)}</strong> (${esc(_euros(p.price_cents))}${p.vat && IVA[p.vat] ? ', ' + esc(IVA[p.vat]) : ''}).</p>
+          <p><strong>${esc(t.owner_name)}</strong> aceitou a vossa proposta para <strong>${esc(t.title)}</strong> (${esc(_euros(p.price_cents))}${p.vat ? ', ' + esc(_ivaTxt(p.vat, p.vat_rate, p.price_cents)) : ''}).</p>
           <p>Para combinar os próximos passos, contacte o cliente diretamente: <a href="mailto:${esc(t.owner_email)}">${esc(t.owner_email)}</a>${t.owner_phone ? ' · ' + esc(t.owner_phone) : ''}. Pode também responder a este email.</p>
           <p style="color:#6b7280;font-size:13px;margin-bottom:0">A Hivex não é parte do contrato entre a empresa e o cliente.</p>` : `
           <p style="margin-top:0">Olá, equipa da <strong>${esc(p.company_name)}</strong>,</p>
@@ -971,7 +984,8 @@ async function _vistaConvite(inv) {
     },
     files: fs.filter(f => f.invite_id == null).map(_ficheiroPublico),
     proposal: p ? {
-      price_cents: p.price_cents != null ? Number(p.price_cents) : null, vat: p.vat, duration: p.duration,
+      price_cents: p.price_cents != null ? Number(p.price_cents) : null, vat: p.vat,
+      vat_rate: p.vat_rate != null ? Number(p.vat_rate) : null, duration: p.duration,
       validity_days: p.validity_days, notes: p.notes, contact_name: p.contact_name,
       contact_email: p.contact_email, contact_phone: p.contact_phone, status: p.status,
       submitted_at: p.submitted_at, updated_at: p.updated_at,
@@ -1061,6 +1075,7 @@ router.put('/tender-invites/:ref/proposal', optionalAuth, async (req, res, next)
     const duracao = _txt(b.duration, 80);
     if (duracao.length < 2) throw _erro(400, 'Indique o prazo de execução.');
     const iva = ['incluido', 'acresce', 'isento'].includes(b.vat) ? b.vat : 'acresce';
+    const taxa = _taxaIva(b.vat_rate, iva);
     const validade = Number.isInteger(Number(b.validity_days)) && Number(b.validity_days) > 0 && Number(b.validity_days) <= 365
       ? Number(b.validity_days) : null;
     const notas = _txt(b.notes, 6000) || null;
@@ -1081,16 +1096,16 @@ router.put('/tender-invites/:ref/proposal', optionalAuth, async (req, res, next)
     // decisão do cliente tomada entre a verificação acima e esta escrita.
     const { rowCount } = await pool.query(
       `INSERT INTO tender_proposals (tender_id, invite_id, price_cents, vat, duration, validity_days, notes,
-                                     contact_name, contact_email, contact_phone)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+                                     contact_name, contact_email, contact_phone, vat_rate)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
        ON CONFLICT (invite_id) DO UPDATE SET
-         price_cents = EXCLUDED.price_cents, vat = EXCLUDED.vat, duration = EXCLUDED.duration,
+         price_cents = EXCLUDED.price_cents, vat = EXCLUDED.vat, vat_rate = EXCLUDED.vat_rate, duration = EXCLUDED.duration,
          validity_days = EXCLUDED.validity_days, notes = EXCLUDED.notes, contact_name = EXCLUDED.contact_name,
          contact_email = EXCLUDED.contact_email, contact_phone = EXCLUDED.contact_phone,
          status = 'submitted', updated_at = NOW(),
          submitted_at = CASE WHEN tender_proposals.status = 'withdrawn' THEN NOW() ELSE tender_proposals.submitted_at END
        WHERE tender_proposals.status NOT IN ('accepted', 'declined')`,
-      [t.id, inv.id, Math.round(preco * 100), iva, duracao, validade, notas, nome, email, tel]);
+      [t.id, inv.id, Math.round(preco * 100), iva, duracao, validade, notas, nome, email, tel, taxa]);
     if (!rowCount) throw _erro(409, 'A proposta já foi analisada pelo cliente e não pode ser alterada.');
     await pool.query(`UPDATE tender_invites SET declined_at = NULL, decline_reason = NULL WHERE id = $1`, [inv.id]);
     inv.declined_at = null;
@@ -1106,7 +1121,7 @@ router.put('/tender-invites/:ref/proposal', optionalAuth, async (req, res, next)
           <p style="margin-top:0">Olá ${esc(t.owner_name)},</p>
           <p><strong>${esc(inv.company_name)}</strong> ${nova ? 'enviou uma proposta' : 'atualizou a proposta'} para <strong>${esc(t.title)}</strong>:</p>
           <table style="width:100%;border-collapse:collapse;margin:14px 0">
-            <tr style="background:#f9fafb"><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb;width:38%">Preço</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(_euros(Math.round(preco * 100)))} (${esc(IVA[iva])})</td></tr>
+            <tr style="background:#f9fafb"><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb;width:38%">Preço</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(_euros(Math.round(preco * 100)))} (${esc(_ivaTxt(iva, taxa, Math.round(preco * 100)))})</td></tr>
             <tr><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb">Prazo de execução</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(duracao)}</td></tr>
           </table>
           <p style="text-align:center;margin:24px 0"><a href="${BASE}/?concursos=${t.id}" style="display:inline-block;background:#2563eb;color:#fff;padding:13px 30px;border-radius:8px;text-decoration:none;font-weight:700">Ver e comparar as propostas</a></p>
@@ -1308,7 +1323,7 @@ module.exports._paraLixo = _paraLixo;
 // Também usados pelo Marketplace (routes/obras.js): mesmas regras de anexos, textos e erros.
 module.exports._interno = {
   _confereConteudo, _convidavel, _nomeSeguro, TIPOS, LIMITES,
-  _ext, _nomeVisivel, _txt, _linha, _dataOk, _dataLonga, _euros, IVA, _erro, _resp, EMAIL_RE, deferEmail,
+  _ext, _nomeVisivel, _txt, _linha, _dataOk, _dataLonga, _euros, IVA, _taxaIva, _ivaTxt, _erro, _resp, EMAIL_RE, deferEmail,
 };
 module.exports.SQL_CONVIDAVEL = SQL_CONVIDAVEL;
 module.exports._estado = _estado;

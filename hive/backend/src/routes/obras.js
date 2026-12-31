@@ -35,7 +35,7 @@ const { AREAS, areasDaEmpresa } = require('../areas');
 const { DISTRITOS, normalizar, SQL_NORM, MAPA } = require('../distritos');
 const tenders = require('./tenders');
 const {
-  TIPOS, _confereConteudo, _nomeSeguro, _ext, _nomeVisivel, _dataOk, _dataLonga, _euros, IVA, _erro, _resp,
+  TIPOS, _confereConteudo, _nomeSeguro, _ext, _nomeVisivel, _dataOk, _dataLonga, _euros, _taxaIva, _ivaTxt, _erro, _resp,
 } = tenders._interno;
 const _paraLixo = tenders._paraLixo;
 
@@ -202,7 +202,7 @@ function _proposta(pr, ficheiros) {
   return {
     id: Number(pr.id), post_id: Number(pr.post_id), company_id: pr.company_id != null ? Number(pr.company_id) : null,
     company_name: pr.company_name, price_cents: Number(pr.price_cents), price: Number(pr.price_cents) / 100,
-    vat: pr.vat, included: pr.included, duration_value: Number(pr.duration_value), duration_unit: pr.duration_unit,
+    vat: pr.vat, vat_rate: pr.vat_rate != null ? Number(pr.vat_rate) : null, included: pr.included, duration_value: Number(pr.duration_value), duration_unit: pr.duration_unit,
     start_date: pr.start_date ? String(pr.start_date instanceof Date ? pr.start_date.toISOString() : pr.start_date).slice(0, 10) : null,
     validity_days: pr.validity_days != null ? Number(pr.validity_days) : null, notes: pr.notes || null,
     status: pr.status, submitted_at: pr.submitted_at, updated_at: pr.updated_at, decided_at: pr.decided_at || null,
@@ -393,7 +393,7 @@ router.get('/obras/propostas/minhas', requireAuth, async (req, res, next) => {
   try {
     const { rows } = await pool.query(
       `SELECT pr.id AS pr_id, pr.post_id AS pr_post_id, pr.company_id AS pr_company_id, pr.company_name AS pr_company_name,
-              pr.price_cents AS pr_price_cents, pr.vat AS pr_vat, pr.included AS pr_included,
+              pr.price_cents AS pr_price_cents, pr.vat AS pr_vat, pr.vat_rate AS pr_vat_rate, pr.included AS pr_included,
               pr.duration_value AS pr_duration_value, pr.duration_unit AS pr_duration_unit, pr.start_date AS pr_start_date,
               pr.validity_days AS pr_validity_days, pr.notes AS pr_notes, pr.status AS pr_status,
               pr.submitted_at AS pr_submitted_at, pr.updated_at AS pr_updated_at, pr.decided_at AS pr_decided_at,
@@ -1034,6 +1034,7 @@ router.put('/obras/:id(\\d{1,15})/proposta', requireAuth, async (req, res, next)
     if (cents <= 0) throw _erro(400, 'Indique o preço da proposta.', { campo: 'price' });
     const iva = ['incluido', 'acresce', 'isento'].includes(b.vat) ? b.vat : null;
     if (!iva) throw _erro(400, 'Indique se o preço inclui IVA.', { campo: 'vat' });
+    const taxa = _taxaIva(b.vat_rate, iva);
     const inclui = _bloco(b.included, 4000);
     if (inclui.length < 10) throw _erro(400, 'Diga o que o preço inclui (pelo menos 10 caracteres).', { campo: 'included' });
     const dur = Number(b.duration_value);
@@ -1065,20 +1066,21 @@ router.put('/obras/:id(\\d{1,15})/proposta', requireAuth, async (req, res, next)
     // decisão do cliente tomada entre a verificação acima e esta escrita.
     const { rows } = await pool.query(
       `INSERT INTO obra_proposals (post_id, company_id, company_name, user_id, price_cents, vat, included,
-                                   duration_value, duration_unit, start_date, validity_days, notes)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::date, $11, $12)
+                                   duration_value, duration_unit, start_date, validity_days, notes, vat_rate)
+       SELECT a.id, $2::bigint, $3::text, $4::bigint, $5::bigint, $6::text, $7::text, $8::int, $9::text, $10::date, $11::int, $12::text, $13::numeric
+         FROM (SELECT id FROM obra_posts WHERE id = $1 AND status = 'open' AND expires_at > NOW() FOR SHARE) a
        ON CONFLICT (post_id, company_id) DO UPDATE SET
          company_name = EXCLUDED.company_name, user_id = EXCLUDED.user_id, price_cents = EXCLUDED.price_cents,
-         vat = EXCLUDED.vat, included = EXCLUDED.included, duration_value = EXCLUDED.duration_value,
+         vat = EXCLUDED.vat, vat_rate = EXCLUDED.vat_rate, included = EXCLUDED.included, duration_value = EXCLUDED.duration_value,
          duration_unit = EXCLUDED.duration_unit, start_date = EXCLUDED.start_date,
          validity_days = EXCLUDED.validity_days, notes = EXCLUDED.notes,
          status = 'submitted', updated_at = NOW(),
          submitted_at = CASE WHEN obra_proposals.status = 'withdrawn' THEN NOW() ELSE obra_proposals.submitted_at END
        WHERE obra_proposals.status NOT IN ('accepted', 'declined')
        RETURNING *`,
-      [p.id, empresa.id, empresa.name, req.user.id, cents, iva, inclui, dur, unidade, inicio, validade, notas]);
+      [p.id, empresa.id, empresa.name, req.user.id, cents, iva, inclui, dur, unidade, inicio, validade, notas, taxa]);
     const pr = rows[0];
-    if (!pr) throw _erro(409, 'A proposta já foi analisada pelo cliente e não pode ser alterada.');
+    if (!pr) throw _erro(409, 'Este anúncio já não aceita propostas.');
     if (primeira) {
       adiar(() => sendBrandedEmail({
         to: p.owner_email,
@@ -1088,7 +1090,7 @@ router.put('/obras/:id(\\d{1,15})/proposta', requireAuth, async (req, res, next)
           <p style="margin-top:0">Olá ${esc(p.owner_name)},</p>
           <p><strong>${esc(empresa.name)}</strong> enviou uma proposta para o seu anúncio <strong>${esc(p.title)}</strong>:</p>
           <table style="width:100%;border-collapse:collapse;margin:14px 0">
-            <tr style="background:#f9fafb"><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb;width:38%">Preço</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(_euros(cents))} (${esc(IVA[iva])})</td></tr>
+            <tr style="background:#f9fafb"><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb;width:38%">Preço</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(_euros(cents))} (${esc(_ivaTxt(iva, taxa, cents))})</td></tr>
             <tr><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb">Prazo de execução</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${dur} ${esc(unidade)}</td></tr>
           </table>
           <p style="text-align:center;margin:24px 0"><a href="${_link(p.id)}" style="display:inline-block;background:#2563eb;color:#fff;padding:13px 30px;border-radius:8px;text-decoration:none;font-weight:700">Ver e comparar as propostas</a></p>
@@ -1229,7 +1231,7 @@ router.post('/obras/:id(\\d{1,15})/proposals/:pid(\\d{1,15})/decision', requireA
           title: 'Hivex — Proposta aceite',
           bodyHtml: `
             <p style="margin-top:0">Olá, equipa da <strong>${esc(aceite.company_name)}</strong>,</p>
-            <p><strong>${esc(p.owner_name)}</strong> aceitou a vossa proposta para <strong>${esc(p.title)}</strong> (${esc(_euros(aceite.price_cents))}${IVA[aceite.vat] ? ', ' + esc(IVA[aceite.vat]) : ''}).</p>
+            <p><strong>${esc(p.owner_name)}</strong> aceitou a vossa proposta para <strong>${esc(p.title)}</strong> (${esc(_euros(aceite.price_cents))}${aceite.vat ? ', ' + esc(_ivaTxt(aceite.vat, aceite.vat_rate, aceite.price_cents)) : ''}).</p>
             <p>Para combinar os próximos passos, contacte o cliente diretamente:</p>
             <ul style="padding-left:18px">
               <li>Email: <a href="mailto:${esc(p.owner_email)}">${esc(p.owner_email)}</a></li>

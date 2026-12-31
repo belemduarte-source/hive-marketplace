@@ -1,6 +1,12 @@
 {
+  "regions": ["fra1"],
   "version": 2,
   "outputDirectory": "frontend",
+  "git": {
+    "deploymentEnabled": {
+      "bd-supabase": false, "melhorias-fase-1": false, "pesquisa-no-servidor": false
+    }
+  },
   "crons": [
     {
       "path": "/api/messages/purge",

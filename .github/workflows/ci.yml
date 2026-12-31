@@ -66,11 +66,34 @@ jobs:
           node --check _inline_check.js
           rm _inline_check.js
 
+  # Cenários da API e percursos no browser, numa base descartável (ver testes/LEIA-ME.md)
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: hivex
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-package-lock --no-audit --no-fund
+        working-directory: hive
+      - run: npm ci --no-audit --no-fund
+        working-directory: testes
+      - run: npm test
+        working-directory: testes
+
   # Smoke em produção após push no main: espera o deploy automático do Vercel
   # e verifica os endpoints críticos. Falha → email do GitHub ao dono do repo.
   smoke-prod:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: syntax-check
+    needs: [syntax-check, testes]
     runs-on: ubuntu-latest
     steps:
       - name: Espera pelo deploy do Vercel

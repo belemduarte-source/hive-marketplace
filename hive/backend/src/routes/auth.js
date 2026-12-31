@@ -436,19 +436,19 @@ router.post('/code/verify', async (req, res, next) => {
     if (!isValidEmail(email) || code.length !== 6) {
       return res.status(400).json({ error: 'Introduza o código de 6 dígitos.' });
     }
-    const { rows } = await pool.query('SELECT * FROM login_codes WHERE email = $1', [email]);
-    const row = rows[0];
-    if (!row || new Date(row.expires_at).getTime() < Date.now()) {
+    const antes = (await pool.query('SELECT expires_at FROM login_codes WHERE email = $1', [email])).rows[0];
+    if (!antes || new Date(antes.expires_at).getTime() < Date.now()) {
       return res.status(400).json({ error: 'O código expirou. Peça um novo.' });
     }
-    if (row.attempts >= CODE_MAX_TRIES) {
+    // gasta a tentativa ANTES de comparar, num só passo: pedidos em paralelo não passam do limite
+    const row = (await pool.query('UPDATE login_codes SET attempts = attempts + 1 WHERE email = $1 AND attempts < $2 RETURNING *', [email, CODE_MAX_TRIES])).rows[0];
+    if (!row) {
       return res.status(429).json({ error: 'Demasiadas tentativas. Peça um novo código.' });
     }
     const a = Buffer.from(String(row.code_hash), 'hex');
     const b = Buffer.from(_codeHash(email, code), 'hex');
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
-      await pool.query('UPDATE login_codes SET attempts = attempts + 1 WHERE email = $1', [email]);
-      const restam = CODE_MAX_TRIES - row.attempts - 1;
+      const restam = CODE_MAX_TRIES - row.attempts;
       return res.status(400).json({ error: restam > 0
         ? `Código errado. ${restam === 1 ? 'Resta 1 tentativa' : 'Restam ' + restam + ' tentativas'}.`
         : 'Código errado. Peça um novo código.' });

@@ -7,9 +7,14 @@ const { Pool } = require('pg');
 // Rule of thumb: max_connections on the DB ÷ expected concurrent instances.
 // For thousands of concurrent users on a managed DB (Neon / Supabase PgBouncer)
 // this pool talks to the connection pooler, not directly to Postgres.
+// O certificado do pooler do Supabase não é de uma autoridade pública, e um
+// `sslmode` no endereço mandaria mais do que a opção `ssl`: a ligação falhava.
+const bruto = process.env.DATABASE_URL || '';
+const supabase = /\.supabase\.(co|com)[:/]/.test(bruto);
+
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+  connectionString: supabase ? bruto.replace(/([?&])sslmode=[^&]*(&|$)/, (m, antes, depois) => depois ? antes : '') : bruto,
+  ssl: supabase || process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
 
   // Serverless: each Lambda instance gets its own pool; we point at a
   // pgbouncer-style external pooler (Neon / Supabase) so a higher per-instance

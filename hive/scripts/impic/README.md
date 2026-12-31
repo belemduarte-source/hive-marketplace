@@ -103,6 +103,6 @@ O Photon público pode cair (aconteceu a 29/10/2026): o geocodificador tem disju
 parado, depois uma sonda de 6 s) e os registos que dependiam dele ficam com `retry` para a
 passagem seguinte (`--refazer-geo`).
 
-Ligação à BD pelo driver HTTP do Neon (`.env.diag` na raiz do workspace; a porta
-5432 está bloqueada nesta rede). Reverter uma vaga: os ids estão em `inseridas.jsonl`
+Ligação à BD por `../ligacao.js` (`DATABASE_URL` no ambiente ou no `.env.diag` na raiz
+do workspace; no Supabase, o endereço do pooler, porta 6543). Reverter uma vaga: os ids estão em `inseridas.jsonl`
 (`UPDATE companies SET status='removed', removed_at=NOW() WHERE id = ANY(...)`).

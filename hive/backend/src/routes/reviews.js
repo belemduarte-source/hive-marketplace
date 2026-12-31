@@ -74,6 +74,9 @@ router.post('/:reviewId/reply', requireAuth, async (req, res, next) => {
 router.post('/', requireAuth, async (req, res, next) => {
   try {
     const { score, comment, score_quality, score_speed, score_communication, score_value } = req.body;
+    if (comment != null && (typeof comment !== 'string' || comment.length > 2000)) {
+      return res.status(400).json({ error: 'Comentário demasiado longo (máximo 2000 caracteres)' });
+    }
 
     // Normalise the per-criterion scores (each optional, but each must be 1-5 if sent).
     const norm = (v) => { const n = Number(v); return (Number.isFinite(n) && n >= 1 && n <= 5) ? Math.round(n) : null; };
@@ -190,16 +193,23 @@ router.post('/', requireAuth, async (req, res, next) => {
       await client.query('COMMIT');
 
       // Notify the company by email (best-effort, after the response).
-      require('../adiar').adiar(() => pool.query(`SELECT name, email FROM companies WHERE id = $1`, [req.params.id])
+      // Ficha por reclamar (conta 7): a empresa não pediu nada. Só recebe aviso de um
+      // autor com o email provado, e sem o nome nem o texto que ele escreveu.
+      require('../adiar').adiar(() => pool.query(
+        `SELECT c.name, c.email, c.created_by = 7 AS por_reclamar,
+                (SELECT u.email_proven_at IS NOT NULL FROM users u WHERE u.id = $2) AS provado
+           FROM companies c WHERE c.id = $1`, [req.params.id, req.user.id])
         .then(({ rows: co2 }) => {
           if (!co2[0] || !co2[0].email) return;
+          const reservado = co2[0].por_reclamar;
+          if (reservado && !co2[0].provado) return;
           const stars = '★'.repeat(overall) + '☆'.repeat(5 - overall);
           return sendBrandedEmail({
             to: co2[0].email,
             subject: `[Hivex] Nova avaliação ${stars} para ${co2[0].name}`,
             title: 'Hivex — Nova avaliação recebida',
-            bodyHtml: `<p><strong>${esc(req.user.name || 'Um cliente')}</strong> avaliou <strong>${esc(co2[0].name)}</strong> com <strong>${stars} (${overall}/5)</strong>.</p>` +
-              (comment ? `<div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px 18px"><p style="margin:0;white-space:pre-wrap">${esc(comment)}</p></div>` : '') +
+            bodyHtml: `<p><strong>${esc((!reservado && req.user.name) || 'Um cliente')}</strong> avaliou <strong>${esc(co2[0].name)}</strong> com <strong>${stars} (${overall}/5)</strong>.</p>` +
+              (comment && !reservado ? `<div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px 18px"><p style="margin:0;white-space:pre-wrap">${esc(comment)}</p></div>` : '') +
               `<p style="margin-top:16px">Pode responder à avaliação na sua página Hivex — as respostas do proprietário ficam visíveis para todos.</p>`,
           });
         }), 'aviso de avaliação nova');

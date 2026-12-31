@@ -1,0 +1,118 @@
+// Percursos no site, no Google Chrome instalado. Sem internet: só o site e a API locais respondem.
+const { test, before, after } = require('node:test'), assert = require('node:assert/strict');
+const { chromium } = require('playwright-core');
+const { ambiente, ate } = require('./ambiente');
+let a, b;
+before(async () => { a = await ambiente(); b = await chromium.launch({ channel: 'chrome', headless: true }); });
+after(async () => { if (b) await b.close(); if (a) await a.fecha(); });
+
+// Cada percurso num separador limpo; um erro de JavaScript na página faz o teste falhar
+async function visita(f, { largura = 390, conta } = {}) {
+  const movel = largura <= 1024;
+  const c = await b.newContext({ viewport: { width: largura, height: 844 }, isMobile: movel, hasTouch: movel, locale: 'pt-PT', serviceWorkers: 'block' });
+  await c.route(u => u.origin !== a.web, r => r.abort());
+  await c.addInitScript(() => { localStorage.setItem('hive_cookie_consent', 'rejected'); });
+  const p = await c.newPage(), erros = [];
+  p.setDefaultTimeout(8000);
+  p.on('pageerror', e => erros.push(e.message));
+  if (conta) assert.ok((await c.request.post(a.web + '/api/auth/login', { data: { email: conta + '@teste.example', password: a.SENHA } })).ok());
+  try { await f(p, c); assert.deepEqual(erros, []); } finally { await c.close(); }
+}
+const falhaApi = r => r.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"Erro interno do servidor"}' });
+
+test('1. procurar por local e abrir uma ficha', () => visita(async p => {
+  await p.goto(a.web);
+  await p.fill('#smLocal', 'Porto'); await p.press('#smLocal', 'Enter');
+  await p.waitForFunction(() => /Porto/.test(document.getElementById('smOndeAtual').textContent) && /\b2\b/.test(document.getElementById('smVer').textContent));
+  await p.click('#smVer');
+  const nomes = p.locator('#smLista .slc-name');
+  await nomes.first().waitFor();
+  assert.deepEqual((await nomes.allTextContents()).map(x => x.trim()).sort(), ['Canalizações do Norte, Lda', 'Pinturas do Porto, Lda']);
+  await nomes.filter({ hasText: 'Canalizações' }).click();
+  await p.locator('#detailPanel.open').getByText('Canalizações do Norte, Lda').first().waitFor();
+}));
+
+test('2. a API falha: aviso com botão, e tentar de novo resolve', () => visita(async (p, c) => {
+  await c.route('**/api/companies/**', falhaApi);
+  await p.goto(a.web);
+  await p.locator('#erroCarga button').waitFor({ timeout: 20000 });
+  await c.unroute('**/api/companies/**');
+  await p.click('#erroCarga button');
+  await p.waitForFunction(() => /7/.test(document.getElementById('smVer').textContent));
+  await p.locator('#erroCarga').waitFor({ state: 'hidden' });
+}));
+
+test('3. o nome de uma empresa procura-se no servidor, sem descarregar o catálogo', () => visita(async p => {
+  const pedidos = [];
+  p.on('request', r => { const u = new URL(r.url()); if (u.pathname.startsWith('/api/companies')) pedidos.push(u.pathname + u.search); });
+  await p.goto(a.web);
+  await p.fill('#smLocal', 'canalizacoes do norte'); await p.press('#smLocal', 'Enter');
+  await p.waitForFunction(() => /\b1\b/.test(document.getElementById('smVer').textContent));
+  await p.click('#smVer');
+  assert.deepEqual((await p.locator('#smLista .slc-name').allTextContents()).map(x => x.trim()), ['Canalizações do Norte, Lda']);
+  assert.ok(pedidos.some(u => u.includes('/pesquisa?') && u.includes('q=canalizacoes')), 'a pesquisa foi ao servidor');
+  assert.deepEqual(pedidos.filter(u => /^\/api\/companies(\?|$)/.test(u)), [], 'nunca pede o catálogo');
+}));
+
+test('4. mudar só o telefone de uma ficha não muda mais nada', () => visita(async p => {
+  const ficha = async () => (await a.sql(`SELECT name, city, country, address, postal_code, lat, lng, nif, email, sectors, phone FROM companies WHERE id = 101`))[0];
+  const antes = await ficha();
+  await p.goto(a.web);
+  await p.waitForFunction(() => localStorage.getItem('hive_user') && companies.length > 0);
+  await p.evaluate(() => profileEditCompany(101));
+  await p.waitForFunction(() => document.getElementById('regCity').value === 'Lisboa');
+  assert.equal(await p.locator('#regCidades option').count(), 308);
+  await p.evaluate(() => { document.getElementById('regPhone').value = '213334444'; return submitRegister(); });
+  await ate(async () => (await ficha()).phone === '213334444', 'o telefone ficar gravado');
+  assert.deepEqual(await ficha(), { ...antes, phone: '213334444' });
+}, { conta: 'empresaa' }));
+
+test('6. registar uma empresa nova pelo formulário', () => visita(async p => {
+  await p.goto(a.web);
+  await p.waitForFunction(() => localStorage.getItem('hive_user') && typeof openRegister === 'function');
+  await p.evaluate(() => openRegister());
+  await p.evaluate(() => {
+    const poe = (id, v) => { document.getElementById(id).value = v; };
+    poe('regName', 'Registada no Browser, Lda'); poe('regNif', '501442600'); poe('regCertidao', '1234-5678-9012');
+    poe('regCountry', 'pt'); poe('regCity', 'Braga'); poe('regPostalCode', '4700-001'); poe('regAddress', 'Rua Nova 1');
+    poe('regEmail', 'empresab@teste.example'); poe('regPhone', '253000000');
+    _regSelectedSectors.splice(0, _regSelectedSectors.length, 'pintores');
+    return submitRegister();
+  });
+  await ate(async () => (await a.sql(`SELECT 1 FROM companies WHERE name = 'Registada no Browser, Lda' AND status = 'pending'`)).length, 'a ficha ficar gravada');
+}, { conta: 'empresab' }));
+
+test('7. entrar na conta sem recarregar mostra a própria empresa no perfil', () => visita(async p => {
+  await p.goto(a.web);
+  await p.waitForFunction(() => typeof doLogin === 'function' && typeof openProfilePanel === 'function');
+  await p.evaluate((senha) => {
+    openLogin();
+    document.getElementById('loginEmail').value = 'empresab@teste.example';
+    document.getElementById('loginPass').value = senha;
+    return doLogin();
+  }, a.SENHA);
+  await p.waitForFunction(() => companies.some(c => c.id === 102));
+  await p.evaluate(() => openProfilePanel());
+  await p.getByText('Eletricidade Beta, Lda').filter({ visible: true }).first().waitFor();
+}));
+
+test('5. abrir o Marketplace e comparar propostas pelo total com IVA', () => visita(async p => {
+  const [{ id }] = await a.sql(
+    `INSERT INTO obra_posts (owner_user_id, owner_name, owner_email, title, description, area, activities, concelho, distrito, country, lat, lng, lat_pub, lng_pub, start_wish, days, expires_at)
+     VALUES (2, 'Cliente', 'cliente@teste.example', 'Quadro elétrico novo', 'Trocar o quadro elétrico de uma moradia.', 'instalacoes', ARRAY['eletricistas'], 'Lisboa', 'Lisboa', 'pt', 38.7, -9.1, 38.7, -9.1, 'flexivel', 30, NOW() + INTERVAL '30 days') RETURNING id`);
+  for (const [e, u, preco, iva, taxa] of [[101, 4, 100000, 'acresce', 23], [102, 5, 110000, 'incluido', null]]) {
+    await a.sql(`INSERT INTO obra_proposals (post_id, company_id, company_name, user_id, price_cents, vat, vat_rate, included, duration_value, duration_unit) VALUES ($1, $2, $7, $3, $4, $5, $6, 'Material e mão de obra', 2, 'dias')`, [id, e, u, preco, iva, taxa, 'Empresa ' + e]);
+  }
+  await p.goto(a.web + '/marketplace');
+  await p.getByText('Quadro elétrico novo').first().click();
+  const props = p.locator('.mk-props .tn-prop');
+  await props.first().waitFor();
+  const textos = await props.allTextContents();
+  assert.equal(textos.length, 2);
+  assert.match(textos[0], /Empresa 102.*Mais baixa/s);
+  assert.match(textos[1], /Empresa 101.*1\s?230,00/s);
+  assert.doesNotMatch(textos[1], /Mais baixa/);
+  // "Mensagem" na proposta: o contacto abre para essa empresa, mesmo sem ela ter vindo em nenhuma lista
+  await p.evaluate(() => _mkMensagem(102));
+  await p.waitForFunction(() => Number(selectedId) === 102);
+}, { largura: 1440, conta: 'cliente' }));

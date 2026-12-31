@@ -2198,7 +2198,7 @@
     .mobile-nav-link.active svg{opacity:1;color:#2563eb}
     .mobile-nav-divider{height:1px;background:rgba(255,255,255,.1);margin:8px 0}
     .mobile-nav-logo{color:#2563eb;font-size:22px;font-weight:700;letter-spacing:.05em;margin-bottom:16px;padding:0 16px}
-    @media (max-width:768px){.hamburger{display:flex !important;margin-left:0 !important;margin-right:8px !important}}
+    @media (max-width:768px){.hamburger{display:flex !important;margin-left:8px !important;margin-right:8px !important}}
 
     /* ── IMPROVEMENT 3: Filter loading spinner ── */
     .filter-loading{position:absolute;inset:0;background:rgba(245,247,250,.75);display:none;align-items:center;justify-content:center;z-index:50;border-radius:var(--radius);backdrop-filter:blur(2px)}
@@ -3498,7 +3498,16 @@
          4) barra inferior: Início · Mapa · Mensagens · Menu (idioma vive na gaveta) */
       .nav-menu{display:flex !important}
       .nav-link.nav-lang{display:none !important}
-      .hamburger,#mobileLangBtn{display:none !important}
+      #mobileLangBtn{display:none !important}
+      /* "Entrar" e o menu cabem sempre na linha do logótipo: em ecrãs estreitos encolhe o botão */
+      .mobile-top-actions{flex:1 1 0 !important;min-width:0}
+      #mobileTopAuth{min-width:0}
+      .mobile-top-login{max-width:100%}
+      .mobile-top-login span{overflow:hidden;text-overflow:ellipsis}
+      .mobile-top-actions:has(.mobile-top-avatar){margin-right:8px}
+      @media (max-width:400px){.mobile-top-login{padding:10px !important;font-size:14px !important}.mobile-top-login svg{display:none}}
+      /* com sessão, o avatar já abre o mesmo menu */
+      .mobile-top-actions:has(.mobile-top-avatar) + .hamburger{display:none !important}
       /* 5) botão Pesquisar redundante na pílula (a pesquisa filtra ao escrever) */
       .ub-btn{display:none !important}
       /* 6) cartões mais magros: sem estrela de favorito (vive na ficha) */
@@ -4711,6 +4720,9 @@ a.tn-file-name:hover{text-decoration:underline}
 .tn-prop-off{opacity:.6}
 .tn-prop-price{font-size:var(--fs-lg);font-weight:700;color:var(--text);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .tn-prop-price small{font-size:var(--fs-xs);font-weight:500;color:var(--muted)}
+.tn-prop-price .iva-total{flex-basis:100%;font-size:var(--fs-sm);color:var(--text-secondary)}
+.iva-taxa{margin-top:8px}
+.iva-taxa[hidden]{display:none}
 .tn-prop-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:var(--fs-xs);margin:0}
 .tn-prop-dl dt{color:var(--muted)}
 .tn-prop-dl dd{margin:0;color:var(--text);min-width:0;overflow-wrap:anywhere}
@@ -6364,3 +6376,6 @@ body .mk-mob-bar svg{color:#93c5fd !important;width:22px !important;height:22px 
 body .mk-mob-bar .mk-mob-seta{margin-left:auto !important}
 body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* o display:flex da faixa passava por cima do atributo hidden */
+.welcome-proof[hidden], .welcome-proof span[hidden] { display: none !important; }

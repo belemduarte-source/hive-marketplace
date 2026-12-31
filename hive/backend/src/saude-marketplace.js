@@ -192,7 +192,10 @@ async function concursos(dias) {
            (COUNT(*) FILTER (WHERE propostas = 2))::int AS p2,
            (COUNT(*) FILTER (WHERE propostas >= 3))::int AS p3,
            (SELECT COUNT(*) FROM tender_invites i JOIN tenders t ON t.id = i.tender_id
-             WHERE NOT t.is_test AND i.status = 'failed' AND i.created_at >= (SELECT desde FROM lim))::int AS convites_falhados
+             WHERE NOT t.is_test AND i.status = 'failed' AND i.created_at >= (SELECT desde FROM lim))::int AS convites_falhados,
+           (SELECT COUNT(*) FROM quote_request_recipients r
+             WHERE r.created_at >= (SELECT desde FROM lim)
+               AND (r.status = 'failed' OR (r.status = 'pending' AND r.created_at < now() - INTERVAL '10 minutes')))::int AS orcamentos_falhados
       FROM c`, [dias]);
   return rows[0];
 }
@@ -342,7 +345,7 @@ async function saudeMarketplace(dias) {
     dias, granularidade: granularidade === 'day' ? 'dia' : 'semana', desde, hoje,
     canais: {
       mensagens: canal.mensagens,
-      orcamentos: { ...canal.orcamentos, sem_empresas: canal.orcamentos.pedidos - canal.orcamentos.enviados },
+      orcamentos: { ...canal.orcamentos, sem_empresas: canal.orcamentos.pedidos - canal.orcamentos.enviados, falhados: conc.orcamentos_falhados },
       convites: { ...canal.convites, falhados: conc.convites_falhados },
     },
     serie,
