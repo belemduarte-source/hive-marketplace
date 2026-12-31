@@ -1,0 +1,13 @@
+{
+  "name": "hivex-testes",
+  "private": true,
+  "description": "Testes da Hivex: API e browser. Ver LEIA-ME.md.",
+  "scripts": {
+    "test": "node --test --test-concurrency=2",
+    "api": "node --test api.test.js copias.test.js",
+    "browser": "node --test browser.test.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.0"
+  }
+}

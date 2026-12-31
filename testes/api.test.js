@@ -1,0 +1,228 @@
+// Cenários da API: o que dá dinheiro e o que não pode falhar. Correm por ordem, na mesma base.
+const { test, before, after } = require('node:test'), assert = require('node:assert/strict');
+const { ambiente, ate, CONTAS } = require('./ambiente');
+let a, p, sql;
+before(async () => { a = await ambiente(); ({ pede: p, sql } = a); });
+after(async () => { if (a) await a.fecha(); });
+const ok = (r, s = 200) => { assert.equal(r.status, s, `esperava ${s}: ${r.texto.slice(0, 300)}`); return r.corpo; };
+const PEDIDO = { name: 'Rita', email: 'rita@cliente.example', sector: 'eletricistas', description: 'Trocar o quadro elétrico de uma moradia', city: 'Lisboa', country: 'pt', lat: 38.72, lng: -9.14 };
+const pedido = (x) => p(null, 'POST', '/quote-requests', { ...PEDIDO, ...x });
+
+test('1. tabelas criadas sem falhas, e repetir não estraga dados', async () => {
+  assert.match(a.primeiroArranque, /Schema migrations: \d+ OK, 0 failed/);
+  const conta = () => sql(`SELECT (SELECT COUNT(*) FROM users)::int AS u, (SELECT string_agg(c::text, '|' ORDER BY id) FROM companies c) AS c`);
+  const [antes] = await conta();
+  await sql('UPDATE schema_version SET version = 1');
+  assert.match(await a.reinicia(), /Schema migrations: \d+ OK, 0 failed/);
+  assert.deepEqual((await conta())[0], antes);
+  assert.doesNotMatch(await a.reinicia(), /Schema migrations/, 'com a versão certa não volta a correr');
+});
+
+test('2. contas: registo, entrada e confirmação do email', async () => {
+  const nova = { name: 'Nova Pessoa', email: 'nova@cliente.example', password: 'Palavra7segura' };
+  ok(await p(null, 'POST', '/auth/register', { ...nova, password: 'curta' }), 400);
+  ok(await p(null, 'POST', '/auth/register', nova), 201);
+  ok(await p(null, 'POST', '/auth/register', nova), 409);
+  ok(await p(null, 'POST', '/auth/login', { ...nova, password: 'errada12345' }), 401);
+  const r = await p(null, 'POST', '/auth/login', nova); ok(r);
+  const s = { cookie: r.cab.get('set-cookie').split(';')[0] };
+  assert.equal(ok(await p(null, 'GET', '/auth/me', undefined, s)).user.email_proven, false);
+  ok(await p(null, 'POST', '/auth/send-verify', {}, s));
+  const [{ verify_code }] = await sql(`SELECT verify_code FROM users WHERE email = $1`, [nova.email]);
+  ok(await p(null, 'POST', '/auth/verify-email', { code: verify_code === '111111' ? '222222' : '111111' }, s), 400);
+  assert.equal(ok(await p(null, 'POST', '/auth/verify-email', { code: verify_code }, s)).user.email_proven, true);
+  ok(await p(null, 'GET', '/auth/me'), 401);
+});
+
+test('3. reclamar uma ficha: código, aprovação e edição', async () => {
+  ok(await p('cliente2', 'PUT', '/companies/104', { phone: '911111111' }), 403);
+  ok(await p('cliente2', 'POST', '/claims/104', {}));
+  const [{ code }] = await sql(`SELECT code FROM claims WHERE company_id = 104`);
+  ok(await p('cliente', 'POST', '/claims/verify', { companyId: 104, code }), 400);
+  ok(await p('cliente2', 'POST', '/claims/verify', { companyId: 104, code }));
+  ok(await p('cliente2', 'PUT', '/companies/104', { phone: '911111111' }), 403);
+  const [{ id }] = await sql(`SELECT id FROM claims WHERE company_id = 104`);
+  ok(await p('cliente2', 'POST', `/admin/claims/${id}/aprovar`, {}), 403);
+  ok(await p('admin', 'POST', `/admin/claims/${id}/aprovar`, {}));
+  ok(await p('cliente2', 'PUT', '/companies/104', { phone: '911111111' }));
+  const [f] = await sql(`SELECT phone, name, lat, created_by FROM companies WHERE id = 104`);
+  assert.deepEqual([f.phone, f.name, f.lat, Number(f.created_by)], ['911111111', 'Canalizações do Norte, Lda', 41.15, CONTAS.cliente2]);
+  ok(await p('cliente', 'POST', '/claims/104', {}), 409);
+});
+
+test('4. pedido de orçamento chega às empresas certas e não se repete', async () => {
+  const [r1, r2, r3] = await Promise.all([pedido(), pedido(), pedido({ email: 'RITA@cliente.example' })]);
+  assert.deepEqual([r1.status, r2.status, r3.status].sort(), [200, 200, 201]);
+  assert.deepEqual(r1.corpo.empresas, r2.corpo.empresas);
+  assert.deepEqual(r1.corpo.empresas.map(e => e.id).sort(), [101, 102, 103]);
+  assert.equal((await sql(`SELECT 1 FROM quote_requests WHERE lower(client_email) = 'rita@cliente.example'`)).length, 1);
+  await ate(async () => (await sql(`SELECT 1 FROM quote_request_recipients WHERE status = 'sent'`)).length === 3, 'os 3 emails saírem');
+  for (const id of [101, 102, 103]) assert.equal(a.correio.para(`empresa${id}@teste.example`).length, 1);
+  ok(await pedido({ lat: null }), 422);
+  assert.equal(ok(await pedido({ sector: 'piscinas' }), 201).notified, 0);
+});
+
+test('5. emails de orçamento que falham são reenviados no dia seguinte, até 3 tentativas', async () => {
+  a.correio.ligado = false;
+  ok(await pedido({ email: 'falha@cliente.example' }), 201);
+  const est = async () => (await sql(`SELECT r.status, r.attempts, r.company_id::int AS id FROM quote_request_recipients r JOIN quote_requests q ON q.id = r.request_id WHERE q.client_email = 'falha@cliente.example' ORDER BY 3`));
+  await ate(async () => (await est()).every(x => x.status === 'failed'), 'os emails falharem');
+  const reenvia = async () => ok(await a.cron('/messages/purge')).orcamentosReenviados;
+  assert.equal((await reenvia()).tentados, 0, 'só passados 10 minutos');
+  await sql(`UPDATE quote_request_recipients SET created_at = NOW() - INTERVAL '1 hour' WHERE status = 'failed'`);
+  await sql(`INSERT INTO email_optouts (email) VALUES ('empresa103@teste.example')`);
+  assert.deepEqual(await reenvia(), { tentados: 2, enviados: 0 });
+  assert.equal(ok(await p('admin', 'GET', '/admin/marketplace-health?dias=30')).canais.orcamentos.falhados, 3);
+  a.correio.ligado = true;
+  assert.deepEqual(await reenvia(), { tentados: 2, enviados: 2 });
+  assert.deepEqual((await est()).map(x => [x.id, x.status, x.attempts]), [[101, 'sent', 3], [102, 'sent', 3], [103, 'failed', 1]]);
+  await sql(`DELETE FROM email_optouts`);
+  await sql(`UPDATE quote_request_recipients SET attempts = 3 WHERE status = 'failed'`);
+  assert.equal((await reenvia()).tentados, 0, 'à terceira para');
+});
+
+const ANUNCIO = { title: 'Instalação elétrica nova', description: 'Moradia T3 para refazer toda a instalação elétrica.', area: 'instalacoes', activities: ['eletricistas'], concelho: 'Lisboa', start_wish: 'flexivel', days: 30, phone: '912345678', address: 'Rua Secreta 9' };
+const PROPOSTA = { price: 1000, vat: 'acresce', vat_rate: 23, included: 'Quadro, disjuntores e mão de obra', duration_value: 2, duration_unit: 'dias' };
+test('6. Marketplace: publicar, propor às cegas e escolher', async () => {
+  const cfg = ok(await p(null, 'GET', '/obras/config'));
+  const corpo = { ...ANUNCIO, start_wish: (cfg.inicio || cfg.start || [ANUNCIO.start_wish])[0] };
+  ok(await p(null, 'POST', '/obras', corpo), 401);
+  assert.equal(ok(await p('porProvar', 'POST', '/obras', corpo), 403).code, 'EMAIL_NOT_PROVEN');
+  const { id } = ok(await p('cliente', 'POST', '/obras', corpo), 201);
+  const publico = await p(null, 'GET', '/obras/' + id); ok(publico);
+  for (const segredo of ['Rua Secreta', '912345678', 'cliente@teste.example']) assert.ok(!publico.texto.includes(segredo), 'mostra ' + segredo + ' a quem não tem sessão');
+  ok(await p('porProvar', 'PUT', `/obras/${id}/proposta`, PROPOSTA), 403);
+  ok(await p('empresaA', 'PUT', `/obras/${id}/proposta`, { ...PROPOSTA, vat_rate: 99 }), 400);
+  ok(await p('empresaA', 'PUT', `/obras/${id}/proposta`, PROPOSTA));
+  ok(await p('empresaB', 'PUT', `/obras/${id}/proposta`, { ...PROPOSTA, price: 1100, vat: 'incluido', vat_rate: 23 }));
+  assert.ok(!(await p('empresaB', 'GET', '/obras/' + id)).texto.includes('100000'), 'a empresa B vê o preço da A');
+  const linhas = await sql(`SELECT id, company_id::int AS e, vat_rate::float AS taxa FROM obra_proposals WHERE post_id = $1 ORDER BY 2`, [id]);
+  assert.deepEqual(linhas.map(l => [l.e, l.taxa]), [[101, 23], [102, null]]);
+  ok(await p('cliente2', 'POST', `/obras/${id}/proposals/${linhas[0].id}/decision`, { decision: 'accepted' }), 404);
+  ok(await p('cliente', 'POST', `/obras/${id}/proposals/${linhas[1].id}/decision`, { decision: 'accepted' }));
+  ok(await p('cliente', 'POST', `/obras/${id}/proposals/${linhas[0].id}/decision`, { decision: 'accepted' }), 409);
+  assert.deepEqual((await sql(`SELECT status FROM obra_proposals WHERE post_id = $1 ORDER BY company_id`, [id])).map(x => x.status), ['declined', 'accepted']);
+});
+
+test('7. concurso: rascunho, convites, proposta e decisão', async () => {
+  const prazo = new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10);
+  const { tender: { id } } = ok(await p('cliente', 'POST', '/tenders', { title: 'Pintura de prédio', description: 'Pintar a fachada de um prédio de quatro andares.', city: 'Lisboa', country: 'pt', lat: 38.72, lng: -9.14, deadline: prazo, criteria: { sectors: ['eletricistas'], radius: 50 } }), 201);
+  ok(await p('cliente2', 'GET', '/tenders/' + id), 404);
+  ok(await p('cliente2', 'POST', `/tenders/${id}/publish`, { companyIds: [101] }), 404);
+  assert.equal(ok(await p('cliente', 'POST', `/tenders/${id}/publish`, { companyIds: [101, 102] })).invited, 2);
+  await ate(async () => (await sql(`SELECT 1 FROM tender_invites WHERE tender_id = $1 AND status = 'sent'`, [id])).length === 2, 'os convites saírem');
+  const convites = await sql(`SELECT id FROM tender_invites WHERE tender_id = $1 ORDER BY company_id`, [id]);
+  const ref = 'i' + convites[0].id;   // a empresa com sessão entra pelo número do convite
+  const prop = { price: 1000, vat: 'acresce', vat_rate: '6', duration: '3 semanas', contact_name: 'Ana', contact_email: 'ana@alfa.example' };
+  ok(await p('cliente2', 'PUT', `/tender-invites/${ref}/proposal`, prop), 404);
+  ok(await p('empresaA', 'PUT', `/tender-invites/${ref}/proposal`, prop));
+  const visto = ok(await p('cliente', 'GET', '/tenders/' + id));
+  assert.match(JSON.stringify(visto), /"vat_rate":6\b/);
+  const [{ id: pid }] = await sql(`SELECT id FROM tender_proposals WHERE tender_id = $1`, [id]);
+  ok(await p('cliente', 'POST', `/tenders/${id}/proposals/${pid}/decision`, { decision: 'accepted' }));
+  ok(await p('cliente', 'POST', `/tenders/${id}/proposals/${pid}/decision`, { decision: 'declined' }), 409);
+  ok(await p('empresaA', 'PUT', `/tender-invites/${ref}/proposal`, prop), 409);
+});
+
+test('8. mensagens: só o dono da ficha lê, e só responde a quem lhe escreveu', async () => {
+  ok(await p(null, 'POST', '/companies/101/contact', { name: 'Zé', email: 'ze@cliente.example', message: 'Boa tarde, preciso de um orçamento.' }));
+  await ate(async () => (await sql(`SELECT 1 FROM messages WHERE client_email = 'ze@cliente.example'`)).length, 'a mensagem ficar gravada');
+  assert.match((await p('empresaA', 'GET', '/messages/company/101')).texto, /preciso de um orçamento/);
+  ok(await p('empresaB', 'GET', '/messages/company/101'), 403);
+  const responde = (quem, email) => p(quem, 'POST', '/messages/company/101/reply', { clientEmail: email, body: 'Bom dia, claro que sim.' });
+  ok(await responde('empresaB', 'ze@cliente.example'), 403);
+  ok(await responde('empresaA', 'desconhecido@cliente.example'), 403);
+  for (let i = 0; i < 3; i++) ok(await responde('empresaA', 'ze@cliente.example'), 201);
+  ok(await responde('empresaA', 'ze@cliente.example'), 429);
+  await ate(() => a.correio.para('ze@cliente.example').length >= 3, 'os emails ao cliente');
+});
+
+test('9. avaliações: uma por pessoa e a média certa', async () => {
+  ok(await p(null, 'POST', '/companies/102/reviews', { score: 5 }), 401);
+  ok(await p('cliente', 'POST', '/companies/102/reviews', {}), 400);
+  for (const [quem, score] of [['cliente', 2], ['cliente', 5], ['cliente2', 4]]) assert.ok((await p(quem, 'POST', '/companies/102/reviews', { score, comment: 'Bom trabalho' })).status < 300);
+  const [c] = await sql(`SELECT rating::float AS r, reviews AS n FROM companies WHERE id = 102`);
+  assert.deepEqual(c, { r: 4.5, n: 2 });
+});
+
+test('10. pagamento do destaque: assinatura, uma só vez, e fim do prazo', async () => {
+  await sql(`INSERT INTO feature_orders (company_id, user_id, stripe_session, status, months, amount_cents) VALUES (101, $1, 'cs_teste', 'pending', 3, 5700)`, [CONTAS.empresaA]);
+  const corpo = JSON.stringify({ id: 'evt_1', object: 'event', type: 'checkout.session.completed', data: { object: { id: 'cs_teste', metadata: { companyId: '101', months: '3' } } } });
+  const envia = (segredo) => p(null, 'POST', '/billing/webhook', corpo, { 'stripe-signature': a.stripe('sk_test_x').webhooks.generateTestHeaderString({ payload: corpo, secret: segredo }) });
+  const ate_ = async () => (await sql(`SELECT featured, round(extract(epoch FROM featured_until - NOW()) / 86400)::int AS dias FROM companies WHERE id = 101`))[0];
+  ok(await envia('whsec_falso'), 400);
+  assert.equal((await ate_()).featured, false);
+  ok(await envia(a.WH));
+  const uma = await ate_();
+  assert.ok(uma.featured && uma.dias >= 89 && uma.dias <= 92, JSON.stringify(uma));
+  assert.equal(ok(await envia(a.WH)).repetido, true);
+  assert.deepEqual(await ate_(), uma);
+  await sql(`UPDATE companies SET featured_until = NOW() - INTERVAL '1 day' WHERE id = 101`);
+  ok(await a.cron('/billing/expire-features'));
+  assert.equal((await ate_()).featured, false);
+});
+
+test('11. quem não pode, não entra', async () => {
+  const [{ id: obra }] = await sql(`SELECT id FROM obra_posts LIMIT 1`), [{ id: conc }] = await sql(`SELECT id FROM tenders LIMIT 1`);
+  const rotas = [
+    // método, caminho, sem sessão, conta sem direitos
+    ['GET', '/admin/stats', 401, 403], ['GET', '/admin/companies', 401, 403], ['GET', '/admin/claims', 401, 403],
+    ['GET', '/admin/marketplace-health', 401, 403], ['PUT', '/admin/companies/101/status', 401, 403],
+    ['PUT', '/admin/companies/101/featured', 401, 403], ['GET', '/obras/admin', 401, 403], ['POST', `/obras/${obra}/remove`, 401, 403],
+    ['PUT', '/companies/101', 401, 403], ['DELETE', '/companies/101', 401, 403], ['GET', '/companies/101/analytics', 401, 403],
+    ['GET', '/messages/company/101', 401, 403], ['GET', '/messages/mine', 401, 403], ['POST', '/billing/feature-checkout', 401, 403],
+    ['PATCH', `/obras/${obra}`, 401, 404], ['POST', `/obras/${obra}/close`, 401, 404],
+    ['GET', `/tenders/${conc}`, 401, 404], ['DELETE', `/tenders/${conc}`, 401, 404], ['POST', `/tenders/${conc}/close`, 401, 404],
+    ['GET', '/favourites', 401, 200], ['GET', '/quote-requests/mine', 401, 200], ['GET', '/requests/received', 401, 200],
+    ['GET', '/messages/purge', 401, 401], ['GET', '/billing/expire-features', 401, 401], ['GET', '/saved-searches/digest', 401, 401],
+  ];
+  const erradas = [];
+  for (const [m, c, semSessao, semDireitos] of rotas) {
+    const corpo = m === 'GET' || m === 'DELETE' ? undefined : { companyId: 101, status: 'approved', featured: true };
+    const x = (await p(null, m, c, corpo)).status, y = (await p('porProvar', m, c, corpo)).status;
+    if (x !== semSessao || y !== semDireitos) erradas.push(`${m} ${c}: sem sessão ${x} (esperava ${semSessao}), outra conta ${y} (esperava ${semDireitos})`);
+  }
+  assert.deepEqual(erradas, []);
+});
+
+test('12. limite de pedidos de orçamento por dia', async () => {
+  const st = [];
+  for (let i = 0; i < 9; i++) st.push((await pedido({ email: 'muitos@cliente.example', description: PEDIDO.description + ' número ' + i })).status);
+  assert.deepEqual(st, [201, 201, 201, 201, 201, 201, 201, 201, 429]);
+});
+
+test('13. favoritos', async () => {
+  ok(await p('cliente', 'POST', '/favourites/101', {}));
+  ok(await p('cliente', 'POST', '/favourites/101', {}));
+  ok(await p('cliente', 'POST', '/favourites/bulk', { ids: [101, 105, 999999] }));
+  ok(await p('cliente', 'POST', '/favourites/999999', {}), 404);
+  assert.deepEqual(ok(await p('cliente', 'GET', '/favourites')).sort(), [101, 105]);
+  ok(await p('cliente', 'DELETE', '/favourites/101'));
+  assert.deepEqual(ok(await p('cliente', 'GET', '/favourites')), [105]);
+  assert.deepEqual(ok(await p('cliente2', 'GET', '/favourites')), []);
+});
+
+test('14. catálogo: por país, com limites e sem dados privados', async () => {
+  const pt = await p(null, 'GET', '/companies?country=pt&compact=1');
+  assert.equal(ok(pt).length, 7);
+  assert.match(pt.cab.get('cache-control'), /s-maxage=\d+/);
+  assert.equal(ok(await p(null, 'GET', '/companies?country=de&compact=1')).length, 1);
+  for (const c of ['/companies?country=pt&compact=1', '/companies', '/companies/101']) assert.ok(!(await p(null, 'GET', c)).texto.includes('1234-5678-9012'), 'certidão à vista em ' + c);
+  for (const mau of ['?x=1', '?offset=5', '?offset=-1000', '?country=pt&country=es']) ok(await p(null, 'GET', '/companies' + mau), 400);
+  await sql(`UPDATE companies SET status = 'removed' WHERE id = 107`);
+  ok(await p(null, 'GET', '/companies/107'), 404);
+});
+
+test('15. registar uma empresa: NIF, certidão e aprovação', async () => {
+  const ficha = { name: 'Obra Nova, Lda', sectors: ['pintores'], nif: '501442600', certidao_permanente: '1234-5678-9012', address: 'Rua Nova 1', postal_code: '4700-001', city: 'Braga', country: 'pt', email: 'empresab@teste.example', phone: '253000000', lat: 41.55, lng: -8.42 };
+  ok(await p(null, 'POST', '/companies', ficha), 401);
+  ok(await p('empresaB', 'POST', '/companies', { ...ficha, nif: '123456780' }), 400);
+  ok(await p('empresaB', 'POST', '/companies', { ...ficha, certidao_permanente: '' }), 400);
+  assert.equal(ok(await p('empresaB', 'POST', '/companies', { ...ficha, email: 'outra@empresa.example' }), 403).code, 'COMPANY_EMAIL_NOT_VERIFIED');
+  const nova = ok(await p('empresaB', 'POST', '/companies', ficha), 201);
+  assert.equal(nova.status, 'pending');
+  ok(await p(null, 'GET', '/companies/' + nova.id), 404);
+  assert.equal(ok(await p('empresaB', 'POST', '/companies', ficha), 409).code, 'NIF_EXISTS');
+  ok(await p('admin', 'PUT', `/admin/companies/${nova.id}/status`, { status: 'approved' }));
+  assert.equal(ok(await p(null, 'GET', '/companies/' + nova.id)).name, 'Obra Nova, Lda');
+});

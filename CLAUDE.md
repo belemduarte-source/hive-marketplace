@@ -11,6 +11,7 @@ Marketplace de empresas de construção e serviços. Responder ao dono em portug
 - `hive/backend/src/` — API Express (`app.js`, `routes/*.js`), servida pelo Vercel em `/api/*`. Base de dados Postgres no Neon.
 - `hive/vercel.json` — rotas, cabeçalhos de cache e tarefas diárias (cron). O projeto Vercel tem a raiz em `hive/`.
 - `hive/scripts/` — `bump-assets.js` e scripts de manutenção de dados.
+- `testes/` — testes automáticos (fora de `hive/`, nunca vão para o site).
 - `mobile/` — app Android/iOS (Capacitor) que abre o site real: o que se publica no site chega à app sem nova versão nas lojas. Só mudanças nativas (ícone, plugins) obrigam a nova versão. Ver `mobile/README.md`.
 - Na raiz, os `*.ps1`, os `*.html`, `fix-addTestCompanies.js`, `TESTING-GUIDE.md` e `TODO.md` são restos da primeira versão: ignorar.
 
@@ -33,8 +34,9 @@ node hive/frontend/serve.js
 - **`npm run seed` só numa base vazia, antes do primeiro `npm run dev`.** Acaba sempre com o erro `column "type" of relation "users" does not exist`: as empresas já entraram, só não cria o administrador. Numa base onde a API já arrancou, estraga a tabela `users` e é preciso recriar a base.
 - **Administrador local:** criar conta no site e correr `UPDATE users SET is_admin = TRUE, email_proven_at = NOW() WHERE email = '…'`.
 - **Ligar o site à API local:** o `serve.js` não encaminha `/api`, e o site abre sem empresas. Pôr `<script>window.API_BASE='http://localhost:4000/api'</script>` antes do `api.js` no `index.html`, sem fazer commit disso. A cada carregamento, o `serve.js` apaga o que o site guardou no browser (`localStorage`, IndexedDB); a sessão fica, porque está no cookie. Só para ver o aspeto, sem API: `python3 -m http.server 9091` em `hive/frontend` mostra empresas de demonstração.
-- **Testes da API:** `node test-suite.js` em `hive/backend`, com a API a correr. Escreve na base de dados, por isso só local. O normal hoje é 40/48: as 8 falhas são expectativas antigas do teste. Para correr um só grupo, comentar os outros dentro de `run()` (o login precisa do registo antes).
-- **Antes do push:** `node --check` nos `.js` alterados. É o que o CI faz a todo o JavaScript, incluindo os scripts dentro do `index.html`; em `main` testa ainda o site real, dois minutos depois do push.
+- **Testes:** `npm test` em `testes/` (ver `testes/LEIA-ME.md`): API, 5 percursos no browser e listas duplicadas. Cada ficheiro cria e apaga a sua base de dados, não lê o `.env` e só aceita Postgres em `localhost`. Correr antes de cada push; quem muda um destes percursos muda o teste. Um só: `node --test --test-name-pattern="Marketplace" api.test.js`.
+- O `hive/backend/test-suite.js` é antigo e dá 40/48: não conta.
+- **Antes do push:** `node --check` nos `.js` alterados. É o que o CI faz a todo o JavaScript, incluindo os scripts dentro do `index.html`, além dos testes; em `main` testa ainda o site real, dois minutos depois do push.
 - O `hive/scripts/audit.js` está desatualizado (só lê os scripts dentro do `index.html`): as falhas que dá não contam.
 
 ## Arquitetura
