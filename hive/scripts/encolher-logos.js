@@ -8,7 +8,9 @@
  *
  * A PASTA da cópia tem de ficar fora do repositório. DATABASE_URL do ambiente ou
  * do .env.diag. Corre uma ligação de cada vez; correr fora das horas de tráfego.
- * O espaço libertado é reutilizado pela base; o tamanho no painel não desce logo.
+ * O espaço libertado é reutilizado pelos logótipos seguintes: a tabela deixa de
+ * crescer, mas o tamanho no painel não desce (só com VACUUM FULL, que precisa de
+ * espaço livre para uma cópia da tabela; este script não o faz).
  */
 const fs = require('fs');
 const path = require('path');
@@ -101,7 +103,7 @@ async function main() {
         fs.fsyncSync(fd); fs.closeSync(fd);
         gravados += (await db.q(GRAVA, [mudam.map(x => x.id), mudam.map(x => x.novo), mudam.map(x => md5(x.logo))])).length;
       }
-      // Liberta o espaço dos antigos para os seguintes o usarem: a base está quase cheia
+      // Deixa o espaço dos antigos para os seguintes o usarem: a base está quase cheia
       if (++lotes % 4 === 0) await db.q('VACUUM companies').catch(e => console.warn('VACUUM falhou:', e.message));
       process.stdout.write(`\r${vistos} de ${t.n}…`);
     }
