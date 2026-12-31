@@ -7147,13 +7147,18 @@ function _srv(rota, params) {
   return p;
 }
 
+const _removidas = new Set();   // tiradas nesta sessão: a CDN ainda as pode devolver
+
 // Linhas do servidor → empresas. A mesma empresa é sempre o mesmo objeto (o mapa,
 // a ficha e a comparação guardam referências) e ganha o seu pin uma vez.
 function _juntar(rows) {
   const temos = new Map(companies.map(c => [c.id, c]));
-  const out = (rows || []).map(row => {
+  const out = (rows || []).filter(row => !_removidas.has(Number(row.id))).map(row => {
     let c = temos.get(Number(row.id));
-    if (!c) {
+    if (c) {
+      const nova = dbRowToCompany(row);
+      for (const k of ['name', 'rating', 'reviews', 'topRated', 'verified', 'featured', 'isNew', 'logo']) c[k] = nova[k];
+    } else {
       c = dbRowToCompany(row);
       companies.push(c); temos.set(c.id, c);
       nextCompanyId = computeNextCompanyId(companies, nextCompanyId);
@@ -7225,7 +7230,7 @@ function _srvParams() {
 // Só o que escolhe empresas (para o mapa e as destacadas, a ordem não conta)
 function _soFiltros(p) {
   const o = { ...p };
-  delete o.clat; delete o.clng;
+  delete o.clat; delete o.clng; delete o.por;
   if (o.ordem === 'nome') delete o.ordem;
   return o;
 }
@@ -7304,6 +7309,47 @@ async function retryLoadCompanies(btn) {
   if (btn) { btn.disabled = true; btn.textContent = '…'; }
   window._cargaFalhou = false; _smAtualizarBotao();   // volta a "A carregar" enquanto tenta
   try { await loadCompaniesFromDB({ refresh: true }); } finally { if (btn) btn.disabled = false; }
+}
+
+// Save a new company to the backend API; returns the persisted record (with DB id)
+async function saveCompanyToDB(company) {
+  // Let errors propagate — the caller (processRegistration) handles them
+  const saved = await api.createCompany({
+    name:        company.name,
+    sectors:     company.sectors,
+    sector:      company.sector,
+    nif:                 company.nif                 || null,
+    cae:                 company.cae                 || null,
+    alvara:              company.alvara              || null,
+    certidao_permanente: company.certidao_permanente || null,
+    address:     company.address     || null,
+    postal_code: company.postalCode  || null,
+    city:        company.city        || null,
+    country:     company.country     || 'pt',
+    zone:        company.zone        || null,
+    email:       company.email,
+    phone:       company.phone,
+    website:     company.website     || null,
+    facebook:    company.facebook    || null,
+    instagram:   company.instagram   || null,
+    linkedin:    company.linkedin    || null,
+    logo:        company.logo        || null,
+    tags:        company.tags        || [],
+    description: company.description || null,
+    founded_year:     company.founded_year     || null,
+    business_hours:   company.business_hours   || null,
+    portfolio_images: company.portfolio_images || [],
+    lat:         company.lat,
+    lng:         company.lng,
+    emoji:       company.emoji,
+    color:       company.color,
+    pin_type:    company.pinType     || 'std',
+    // One-time code proving control of the company's contact email (only
+    // required by the server when it differs from the account email).
+    email_code:  window._companyEmailCode || null,
+  });
+  window._companyEmailCode = null;   // single-use — burned server-side too
+  return dbRowToCompany(saved);
 }
 
 // ── ADMIN MODE ──────────────────────────────────────────────────────────────
@@ -10253,7 +10299,17 @@ async function _correrSemMapa(vez) {
   // um ponto (GPS, localidade ou o aproximado pelo IP)
   if (_smOnde && _smSlider() < 100) Object.assign(p, { lat: _r3(lat), lng: _r3(lng), km: getRadiusKm() });
   // "Todo o país" é o país do sítio escolhido; um nome de empresa procura-se em todos
-  else if (!p.q) p.pais = String((_smOnde && _smOnde.cc) || 'pt').toLowerCase();
+  else if (!p.q) {
+    const onde = _smOnde;
+    if (onde && !onde.cc) {   // o GPS não diz o país: é o da empresa mais próxima
+      const r = await _srv('terras', { lat: _r3(onde.lat), lng: _r3(onde.lng) }).catch(() => []);
+      if (vez !== _resVez) return;
+      if (r[0] && r[0].cc) { onde.cc = r[0].cc; _smGuardarOnde(); }
+    }
+    // longe de todas as empresas não se restringe: aparecem por ordem de distância
+    const cc = onde ? onde.cc : 'pt';
+    if (cc) p.pais = String(cc).toLowerCase();
+  }
   const L = await _srvLista(p, _SM_PAGINA);
   if (vez !== _resVez) return;
   _res = L;
@@ -10295,12 +10351,15 @@ async function _atualizarVista() {
   // "Empresas Próximas": as da zona visível, da mais perto do centro para a mais longe
   const [clat, clng] = _nearbyViewPoint();
   const base = { ...filtros, clat: _r3(clat), clng: _r3(clng) };
-  if (_nearbySort === 'rating') base.ordem = 'geral';
+  // "ordem" também filtra (≥4★, ≥100 avaliações), por isso a ordem das Próximas vai à parte
+  base.por = _nearbySort === 'rating' ? 'nota' : 'perto';
   // as destacadas já têm o seu grupo por cima: saem daqui para não aparecerem duas vezes
   if (coluna) Object.assign(base, { semdest: 1, destprimeiro: 0 });
   const pertoP = (async () => {
     const destacadas = await destP;
-    const acima = coluna && bb ? destacadas.filter(c => _naVista(bb, c)).length : 0;
+    let acima = coluna && bb ? destacadas.filter(c => _naVista(bb, c)).length : 0;
+    // há destacadas à vista: só contam as que passam em todos os filtros
+    if (acima) acima = (await _srv('pesquisa', { ...filtros, dest: 1, destprimeiro: 0, n: 0, bbox: _bboxVista(bb, 0.001) })).total;
     let L = await _srvLista(bb ? { ...base, bbox: _bboxVista(bb, 0.001) } : base, _NEARBY_PAGE), naVista = !!bb;
     // sem nenhuma à vista, mostra as mais próximas de todas
     if (bb && !L.total && !acima) { L = await _srvLista(base, _NEARBY_PAGE); naVista = false; }
@@ -14799,9 +14858,8 @@ function populateHelpStats() {
   try {
     var grid = document.getElementById('helpStatsGrid');
     if (!grid) return;
-    var list = (typeof companies !== 'undefined' && Array.isArray(companies)) ? companies : [];
-    var total = list.length;
-    var verified = list.filter(function (c) { return c && c.verified; }).length;
+    var total = (_facetas && _facetas.total) || (window._hxTotals && window._hxTotals.total) || 0;
+    var verified = (_facetas && _facetas.verificadas) || 0;
     if (total <= 0) { grid.style.display = 'none'; return; }
     var n1 = document.getElementById('helpStatNum1');
     var n2 = document.getElementById('helpStatNum2');
@@ -17977,6 +18035,8 @@ async function adminRemove(id) {
     if (row) row.status = 'removed';
     renderAdminRows(_adminRows);
     // Drop from the visible companies list and the map
+    _removidas.add(Number(id));
+    _srvCache.clear();
     const idx = companies.findIndex(x => x.id === id);
     if (idx >= 0) {
       companies.splice(idx, 1);
@@ -19451,7 +19511,12 @@ function recsRun() {
   try { localStorage.setItem(_RECS_LS, JSON.stringify({ loc: _recsLoc, raio: raio, sel: [..._recsSel] })); } catch (_) {}
   const out = document.getElementById('recsResults');
   const vez = ++_recsVez;
-  _srv('recomendar', { areas: [..._recsSel].slice(0, 12).join(','), lat: _r3(_recsLoc.lat), lng: _r3(_recsLoc.lng), km: raio }).then(areas => {
+  const sel = [..._recsSel], pedidos = [];
+  for (let i = 0; i < sel.length; i += 12) {   // o servidor aceita 12 áreas por pedido
+    pedidos.push(_srv('recomendar', { areas: sel.slice(i, i + 12).join(','), lat: _r3(_recsLoc.lat), lng: _r3(_recsLoc.lng), km: raio }));
+  }
+  Promise.all(pedidos).then(partes => {
+    const areas = partes.flat();
     if (vez !== _recsVez) return;
     let html = '';
     for (const { area: k, total: quantas, itens } of areas) {
@@ -22910,7 +22975,8 @@ async function _mkDecidir(pid, dec) {
 }
 // Mensagem à empresa: o formulário de contacto da ficha (se está no catálogo
 // em memória) ou a conversa já existente com ela
-function _mkMensagem(cid) {
+async function _mkMensagem(cid) {
+  await _garantirIds([Number(cid)]).catch(() => {});
   const c = Array.isArray(companies) ? companies.find(x => Number(x.id) === Number(cid)) : null;
   if (c) { selectedId = c.id; openContactModal(); return; }
   openMyChatsCom(Number(cid));

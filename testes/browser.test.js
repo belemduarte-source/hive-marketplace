@@ -67,6 +67,35 @@ test('4. mudar só o telefone de uma ficha não muda mais nada', () => visita(as
   assert.deepEqual(await ficha(), { ...antes, phone: '213334444' });
 }, { conta: 'empresaa' }));
 
+test('6. registar uma empresa nova pelo formulário', () => visita(async p => {
+  await p.goto(a.web);
+  await p.waitForFunction(() => localStorage.getItem('hive_user') && typeof openRegister === 'function');
+  await p.evaluate(() => openRegister());
+  await p.evaluate(() => {
+    const poe = (id, v) => { document.getElementById(id).value = v; };
+    poe('regName', 'Registada no Browser, Lda'); poe('regNif', '501442600'); poe('regCertidao', '1234-5678-9012');
+    poe('regCountry', 'pt'); poe('regCity', 'Braga'); poe('regPostalCode', '4700-001'); poe('regAddress', 'Rua Nova 1');
+    poe('regEmail', 'empresab@teste.example'); poe('regPhone', '253000000');
+    _regSelectedSectors.splice(0, _regSelectedSectors.length, 'pintores');
+    return submitRegister();
+  });
+  await ate(async () => (await a.sql(`SELECT 1 FROM companies WHERE name = 'Registada no Browser, Lda' AND status = 'pending'`)).length, 'a ficha ficar gravada');
+}, { conta: 'empresab' }));
+
+test('7. entrar na conta sem recarregar mostra a própria empresa no perfil', () => visita(async p => {
+  await p.goto(a.web);
+  await p.waitForFunction(() => typeof doLogin === 'function' && typeof openProfilePanel === 'function');
+  await p.evaluate((senha) => {
+    openLogin();
+    document.getElementById('loginEmail').value = 'empresab@teste.example';
+    document.getElementById('loginPass').value = senha;
+    return doLogin();
+  }, a.SENHA);
+  await p.waitForFunction(() => companies.some(c => c.id === 102));
+  await p.evaluate(() => openProfilePanel());
+  await p.getByText('Eletricidade Beta, Lda').filter({ visible: true }).first().waitFor();
+}));
+
 test('5. abrir o Marketplace e comparar propostas pelo total com IVA', () => visita(async p => {
   const [{ id }] = await a.sql(
     `INSERT INTO obra_posts (owner_user_id, owner_name, owner_email, title, description, area, activities, concelho, distrito, country, lat, lng, lat_pub, lng_pub, start_wish, days, expires_at)
@@ -83,4 +112,7 @@ test('5. abrir o Marketplace e comparar propostas pelo total com IVA', () => vis
   assert.match(textos[0], /Empresa 102.*Mais baixa/s);
   assert.match(textos[1], /Empresa 101.*1\s?230,00/s);
   assert.doesNotMatch(textos[1], /Mais baixa/);
+  // "Mensagem" na proposta: o contacto abre para essa empresa, mesmo sem ela ter vindo em nenhuma lista
+  await p.evaluate(() => _mkMensagem(102));
+  await p.waitForFunction(() => Number(selectedId) === 102);
 }, { largura: 1440, conta: 'cliente' }));

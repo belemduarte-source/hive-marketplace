@@ -272,6 +272,17 @@ test('16. pesquisa no servidor: filtros, texto sem acentos, mapa, contagens e te
   const top = await pede('recomendar?areas=eletricistas&lat=38.72&lng=-9.14&km=25');
   assert.equal(top[0].total, 3);
   assert.equal(top[0].itens.length, 3);
+  // "por" ordena sem tirar empresas; as três melhores pesam a nota pelo número de avaliações
+  await a.sql('UPDATE companies SET rating = 5, reviews = 1 WHERE id = 106');
+  await a.sql('UPDATE companies SET rating = 4.9, reviews = 300 WHERE id = 105');
+  const porNota = await pede('pesquisa?areas=pintores&clat=41.16&clng=-8.62&por=nota');
+  assert.equal(Number(porNota.itens[0].id), 106);
+  assert.ok(porNota.total >= 3);
+  assert.equal(Number((await pede('pesquisa?areas=pintores&ordem=geral&destprimeiro=0&n=1')).itens[0].id), 105);
+  await a.sql('UPDATE companies SET rating = 0, reviews = 0 WHERE id IN (106, 105)');
+  assert.ok('verificadas' in f);
+  // sem uma zona válida o mapa não responde
+  assert.equal((await a.pede(null, 'GET', '/companies/mapa?bbox=x')).status, 400);
   // parâmetros desconhecidos não chegam à base; texto com aspas não parte nada
   assert.equal((await a.pede(null, 'GET', '/companies/pesquisa?inventado=1')).status, 400);
   assert.equal((await pede("pesquisa?q=" + encodeURIComponent("'; DROP TABLE companies; --"))).total, 0);
@@ -287,6 +298,9 @@ test('17. pesquisa no servidor: com muitas empresas o mapa devolve grupos', asyn
     assert.ok(total > 700);
     assert.equal(grupos.reduce((n, g) => n + g[2], 0) + itens.length, total);
     assert.ok(itens.length < 20 && grupos.length >= 1, 'as juntas vão em grupo');
+    // o mundo todo com o zoom máximo não devolve as empresas uma a uma
+    const mundo = (await a.pede(null, 'GET', '/companies/mapa?bbox=-180,-90,180,90&z=20')).corpo;
+    assert.ok(mundo.itens.length < 20 && mundo.total > 700);
     const pagina = (await a.pede(null, 'GET', '/companies/pesquisa?n=100')).corpo;
     assert.equal(pagina.itens.length, 100);
     assert.ok(pagina.total > 700);

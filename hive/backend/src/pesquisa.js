@@ -106,6 +106,11 @@ async function montarOnde(q) {
 function ordenar(q, dist) {
   const dest = q.destprimeiro === '0' ? '' : 'featured DESC NULLS LAST, ';
   const fim = 'created_at DESC, id DESC';
+  // `por` manda na ordem sem mexer nos filtros (lista "Próximas")
+  if (q.por === 'nota') return `${dest}rating DESC NULLS LAST, ${dist ? dist + ', ' : ''}id`;
+  if (q.por === 'perto' && dist) return `${dest}${dist} ASC NULLS LAST, id`;
+  // as três melhores da página inicial: a nota pesada pelo número de avaliações
+  if (q.ordem === 'geral') return `${dest}COALESCE(rating, 0) * log(COALESCE(reviews, 0) + 10) DESC, ${fim}`;
   if (q.ordem === 'nota') return `${dest}rating DESC NULLS LAST, ${fim}`;
   if (q.ordem === 'avaliacoes') return `${dest}reviews DESC NULLS LAST, ${fim}`;
   if (q.ordem === 'nome') return `${dest}lower(name), id`;
@@ -140,9 +145,13 @@ async function resultados(q, COLS) {
 const MAX_PONTOS = 600, MAX_PONTOS_PERTO = 1500;
 async function mapa(q, COLS) {
   const f = await montarOnde(q);
-  if (!q.bbox) return null;
+  const bb = String(q.bbox || '').split(',').map(Number);
+  if (bb.length !== 4 || !bb.every(Number.isFinite)) return null;
   const z = Math.min(20, Math.max(1, num(q.z, 0, 24) ?? 7));
-  const lado = 360 * 60 / (256 * Math.pow(2, Math.floor(z)));
+  // a célula nunca é menor que 1/96 da zona pedida: um endereço com o mundo todo
+  // e o zoom máximo devolvia quase o catálogo inteiro
+  const largura = bb[2] >= bb[0] ? bb[2] - bb[0] : 360 - (bb[0] - bb[2]);
+  const lado = Math.max(360 * 60 / (256 * Math.pow(2, Math.floor(z))), Math.min(360, largura) / 96, Math.min(180, Math.abs(bb[3] - bb[1])) / 96);
   const onde = f.onde.concat('lat IS NOT NULL AND lng IS NOT NULL').join(' AND ');
   const n = f.params.length;
   const { rows: celulas } = await pool.query(
@@ -151,16 +160,17 @@ async function mapa(q, COLS) {
       GROUP BY floor(lng::float8 / $${n + 1}), floor(lat::float8 / $${n + 2})`,
     [...f.params, lado, lado * 0.75]);
   const total = celulas.reduce((s, c) => s + c.n, 0);
-  if (total <= (z >= 14 ? MAX_PONTOS_PERTO : MAX_PONTOS)) {
+  if (total <= (z >= 14 && largura < 1 ? MAX_PONTOS_PERTO : MAX_PONTOS)) {
     const { rows } = await pool.query(`SELECT ${COLS} FROM companies WHERE ${onde}`, f.params);
     return { total, grupos: [], rows };
   }
-  const sos = celulas.filter(c => c.n === 1).map(c => c.id);
+  const sos = celulas.filter(c => c.n === 1).slice(0, MAX_PONTOS_PERTO).map(c => c.id);
+  const inteiras = new Set(sos);
   const { rows } = sos.length
     ? await pool.query(`SELECT ${COLS} FROM companies WHERE id = ANY($1::bigint[])`, [sos])
     : { rows: [] };
   const r5 = (v) => Math.round(v * 1e5) / 1e5;
-  return { total, grupos: celulas.filter(c => c.n > 1).map(c => [r5(c.lat), r5(c.lng), c.n]), rows };
+  return { total, grupos: celulas.filter(c => !inteiras.has(c.id) || c.n > 1).map(c => [r5(c.lat), r5(c.lng), c.n]), rows };
 }
 
 // Contagens por área, etiqueta e país para os filtros
@@ -175,10 +185,11 @@ async function facetas(q) {
     pool.query(`SELECT tg AS k, COUNT(*)::int AS n FROM companies, LATERAL unnest(tags) tg
        WHERE ${onde} GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 300`, f.params),
     pool.query(`SELECT lower(country) AS k, COUNT(*)::int AS n FROM companies WHERE ${onde} GROUP BY 1`, f.params),
-    pool.query(`SELECT COUNT(*)::int AS total, COALESCE(bool_or(reviews > 0), FALSE) AS avaliacoes FROM companies WHERE ${onde}`, f.params),
+    pool.query(`SELECT COUNT(*)::int AS total, COALESCE(bool_or(reviews > 0), FALSE) AS avaliacoes,
+        COUNT(*) FILTER (WHERE verified)::int AS verificadas FROM companies WHERE ${onde}`, f.params),
   ]);
   const obj = (r) => Object.fromEntries(r.rows.filter(x => x.k).map(x => [x.k, x.n]));
-  return { total: extra.rows[0].total, avaliacoes: extra.rows[0].avaliacoes,
+  return { total: extra.rows[0].total, avaliacoes: extra.rows[0].avaliacoes, verificadas: extra.rows[0].verificadas,
     setores: obj(setores), principais: obj(principais), tags: obj(tags), paises: obj(paises) };
 }
 
@@ -229,7 +240,7 @@ async function terras(q) {
   const lat = num(q.lat, -90, 90), lng = num(q.lng, -180, 180);
   if (lat != null && lng != null) {
     const { rows } = await pool.query(
-      `SELECT btrim(city) AS cidade FROM companies
+      `SELECT btrim(city) AS cidade, lower(country) AS cc FROM companies
         WHERE status = 'approved' AND COALESCE(city, '') <> ''
           AND lat BETWEEN $3 AND $4 AND lng BETWEEN $5 AND $6 AND ${kmAte('$1', '$2')} <= 8
         ORDER BY ${kmAte('$1', '$2')} LIMIT 1`,
@@ -280,7 +291,7 @@ async function recomendar(q, COLS) {
 // novo, que a CDN não conhece, e com ele mais uma leitura.
 const FILTRO = ['q', 'areas', 'tag', 'pais', 'aval', 'top', 'ver', 'novo', 'alvara', 'comalvara', 'gerida', 'dest', 'semdest', 'ordem', 'lat', 'lng', 'km', 'bbox'];
 const ACEITES = {
-  pesquisa: new Set([...FILTRO, 'clat', 'clng', 'destprimeiro', 'n', 'de', 'ids', 'nif']),
+  pesquisa: new Set([...FILTRO, 'clat', 'clng', 'por', 'destprimeiro', 'n', 'de', 'ids', 'nif']),
   mapa: new Set([...FILTRO, 'z']),
   facetas: new Set(FILTRO),
   interpretar: new Set(['q', 't']),
