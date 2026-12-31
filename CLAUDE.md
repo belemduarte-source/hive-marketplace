@@ -105,7 +105,7 @@ node hive/frontend/serve.js
 ## Base de dados de produção
 - A 31/12/2026 a base foi criada de raiz no Supabase, sem os dados do Neon (que ficou intacto). As tabelas e a conta da plataforma (id 7) nascem com o primeiro arranque da API; o catálogo repõe-se com `scripts/impic/`. Numa base nova os ids começam em 100 000.
 - O plano gratuito do Supabase tem limites (500 MB de base, 5 GB de saída por mês); acima do tamanho a base passa a só de leitura. Antes de alterações em massa, perguntar ao dono. Erros de quota ou de só leitura são para parar e avisar.
-- A aplicação usa o "Transaction pooler" (porta 6543), sem `?sslmode=`. A função do Vercel corre em `cdg1` (`vercel.json`), junto da base.
+- A aplicação usa o "Transaction pooler" (porta 6543), sem `?sslmode=`. A base está em Frankfurt e a função do Vercel corre em `fra1` (`vercel.json`), junto dela.
 - O Supabase expõe o esquema `public` numa API aberta que a Hivex não usa: está fechada (`scripts/mudar-bd.js`). Não dar permissões a `anon` nem a `authenticated`.
 - Scripts contra produção: no máximo 4 ligações em paralelo, fora das horas de tráfego.
 - Os scripts em `hive/scripts/impic/`, o `claim-campaign.js`, o `encolher-logos.js` e o `regeo-cp7.js` ligam-se à base de produção (`DATABASE_URL` ou `.env.diag` na raiz). Os de `impic/` só gravam com `--gravar` (ver o README dessa pasta) e a campanha só envia emails às empresas com `--enviar`; o `regeo-cp7.js` grava logo, sem ensaio.

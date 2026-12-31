@@ -1,5 +1,5 @@
 {
-  "regions": ["cdg1"],
+  "regions": ["fra1"],
   "version": 2,
   "outputDirectory": "frontend",
   "git": {
