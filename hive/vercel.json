@@ -1,6 +1,11 @@
 {
   "version": 2,
   "outputDirectory": "frontend",
+  "git": {
+    "deploymentEnabled": {
+      "melhorias-fase-1": false
+    }
+  },
   "crons": [
     {
       "path": "/api/messages/purge",
