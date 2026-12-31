@@ -5448,8 +5448,7 @@ function showTab(name) {
             // Enquadramento da última visita vence o padrão e o foco por país
             map.setView([_sv.lat, _sv.lng], _sv.z);
             currentMapCenter = [_sv.lat, _sv.lng];
-            try { invalidateDistanceCache(); } catch (_) {}
-            try { if (radiusCircle) radiusCircle.setLatLng([_sv.lat, _sv.lng]); } catch (_) {}
+                      try { if (radiusCircle) radiusCircle.setLatLng([_sv.lat, _sv.lng]); } catch (_) {}
             _visitorFocusDone = true;
           } else {
             map.setView(PORTUGAL_CENTER, 7);
@@ -5884,25 +5883,22 @@ function heroLocationInput(val) {
 }
 window.heroLocationInput = heroLocationInput;
 
-// Company — filter the loaded catalogue by name (starts-with first, then contains).
+// Company — nomes sugeridos pelo servidor
 function heroCompanyInput(val) {
-  const q = (val || '').trim().toLowerCase();
-  if (q.length < 1) { hideHeroSuggest(); return; }
-  const list = (typeof companies !== 'undefined' && Array.isArray(companies)) ? companies : [];
-  const starts = [], contains = [], seen = new Set();
-  for (const c of list) {
-    if (!c || !c.name) continue;
-    const nl = c.name.toLowerCase();
-    if (seen.has(nl)) continue;
-    if (nl.startsWith(q)) { seen.add(nl); starts.push({ label: c.name }); }
-    else if (nl.includes(q)) { seen.add(nl); contains.push({ label: c.name }); }
-  }
-  _renderHeroSuggest(starts.concat(contains).slice(0, 8), (it) => {
-    const inp = document.getElementById('heroCompanyName');
-    if (inp) inp.value = it.label;
-    hideHeroSuggest();
-    heroSearch();
-  }, '🏢');
+  const q = (val || '').trim();
+  clearTimeout(_heroSuggestTimer);
+  if (q.length < 2) { hideHeroSuggest(); return; }
+  _heroSuggestTimer = setTimeout(async () => {
+    const seq = ++_heroSuggestSeq;
+    const rows = await apiFetch('/companies/search?q=' + encodeURIComponent(q)).catch(() => []);
+    if (seq !== _heroSuggestSeq) return;
+    _renderHeroSuggest([...new Set(rows.map(r => r.name))].slice(0, 8).map(label => ({ label })), (it) => {
+      const inp = document.getElementById('heroCompanyName');
+      if (inp) inp.value = it.label;
+      hideHeroSuggest();
+      heroSearch();
+    }, '🏢');
+  }, 250);
 }
 window.heroCompanyInput = heroCompanyInput;
 
@@ -6067,15 +6063,14 @@ function lpCatSearch(groupKey) {
 function renderFeaturedCompanies() {
   const grid = document.getElementById('lpFeaturedGrid');
   if (!grid) return;
-  if (companies.length === 0) {
+  if (!_melhores) return;   // ainda não chegaram
+  if (_melhores.length === 0) {
     grid.innerHTML = `<p style="color:#9ca3af;text-align:center;padding:32px;grid-column:1/-1">${(translations[currentLang] || translations.pt).featuredEmpty || 'Nenhuma empresa em destaque ainda.'}</p>`;
     return;
   }
   const tr = translations[currentLang] || translations.pt;
   const sc = tr.sectors || {};
-  const featured = [...companies]
-    .sort((a, b) => (b.rating * Math.log10((b.reviews || 0) + 10)) - (a.rating * Math.log10((a.reviews || 0) + 10)))
-    .slice(0, 3);
+  const featured = _melhores;
   grid.innerHTML = featured.map(c => {
     const filled = Math.round(c.rating);
     const stars  = '★'.repeat(filled) + '☆'.repeat(5 - filled);
@@ -6109,10 +6104,9 @@ function renderTestimonialBanner() {}
 
 function lpOpenCompany(companyId) {
   const company = companies.find(c => c.id === companyId);
-  if (!company) return;
   showTab('search');
   setTimeout(() => {
-    if (typeof openDetail === 'function') openDetail(company.id);
+    if (typeof openDetail === 'function') openDetail(company ? company.id : companyId);
   }, 400);
 }
 
@@ -6125,7 +6119,6 @@ function lpOpenCompany(companyId) {
         window._hxTotals = t;
         try { updateLandingStats(); } catch (_) {}
         try { renderCountryPills(); if (window._mapEverShown) _maybeFocusVisitorCountry(); } catch (_) {}
-        _garantirPaisesAVista();
       }
     }).catch(() => {});
   } catch (_) {}
@@ -6133,8 +6126,9 @@ function lpOpenCompany(companyId) {
 
 function updateLandingStats() {
   // Empresas registadas — real count
+  const total = (window._hxTotals && window._hxTotals.total) || (_facetas && _facetas.total) || 0;
   const elCompanies = document.getElementById('lpStatCompanies');
-  if (elCompanies) elCompanies.textContent = companies.length;
+  if (elCompanies && total) elCompanies.textContent = total;
 
   // Prova social do hero: números reais quando o catálogo está carregado
   try {
@@ -6143,17 +6137,9 @@ function updateLandingStats() {
     // espelha também no cartão de boas-vindas (fusão Início+Mapa)
     const wc = document.getElementById('wProofCompanies');
     const wn = document.getElementById('wProofCountries');
-    // Fonte única: os totais do servidor (/companies/totals). O que o browser
-    // carregou é muitas vezes só Portugal — usá-lo fazia o número DESCER ao
-    // abrir (44 611 → 6 842) ao lado de "31 países". Sem totais, só o
-    // catálogo completo serve; senão ficam os números do HTML.
+    // Fonte única: os totais do servidor (/companies/totals); sem eles ficam os números do HTML
     const T = window._hxTotals;
-    let total = 0, paises = 0;
-    if (T && T.total > 0) { total = T.total; paises = T.countries || 0; }
-    else if (typeof _fullCatalogueLoaded !== 'undefined' && _fullCatalogueLoaded && companies.length >= 200) {
-      total = companies.length;
-      paises = new Set(companies.map(c => (c.country || 'pt').toLowerCase())).size;
-    }
+    const paises = (T && T.countries) || Object.keys((_facetas && _facetas.paises) || {}).length;
     if (total) {
       const nTxt = total.toLocaleString('pt-PT');
       if (pc) pc.textContent = nTxt;
@@ -6173,7 +6159,7 @@ function updateLandingStats() {
   // a near-empty result set is a dead-end UX; we lift the register CTA above
   // the fold instead. Once the catalogue grows past the threshold both come
   // back automatically.
-  const smallCatalogue = companies.length <= 10;
+  const smallCatalogue = total > 0 && total <= 10;
   const banner = document.getElementById('lpEarlyAccessBanner');
   if (banner) banner.hidden = !smallCatalogue;
   const cats = document.getElementById('lpHeroCats');
@@ -6410,25 +6396,6 @@ const SECTOR_COLORS = {
 
 // ── DATA ───────────────────────────────────────────────────────────────────────
 const companies = [];
-
-// ── DEMO COMPANIES (dev only) ────────────────────────────────────────────────
-// The ~100 demo records live in demo-companies.js and are loaded lazily, only on
-// localhost, only when the API has no data (see loadCompaniesFromDB's catch).
-// Production never requests the file, so real users don't download it.
-let _demoLoadPromise = null;
-function loadDemoCompanies() {
-  if (Array.isArray(window.DEMO_COMPANIES)) return Promise.resolve(window.DEMO_COMPANIES);
-  if (_demoLoadPromise) return _demoLoadPromise;
-  _demoLoadPromise = new Promise((resolve) => {
-    const s = document.createElement('script');
-    s.src = 'demo-companies.js';
-    s.onload = () => resolve(window.DEMO_COMPANIES || []);
-    s.onerror = () => resolve([]);
-    document.head.appendChild(s);
-  });
-  return _demoLoadPromise;
-}
-
 
 // ── STORAGE ──────────────────────────────────────────────────────────────────
 
@@ -6780,15 +6747,11 @@ function openMyFavourites() {
   const body = document.getElementById('favBody');
   if (!body) return;
   const ids = [..._favIds];
-  // guardadas de um país ainda por carregar: vêm uma a uma, e a lista redesenha-se
-  const faltam = ids.filter(id => !_favPedidas.has(id) && !companies.some(c => Number(c.id) === id)).slice(0, 20);
+  // as que ainda não vieram para o ecrã pedem-se, e a lista redesenha-se
+  const faltam = ids.filter(id => !_favPedidas.has(id) && !companies.some(c => Number(c.id) === id)).slice(0, 60);
   if (faltam.length) {
     faltam.forEach(id => _favPedidas.add(id));
-    Promise.all(faltam.map(id => api.getCompany(id).catch(() => null))).then(fs => {
-      fs = fs.filter(f => f && f.id && !companies.some(c => c.id === Number(f.id)));
-      fs.forEach(f => companies.push(dbRowToCompany(f)));
-      if (fs.length && ov.classList.contains('open')) openMyFavourites();
-    });
+    _garantirIds(faltam).then(vieram => { if (vieram && ov.classList.contains('open')) openMyFavourites(); }).catch(() => {});
   }
   if (ids.length === 0) {
     body.innerHTML = '<div style="text-align:center;color:var(--muted);padding:32px 12px;font-size:13px">Nenhuma empresa guardada ainda.<br><span style="font-size:12px">Toque na ☆ de uma empresa na pesquisa para a guardar aqui.</span></div>';
@@ -6835,13 +6798,19 @@ function _pushRecent(id) {
   try { localStorage.setItem(_RECENT_KEY, JSON.stringify(arr)); } catch (_) {}
   _renderRecentStrip();
 }
+const _recentesPedidas = new Set();
 function _renderRecentStrip() {
   const strip = document.getElementById('recentStrip');
   if (!strip) return;
   const ids = _getRecentIds();
   // Resolve to companies the user can actually click. If `companies` isn't
   // populated yet (script loads top-down), defer.
-  if (typeof companies === 'undefined' || !companies.length) { strip.innerHTML = ''; strip.hidden = true; return; }
+  if (typeof companies === 'undefined') return;
+  const faltam = ids.filter(id => !_recentesPedidas.has(id) && !companies.some(c => Number(c.id) === id));
+  if (faltam.length) {
+    faltam.forEach(id => _recentesPedidas.add(id));
+    _garantirIds(faltam).then(vieram => { if (vieram) _renderRecentStrip(); }).catch(() => {});
+  }
   const items = ids.map(id => companies.find(c => Number(c.id) === id)).filter(Boolean);
   if (items.length === 0) { strip.innerHTML = ''; strip.hidden = true; return; }
   strip.hidden = false;
@@ -6996,6 +6965,9 @@ function _renderCompareBar() {
     _compareIds.size + ' ' + t('compareOfThree');
   const chips = document.getElementById('compareBarChips');
   chips.innerHTML = '';
+  if ([..._compareIds].some(id => !companies.some(x => Number(x.id) === id))) {
+    _garantirIds(_compareIds).then(vieram => { if (vieram) _renderCompareBar(); }).catch(() => {});
+  }
   _compareIds.forEach(id => {
     const c = companies.find(x => Number(x.id) === id);
     if (!c) return;
@@ -7018,6 +6990,7 @@ async function openCompareModal() {
     return;
   }
   const ids = [..._compareIds];
+  try { await _garantirIds(ids); } catch (_) {}
   const cos = ids.map(id => companies.find(x => Number(x.id) === id)).filter(Boolean);
   // ⚡ response_minutes só vem do detalhe — busca em paralelo (2-3 pedidos)
   try {
@@ -7155,304 +7128,157 @@ window.closeCompareModal  = closeCompareModal;
 // Show the bar on first paint if there's a saved selection
 setTimeout(() => { try { _renderCompareBar(); } catch (_) {} }, 200);
 
-// Load companies from backend API; renders markers when done.
-// Two-phase load: the first call is scoped to the user's country (much smaller
-// payload → pins appear sooner as the catalogue grows), then the full
-// catalogue is fetched once in the background and re-ingested. Pass
-// {full:true} to skip the scoping (used by the background phase and retry).
-let _fullCatalogueLoaded = false;
-async function loadCompaniesFromDB(opts) {
-  const scoped = !(opts && opts.full) && !_fullCatalogueLoaded;
-  let loadErrMsg = null; // set on failure; injected into the map hint AFTER the render pipeline (which overwrites the hint)
-  let veioDaRede = true; // dados desta corrida vieram da rede (vs snapshot local) — lido depois do try
-  let semApi = false;     // a API falhou e o ecrã mostra a cópia local: não insistir com o catálogo todo
-  let _tNaoPTherdado = 0; // idade dos dados não-PT no snapshot a escrever (0 = sem dados não-PT)
-  try {
-    // The catalogue is Portugal-only. Scoping this fetch by the VISITOR's
-    // country (_userCountry from geolocation) made every company vanish for
-    // anyone browsing from abroad or on a VPN — ?country=ch returns []. Same
-    // failure class as the "Todo o país" filter bug; always fetch 'pt'.
-    // Catálogo completo em PÁGINAS de 500 (2000+ empresas numa só resposta
-    // pesava ~1,5MB — mau em rede móvel); a fase scoped (só PT) fica inteira.
-    let data;
-    if (scoped) {
-      // Snapshot local (IndexedDB): visitas repetidas pintam o catálogo
-      // completo em <1s sem rede; o refresh continua em fundo.
-      // opts.refresh força ida à rede — é o que mantém o snapshot fresco em
-      // móvel, onde o carregamento total (que antes o reescrevia) não corre.
-      // O snapshot antigo é lido SEMPRE (mesmo no refresh) — serve de fonte
-      // dos outros países no merge abaixo.
-      const snapAntigo = await _idbCatalogo('get').catch(() => null);
-      const snap = (opts && opts.refresh) ? null : snapAntigo;
-      if (snap && Array.isArray(snap.rows) && snap.rows.length > 200 && Date.now() - snap.t < 24 * 3600e3) {
-        data = snap.rows; veioDaRede = false;
-      } else {
-      data = await api.getCompanies({ country: 'pt', compact: 1 });
-      if (!Array.isArray(data)) data = (data && Array.isArray(data.companies)) ? data.companies : [];
-      // MERGE: um fetch só-PT não pode apagar os outros países — nem do ecrã
-      // nem do snapshot. (Foi um bug real: o refresh de 3s reescrevia tudo com
-      // só PT e as empresas estrangeiras desapareciam até "mexer nos filtros".)
-      // Guardas da revisão: (1) teto de 7 dias na idade dos dados não-PT
-      // (tNaoPT), senão empresas estrangeiras removidas da BD ressuscitavam
-      // para sempre em móvel; (2) só country string ≠'pt' (case-insensitive) —
-      // linhas sem país não são "estrangeiras"; (3) ids comparados como string
-      // (snapshot antigo pode ter ids string e o fetch ids numéricos).
-      if (snapAntigo && Array.isArray(snapAntigo.rows)) {
-        const idadeNaoPT = Date.now() - (snapAntigo.tNaoPT || snapAntigo.t || 0);
-        if (idadeNaoPT < 7 * 24 * 3600e3) {
-          const idsPT = new Set(data.map(r => r && String(r.id)));
-          const naoPT = snapAntigo.rows.filter(r => r && typeof r.country === 'string'
-            && r.country.toLowerCase() !== 'pt' && !idsPT.has(String(r.id)));
-          if (naoPT.length) { data = data.concat(naoPT); _tNaoPTherdado = snapAntigo.tNaoPT || snapAntigo.t || 0; }
-        }
-      }
-      }
-    } else {
-      // Só continua com uma página-array de exatamente 500 linhas. Qualquer
-      // outra coisa (resposta não-JSON → {}, ex.: portal cativo de WiFi a
-      // responder HTML com 200; servidor a ignorar limit/offset) termina o
-      // loop — senão ficava num ciclo infinito de pedidos. Teto de 60 páginas
-      // (30k empresas) como último recurso.
-      // Páginas em RONDAS DE 4 EM PARALELO (8 sequenciais custavam 2-3s).
-      // Mantém todas as guardas anti-loop: não-array, página repetida,
-      // página ≠500 linhas, teto de 60 páginas.
-      data = [];
-      let prevFirstId = null;
-      let fim = false;
-      let incompleto = false;
-      // Página que FALHA (500/rede) não é o fim do catálogo: 3 tentativas com
-      // espera crescente; se persistir, a carga fica incompleta — não se marca
-      // o catálogo como completo nem se grava um snapshot parcial (um 500 a
-      // meio deixava 20k empresas "completas" na cache local durante 24h).
-      const pedirPagina = async (offset) => {
-        for (let tent = 0; ; tent++) {
-          try { return await api.getCompanies({ limit: 1000, offset, compact: 1 }); }
-          catch (_) {
-            if (tent >= 2) return { _falhou: true };
-            await new Promise(r => setTimeout(r, 700 * (tent + 1)));
-          }
-        }
-      };
-      // Teto de 30 rondas = 120k empresas (catálogo já passa das 54k).
-      for (let ronda = 0; !fim && ronda < 30; ronda++) {
-        const lote = await Promise.all([0, 1, 2, 3].map(k => pedirPagina((ronda * 4 + k) * 1000)));
-        for (const page of lote) {
-          if (page && page._falhou) { incompleto = true; fim = true; break; }
-          const rows = Array.isArray(page) ? page : (page && Array.isArray(page.companies)) ? page.companies : null;
-          if (!rows || !rows.length) { fim = true; break; }
-          const firstId = rows[0] && rows[0].id;
-          if (firstId != null && firstId === prevFirstId) { fim = true; break; } // offset ignorado
-          prevFirstId = firstId;
-          data = data.concat(rows);
-          if (rows.length !== 1000) { fim = true; break; } // página curta = fim
-        }
-      }
-      if (incompleto) {
-        // Carga de fundo incompleta: fica o que está no ecrã (scoped/snapshot)
-        // e tenta-se de novo mais tarde, no máximo 3 vezes por sessão.
-        window._fullRetries = (window._fullRetries || 0) + 1;
-        if (window._fullRetries <= 3) {
-          setTimeout(() => { try { loadCompaniesFromDB({ full: true }); } catch (_) {} }, 30000 * window._fullRetries);
-        }
-        throw new Error('catálogo incompleto (página falhou após 3 tentativas)');
-      }
-    }
-    if (!scoped) { _fullCatalogueLoaded = true; _tNaoPTherdado = Date.now(); } // completo = não-PT acabado de buscar
-    // Grava o snapshot sempre que os dados vieram da REDE (catálogo completo ou
-    // só PT). Antes só gravava no completo — em móvel, onde esse não corre, o
-    // snapshot nunca refrescava e mostrava empresas já removidas.
-    if (veioDaRede) { try { _idbCatalogo('put', data, { tNaoPT: _tNaoPTherdado }); } catch (_) {} }
-    // Clear only now that fresh data is in hand — clearing before the await
-    // would let a failed background refresh wipe what's already on screen.
-    const _novos = new Set((data || []).map(r => Number(r.id)));
-    const _deFora = companies.filter(c => String(c.country || 'pt').toLowerCase() !== 'pt' && !_novos.has(c.id));
-    companies.length = 0;
-    if (data && data.length > 0) {
-      // Sort featured companies to top client-side (avoids full-table-scan ORDER BY in DB)
-      data.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-      data.forEach(row => companies.push(dbRowToCompany(row)));
-      _deFora.forEach(c => companies.push(c));   // países já trazidos pelo mapa
+// ── PESQUISA NO SERVIDOR ─────────────────────────────────────────────────────
+// O site não descarrega o catálogo: pede a página de resultados, o que o mapa
+// mostra e as contagens (/api/companies/pesquisa, /mapa, /facetas...). `companies`
+// guarda só as empresas já recebidas, para a ficha, os favoritos e a comparação.
+const _SRV_TTL = 120e3, _SRV_MAX = 150;
+const _srvCache = new Map(); // endereço → { t, p }
+function _srv(rota, params) {
+  const q = Object.keys(params || {}).filter(k => params[k] !== '' && params[k] != null)
+    .sort().map(k => k + '=' + encodeURIComponent(params[k])).join('&');
+  const url = '/companies/' + rota + (q ? '?' + q : '');
+  const c = _srvCache.get(url);
+  if (c && Date.now() - c.t < _SRV_TTL) return c.p;
+  const p = apiFetch(url);
+  _srvCache.set(url, { t: Date.now(), p });
+  p.catch(() => _srvCache.delete(url));
+  if (_srvCache.size > _SRV_MAX) _srvCache.delete(_srvCache.keys().next().value);
+  return p;
+}
+
+// Linhas do servidor → empresas. A mesma empresa é sempre o mesmo objeto (o mapa,
+// a ficha e a comparação guardam referências) e ganha o seu pin uma vez.
+function _juntar(rows) {
+  const temos = new Map(companies.map(c => [c.id, c]));
+  const out = (rows || []).map(row => {
+    let c = temos.get(Number(row.id));
+    if (!c) {
+      c = dbRowToCompany(row);
+      companies.push(c); temos.set(c.id, c);
       nextCompanyId = computeNextCompanyId(companies, nextCompanyId);
     }
-  } catch(e) {
-    // A failed refresh must NEVER disturb a working page: whatever set is
-    // already on screen (scoped boot or full catalogue) stays, and we simply
-    // try again later. Only a failure with nothing loaded shows the error UI.
-    if (companies.length > 0) return;
-    // OFFLINE gracioso: sem rede, qualquer snapshot local serve (mesmo >24h)
-    try {
-      const snapOff = await _idbCatalogo('get');
-      if (snapOff && Array.isArray(snapOff.rows) && snapOff.rows.length > 200) {
-        companies.length = 0;
-        snapOff.rows.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-        snapOff.rows.forEach(row => companies.push(dbRowToCompany(row)));
-        nextCompanyId = computeNextCompanyId(companies, nextCompanyId);
-        _offlineBanner(true); semApi = true;
-      }
-    } catch (_) {}
-    if (!companies.length) {
-    // Distinguish between actual network failure (no connection) and a server
-    // error response — the latter is much more actionable to debug.
-    const msg = (e.status === 0 || e.status === undefined)
-      ? t('errCarga')
-      : t('errCargaCod').replace('{c}', e.status);
-    showToast(msg);
-    loadErrMsg = msg;
-    if (e.status && e.status >= 500) console.error('Companies API error:', e.message, e.body || '');
-    // IMPORTANT: never inject DEMO_COMPANIES on the live site. A transient API
-    // error would otherwise flood the map with ~100 fake "random" companies the
-    // admin never created. Demo data is for local development only.
-    const isLocalDev = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
-    if (isLocalDev) {
-      const demoData = await loadDemoCompanies();
-      demoData.forEach(d => {
-        companies.push({
-          id: d.id, name: d.name, cae: d.cae || '', sector: d.sector,
-          sectors: d.sectors || [d.sector], rating: d.rating || 0,
-          reviews: d.reviews || 0, topRated: d.topRated || false,
-          verified: d.verified || false, isNew: d.isNew !== undefined ? d.isNew : true,
-          tags: d.tags || [], email: d.email || '', phone: d.phone || '',
-          website: d.website || '', description: d.description || '',
-          emoji: d.emoji || '🏢', color: d.color || '#2563eb',
-          pinType: d.pinType || 'std', lat: d.lat, lng: d.lng,
-          address: d.address || '', city: d.city || '', country: d.country || 'pt',
-        });
-      });
-      if (companies.length > 0) nextCompanyId = computeNextCompanyId(companies, nextCompanyId);
-    }
-    }
-  }
-  // Drop any markers from a previous load so re-loads start clean. We do this
-  // here (after the await) instead of at the top of the function, because the
-  // first call to loadCompaniesFromDB() runs synchronously past this point
-  // before the rest of the script defines _visibleMarkerIds (TDZ).
-  if (typeof markerClusterGroup !== 'undefined' && markerClusterGroup) {
-    try { markerClusterGroup.clearLayers(); } catch(_) {}
-  }
-  for (const id in markerMap) delete markerMap[id];
-  if (typeof _visibleMarkerIds !== 'undefined') _visibleMarkerIds = new Set();
-
-  // A empresa aberta por deep link pode estar fora deste fetch (estrangeira no
-  // scoped só-PT, ou pendente do dono): repô-la aqui, dentro da ingestão, e não
-  // no wrapper — o 1.º load do arranque corre a função original.
-  try {
-    const dl = window._deepLinkRow;
-    if (dl && !companies.find(c => c.id === Number(dl.id))) companies.push(dbRowToCompany(dl));
-  } catch (_) {}
-
-  // Collapse duplicate records so each business is a single pin. Mutate the
-  // shared `companies` array in place (it's a const used elsewhere by reference).
-  const _deduped = dedupeCompanies(companies);
-  if (_deduped.length !== companies.length) {
-    companies.length = 0;
-    _deduped.forEach(c => companies.push(c));
-  }
-
-  // Render
-  // Pre-compute a lowercase search index per company so fuzzySearch
-  // never re-builds the haystack string during filtering
-  companies.forEach(c => {
-    c._searchIndex = [c.name, c.cae, ...(c.tags || [])].join(' ').toLowerCase();
-    addCompanyMarker(c);
+    if (!markerMap[c.id]) addCompanyMarker(c);
+    return c;
   });
+  return dedupeCompanies(out);
+}
+// Empresas pedidas por id (favoritas, vistas há pouco, comparação)
+async function _garantirIds(ids) {
+  const faltam = [...ids].map(Number).filter(id => id > 0 && !companies.some(c => c.id === id)).slice(0, 60);
+  if (!faltam.length) return false;
+  const r = await _srv('pesquisa', { ids: faltam.join(',') });
+  return _juntar(r.itens).length > 0;
+}
+
+// Uma lista paginada do servidor: total, o que já chegou e mais(), que traz o resto
+async function _srvLista(params, n) {
+  const r = await _srv('pesquisa', { ...params, n });
+  const L = { total: r.total, itens: _juntar(r.itens), lidas: r.itens.length };
+  L.mais = async () => {
+    const r2 = await _srv('pesquisa', { ...params, n, de: L.lidas });
+    L.lidas += r2.itens.length;
+    const vistos = new Set(L.itens.map(c => c.id));
+    const novos = _juntar(r2.itens).filter(c => !vistos.has(c.id));
+    L.itens.push(...novos);
+    if (!r2.itens.length) L.total = L.itens.length;
+    return novos;
+  };
+  return L;
+}
+
+// ── Os filtros do ecrã como parâmetros ──
+const _r3 = (x) => Math.round(x * 1000) / 1000;
+function _srvFiltros() {
+  const marcado = (id) => !!(document.getElementById(id) || {}).checked;
+  const p = {};
+  if (window._countryFilter) p.pais = window._countryFilter;
+  if (activeSectors.size && !(_pesqAMeio && _keywordFilter)) p.areas = [...activeSectors].sort().join(',');
+  if (activeTag) p.tag = activeTag;
+  const faixa = (document.querySelector('input[name="minRating"]:checked') || {}).value;
+  if (faixa) p.aval = faixa;
+  if (marcado('filterTopRated')) p.top = 1;
+  if (marcado('filterVerified')) p.ver = 1;
+  if (marcado('filterNew')) p.novo = 1;
+  if (_ccSoAlvaraAtivo()) p.alvara = 1;
+  if (_keywordFilter) p.q = _keywordFilter;
+  const ordem = (document.querySelector('input[name="sort"]:checked') || {}).value;
+  if (ordem === 'rating') p.ordem = 'nota';
+  else if (ordem === 'reviews') p.ordem = 'avaliacoes';
+  else if (ordem === 'name') p.ordem = 'nome';
+  return p;
+}
+// Com o raio e o ponto de onde se ordena
+function _srvParams() {
+  const p = _srvFiltros();
+  const km = getRadiusKm();
+  const raio = !(document.getElementById('ignoreRadius') || {}).checked && km < 99999;
+  const cc = radiusCircle ? radiusCircle.getLatLng() : { lat: currentMapCenter[0], lng: currentMapCenter[1] };
+  // com um lugar pesquisado (ou a localização do visitante), as mais perto primeiro
+  const g = !_ccLugar && _ccTemGps() ? userLocationMarker.getLatLng() : _ccLugar;
+  if (raio) Object.assign(p, { lat: _r3(cc.lat), lng: _r3(cc.lng), km });
+  if (g) Object.assign(p, { clat: _r3(g.lat), clng: _r3(g.lng) });
+  // sem lugar, as mais perto do centro do mapa (senão misturavam-se países)
+  else if (!p.ordem) Object.assign(p, { clat: _r3(cc.lat), clng: _r3(cc.lng) });
+  return p;
+}
+// Só o que escolhe empresas (para o mapa e as destacadas, a ordem não conta)
+function _soFiltros(p) {
+  const o = { ...p };
+  delete o.clat; delete o.clng;
+  if (o.ordem === 'nome') delete o.ordem;
+  return o;
+}
+
+// ── Contagens do catálogo (áreas, etiquetas, países) e destacadas ──
+let _facetas = null;
+try { _facetas = JSON.parse(localStorage.getItem('hivex_facetas') || 'null'); } catch (_) {}
+let _destacadasTodas = [], _melhores = null;
+async function _carregarBase() {
+  const [fac, dest, melhores] = await Promise.all([
+    _srv('facetas', {}),
+    _srv('pesquisa', { dest: 1, n: 100 }),
+    _srv('pesquisa', { ordem: 'geral', destprimeiro: 0, n: 3 }),
+  ]);
+  _facetas = fac;
+  _destacadasTodas = _juntar(dest.itens);
+  _melhores = _juntar(melhores.itens);
+  try {
+    localStorage.setItem('hivex_facetas', JSON.stringify(fac));
+    localStorage.setItem('hivex_country_counts', JSON.stringify(fac.paises));
+    if (_destacadasTodas.length) localStorage.setItem('hivex_featured_cache', JSON.stringify(_destacadasTodas.slice(0, 20)));
+  } catch (_) {}
   renderSectorFilters();
   renderTagCloud();
-  applyFilters.now();
   _syncReviewsUi();
   renderFeaturedCompanies();
+  try { renderLpFeatured(); } catch (_) {}
   renderTestimonialBanner();
-  // Cache das destacadas: o painel do Início enche instantaneamente no
-  // próximo arranque (antes da API responder) — ver renderLpFeatured()
-  try {
-    const _feat = companies.filter(c => c.featured);
-    if (_feat.length) localStorage.setItem('hivex_featured_cache', JSON.stringify(_feat.slice(0, 20)));
-  } catch (_) {}
   updateLandingStats();
+  try { renderCountryPills(); if (window._mapEverShown) _maybeFocusVisitorCountry(); } catch (_) {}
+}
+
+// Arranque e atualização: contagens, destacadas e a pesquisa atual.
+// {refresh:true} esquece o que está guardado.
+async function loadCompaniesFromDB(opts) {
+  if (opts && opts.refresh) _srvCache.clear();
+  // o resto do ficheiro ainda não correu quando isto é chamado no arranque
+  await new Promise(r => setTimeout(r, 0));
+  // versões anteriores guardavam aqui o catálogo inteiro
+  try { indexedDB.deleteDatabase('hivex'); } catch (_) {}
+  const base = _carregarBase().catch(e => console.warn('Contagens indisponíveis:', e && e.message));
+  await applyFilters.now();
+  await base;
   if (typeof _renderRecentStrip === 'function') _renderRecentStrip();
-  try {
-    _suggestIndex = null;
-    // só cacheia contagens com o catálogo completo (evita cache envenenada por carga parcial)
-    if ((companies || []).length > 1000) localStorage.setItem('hivex_country_counts', JSON.stringify(_countryCounts()));
-    renderCountryPills();
-    if (window._mapEverShown) _maybeFocusVisitorCountry();
-  } catch (_) {}
-
-  _erroCarga(companies.length === 0 ? loadErrMsg : null);
-
-  // Dead-end fix: on failure give the user a retry button right on the map
-  // instead of requiring a full page reload. Injected here (after the render
-  // pipeline) because applyFilters.now() above rewrites the hint contents.
-  if (loadErrMsg && companies.length === 0) {
-    try {
-      const hint = document.getElementById('mapEmptyHint');
-      const hintText = document.getElementById('mapEmptyHintText');
-      if (hint && hintText) {
-        hint.classList.remove('hidden');
-        hintText.innerHTML = '<strong>' + escHtml(loadErrMsg) + '</strong>' +
-          '<div style="margin-top:14px"><button onclick="retryLoadCompanies(this)" class="lp-see-all-cta" style="padding:13px 22px;font-size:16px">' + escHtml(t('retryBtn') || 'Tentar novamente') + '</button></div>';
-      }
-    } catch (_) {}
-  }
-
-  // Background phase: pull the rest of the catalogue (other countries) once,
-  // shortly after first paint. Re-runs this same function un-scoped — the
-  // ingest pipeline is idempotent, so the merge is just a full re-ingest.
-  // `!opts.refresh` é essencial: sem isso um refresh agendava outro refresh,
-  // em ciclo infinito de pedidos.
-  if (scoped && !loadErrMsg && !semApi && !(opts && opts.refresh)) {
-    // O catálogo completo são 44k+ empresas em ~48 pedidos: lê-lo em cada visita
-    // esgota a quota da base de dados. O mapa traz os países que mostra
-    // (_garantirPaisesAVista) e a pesquisa fora deles vai ao servidor.
-    // Pintou a partir da cópia local: refresca só PT (barato), para ela não
-    // envelhecer nem mostrar empresas removidas.
-    if (!veioDaRede) setTimeout(() => { loadCompaniesFromDB({ refresh: true }).catch(() => {}); }, 3000);
-  }
-  if (!loadErrMsg && !semApi) { _garantirPaisesAVista(); _juntarMinhas(); }
+  _juntarMinhas();
 }
 
-// Garante que as empresas de um país estão carregadas (usado quando o
-// pré-carregamento total foi saltado). Idempotente e silencioso.
-const _paisesCarregados = new Set(['pt']);
-async function garantirPais(cc) {
-  cc = String(cc || '').toLowerCase();
-  if (!cc || _fullCatalogueLoaded || _paisesCarregados.has(cc)) return;
-  _paisesCarregados.add(cc);
-  try {
-    const rows = await api.getCompanies({ country: cc, compact: 1 });
-    const lista = Array.isArray(rows) ? rows : (rows && Array.isArray(rows.companies)) ? rows.companies : [];
-    if (!lista.length) return;
-    const vistos = new Set(companies.map(c => c.id));
-    const novos = lista.map(dbRowToCompany).filter(c => !vistos.has(c.id));
-    if (!novos.length) return;
-    companies.push(...novos);
-    _suggestIndex = null;   // as terras deste país passam a aparecer nas sugestões
-    novos.forEach(c => { try { addCompanyMarker(c); } catch (_) {} });
-    try { applyFilters.now ? applyFilters.now() : applyFilters(); } catch (_) {}
-  } catch (_) { _paisesCarregados.delete(cc); }
-}
-window.garantirPais = garantirPais;
-
-// Computador: traz os países que o mapa está a mostrar. Ao afastar tudo, vêm todos.
-// As zonas de cada país vêm de /companies/totals; sem mapa não faz nada.
-let _paisesVistaT = null;
-function _garantirPaisesAVista() {
-  clearTimeout(_paisesVistaT);
-  _paisesVistaT = setTimeout(() => {
-    const P = window._hxTotals && window._hxTotals.paises, v = _nearbyViewBounds();
-    if (!P || !v || !companies.length) return;
-    for (const cc in P) {
-      const [, sul, oeste, norte, este] = P[cc];
-      if (sul <= v.n && norte >= v.s && oeste <= v.e && este >= v.w) garantirPais(cc);
-    }
-  }, 400);
-}
-
-// As fichas de quem tem sessão chegam frescas e de qualquer país: a lista pública
-// pode ter até 6 h e só traz os países à vista.
+// As fichas de quem tem sessão chegam frescas: as respostas públicas podem ter
+// uns minutos na CDN.
 async function _juntarMinhas() {
-  if (!companies.length || !localStorage.getItem('hive_user')) return;
+  if (!localStorage.getItem('hive_user')) return;
   const rows = await apiFetch('/companies/mine').catch(() => null);
-  if (!Array.isArray(rows) || !companies.length) return;
+  if (!Array.isArray(rows)) return;
   window._minhasFichas = rows;
   let mudou = false;
   for (const row of rows) {
@@ -7473,53 +7299,11 @@ async function _juntarMinhas() {
 }
 
 // Retry handler for the "couldn't load companies" dead end (button lives in
-// the map empty-hint). Retries un-scoped so it can't fail into a smaller set.
+// the map empty-hint).
 async function retryLoadCompanies(btn) {
   if (btn) { btn.disabled = true; btn.textContent = '…'; }
   window._cargaFalhou = false; _smAtualizarBotao();   // volta a "A carregar" enquanto tenta
-  try { await loadCompaniesFromDB(); } finally { if (btn) btn.disabled = false; }
-}
-window.retryLoadCompanies = retryLoadCompanies;
-
-// Save a new company to the backend API; returns the persisted record (with DB id)
-async function saveCompanyToDB(company) {
-  // Let errors propagate — the caller (processRegistration) handles them
-  const saved = await api.createCompany({
-    name:        company.name,
-    sectors:     company.sectors,
-    sector:      company.sector,
-    nif:                 company.nif                 || null,
-    cae:                 company.cae                 || null,
-    alvara:              company.alvara              || null,
-    certidao_permanente: company.certidao_permanente || null,
-    address:     company.address     || null,
-    postal_code: company.postalCode  || null,
-    city:        company.city        || null,
-    country:     company.country     || 'pt',
-    zone:        company.zone        || null,
-    email:       company.email,
-    phone:       company.phone,
-    website:     company.website     || null,
-    facebook:    company.facebook    || null,
-    instagram:   company.instagram   || null,
-    linkedin:    company.linkedin    || null,
-    logo:        company.logo        || null,
-    tags:        company.tags        || [],
-    description: company.description || null,
-    founded_year:     company.founded_year     || null,
-    business_hours:   company.business_hours   || null,
-    portfolio_images: company.portfolio_images || [],
-    lat:         company.lat,
-    lng:         company.lng,
-    emoji:       company.emoji,
-    color:       company.color,
-    pin_type:    company.pinType     || 'std',
-    // One-time code proving control of the company's contact email (only
-    // required by the server when it differs from the account email).
-    email_code:  window._companyEmailCode || null,
-  });
-  window._companyEmailCode = null;   // single-use — burned server-side too
-  return dbRowToCompany(saved);
+  try { await loadCompaniesFromDB({ refresh: true }); } finally { if (btn) btn.disabled = false; }
 }
 
 // ── ADMIN MODE ──────────────────────────────────────────────────────────────
@@ -8427,6 +8211,7 @@ function ensureClusterGroup() {
 }
 
 let _hxCurrentFC = { type: 'FeatureCollection', features: [] };
+let _hxGrupos = [];   // [lat, lng, quantas], quando a zona tem demasiadas para um pin cada
 let _hxApplyQueued = false;
 // Coalescido por microtask: um updateMarkers com remoções E adições faz UM
 // setData (uma reindexação no worker), não dois.
@@ -8437,6 +8222,7 @@ function _hxApplyClusterData() {
     _hxApplyQueued = false;
     const feats = [];
     _hxClusterShim._ids.forEach(id => { const m = markerMap[id]; if (m && m._feature) feats.push(m._feature); });
+    for (const [lat, lng, n] of _hxGrupos) feats.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [lng, lat] }, properties: { grupo: true, n } });
     _hxCurrentFC = { type: 'FeatureCollection', features: feats };
     try { const s = map && map._ml.getSource('hx-companies'); if (s) s.setData(_hxCurrentFC); } catch (_) {}
     _hxScheduleSync();
@@ -8451,7 +8237,8 @@ function _hxEnsureSources() {
   try {
     if (!ml.getSource('hx-companies')) {
       ml.addSource('hx-companies', { type: 'geojson', data: _hxCurrentFC,
-        cluster: true, clusterRadius: 48, clusterMaxZoom: 13, buffer: 16 });
+        cluster: true, clusterRadius: 48, clusterMaxZoom: 13, buffer: 16,
+        clusterProperties: { soma: ['+', ['coalesce', ['get', 'n'], 1]], grupos: ['+', ['case', ['has', 'grupo'], 1, 0]] } });
     }
     // Uma fonte sem camada não carrega tiles — esta camada invisível ancora a
     // fonte; os balões/pins visíveis são markers HTML sincronizados à parte.
@@ -8535,6 +8322,9 @@ function _hxSync() {
     if (p.cluster) {
       const k = 'c' + p.cluster_id;
       if (!seen.has(k)) { seen.add(k); clusters.push(f); }
+    } else if (p.grupo) {
+      const k = 'g' + co[0] + ',' + co[1] + ',' + p.n;
+      if (!seen.has(k)) { seen.add(k); clusters.push(f); }
     } else {
       const k = 'p' + p.id;
       if (seen.has(k)) continue;
@@ -8566,7 +8356,8 @@ function _hxSync() {
     else { m._setOffset(off); m._show(); _hxShown.set(k, { t: 'p', m, off }); }
   }
   for (const f of clusters) {
-    const k = 'c' + f.properties.cluster_id;
+    const pr = f.properties;
+    const k = pr.grupo ? 'g' + f.geometry.coordinates.join(',') + ',' + pr.n : 'c' + pr.cluster_id + ':' + pr.soma;
     keep.add(k);
     if (!_hxShown.has(k)) _hxShown.set(k, { t: 'c', m: _hxMakeClusterMarker(f) });
   }
@@ -8578,14 +8369,19 @@ function _hxSync() {
 }
 
 function _hxMakeClusterMarker(f) {
-  const p = f.properties, n = p.point_count;
+  const p = f.properties, n = p.grupo ? p.n : (p.soma || p.point_count);
   const el = document.createElement('div');
   el.className = 'hx-cluster ' + (n >= 1000 ? 'hx-cluster-lg' : n >= 100 ? 'hx-cluster-md' : 'hx-cluster-sm');
-  el.innerHTML = '<span>' + (p.point_count_abbreviated || n) + '</span>';
+  el.innerHTML = '<span>' + (n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : n) + '</span>';
   const cid = p.cluster_id, co = f.geometry.coordinates.slice();
   el.addEventListener('click', (e) => {
     e.stopPropagation();
     try {
+      // grupo do servidor: aproxima, e o servidor responde com grupos mais pequenos
+      if (p.grupo || p.grupos) {
+        map._ml.easeTo({ center: co, zoom: Math.min(map._ml.getZoom() + 2.2, 17), duration: 550 }, { originalEvent: e });
+        return;
+      }
       const src = map._ml.getSource('hx-companies');
       Promise.resolve(src.getClusterExpansionZoom(cid)).then(zm => {
         // originalEvent: conta como gesto do utilizador (movestart → closeDetail)
@@ -8705,7 +8501,7 @@ function updateRadius(sliderVal) {
 // sempre vazio. A classe .hx-no-reviews (posta pré-paint no index.html) esconde
 // tudo o que tem .hx-rating-ui; sai sozinha mal exista uma avaliação.
 function _hasAnyReviews() {
-  return Array.isArray(companies) && companies.some(c => (c.reviews || 0) > 0);
+  return !!(_facetas && _facetas.avaliacoes) || companies.some(c => (c.reviews || 0) > 0);
 }
 function _syncReviewsUi() {
   try { document.documentElement.classList.toggle('hx-no-reviews', !_hasAnyReviews()); } catch (_) {}
@@ -8806,11 +8602,7 @@ function _flyToPlace(hit) {
   _ccDefLugar(hit.zoom >= 10 || hit.povoacao ? hit.label : '', hit.lat, hit.lng);
   try { if (typeof map !== 'undefined' && map) map.setView([hit.lat, hit.lng], hit.zoom, { animate: true }); } catch (_) {}
   currentMapCenter = [hit.lat, hit.lng];
-  try { invalidateDistanceCache(); } catch (_) {}
   try { if (typeof radiusCircle !== 'undefined' && radiusCircle) radiusCircle.setLatLng([hit.lat, hit.lng]); } catch (_) {}
-  // Em móvel/rede lenta o catálogo internacional não está pré-carregado —
-  // voar para outro país traz as empresas dele a pedido.
-  try { if (hit.cc && hit.cc !== 'pt') garantirPais(hit.cc); } catch (_) {}
   if (_ccLugar) _pesqRaioDoLugar();
   showToast(hit.aviso || hit.label);
 }
@@ -8935,10 +8727,7 @@ function renderSectorFilters() {
   container.appendChild(topo);
 
   // Company count per subcategory — total count regardless of radius
-  const subCounts = {};
-  companies.forEach(c => {
-    (c.sectors || [c.sector]).forEach(s => { subCounts[s] = (subCounts[s] || 0) + 1; });
-  });
+  const subCounts = (_facetas && _facetas.setores) || {};
 
   const filterContainer = document.createElement('div');
   filterContainer.className = 'sector-filter-container';
@@ -9159,7 +8948,7 @@ let _tagCloudActive = null;
 function renderTagCloud() {
   const container = document.getElementById('tagsCloud');
   if (!container) return;
-  const allTags = [...new Set(companies.flatMap(c => c.tags))].sort();
+  const allTags = Object.keys((_facetas && _facetas.tags) || {}).sort();
   const key = allTags.join('|');
   if (key === _tagCloudKey) {
     if (activeTag !== _tagCloudActive) {
@@ -9795,10 +9584,18 @@ function fuzzyMatchToken(needle, haystack) {
 // Unified search: detects if input is a city/location or a keyword/company name
 function handleUnifiedSearch(val) {
   try { _renderSearchSuggest(val); } catch (_) {}
-  _suqPedido++; _pesqVez++;      // uma resposta atrasada do mapa já não mexe no que se está a escrever
+  const meu = ++_suqPedido; _pesqVez++;      // uma resposta atrasada do mapa já não mexe no que se está a escrever
   _pesqTiraLugar();   // o texto mudou: o lugar anterior já não é o da caixa
+  clearTimeout(_teclaT);
   if (!val || !val.trim()) { _pesqNova(''); _keywordFilter = ''; applyFilters(); return; }
   val = val.trim();
+  _teclaT = setTimeout(async () => {
+    try { await _pesqPreparar(val); } catch (_) {}
+    if (meu === _suqPedido) _aplicarTecla(val);
+  }, 250);
+}
+let _teclaT = null;
+function _aplicarTecla(val) {
   // Known Portuguese city patterns — a place, do NOT use as keyword filter
   const cityPatterns = /portugal|lisboa|porto|braga|faro|coimbra|aveiro|leiria|viseu|setúbal|setubal|évora|evora|arouca|guimarães|guimaraes|funchal|sintra|cascais|almada|amadora|vila nova|santarém|santarem|beja|castelo branco|viana|bragança|braganca|guarda|portalegre/i;
   // "Cidade, País" genérico (qualquer país do mundo)
@@ -9949,43 +9746,48 @@ function _pesqLimpa(s) {
   for (let a = null; a !== s;) { a = s; s = s.replace(_PESQ_ANTES, '').replace(_PESQ_DEPOIS, '').trim(); }
   return s;
 }
-// Terras e nomes do catálogo já normalizados (a caixa é lida a cada letra)
-let _pesqIdxC = null;
-function _pesqIdx() {
-  const C = companies || [];
-  if (_pesqIdxC && _pesqIdxC.de === C && _pesqIdxC.n === C.length) return _pesqIdxC;
-  const terras = new Map(), txt = new Map(), curtas = [], nomes = [], nomesPt = [], cidade = [];
-  const norm = v => { let k = txt.get(v); if (k === undefined) txt.set(v, k = _pesqNorm(v)); return k; };
-  for (const c of C) {
-    const cc = String(c.country || 'pt').toLowerCase();
-    const nome = ' ' + _pesqNorm(c.name) + ' ';
-    nomes.push(nome);
-    if (cc === 'pt') nomesPt.push(nome);
-    const bruto = String(c.city || '').trim(), k = bruto ? norm(bruto) : '';
-    cidade.push(k);
-    if (!k || c.lat == null || c.lng == null || !Number.isFinite(+c.lat) || !Number.isFinite(+c.lng)) continue;
-    let m = terras.get(k);
-    if (!m) {
-      terras.set(k, m = {});
-      const par = bruto.indexOf('(');
-      if (par > 2) curtas.push([norm(bruto.slice(0, par).trim()), k]);   // "Alcabideche (Cascais)" também é "Alcabideche"
+// O que o catálogo sabe sobre o texto (que terras há nele e se é o nome de uma
+// empresa) pede-se ao servidor antes de o interpretar: _pesqPreparar.
+const _cat = { terras: new Map(), nomes: new Map() };
+function _pesqFormas(l0) {
+  const extenso = l0.replace(/^v ?n /, 'vila nova ').replace(/^vila nova (?!de |da |do )/, 'vila nova de ').replace(/^sta /, 'santa ').replace(/^sto /, 'santo ').replace(/^s /, 'sao ');
+  return [...new Set([l0, l0.replace(/^(?:a|ao|o|as|os) /, ''), extenso])];
+}
+// Todas as sequências de palavras que podem ser uma terra
+function _pesqTermos(val) {
+  const p = _lerPesquisa(val);
+  const textos = [val, String(val).split(',')[0]];
+  if (p) textos.push(p.resto, p.semRuido, p.limpo);
+  const termos = new Set();
+  for (const texto of textos) {
+    const ps = _pesqNorm(texto).split(' ').filter(Boolean);
+    for (let n = Math.min(6, ps.length); n > 0; n--) for (let i = 0; i + n <= ps.length; i++) {
+      for (const f of _pesqFormas(ps.slice(i, i + n).join(' '))) if (f.length > 1) { termos.add(f); if (_PESQ_ALIAS[f]) termos.add(_PESQ_ALIAS[f]); }
     }
-    const o = m[cc] || (m[cc] = { la: [], ln: [], nome: bruto });
-    o.la.push(+c.lat); o.ln.push(+c.lng);
   }
-  for (const [k, inteira] of curtas) if (!terras.has(k)) terras.set(k, terras.get(inteira));
-  return (_pesqIdxC = { de: C, n: C.length, terras, nomes, nomesPt, cidade });
+  return [...termos];
+}
+async function _pesqPreparar(...vals) {
+  for (const val of vals) {
+    const k = _pesqNorm(val);
+    if (!k) continue;
+    const faltam = _pesqTermos(val).filter(x => !_cat.terras.has(x)).slice(0, 150);
+    if (!faltam.length && _cat.nomes.has(k)) continue;
+    const r = await _srv('interpretar', { q: k.slice(0, 120), t: faltam.join('|') });
+    faltam.forEach(x => _cat.terras.set(x, r.terras[x] || null));
+    _cat.nomes.set(k, r.nome);
+  }
 }
 // A terra no catálogo (centro = mediana das empresas). Portugal ganha às homónimas,
 // salvo quando cá é quase nada e lá é uma cidade ("Madrid" numa ficha mal preenchida).
 function _pesqCidade(k) {
-  const m = _pesqIdx().terras.get(k);
+  const m = _cat.terras.get(k);
   if (!m) return null;
   let cc = null;
-  for (const x of Object.keys(m)) if (!cc || m[x].la.length > m[cc].la.length) cc = x;
-  if (m.pt && m.pt.la.length * 20 >= m[cc].la.length) cc = 'pt';
-  const o = m[cc], med = a => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
-  return { lat: med(o.la), lng: med(o.ln), cc, n: o.la.length, zoom: 11, label: _moradaLegivel(o.nome) || o.nome };
+  for (const x of Object.keys(m)) if (!cc || m[x].n > m[cc].n) cc = x;
+  if (m.pt && m.pt.n * 20 >= m[cc].n) cc = 'pt';
+  const o = m[cc];
+  return { lat: o.lat, lng: o.lng, cc, n: o.n, zoom: 11, label: _moradaLegivel(o.nome) || o.nome };
 }
 function _pesqTerra(lugar) {
   const l0 = String(lugar || '').trim();
@@ -10063,15 +9865,8 @@ function _lerPesquisa(val) {
 // Nomes de empresas: 'tudo' = o nome todo (sem "Lda"), 'seguido' = começa uma palavra do nome,
 // 'palavras' = todas as palavras estão no nome de uma empresa portuguesa, por qualquer ordem
 function _pesqNome(val, modo) {
-  const q = _pesqNorm(val), I = _pesqIdx();
-  if (!q) return false;
-  if (modo === 'seguido') return I.nomes.some(n => n.includes(' ' + q));
-  if (modo === 'palavras') {
-    const ps = q.split(' ').filter(p => p.length > 2 || /^\d+$/.test(p)).map(p => ' ' + p + ' ');
-    return ps.length > 1 && I.nomesPt.some(n => ps.every(p => n.includes(p)));
-  }
-  return I.nomes.some(n => n.startsWith(' ' + q + ' ') &&
-    n.slice(q.length + 1).replace(/ (?:lda|limitada|unipessoal|uni|unip|sociedade|s a|sa|sl|slu|sarl|sas|gmbh|ltd|e filhos)(?= )/g, '').trim() === '');
+  const n = _cat.nomes.get(_pesqNorm(val));
+  return !!(n && n[modo]);
 }
 // O que fazer com o texto: null (não fala de ofício) ou { ...leitura, tipo, terra }
 //  'so' só o ofício · 'aqui' perto de mim · 'terra' ofício numa terra conhecida ·
@@ -10121,16 +9916,12 @@ function _pesqRotulo(ks, lugar) {
   return art ? o + ' ' + art + ' ' + lugar : t('ssOficioEm').replace('{o}', o).replace('{l}', lugar);
 }
 // Distância às empresas mais próximas do ofício (a 3.ª, para não depender de uma ficha só)
-function _pesqKmAte(ks, lat, lng) {
-  const d = [];
-  for (const c of companies || []) {
-    if (c.lat == null || c.lng == null || !_pesqDoOficio(c, ks)) continue;
-    const k = calculateDistance(lat, lng, +c.lat, +c.lng);
-    if (Number.isFinite(k)) d.push(k);
-  }
-  if (!d.length) return null;
-  d.sort((a, b) => a - b);
-  return d[Math.min(2, d.length - 1)];
+async function _pesqKmAte(ks, lat, lng) {
+  try {
+    const r = await _srv('pesquisa', { areas: [...ks].sort().join(','), clat: _r3(lat), clng: _r3(lng), destprimeiro: 0, n: 3 });
+    const x = r.itens[r.itens.length - 1];
+    return x && x.km != null ? x.km : null;
+  } catch (_) { return null; }
 }
 // Povoação portuguesa no Photon: freguesias e bairros incluídos ("Queluz", "Benfica").
 // Entre homónimas ganha a maior (cidade, vila, freguesia, aldeia, lugar).
@@ -10181,7 +9972,7 @@ async function _pesqGeo(p) {
   if (!parecido && p.limpo.length < 5) return null;
   if (hit.zoom <= 6) return hit;
   if (hit.zoom > 11 && currentLang === 'pt') return null;
-  const km = _pesqKmAte(p.ks, hit.lat, hit.lng);
+  const km = await _pesqKmAte(p.ks, hit.lat, hit.lng);
   return km != null && km <= 150 ? hit : null;
 }
 // O texto da caixa enquanto corresponder ao que está filtrado (ver updateSectorActiveStates)
@@ -10219,11 +10010,13 @@ function _pesqRepoeRaio() {
 }
 // Computador: ao pesquisar um lugar, "Todo" passa a 25 km (como no telemóvel) ou, se aí
 // houver menos de 3 empresas, a 50 ou 100. Uma distância escolhida pela pessoa não muda.
-function _pesqRaioDoLugar() {
+async function _pesqRaioDoLugar() {
   if (_semMapa() || getRadiusKm() < 99999) return;
-  const ks = [...activeSectors], perto = ks.length ? companies.filter(c => _pesqDoOficio(c, ks)) : companies;
-  const km = perto.map(c => calculateDistance(_ccLugar.lat, _ccLugar.lng, +c.lat, +c.lng)).filter(Number.isFinite);
-  const sv = [35, 50, 65].find(v => km.filter(k => k <= sliderToKm(v)).length >= 3);
+  const vez = _pesqVez, lugar = _ccLugar;
+  if (!lugar) return;
+  const km = await _pesqKmAte([...activeSectors], lugar.lat, lugar.lng);   // a 3.ª mais perto
+  if (km == null || vez !== _pesqVez || lugar !== _ccLugar || getRadiusKm() < 99999) return;
+  const sv = [35, 50, 65].find(v => km <= sliderToKm(v));
   if (sv == null) return;
   _pesqPoeRaio(sv);
   _pesqRaioAntes = { antes: 100, posto: sv, lugar: true };
@@ -10265,7 +10058,7 @@ function _pesqPorNome(val) {
   _keywordFilter = val;
   applyFilters();
 }
-function _pesqOficioEm(p, hit) {
+async function _pesqOficioEm(p, hit) {
   if (!Number.isFinite(hit.lat) || !Number.isFinite(hit.lng)) { _pesqSoOficio(p.ks, ''); applyFilters(); return; }
   _pesqSoOficio(p.ks, hit.label);
   // com outro país escolhido no filtro, a terra pesquisada ficava sem empresas
@@ -10277,34 +10070,29 @@ function _pesqOficioEm(p, hit) {
   let zoom = hit.zoom;
   const povoacao = zoom >= 10;
   if (povoacao) {
-    const km = _pesqKmAte(p.ks, hit.lat, hit.lng);
+    const vez = _pesqVez;
+    const km = await _pesqKmAte(p.ks, hit.lat, hit.lng);
+    if (vez !== _pesqVez) return;   // entretanto houve outra pesquisa
     if (km != null && km <= 250) zoom = Math.min(zoom, km <= 15 ? 13 : km <= 30 ? 10 : km <= 70 ? 9 : 8);
   }
   _flyToPlace({ ...hit, zoom, povoacao, aviso: _pesqRotulo(p.ks, hit.label) });
   applyFilters();
 }
 // Sugestões "Eletricistas em Lisboa" (com quantas há), para a caixa do topo e a do telemóvel
-function _pesqSugestoes(val) {
+async function _pesqSugestoes(val) {
   const p = _lerPesquisa(val);
   if (!p || p.gralha || p.aqui) return [];
   for (const q of new Set([p.resto, p.semRuido, p.limpo])) {
-    const l = q.length < 2 ? [] : _pesqSugTerras(p, q);
+    const l = q.length < 2 ? [] : await _pesqSugTerras(p, q);
     if (l.length) return l;
   }
   return [];
 }
-function _pesqSugTerras(p, q) {
+async function _pesqSugTerras(p, q) {
   const alias = _PESQ_ALIAS[q] || q;
-  const I = _pesqIdx(), m = new Map();
-  I.de.forEach((c, i) => {
-    const k = I.cidade[i];
-    if (!k || !(k.startsWith(alias) || k.startsWith(q) || k.includes(' ' + q)) || !_pesqDoOficio(c, p.ks)) return;
-    const cc = String(c.country || 'pt').toLowerCase(), id = cc + k;
-    const o = m.get(id);
-    if (o) o.n++; else m.set(id, { k, pt: cc === 'pt', cidade: _moradaLegivel(String(c.city).trim()) || String(c.city).trim(), n: 1 });
-  });
+  const rows = await _srv('terras', { p: [...new Set([alias, q])].join(','), areas: [...p.ks].sort().join(',') }).catch(() => []);
   const pos = o => (o.k === alias ? 0 : o.k.startsWith(q) ? 1 : 2);
-  let l = [...m.values()];
+  let l = rows.map(r => ({ k: r.k, pt: r.cc === 'pt', cidade: _moradaLegivel(r.cidade) || r.cidade, n: r.n }));
   if (l.some(o => o.pt)) l = l.filter(o => o.pt || o.n >= 10);   // "lis" é Lisboa, não Lisbon Falls
   return l.sort((a, b) => (b.pt - a.pt) || pos(a) - pos(b) || b.n - a.n).slice(0, 3)
     .map(o => { const label = _pesqRotulo(p.ks, o.cidade); return { v: label, label, n: o.n }; });
@@ -10326,29 +10114,14 @@ window.suggestPickTexto = suggestPickTexto;
 // 4) localidade do catálogo com 1-2 empresas;
 // 5) filtro por nome; uma morada ("Rua X, 12") vai ao geocoder geral.
 let _suqPedido = 0;   // só a resposta da pesquisa mais recente conta
-// Pesquisa feita antes de o catálogo chegar (ligação lenta): repete-se quando chegar,
-// se a pessoa entretanto não mexeu em nada
-function _pesqQuandoChegar(val) {
-  const n0 = (companies || []).length, vez = _pesqVez;
-  if (n0 >= 5000 || _semMapa()) return;
-  let k = 0, areas = null, centro = null;
-  const onde = () => { try { const c = map.getCenter(); return c.lat.toFixed(3) + ',' + c.lng.toFixed(3); } catch (_) { return ''; } };
-  const u = document.getElementById('searchUnified');
-  const id = setInterval(() => {
-    const agora = [...activeSectors].join();
-    if (++k === 4) areas = agora;
-    if (k === 8) centro = onde();
-    if (k > 60 || vez !== _pesqVez || !u || u.value.trim() !== val || document.activeElement === u || (areas !== null && areas !== agora) || (centro !== null && centro !== onde())) { clearInterval(id); return; }
-    if (k > 4 && companies.length >= 5000) { clearInterval(id); submitUnifiedSearch(val); }
-  }, 500);
-}
-function submitUnifiedSearch(val) {
+async function submitUnifiedSearch(val) {
   const pedido = _pesqNova((val || '').trim());
   try { _hideSuggest(); } catch (_) {}
   _ccLugar = null;   // volta a definir-se se o texto for um lugar (_flyToPlace)
   if (!val || !val.trim()) { _keywordFilter = ''; applyFilters(); return; }
   val = val.trim();
-  _pesqQuandoChegar(val);
+  try { await _pesqPreparar(val, val.includes(',') ? val.slice(val.indexOf(',') + 1) : ''); } catch (_) {}
+  if (pedido !== _suqPedido) return;   // entretanto houve outra pesquisa
   const q = _pesqNorm(val);
   // "Lisboa, eletricista": a vírgula não faz disto só uma terra
   const virgula = val.includes(',') && !_pesqCidade(q) && !!_lerPesquisa(val.slice(val.indexOf(',') + 1));
@@ -10403,10 +10176,7 @@ function _suqResto(val, pedido) {
     if (pedido !== _suqPedido) return;   // entretanto houve outra pesquisa
     // Uma vila/aldeia homónima noutro ponto do mundo não ganha a uma empresa do
     // catálogo com esse nome ("Orestes" voava para o Indiana); cidades ganham ("Paris").
-    const nomeDeEmpresa = hit && !hit.falhou && hit.zoom >= 12 && (() => {
-      const q = ' ' + _normTxt(val);
-      return (typeof companies !== 'undefined' ? companies : []).some(c => (' ' + _normTxt(c.name || '')).includes(q));
-    })();
+    const nomeDeEmpresa = hit && !hit.falhou && hit.zoom >= 12 && _pesqNome(val, 'seguido');
     if (hit && !hit.falhou && !nomeDeEmpresa) {
       _flyToPlace(hit);
       _keywordFilter = '';
@@ -10420,15 +10190,9 @@ function _suqResto(val, pedido) {
       applyFilters();
       return;
     }
-    const companyMatch = (typeof companies !== 'undefined' ? companies : []).some(c => {
-      try { return fuzzySearch(val, c); } catch (_) { return false; }
-    });
-    if (companyMatch) { _pesqPorNome(val); return; }
-    const rows = await apiFetch('/companies/search?q=' + encodeURIComponent(val)).catch(() => []);
-    const paises = new Set((Array.isArray(rows) ? rows : []).filter(r => _normTxt(r.name).includes(_normTxt(val))).map(r => String(r.country || 'pt').toLowerCase()));
-    if (paises.size) await Promise.all([...paises].map(garantirPais));
+    const achadas = await _srv('pesquisa', { q: val, n: 0 }).catch(() => null);
     if (pedido !== _suqPedido) return;
-    if (paises.size) { _pesqPorNome(val); return; }
+    if (achadas && achadas.total) { _pesqPorNome(val); return; }
     if (/[,\d]/.test(val)) {
       // parece uma morada: o geocoder geral encontra ruas (ou diz que não)
       _keywordFilter = '';
@@ -10449,159 +10213,135 @@ function _suqResto(val, pedido) {
 }
 window.submitUnifiedSearch = submitUnifiedSearch;
 
-// exato=true: só correspondência literal, sem tolerância a gralhas
-function fuzzySearch(kw, company, exato) {
-  // Use pre-computed _searchIndex (built at load time) to avoid repeated string join
-  const hay = company._searchIndex || [company.name, company.cae, ...(company.tags || [])].join(' ').toLowerCase();
-  const tokens = kw.toLowerCase().split(/\s+/).filter(t => t.length > 0);
-  return tokens.every(token => exato ? hay.includes(token) : fuzzyMatchToken(token, hay));
-}
-
-// ── DISTANCE CACHE ────────────────────────────────────────────────────────────
-// Avoids recomputing Haversine for every company when the map center hasn't moved
-let _distCacheCenter = null; // {lat, lng} string key
-let _distCache = {};         // company id → km
-
-function _getCachedDistance(centerLat, centerLng, c) {
-  const cacheKey = `${centerLat.toFixed(5)},${centerLng.toFixed(5)}`;
-  if (_distCacheCenter !== cacheKey) {
-    _distCache = {};
-    _distCacheCenter = cacheKey;
-  }
-  if (_distCache[c.id] === undefined) {
-    _distCache[c.id] = calculateDistance(centerLat, centerLng, c.lat, c.lng);
-  }
-  return _distCache[c.id];
-}
-
-// Call this when the map center moves to invalidate the distance cache
-function invalidateDistanceCache() { _distCacheCenter = null; _distCache = {}; }
-
-function getFiltered() {
-  const searchRadius = getRadiusKm();
-  // Checkbox: ignore the radius entirely → show companies everywhere (country/world).
-  const ignoreRadius = document.getElementById('ignoreRadius')?.checked;
-  // "Todo o país" (radius at max) → ignore distance and scope to the user's current country instead.
-  const isAllCountry = searchRadius >= 99999;
-  const userCountry = (window._userCountry || '').toLowerCase();
-  const cc = radiusCircle ? radiusCircle.getLatLng() : { lat: currentMapCenter[0], lng: currentMapCenter[1] };
-
-  const ratingEl  = document.querySelector('input[name="minRating"]:checked');
-  // faixa "min-max" (ex. "4-4.5"); valor vazio = qualquer avaliação
-  const ratingBand = ratingEl && ratingEl.value ? ratingEl.value.split('-').map(Number) : null;
-  const filterTopRated = document.getElementById('filterTopRated')?.checked;
-  const filterVerified = document.getElementById('filterVerified')?.checked;
-  const filterNew      = document.getElementById('filterNew')?.checked;
-  const kw = _keywordFilter || '';
-  // Gralhas só quando a pesquisa exata não encontra nenhuma empresa: com 1
-  // edição de tolerância, "Porto" apanhava "Ponto Rar LDA".
-  const kwExato = !!kw && companies.some(c => fuzzySearch(kw, c, true));
-  const sort = document.querySelector('input[name="sort"]:checked')?.value || 'all';
-  const hasSectorFilter = activeSectors.size > 0 && !(_pesqAMeio && _keywordFilter);
-
-  // Sem área selecionada = "Todas as áreas": o mapa mostra TODAS as empresas
-  // por defeito (pedido do dono); os filtros só estreitam quando o utilizador
-  // os aplica. O clustering do Leaflet mantém a performance com o catálogo todo.
-
-  const soLic = _ccSoAlvaraAtivo();
-  // Single-pass filter (no intermediate array copies)
-  const res = [];
-  for (let i = 0; i < companies.length; i++) {
-    const c = companies[i];
-    // Sector — only applied when the user has selected at least one sector
-    // filtro por país (dropdown Explorar por país)
-    if (window._countryFilter && (c.country || 'pt').toLowerCase() !== window._countryFilter) continue;
-    // chip "Com alvará" da coluna do mapa (só na vista Mapa do computador)
-    if (soLic && !_ccTemLicenca(c)) continue;
-    if (hasSectorFilter && !activeSectors.has(c.sector) && !(c.sectors && c.sectors.some(s => activeSectors.has(s)))) continue;
-    // Radius (cached Haversine) — skipped entirely when "ignore radius" is on.
-    // "Todo o país" (slider at max) shows EVERY company. It used to scope to the
-    // visitor's own country, which zeroed out results for anyone browsing from
-    // abroad (all companies are PT) — real user feedback: "seleciono o mapa
-    // inteiro e todas as especialidades e não encontra empresas".
-    if (!ignoreRadius && !isAllCountry) {
-      if (_getCachedDistance(cc.lat, cc.lng, c) > searchRadius) continue;
-    }
-    // Rating
-    if (ratingBand) { const _r = +c.rating || 0; if (_r < ratingBand[0] || _r > ratingBand[1]) continue; }
-    // Checkboxes
-    if (filterTopRated && !c.topRated) continue;
-    if (filterVerified && c.verified !== true) continue;
-    if (filterNew && c.isNew !== true) continue;
-    // Tag
-    if (activeTag && !(c.tags && c.tags.includes(activeTag))) continue;
-    // Keyword (uses pre-built _searchIndex)
-    if (kw && !fuzzySearch(kw, c, kwExato)) continue;
-    // Sort pre-filter
-    if (sort === 'rating' && c.rating < 4) continue;
-    if (sort === 'reviews' && (c.reviews || 0) < 100) continue;
-    res.push(c);
-  }
-
-  // Sort only when something will actually consume the order. The marker
-  // cluster groups spatially, so it ignores order entirely. The list view
-  // is the only consumer that relies on it — skip the sort when it's hidden.
-  const listEl = document.getElementById('searchListView');
-  const listVisible = listEl && listEl.style.display !== 'none';
-  if (listVisible) {
-    // Destacadas primeiro em qualquer ordenação (colocação paga); dentro de
-    // cada grupo aplica-se o critério escolhido pelo utilizador
-    const featFirst = (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-    if (sort === 'rating') res.sort((a,b) => featFirst(a,b) || b.rating - a.rating);
-    else if (sort === 'reviews') res.sort((a,b) => featFirst(a,b) || (b.reviews||0) - (a.reviews||0));
-    else if (sort === 'name') {
-      const cmp = _nameCollator.compare;
-      res.sort((a,b) => featFirst(a,b) || cmp(a.name, b.name));
-    }
-    else {
-      // com um lugar pesquisado (ou a localização do visitante), as mais perto primeiro
-      const g = !_ccLugar && _ccTemGps() ? userLocationMarker.getLatLng() : _ccLugar;
-      if (g) {
-        const km = new Map(res.map(c => [c, calculateDistance(g.lat, g.lng, c.lat, c.lng)]));
-        res.sort((a,b) => featFirst(a,b) || km.get(a) - km.get(b));
-      } else res.sort((a,b) => featFirst(a,b) || b.rating - a.rating);
-    }
-  }
-
-  return res;
-}
-
-// ── DEBOUNCED applyFilters ─────────────────────────────────────────────────────
+// ── RESULTADOS ────────────────────────────────────────────────────────────────
 // All filter UI calls go through here — rapid changes (slider, typing) are
-// coalesced into a single run 150 ms after the last event, eliminating jank.
+// coalesced into a single request 250 ms after the last event.
 let _afTimer = null;
 function applyFilters() {
   clearTimeout(_afTimer);
-  _afTimer = setTimeout(_runApplyFilters, 150);
+  _afTimer = setTimeout(_runApplyFilters, 250);
 }
 // Call .now() when an immediate run is needed (init, clear-all, language change)
-applyFilters.now = function() { clearTimeout(_afTimer); _runApplyFilters(); };
+applyFilters.now = function() { clearTimeout(_afTimer); return _runApplyFilters(); };
 
-function _runApplyFilters() {
-  const filtered = getFiltered();
-  // Sem mapa (telemóveis e tablets): só a contagem e a lista do ecrã de filtros
-  if (_semMapa()) { _smAtualizar(filtered); return; }
-  // The company open in the detail panel always keeps its pin, even when the
-  // active filters wouldn't include it (e.g. arriving from the home "mais bem
-  // avaliadas" cards with no area selected — the map used to zoom to nothing).
-  let markerList = filtered;
-  if (selectedId != null) {
-    const sel = companies.find(x => x.id === selectedId);
-    if (sel && !filtered.includes(sel)) markerList = filtered.concat(sel);
+let _resVez = 0;    // só a resposta do último pedido conta
+let _res = null;    // a pesquisa atual: { total, itens, mais() }
+let _vista = null;  // o que se vê no mapa: { total, perto, destacadas }
+async function _runApplyFilters() {
+  const vez = ++_resVez;
+  try {
+    if (_semMapa()) await _correrSemMapa(vez); else await _correrComMapa(vez);
+    if (vez === _resVez) _erroCarga(null);   // tira a faixa de um erro anterior
+  } catch (e) {
+    if (vez !== _resVez) return;
+    console.error('Pesquisa falhou:', e && e.message, (e && e.body) || '');
+    const msg = (!e || !e.status) ? t('errCarga') : t('errCargaCod').replace('{c}', e.status);
+    // com resultados no ecrã, ficam; sem nada, a faixa com "Tentar novamente"
+    if (_res) showToast(msg); else _erroCarga(msg);
   }
-  updateMarkers(markerList);
-  try { renderNearbyPanel(filtered); } catch (_) {}
-  document.getElementById('countNum').textContent = filtered.length;
+}
+
+// Sem mapa (telemóveis e tablets): só a contagem e a lista do ecrã de filtros
+async function _correrSemMapa(vez) {
+  if (!_smPronto) return;
+  const p = _srvFiltros();
+  if (_smExtra.alvara) p.comalvara = 1;
+  if (_smExtra.gerida) p.gerida = 1;
+  const [lat, lng] = currentMapCenter;
+  Object.assign(p, { clat: _r3(lat), clng: _r3(lng) });
+  // Sem local escolhido não há "perto de": o raio só conta depois de haver
+  // um ponto (GPS, localidade ou o aproximado pelo IP)
+  if (_smOnde && _smSlider() < 100) Object.assign(p, { lat: _r3(lat), lng: _r3(lng), km: getRadiusKm() });
+  // "Todo o país" é o país do sítio escolhido; um nome de empresa procura-se em todos
+  else if (!p.q) p.pais = String((_smOnde && _smOnde.cc) || 'pt').toLowerCase();
+  const L = await _srvLista(p, _SM_PAGINA);
+  if (vez !== _resVez) return;
+  _res = L;
+  _smAtualizar(L);
+}
+
+async function _correrComMapa(vez) {
+  const [L] = await Promise.all([_srvLista(_srvParams(), _LIST_PAGE), _atualizarVista()]);
+  if (vez !== _resVez) return;
+  _res = L;
+  _pintarContagens();
+}
+
+// Zona visível arredondada para fora: vistas parecidas pedem o mesmo endereço,
+// que a CDN já tem.
+function _bboxVista(bb, passo) {
+  const volta = (x) => Math.abs(x) <= 180 ? x : ((x + 180) % 360 + 360) % 360 - 180;
+  const inteiro = bb.e - bb.w >= 360;
+  const fixo = (x) => Math.round(x * 1e4) / 1e4;
+  return [inteiro ? -180 : fixo(volta(Math.floor(bb.w / passo) * passo)), fixo(Math.max(-90, Math.floor(bb.s / passo) * passo)),
+          inteiro ? 180 : fixo(volta(Math.ceil(bb.e / passo) * passo)), fixo(Math.min(90, Math.ceil(bb.n / passo) * passo))].join(',');
+}
+
+let _vistaVez = 0;
+// Os pins e grupos da zona, as "Próximas" e as destacadas (computador)
+async function _atualizarVista() {
+  const vez = ++_vistaVez;
+  if (_semMapa() || !map) return;
+  const f = _srvParams(), filtros = _soFiltros(f);
+  const bb = _nearbyViewBounds();
+  const z = Math.round(map.getZoom());
+  const fp = document.getElementById('featPanel');
+  const coluna = !!fp && getComputedStyle(fp).display !== 'none';
+  const chips = {};
+  for (const k of ['pais', 'areas', 'alvara']) if (filtros[k]) chips[k] = filtros[k];
+  const destP = _srv('pesquisa', { ...chips, dest: 1, n: 100 }).then(r => _juntar(r.itens));
+  const mapaP = bb ? _srv('mapa', { ...filtros, bbox: _bboxVista(bb, 90 / Math.pow(2, z)), z }) : Promise.resolve(null);
+
+  // "Empresas Próximas": as da zona visível, da mais perto do centro para a mais longe
+  const [clat, clng] = _nearbyViewPoint();
+  const base = { ...filtros, clat: _r3(clat), clng: _r3(clng) };
+  if (_nearbySort === 'rating') base.ordem = 'geral';
+  // as destacadas já têm o seu grupo por cima: saem daqui para não aparecerem duas vezes
+  if (coluna) Object.assign(base, { semdest: 1, destprimeiro: 0 });
+  const pertoP = (async () => {
+    const destacadas = await destP;
+    const acima = coluna && bb ? destacadas.filter(c => _naVista(bb, c)).length : 0;
+    let L = await _srvLista(bb ? { ...base, bbox: _bboxVista(bb, 0.001) } : base, _NEARBY_PAGE), naVista = !!bb;
+    // sem nenhuma à vista, mostra as mais próximas de todas
+    if (bb && !L.total && !acima) { L = await _srvLista(base, _NEARBY_PAGE); naVista = false; }
+    return { L, naVista, acima: naVista ? acima : 0 };
+  })();
+
+  const [destacadas, m, perto] = await Promise.all([destP, mapaP, pertoP]);
+  if (vez !== _vistaVez) return;
+  if (m) {
+    let pins = _juntar(m.itens);
+    // a empresa da ficha aberta fica sempre com o seu pin
+    if (selectedId != null) {
+      const sel = companies.find(x => x.id === selectedId);
+      if (sel && !pins.includes(sel)) pins = pins.concat(sel);
+    }
+    _hxGrupos = m.grupos;
+    updateMarkers(pins);
+    _hxApplyClusterData();
+  }
+  // Com a ficha aberta o mapa aproxima-se da empresa e a lista ficava só
+  // com ela ("1 · 0,0 km"): mantém-se a de antes; o closeDetail refresca-a.
+  if (_vista && document.body.classList.contains('dp-aberto')) return;
+  _vista = { total: perto.naVista ? perto.L.total + perto.acima : null, perto, destacadas };
+  try { renderNearbyPanel(); } catch (e) { console.warn('painel:', e.message); }
+  _updateViewCount();
+}
+
+// Contagem, aviso de "sem resultados", etiqueta dos filtros e a vista Lista
+function _pintarContagens() {
+  const total = _res.total;
+  document.getElementById('countNum').textContent = total;
   // Leitores de ecrã: anuncia a contagem quando os filtros mudam
   try {
     const _al = document.getElementById('ariaLive');
-    if (_al) _al.textContent = filtered.length + ' ' + t('resultsCount');
+    if (_al) _al.textContent = total + ' ' + t('resultsCount');
   } catch (_) {}
   // Show/hide the empty-state map hint
   const hint = document.getElementById('mapEmptyHint');
   const hintText = document.getElementById('mapEmptyHintText');
   if (hint && hintText) {
-    if (filtered.length > 0) {
+    if (total > 0) {
       hint.classList.add('hidden');
     } else {
       hint.classList.remove('hidden');
@@ -10664,19 +10404,19 @@ function _runApplyFilters() {
       filterBadge.style.display = hasFilters ? '' : 'none';
     }
   }
-  // Result count label (same number as "Empresas Próximas", see _updateViewCount)
-  // + list view (pass filtered so list doesn't re-compute)
-  _updateViewCount(filtered);
+  _updateViewCount();
   // Mobile results-sheet peek count
   const sheetCount = document.getElementById('mapSheetCount');
-  if (sheetCount) sheetCount.textContent = filtered.length;
-  // Footer trust counter — reflects total loaded companies (not the filtered set)
-  const _tc = document.getElementById('trustCompanyCount');
-  if (_tc) _tc.textContent = companies.length;
-  // Keep the visible list fresh: on mobile the sheet's list is always mounted
-  // (just translated off-screen when collapsed), so re-render whenever filters
-  // change; on desktop only re-render when the list view is actually showing.
-  if (_isMobileSheet() || document.getElementById('searchListView')?.style.display !== 'none') renderSearchList(filtered);
+  if (sheetCount) sheetCount.textContent = total;
+  _contarCatalogo();
+  // Keep the visible list fresh
+  if (document.getElementById('searchListView')?.style.display !== 'none') renderSearchList();
+}
+// Rodapé: quantas empresas há no catálogo (não as que vieram para o ecrã)
+function _contarCatalogo() {
+  const tc = document.getElementById('trustCompanyCount');
+  const n = (window._hxTotals && window._hxTotals.total) || (_facetas && _facetas.total);
+  if (tc && n) tc.textContent = n;
 }
 
 // ── MARKER DIFF UPDATE ─────────────────────────────────────────────────────────
@@ -10759,7 +10499,7 @@ function setSearchView(mode) {
     // "Com alvará" só vale na vista Mapa (o chip não existe na Lista)
     if (_ccSoAlvara) { try { applyFilters.now(); } catch (_) {} }
     renderSearchList();
-    try { _updateViewCount(_nearbyLastFiltered); } catch (_) {}
+    try { _updateViewCount(); } catch (_) {}
     // mapa escondido: o tapa dá 0 e as variáveis da ficha saem (o Mapa | Lista
     // volta ao centro da lista)
     try { _dpMarcaTapa(); } catch (_) {}
@@ -10785,8 +10525,8 @@ function setSearchView(mode) {
     // a coluna das destacadas esteve escondida: volta a preenchê-la
     if (_ccSoAlvara) { try { applyFilters.now(); } catch (_) {} }
     else { try { _ccRefazProximas(); } catch (_) {} }
-    try { if (_nearbyLastFiltered) renderFeaturedPanel(_nearbyLastFiltered); } catch (_) {}
-    try { _updateViewCount(_nearbyLastFiltered); } catch (_) {}
+    try { if (_vista) renderFeaturedPanel(); } catch (_) {}
+    try { _updateViewCount(); } catch (_) {}
   }
 }
 
@@ -10910,25 +10650,9 @@ window.setMobileSort = setMobileSort;
 function renderSearchList(filtered) {
   const listEl = document.getElementById('searchListView');
   if (!listEl) return;
-  // Accept pre-computed results or compute fresh (e.g. direct call from list-view toggle)
-  let data = filtered !== undefined ? filtered : getFiltered();
-  // no telemóvel a ordenação vem do controlo da folha (destacadas primeiro)
-  if (_isMobileSheet()) {
-    const featFirst = (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-    if (_mobileSort === 'dist') {
-      // Distância calculada UMA vez por empresa e depois ordenada: o
-      // comparador antigo chamava a haversine 2× por comparação (n·log n) —
-      // ~1,4 M cálculos com 44k empresas, ~250 ms de bloqueio a cada filtro.
-      const [rl, rg] = _nearbyRefPoint();
-      data = data.map(c => [c, calculateDistance(rl, rg, c.lat, c.lng)])
-        .sort((a, b) => featFirst(a[0], b[0]) || (a[1] - b[1]))
-        .map(p => p[0]);
-    } else if (_mobileSort === 'rating') {
-      data = data.slice().sort((a, b) => featFirst(a, b) || (b.rating || 0) - (a.rating || 0));
-    } else if (_mobileSort === 'name') {
-      data = data.slice().sort((a, b) => featFirst(a, b) || _nameCollator.compare(a.name, b.name));
-    }
-  }
+  const L = _res;
+  if (!L) { listEl.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-text">' + escHtml(t('smACarregar')) + '</div></div>'; return; }
+  const data = L.itens;
   _listCurrentData = data;
   _listRenderedCount = 0;
 
@@ -10966,24 +10690,22 @@ function renderSearchList(filtered) {
     return;
   }
 
-  // Render first batch synchronously, append more on scroll
   const frag = document.createDocumentFragment();
-  _appendListCards(frag, data, 0, Math.min(_LIST_PAGE, data.length));
-  _listRenderedCount = Math.min(_LIST_PAGE, data.length);
+  _appendListCards(frag, data, 0, data.length);
+  _listRenderedCount = data.length;
   listEl.innerHTML = '';
   listEl.appendChild(frag);
 
   // Lotes pequenos com botão explícito (pedido do dono: menos empresas de cada
-  // vez, mais fácil de ler) — substitui o scroll infinito de 40 em 40.
-  if (_listRenderedCount < data.length) {
-    listEl.appendChild(_moreButton(_listRenderedCount, data.length, (btn) => {
-      const start = _listRenderedCount;
-      const end   = Math.min(start + _LIST_PAGE, _listCurrentData.length);
+  // vez, mais fácil de ler); cada lote vem do servidor quando é pedido.
+  if (data.length < L.total) {
+    listEl.appendChild(_moreButton(data.length, L.total, async (btn) => {
+      await L.mais();
       const f = document.createDocumentFragment();
-      _appendListCards(f, _listCurrentData, start, end);
-      _listRenderedCount = end;
+      _appendListCards(f, data, _listRenderedCount, data.length);
+      _listRenderedCount = data.length;
       listEl.insertBefore(f, btn);
-      return [_listRenderedCount, _listCurrentData.length];
+      return [data.length, L.total];
     }));
   }
 }
@@ -10998,10 +10720,15 @@ function _moreButton(mostradas, total, carregar) {
   const rotulo = (a, b) => (t('listShowMore') || 'Mostrar mais empresas') + ' · ' +
     String(t('listShownOf') || '{a} de {b}').replace('{a}', a.toLocaleString('pt-PT')).replace('{b}', b.toLocaleString('pt-PT'));
   btn.textContent = rotulo(mostradas, total);
-  btn.addEventListener('click', (e) => {
+  btn.addEventListener('click', async (e) => {
     e.stopPropagation();
-    const [m, tot] = carregar(btn);
-    if (m >= tot) btn.remove(); else btn.textContent = rotulo(m, tot);
+    if (btn.disabled) return;
+    btn.disabled = true;
+    try {
+      const [m, tot] = await carregar(btn);
+      if (m >= tot) btn.remove(); else btn.textContent = rotulo(m, tot);
+    } catch (_) { showToast(t('errCarga')); }
+    btn.disabled = false;
     try { refreshLucide(); } catch (_) {}
   });
   return btn;
@@ -11091,7 +10818,6 @@ function _nearbyRefPoint() {
 // do dono): ordena pelo centro da vista, com as empresas dentro do ecrã
 // primeiro, e refresca sozinha quando o mapa pára de se mexer. O raio de
 // pesquisa continua ancorado onde o utilizador pesquisou.
-let _nearbyLastFiltered = null;
 let _nearbyMoveT = null;
 function _nearbyViewPoint() {
   try {
@@ -11129,11 +10855,7 @@ function _nearbyLabelDist(c) {
 function _scheduleNearbyRefresh() {
   clearTimeout(_nearbyMoveT);
   _nearbyMoveT = setTimeout(() => {
-    // Com a ficha aberta o mapa aproxima-se da empresa e a lista ficava só
-    // com ela ("1 · 0,0 km"): mantém-se a de antes; o closeDetail refresca-a.
-    if (document.body.classList.contains('dp-aberto')) return;
-    try { if (_nearbyLastFiltered) renderNearbyPanel(_nearbyLastFiltered, true); } catch (_) {}
-    try { _updateViewCount(_nearbyLastFiltered); } catch (_) {}
+    _atualizarVista().catch(e => console.warn('vista:', e && e.message));
   }, 250);
 }
 // Empresa dentro da zona visível (bb de _nearbyViewBounds; trata o antimeridiano)
@@ -11144,26 +10866,26 @@ function _naVista(bb, c) {
 // Pílula "N empresas" ao lado de Mapa | Lista: na vista Mapa conta as empresas
 // no ecrã, o mesmo número de "Empresas Próximas" (antes mostrava o total
 // filtrado ao lado desse número); na vista Lista conta a lista toda.
-function _updateViewCount(filtered) {
+function _updateViewCount() {
   const el = document.getElementById('viewResultCount');
-  if (!el || !filtered) return;
-  const bb = document.getElementById('searchListView')?.style.display === 'none' ? _nearbyViewBounds() : null;
-  let n = filtered.length;
-  if (bb) { n = 0; for (const c of filtered) if (_naVista(bb, c)) n++; }
+  if (!el) return;
+  const naLista = document.getElementById('searchListView')?.style.display !== 'none';
+  const n = !naLista && _vista && _vista.total != null ? _vista.total : (_res ? _res.total : null);
+  if (n == null) return;
   el.textContent = n.toLocaleString('pt-PT') + ' ' + t(n === 1 ? 'resultCompany' : 'resultCompanies');
 }
 try { if (map) map.on('moveend', _scheduleNearbyRefresh); } catch (_) {}
-try { if (map) map.on('moveend', _garantirPaisesAVista); } catch (_) {}
 
-function renderNearbyPanel(filtered, fromMapMove) {
+function renderNearbyPanel() {
   const listEl = document.getElementById('nearbyList');
   const countEl = document.getElementById('nearbyCount');
   const panel = document.getElementById('nearbyPanel');
-  if (!listEl || !panel) return;
-  _nearbyLastFiltered = filtered;
-  try { renderFeaturedPanel(filtered); } catch (_) {}
+  if (!listEl || !panel || !_vista) return;
+  const { L, naVista, acima } = _vista.perto;
+  try { renderFeaturedPanel(); } catch (_) {}
+  const todas = L.total + acima;
   const vazia = document.getElementById('colVazia');
-  if (vazia) vazia.hidden = !!filtered.length || !(companies || []).length || !_ccColunaAtiva();
+  if (vazia) vazia.hidden = !!todas || !_ccColunaAtiva();
   // Skip work when the panel is hidden by layout (mobile/tablet bottom sheet,
   // or the map tab is inactive). Our own empty-state display:none must NOT be
   // treated as "layout-hidden", otherwise a later re-show would be blocked.
@@ -11174,13 +10896,14 @@ function renderNearbyPanel(filtered, fromMapMove) {
 
   // The panel only appears when at least one company is on the map; otherwise
   // hide the whole section (no empty-state placeholder).
-  if (!filtered.length) {
+  if (!todas) {
     panel.style.display = 'none';
     _nearbyData = []; _nearbyRendered = 0;
     if (countEl) countEl.textContent = 0;
     return;
   }
   panel.style.display = '';   // restore the CSS default (flex) when populated
+  try { renderNearbyChips(); renderCountryPills(); } catch (_) {}
   // Sem GPS, os "N km" dos cartões contam-se a partir do centro do mapa
   // (_nearbyLabelDist) — dizê-lo, em vez de parecer a distância ao utilizador.
   const _refEl = document.getElementById('nearbyRef');
@@ -11196,49 +10919,14 @@ function renderNearbyPanel(filtered, fromMapMove) {
     }
   }
 
-  const [refLat, refLng] = _nearbyViewPoint();
-  const bb = _nearbyViewBounds();
-  const naVista = c => !bb || _naVista(bb, c);
-  // Sort a copy — never mutate the caller's array (markers use it).
-  // 1.º as empresas dentro do ecrã; entre elas, destacadas (colocação paga)
-  // primeiro; depois por proximidade ao centro da vista. As de fora do ecrã
-  // seguem por proximidade (a lista nunca fica vazia ao afastar o mapa).
-  if (!fromMapMove) { try { renderNearbyChips(); renderCountryPills(); } catch (_) {} }
-  // Com o grupo "Empresas Destacadas" à vista (por cima, na mesma coluna), as
-  // destacadas já têm o seu lugar: aqui saem da lista (não aparecem duas vezes)
-  // e a ordem é só proximidade. O contador continua a contar todas as empresas
-  // no ecrã (o mesmo número da pílula do mapa).
-  const fp = document.getElementById('featPanel');
-  const comColunaDestaque = !!fp && getComputedStyle(fp).display !== 'none';
-  // Filtra primeiro o que está no ecrã e só esse subconjunto é medido e
-  // ordenado (antes: distância e sort das 44k a cada moveend). Com empresas no
-  // ecrã, a secção lista só essas; sem nenhuma à vista, mostra as mais
-  // próximas de todas.
-  let nVista = 0;
-  const emVista = [];
-  for (const c of filtered) {
-    if (bb && !naVista(c)) continue;
-    nVista++;
-    if (!comColunaDestaque || !c.featured) emVista.push(c);
-  }
-  // "Há empresas no ecrã" conta também as destacadas: se as do ecrã forem todas
-  // destacadas, a secção fica sem cartões (estão no grupo de cima) em vez de
-  // ir buscar as de fora do ecrã, que o contador não conta.
-  const haVista = nVista > 0;
-  const fora = haVista ? emVista : (comColunaDestaque ? filtered.filter(c => !c.featured) : filtered);
-  // Destacadas no ecrã mostradas no grupo de cima: entram no "X de N" do botão
-  // "Mostrar mais", para o botão bater certo com o contador.
-  const nFeatAcima = haVista ? nVista - emVista.length : 0;
-  _nearbyData = fora.map(c => ({ c, v: haVista, dv: calculateDistance(refLat, refLng, c.lat, c.lng) }))
-    .sort((a, b) => (!comColunaDestaque && a.v && b.v ? ((b.c.featured ? 1 : 0) - (a.c.featured ? 1 : 0)) : 0)
-      || (_nearbySort === 'rating' ? ((b.c.rating || 0) - (a.c.rating || 0)) : (a.dv - b.dv)));
   // "18 026 nesta zona": o número diz o que conta (as empresas na zona visível)
-  _ccNearbyN = bb ? nVista : filtered.length;
+  _ccNearbyN = todas;
   if (countEl) countEl.textContent = _ccContaTxt(_ccNearbyN);
+  _nearbyData = L.itens.map(c => ({ c, v: naVista }));
   listEl.innerHTML = '';
   _nearbyRendered = 0;
-  _appendNearbyCards(listEl, Math.min(_NEARBY_PAGE, _nearbyData.length));
-  if (!_nearbyData.length && nFeatAcima) {
+  _appendNearbyCards(listEl, _nearbyData.length);
+  if (!_nearbyData.length && acima) {
     const so = document.createElement('div');
     so.className = 'nearby-so-dest';
     so.textContent = t('nearbySoDestacadas');
@@ -11247,10 +10935,12 @@ function renderNearbyPanel(filtered, fromMapMove) {
 
   // Lotes de 10 com botão "Mostrar mais" (mesmo padrão da lista); o "X de N"
   // bate certo com o contador (as destacadas do ecrã contam como mostradas)
-  if (_nearbyRendered < _nearbyData.length) {
-    listEl.appendChild(_moreButton(_nearbyRendered + nFeatAcima, _nearbyData.length + nFeatAcima, (btn) => {
-      _appendNearbyCards(listEl, Math.min(_nearbyRendered + _NEARBY_PAGE, _nearbyData.length), btn);
-      return [_nearbyRendered + nFeatAcima, _nearbyData.length + nFeatAcima];
+  if (L.itens.length < L.total) {
+    listEl.appendChild(_moreButton(_nearbyRendered + acima, L.total + acima, async (btn) => {
+      const novos = await L.mais();
+      _nearbyData.push(...novos.map(c => ({ c, v: naVista })));
+      _appendNearbyCards(listEl, _nearbyData.length, btn);
+      return [_nearbyRendered + acima, L.total + acima];
     }));
   }
 }
@@ -11627,12 +11317,12 @@ function _ccDescReal(d) {
 var _ccTagFreq = null, _ccTagFreqN = -1;
 function _ccTagsUteis(c, setorLbl) {
   if (!c.tags || !c.tags.length) return [];
-  if (_ccTagFreqN !== companies.length) {
-    _ccTagFreqN = companies.length;
+  if (_ccTagFreqN !== _facetas) {
+    _ccTagFreqN = _facetas;
     _ccTagFreq = new Map();
-    for (const x of companies) {
-      if (!x.tags || !x.tags.length) continue;
-      for (const tg of new Set(x.tags.map(v => String(v).toLowerCase().trim()))) _ccTagFreq.set(tg, (_ccTagFreq.get(tg) || 0) + 1);
+    for (const [tg, n] of Object.entries((_facetas && _facetas.tags) || {})) {
+      const k = tg.toLowerCase().trim();
+      _ccTagFreq.set(k, (_ccTagFreq.get(k) || 0) + n);
     }
   }
   const setor = _ccNorm(setorLbl || '');
@@ -11771,7 +11461,7 @@ window._ccPinSobre = _ccPinSobre;
 // Uma linha de chips no lugar do bloco do raio e do "Explorar por país":
 // "Raio: Todo ▾" abre o próprio #radiusSlider num popover (a mesma lógica,
 // updateRadius), "País ▾" abre o menu de países que já existe, "Com alvará"
-// filtra (getFiltered — pins, contagens e listas batem certo) e "Melhor
+// filtra (no servidor — pins, contagens e listas batem certo) e "Melhor
 // avaliados" é a mesma ordenação do cabeçalho das Próximas (_nearbySort).
 var _ccSoAlvara = false;
 // Sem teste de largura: uma janela de computador encolhida para ≤1024px
@@ -11903,37 +11593,28 @@ window.renderNearbyPanel = renderNearbyPanel;
 // vêm primeiro; dentro disso, por proximidade ao centro da zona visível.
 // Corre nos mesmos momentos que as Empresas Próximas (filtros e fim de cada
 // movimento do mapa).
-let _featSetDe = null, _featSet = null;
-function renderFeaturedPanel(filtered) {
+function renderFeaturedPanel() {
   const panel = document.getElementById('featPanel');
   const list = document.getElementById('featList');
   if (panel) panel.classList.remove('feat-sem');
   if (!panel || !list || getComputedStyle(panel).display === 'none') return;
-  let feat = (companies || []).filter(c => c.featured && isFinite(+c.lat) && isFinite(+c.lng));
-  // Arranque: enquanto o catálogo não chega, as destacadas da última visita
-  // (cache gravada por loadCompaniesFromDB) — nunca "ainda não há" a carregar.
-  const aCarregar = !(companies || []).length;
+  // As do servidor, já com o país, o "Com alvará" e o ofício escolhidos
+  let feat = _vista ? _vista.destacadas.filter(c => isFinite(+c.lat) && isFinite(+c.lng)) : [];
+  // Arranque: enquanto não chegam, as destacadas da última visita
+  // (guardadas por _carregarBase) — nunca "ainda não há" a carregar.
+  const aCarregar = !_vista;
   if (aCarregar) {
     try { feat = (JSON.parse(localStorage.getItem('hivex_featured_cache') || '[]') || []).filter(c => c && isFinite(+c.lat) && isFinite(+c.lng)); } catch (_) { feat = []; }
   }
-  // Coluna do mapa: as destacadas respeitam o país e o "Com alvará" dos chips
-  // (um chip "Espanha" por cima de destacadas portuguesas não batia certo)
-  const cfF = window._countryFilter, soF = _ccSoAlvaraAtivo();
-  const filtrou = !!(cfF || soF) && feat.length > 0;
-  if (cfF || soF) feat = feat.filter(c => (!cfF || (c.country || 'pt').toLowerCase() === cfF) && (!soF || _ccTemLicenca(c)));
+  const filtrou = !!(window._countryFilter || _ccSoAlvaraAtivo());
   // Com um ofício escolhido, só as destacadas que o fazem; se nenhuma faz, o
   // grupo sai e a coluna começa nas Próximas (decisão do dono, 20/12/2026)
-  if (typeof activeSectors !== 'undefined' && activeSectors.size && !aCarregar) {
-    feat = feat.filter(c => _ccOficioEscolhido(c));
-    if (!feat.length) { list.innerHTML = ''; panel.classList.add('feat-sem'); return; }
-  }
+  if (activeSectors.size && !aCarregar && !feat.length) { list.innerHTML = ''; panel.classList.add('feat-sem'); return; }
   const cnt = document.getElementById('featCount');
   if (cnt) cnt.textContent = feat.length || (aCarregar ? '…' : 0);
   if (!feat.length) { list.innerHTML = aCarregar ? '' : '<div class="feat-empty">' + escHtml(t(filtrou ? 'ccFeatSemFiltro' : 'featEmpty')) + '</div>'; return; }
-  if (_featSetDe !== filtered) { _featSetDe = filtered; _featSet = new Set((filtered || []).map(c => c.id)); }
   const [lat, lng] = _nearbyViewPoint();
-  const ordem = feat.map(c => ({ c, f: _featSet.has(c.id) ? 1 : 0, d: calculateDistance(lat, lng, +c.lat, +c.lng) }))
-    .sort((a, b) => (b.f - a.f) || (a.d - b.d));
+  const ordem = feat.map(c => ({ c, d: calculateDistance(lat, lng, +c.lat, +c.lng) })).sort((a, b) => a.d - b.d);
   // Só as 3 primeiras (pedido do dono): com todas abertas as Próximas ficavam
   // muito abaixo. O botão abre/fecha as restantes.
   const mostra = _featTodas ? ordem : ordem.slice(0, _FEAT_INICIAIS);
@@ -11947,7 +11628,7 @@ const _FEAT_INICIAIS = 3;
 let _featTodas = false;
 function _featAlterna() {
   _featTodas = !_featTodas;
-  try { renderFeaturedPanel(_nearbyLastFiltered); } catch (_) {}
+  try { renderFeaturedPanel(); } catch (_) {}
   // Ao fechar, o grupo volta ao topo da vista (senão a coluna fica a meio das Próximas).
   if (!_featTodas) { const p = document.getElementById('featPanel'); if (p) p.scrollIntoView({ block: 'nearest' }); }
 }
@@ -12015,7 +11696,7 @@ window.featCta = featCta;
 // O grupo só existe a partir de 1025px: ao alargar a janela, preenche-o.
 window.addEventListener('resize', () => {
   clearTimeout(window.__featRz);
-  window.__featRz = setTimeout(() => { try { if (_nearbyLastFiltered) renderFeaturedPanel(_nearbyLastFiltered); } catch (_) {} }, 200);
+  window.__featRz = setTimeout(() => { try { if (_vista) renderFeaturedPanel(); } catch (_) {} }, 200);
 }, { passive: true });
 
 // ── REGISTER COMPANY ──────────────────────────────────────────────────────────
@@ -12302,6 +11983,7 @@ function submitRegister() {
     if (!result) {
       // 5) last resort: city centroid + small jitter (~200m) so multiple
       //    companies in the same town don't stack on one pixel.
+      try { await _pesqPreparar(city); } catch (_) {}
       const cat = _tnGeoCatalogo(city, 1);
       const base = (country === 'pt' && LOCALITY_COORDS[city]) || (cat && cat.cc === country && [cat.lat, cat.lng]);
       const centro = base ? { lat: base[0], lng: base[1] } : await _geo(`${city}, ${country}`);
@@ -12405,7 +12087,6 @@ function submitRegister() {
           // approves them (status becomes 'approved'). Avoids a ghost marker
           // that vanishes on the next reload.
           if (saved.status === 'approved') {
-            saved._searchIndex = [saved.name, saved.cae, ...(saved.tags || [])].join(' ').toLowerCase();
             companies.push(saved);
             if (typeof addCompanyMarker === 'function') addCompanyMarker(saved);
             if (typeof applyFilters === 'function') applyFilters();
@@ -12691,7 +12372,8 @@ window.toggleDpMore = toggleDpMore;
 // ── DETAIL PANEL ──────────────────────────────────────────────────────────────
 async function openDetail(id) {
   const c  = companies.find(x => x.id === id);
-  if (!c) return;
+  // ainda não veio do servidor: vai buscá-la e volta a abrir
+  if (!c) { suggestPickRemote(Number(id)); return; }
   _ev('ficha');
   selectedId = id;
   // Guarantee this company's pin is on the map right away (deep links / home
@@ -14994,7 +14676,6 @@ function detectUserLocation(auto = false) {
     const soPonto = !!auto && !!_ccLugar;
     if (!soPonto) {
       currentMapCenter = [lat, lng];
-      invalidateDistanceCache();
       if (radiusCircle) radiusCircle.setLatLng([lat, lng]);
     }
 
@@ -15030,7 +14711,7 @@ function detectUserLocation(auto = false) {
         .bindPopup(`<strong>📍 A sua localização</strong><br><small style="color:#6b7280">Precisão: ±${Math.round(accuracy)} m</small>`);
       if (!auto) userLocationMarker.openPopup();
       // as distâncias da coluna passam a contar-se daqui
-      try { if (_nearbyLastFiltered) renderNearbyPanel(_nearbyLastFiltered, true); } catch (_) {}
+      try { if (_vista) renderNearbyPanel(); } catch (_) {}
     }
 
     // Reverse-geocode to fill city inputs — fire-and-forget, never blocks UX
@@ -16602,34 +16283,17 @@ async function _cfSearchNow() {
   const seq = ++_cfSeq;
   const nif = _cfNif(raw);
   if (!nif && raw.length < 3) { box.innerHTML = ''; return; }
-  const q = _cfNorm(raw);
   let found = [];
-  if (nif) {
-    found = companies.filter(c => String(c.nif || '').replace(/\D/g, '') === nif);
-  } else {
-    for (const c of companies) { if (_cfNorm(c.name).includes(q)) found.push(c); }
-    found.sort((a, b) => (_cfNorm(a.name).startsWith(q) ? 0 : 1) - (_cfNorm(b.name).startsWith(q) ? 0 : 1));
-  }
-  found = found.slice(0, 6);
+  try {
+    if (nif) found = _juntar((await _srv('pesquisa', { nif })).itens);
+    else {
+      const rows = await apiFetch('/companies/search?q=' + encodeURIComponent(raw));
+      await _garantirIds(rows.slice(0, 6).map(r => r.id));
+      found = rows.slice(0, 6).map(r => companies.find(c => c.id === Number(r.id))).filter(Boolean);
+    }
+  } catch (_) {}
+  if (seq !== _cfSeq) return;
   _cfRender(found);
-  // Complemento no servidor: empresas fora do catálogo carregado (ex.: no
-  // telemóvel só vêm as de Portugal).
-  if (found.length < 3) {
-    try {
-      const rows = await api.getCompanies({ q: raw, limit: 6 });
-      if (seq !== _cfSeq) return;
-      const lista = Array.isArray(rows) ? rows : ((rows && rows.companies) || []);
-      const ids = new Set(found.map(c => Number(c.id)));
-      for (const row of lista) {
-        const c = dbRowToCompany(row);
-        if (ids.has(Number(c.id)) || found.length >= 6) continue;
-        if (nif && String(c.nif || '').replace(/\D/g, '') !== nif) continue;
-        ids.add(Number(c.id)); found.push(c);
-        if (!companies.find(x => Number(x.id) === Number(c.id))) companies.push(c);
-      }
-      _cfRender(found);
-    } catch (_) {}
-  }
 }
 function _cfRender(lista) {
   const box = document.getElementById('cfResults');
@@ -17270,7 +16934,7 @@ function _handleHashRoute() {
     }
     const id = parseInt(route.value, 10);
     const c  = companies.find(x => x.id === id || x.slug === route.value);
-    if (c) { showTab('search'); setTimeout(() => openDetail(c.id), 400); }
+    if (c || id > 0) { showTab('search'); setTimeout(() => openDetail(c ? c.id : id), 400); }
   } else if (route.type === 'setor' && route.value) {
     openSectorLanding(route.value);
   }
@@ -17299,11 +16963,6 @@ _addCloseDetailHook(() => {
 
 // Sector landing page
 function openSectorLanding(sector) {
-  const sectorCompanies = companies.filter(c =>
-    c.status === 'approved' &&
-    ((c.sectors || []).includes(sector) || c.sector === sector)
-  );
-
   showTab('search');
   // Activate the sector filter instead of building a separate page
   activeSectors.clear();
@@ -17311,7 +16970,8 @@ function openSectorLanding(sector) {
   applyFilters.now();
   history.replaceState(null, '', '#setor/' + encodeURIComponent(sector));
   document.title = sector + ' — Hivex';
-  showToast(t('showingPrefix') + ' ' + sectorCompanies.length + ' ' + t('showingMid') + ' ' + sector);
+  const n = _facetas && _facetas.setores[sector];
+  if (n) showToast(t('showingPrefix') + ' ' + n + ' ' + t('showingMid') + ' ' + sector);
 }
 
 // Run hash routing after companies load
@@ -18609,10 +18269,10 @@ function renderLpFeatured() {
   const scroll = document.getElementById('lpFeatScroll');
   if (!panel || !track || !scroll) return;
   if (window.innerWidth <= 1024) { panel.classList.remove('on'); return; }
-  let feat = (companies || []).filter(c => c.featured);
+  let feat = _destacadasTodas.slice();
   // arranque: enquanto a API não responde, usa a cache da última visita
-  // (substituída pelos dados frescos quando loadCompaniesFromDB terminar)
-  if (!feat.length && !companies.length) {
+  // (substituída pelos dados frescos quando _carregarBase terminar)
+  if (!feat.length && !_melhores) {
     try { feat = JSON.parse(localStorage.getItem('hivex_featured_cache') || '[]'); } catch (_) { feat = []; }
   }
   feat = feat.sort((a, b) => (b.rating || 0) - (a.rating || 0));
@@ -18799,8 +18459,7 @@ function _visitorCC() {
 }
 function _countryCounts() {
   const by = {};
-  (companies || []).forEach(c => { const k = (c.country || 'pt').toLowerCase(); by[k] = (by[k] || 0) + 1; });
-  // em memória só estão os países já vistos: os números certos são os do servidor
+  Object.assign(by, (_facetas && _facetas.paises) || {});
   const P = (window._hxTotals && window._hxTotals.paises) || {};
   for (const cc in P) by[cc] = Math.max(by[cc] || 0, P[cc][0]);
   return by;
@@ -18811,12 +18470,8 @@ function flyToCountry(cc) {
   window._countryFilter = cc;
   _pesqTiraLugar();
   try { renderCountryPills(); } catch (_) {}
-  // Em móvel/rede lenta o catálogo internacional não é pré-carregado — traz
-  // este país a pedido (não bloqueia a animação do mapa).
-  try { garantirPais(cc); } catch (_) {}
   map.setView([v[0], v[1]], v[2], { animate: true });
   currentMapCenter = [v[0], v[1]];
-  try { invalidateDistanceCache(); } catch (_) {}
   try { if (radiusCircle) radiusCircle.setLatLng([v[0], v[1]]); } catch (_) {}
   setTimeout(() => { try { applyFilters.now(); } catch (_) { applyFilters(); } }, 250);
 }
@@ -18891,20 +18546,6 @@ window.toggleCountryMenu = toggleCountryMenu;
 window.renderCountryPills = renderCountryPills;
 
 /* ══ DESKTOP INTERNACIONAL (2/2): autocomplete + ferramentas do painel ══ */
-let _suggestIndex = null;
-function _buildSuggestIndex() {
-  const cities = new Map();
-  (companies || []).forEach(c => {
-    const city = (c.city || '').trim();
-    if (!city) return;
-    const k = city.toLowerCase();
-    if (!cities.has(k)) cities.set(k, { label: city, n: 0, lat: c.lat, lng: c.lng });
-    cities.get(k).n++;
-  });
-  const tr = translations[currentLang] || translations.pt;
-  const sectors = Object.entries(tr.sectors || {}).map(([k, label]) => ({ k, label }));
-  _suggestIndex = { cities: [...cities.values()], sectors };
-}
 const _normTxt = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 function _renderSearchSuggest(val) {
   const input = document.getElementById('searchUnified');
@@ -18922,59 +18563,43 @@ function _renderSearchSuggest(val) {
   const q = _normTxt((val || '').trim());
   if (q.length === 0) { _renderSuggestZero(box); return; }
   if (q.length < 2) { box.style.display = 'none'; return; }
-  if (!_suggestIndex) _buildSuggestIndex();
-  const combos = _pesqSugestoes(val);
-  let cities = _suggestIndex.cities.filter(c => _normTxt(c.label).includes(q))
-    .sort((a, b) => b.n - a.n).slice(0, 3);
-  let sectors = _suggestIndex.sectors.filter(s => _normTxt(s.label).includes(q)).slice(0, 2);
-  let comps = (companies || []).filter(c => _normTxt(c.name).includes(q)).slice(0, 3);
-  // "Carpintaria Santos" encontra a "Carpintaria Mário, Oliveira & Santos"
-  if (comps.length < 3 && q.includes(' ')) {
-    const ps = _pesqNorm(val).split(' ').filter(x => x.length > 2);
-    if (ps.length > 1) {
-      const I = _pesqIdx();
-      for (let i = 0; i < I.n && comps.length < 3; i++) if (ps.every(x => I.nomes[i].includes(' ' + x)) && !comps.includes(I.de[i])) comps.push(I.de[i]);
-    }
-  }
+  clearTimeout(_sugT);
+  const vez = ++_sugVez;
+  _sugT = setTimeout(() => _sugerir(box, val, q, vez), 220);
+}
+let _sugT = null, _sugVez = 0;
+async function _sugerir(box, val, q, vez) {
+  const sc = (translations[currentLang] || translations.pt).sectors || {};
+  const todos = Object.entries(sc).map(([k, label]) => ({ k, label }));
+  const [combos, terras, nomes] = await Promise.all([
+    _pesqSugestoes(val),
+    _srv('terras', { p: _pesqNorm(val) }).catch(() => []),
+    apiFetch('/companies/search?q=' + encodeURIComponent(val.trim())).catch(() => []),
+  ]);
+  if (vez !== _sugVez) return;   // entretanto escreveu mais, ou pesquisou
+  const cities = terras.slice(0, 3).map(r => ({ label: _moradaLegivel(r.cidade) || r.cidade, n: r.n, lat: r.lat, lng: r.lng }));
+  let sectors = todos.filter(s => _normTxt(s.label).includes(q)).slice(0, 2);
+  const comps = (Array.isArray(nomes) ? nomes : []).slice(0, 3);
   // "canalizador", "pladur": o ofício pelas palavras das pessoas, não só pelo rótulo
   const _of = _lerPesquisa(val);
-  if (_of && !_of.limpo && !sectors.some(v => v.k === _of.ks[0])) sectors = _suggestIndex.sectors.filter(v => v.k === _of.ks[0]).concat(sectors).slice(0, 2);
-  if (!combos.length && !cities.length && !sectors.length && !comps.length && q.length >= 4 && typeof fuzzyMatchToken === 'function') {
-    // Tolerância a gralhas ("eletrecista", "canalizaçao") — só quando o exato falha
-    const fz = v => { try { return fuzzyMatchToken(q, _normTxt(v)); } catch (_) { return false; } };
-    cities = _suggestIndex.cities.filter(c => fz(c.label)).sort((a, b) => b.n - a.n).slice(0, 3);
-    sectors = _suggestIndex.sectors.filter(v => fz(v.label)).slice(0, 2);
-    comps = (companies || []).filter(c => fz(c.name)).slice(0, 3);
+  if (_of && !_of.limpo && !sectors.some(v => v.k === _of.ks[0])) sectors = todos.filter(v => v.k === _of.ks[0]).concat(sectors).slice(0, 2);
+  // Tolerância a gralhas nas áreas — só quando o exato falha
+  if (!combos.length && !cities.length && !sectors.length && !comps.length && q.length >= 4) {
+    sectors = todos.filter(v => { try { return fuzzyMatchToken(q, _normTxt(v.label)); } catch (_) { return false; } }).slice(0, 2);
   }
-  if (!combos.length && !cities.length && !sectors.length && !comps.length) {
-    // catálogo local sem resposta (ainda a carregar, ou nome fora do índice):
-    // pergunta ao servidor (pg_trgm), com guarda de corrida pelo valor atual
-    clearTimeout(window._srvSuggestT);
-    window._srvSuggestT = setTimeout(async () => {
-      try {
-        const rows = await apiFetch('/companies/search?q=' + encodeURIComponent((val || '').trim()));
-        const atual = _normTxt(((document.getElementById('searchUnified') || {}).value || '').trim());
-        if (atual !== q || !rows || !rows.length) return;
-        box.innerHTML = rows.map(r =>
-          '<div class="ss-item" onmousedown="suggestPickRemote(' + r.id + ')"><span class="ss-ico">🏢</span>' +
-          escHtml(r.name) + '<span class="ss-n">' + escHtml(r.city || '') + '</span></div>').join('');
-        box.style.display = 'block';
-      } catch (_) {}
-    }, 280);
-    box.style.display = 'none'; return;
-  }
+  if (!combos.length && !cities.length && !sectors.length && !comps.length) { box.style.display = 'none'; return; }
   box.innerHTML =
     combos.map(o => '<div class="ss-item" data-v="' + escHtml(o.v) + '" onmousedown="suggestPickTexto(this.dataset.v)"><span class="ss-ico">🛠️</span>' + escHtml(o.label) + '<span class="ss-n">' + o.n + '</span></div>').join('') +
     cities.map(c => '<div class="ss-item" data-l="' + escHtml(c.label) + '" onmousedown="suggestPickCity(this.dataset.l,' + Number(c.lat) + ',' + Number(c.lng) + ')"><span class="ss-ico">📍</span>' + escHtml(c.label) + '<span class="ss-n">' + c.n + '</span></div>').join('') +
     sectors.map(s => '<div class="ss-item" onmousedown="suggestPickSector(\'' + s.k + '\')"><span class="ss-ico">🛠️</span>' + escHtml(s.label) + '</div>').join('') +
-    comps.map(c => '<div class="ss-item" onmousedown="suggestPickCompany(' + c.id + ')"><span class="ss-ico">🏢</span>' + escHtml(c.name) + '</div>').join('');
+    comps.map(c => '<div class="ss-item" data-n="' + escHtml(c.name) + '" onmousedown="suggestPickCompany(' + Number(c.id) + ',this.dataset.n)"><span class="ss-ico">🏢</span>' + escHtml(c.name) + '<span class="ss-n">' + escHtml(c.city || '') + '</span></div>').join('');
   box.style.display = 'block';
 }
-function _hideSuggest() { const b = document.getElementById('searchSuggestBox'); if (b) b.style.display = 'none'; }
+function _hideSuggest() {
+  _sugVez++; clearTimeout(_sugT);   // uma sugestão ainda a caminho já não abre a caixa
+  const b = document.getElementById('searchSuggestBox'); if (b) b.style.display = 'none';
+}
 function suggestPickCity(label, lat, lng) {
-  // Centro = MEDIANA das empresas da localidade: o índice guarda a 1.ª empresa,
-  // que pode ter uma morada IMPIC empilhada noutro ponto.
-  try { const g = _tnGeoCatalogo(label, 1); if (g) { lat = g.lat; lng = g.lng; } } catch (_) {}
   _ssRemember({ t: 'city', label: label, lat: lat, lng: lng });
   _hideSuggest();
   _pesqNova(label);
@@ -18983,7 +18608,6 @@ function suggestPickCity(label, lat, lng) {
   _ccDefLugar(label, lat, lng);
   _keywordFilter = '';
   if (typeof map !== 'undefined' && map) { map.setView([lat, lng], 11, { animate: true }); currentMapCenter = [lat, lng]; }
-  try { invalidateDistanceCache(); } catch (_) {}
   try { if (radiusCircle) radiusCircle.setLatLng([lat, lng]); } catch (_) {}
   applyFilters();
 }
@@ -18995,17 +18619,16 @@ function suggestPickSector(key) {
   _keywordFilter = '';
   try { if (!activeSectors.has(key)) toggleSector(key); else applyFilters(); } catch (_) { applyFilters(); }
 }
-function suggestPickCompany(id) {
-  try { const c = companies.find(x => x.id === id); if (c) _ssRemember({ t: 'company', id: id, label: c.name.slice(0, 40) }); } catch (_) {}
+function suggestPickCompany(id, nome) {
+  try { const n = nome || (companies.find(x => x.id === id) || {}).name; if (n) _ssRemember({ t: 'company', id: id, label: n.slice(0, 40) }); } catch (_) {}
   _hideSuggest(); openDetail(id);
 }
 window.suggestPickCity = suggestPickCity;
 window.suggestPickSector = suggestPickSector;
 window.suggestPickCompany = suggestPickCompany;
 window._renderSearchSuggest = _renderSearchSuggest;
-window._buildSuggestIndex = _buildSuggestIndex;
 
-let _nearbySort = 'dist';
+var _nearbySort = 'dist';   // var: a pesquisa do arranque lê-o antes de esta linha correr
 function setNearbySort(k) {
   _nearbySort = k;
   document.querySelectorAll('.nearby-sort button').forEach(b => { b.classList.toggle('active', b.dataset.ns === k); b.setAttribute('aria-pressed', b.dataset.ns === k ? 'true' : 'false'); });
@@ -19056,10 +18679,7 @@ function _savedMapView() {
         // e uma zona com < 10 empresas não deve ser a próxima abertura do mapa:
         // nesses casos fica a última vista boa.
         if (document.body.classList.contains('dp-aberto')) return;
-        const b = _nearbyViewBounds();
-        let n = 0;
-        if (b) for (const e of companies) { if (e.lat >= b.s && e.lat <= b.n && e.lng >= b.w && e.lng <= b.e && ++n >= 10) break; }
-        if (n < 10) return;
+        if (!_vista || !(_vista.total >= 10)) return;
         const c = map.getCenter();
         localStorage.setItem('hivex_map_view', JSON.stringify({ lat: c.lat, lng: c.lng, z: map.getZoom(), ts: Date.now() }));
       } catch (_) {}
@@ -19293,10 +18913,9 @@ async function suggestPickRemote(id) {
     const d = await api.getCompany(id);
     const row = d && (d.company || d);
     if (row && row.id) {
-      window._deepLinkRow = row; // sobrevive aos re-ingests (companies.length = 0)
       const rid = Number(row.id);
-      // Revalidar depois do await: um ingest do catálogo pode ter terminado
-      // entretanto (com esta empresa dentro, ou já aberta pelo re-run pós-load).
+      // Revalidar depois do await: uma pesquisa pode ter trazido entretanto
+      // esta empresa (ou já a ter aberto).
       if (!companies.find(c => c.id === rid)) companies.push(dbRowToCompany(row));
       showTab('search');
       if (typeof selectedId === 'undefined' || selectedId !== rid) openDetail(rid);
@@ -19331,8 +18950,7 @@ window.suggestPickRemote = suggestPickRemote;
     let tent = 0;
     const aplicar = () => {
       tent++;
-      const pronto = typeof toggleSector === 'function' && typeof showTab === 'function' &&
-        (companies || []).length > 0;
+      const pronto = typeof toggleSector === 'function' && typeof showTab === 'function';
       if (!pronto) { if (tent < 40) setTimeout(aplicar, 250); return; }
       showTab('search');
       try { if (!activeSectors.has(sector)) toggleSector(sector); } catch (_) {}
@@ -19661,42 +19279,10 @@ function clearCountryFilter() {
   window._countryFilter = null;
   _pesqTiraLugar();
   try { renderCountryPills(); } catch (_) {}
-  try { if (map) { map.setView([45, -25], 3, { animate: true }); currentMapCenter = [45, -25]; invalidateDistanceCache(); } } catch (_) {}
+  try { if (map) { map.setView([45, -25], 3, { animate: true }); currentMapCenter = [45, -25]; } } catch (_) {}
   try { applyFilters.now(); } catch (_) { applyFilters(); }
 }
 window.clearCountryFilter = clearCountryFilter;
-
-/* ══ Snapshot do catálogo em IndexedDB (velocidade em visitas repetidas) ══ */
-function _idbCatalogo(op, rows, meta) {
-  return new Promise((res) => {
-    try {
-      const open = indexedDB.open('hivex', 1);
-      open.onupgradeneeded = () => { try { open.result.createObjectStore('kv'); } catch (_) {} };
-      open.onsuccess = () => {
-        try {
-          const db = open.result;
-          const tx = db.transaction('kv', op === 'get' ? 'readonly' : 'readwrite');
-          const st = tx.objectStore('kv');
-          if (op === 'get') {
-            const g = st.get('catalogo');
-            g.onsuccess = () => res(g.result || null);
-            g.onerror = () => res(null);
-          } else {
-            // tNaoPT = quando os dados NÃO-PT foram buscados à rede pela última
-            // vez (só o carregamento completo os refresca). Permite pôr um teto
-            // de idade ao merge só-PT — sem isto, linhas estrangeiras removidas
-            // da BD ressuscitavam para sempre em móvel (re-seladas como frescas
-            // a cada refresh).
-            st.put({ t: Date.now(), tNaoPT: (meta && meta.tNaoPT) || 0, rows: rows }, 'catalogo');
-            tx.oncomplete = () => res(true);
-            tx.onerror = () => res(false);
-          }
-        } catch (_) { res(null); }
-      };
-      open.onerror = () => res(null);
-    } catch (_) { res(null); }
-  });
-}
 
 // ═══════════ RECOMENDAÇÕES: TOP 3 POR ÁREA (scorecard) ═══════════
 // Pontuação 0-100 por empresa dentro do raio escolhido:
@@ -19863,39 +19449,33 @@ function recsRun() {
   if (!_recsLoc) { showToast(t('recsLocNeeded')); return; }
   const raio = +((document.getElementById('recsRadius') || {}).value || 50);
   try { localStorage.setItem(_RECS_LS, JSON.stringify({ loc: _recsLoc, raio: raio, sel: [..._recsSel] })); } catch (_) {}
-  let html = '';
-  for (const k of _recsSel) {
-    const cand = [];
-    for (const c of companies) {
-      if (!isFinite(+c.lat) || !isFinite(+c.lng)) continue;
-      if (c.sector !== k && !(Array.isArray(c.sectors) && c.sectors.includes(k))) continue;
-      const d = _getCachedDistance(_recsLoc.lat, _recsLoc.lng, c);
-      if (!isFinite(d) || d > raio) continue;
-      const prox = Math.max(0, 1 - d / raio);
-      const ficha = _recsFicha(c);
-      const aval = _recsAval(c);
-      const total = Math.round(100 * (0.4 * prox + 0.3 * ficha + 0.3 * aval));
-      cand.push({ c, d, prox, ficha, aval, total });
-    }
-    cand.sort((a, b) => b.total - a.total || a.d - b.d);
-    html += '<div class="recs-area"><div class="recs-area-t">' + _recsEsc(_recsLabel(k)) +
-      ' <span class="recs-area-n">' + cand.length + ' ' + _recsEsc(t('recsInRadius')) + ' ' + raio + ' km</span></div>';
-    const top = cand.slice(0, 3);
-    if (top.length) {
-      html += '<div class="recs-cards">' + top.map(_recsCard).join('') + '</div>';
-      if (top.length >= 2) html += '<button type="button" class="recs-cmp" onclick="recsCompareTop(\'' + top.map(x => x.c.id).join(',') + '\')">⚖ ' + _recsEsc(t('recsCompare')) + '</button>';
-    } else {
-      html += '<div class="recs-none">' + _recsEsc(t('recsNoResults')) +
-        (raio < 200 ? ' <button type="button" class="recs-widen" onclick="recsWiden()">' + _recsEsc(t('recsWiden')) + ' (' + Math.min(200, raio * 2) + ' km)</button>' : '') + '</div>';
-    }
-    html += '</div>';
-  }
   const out = document.getElementById('recsResults');
-  if (out) {
-    out.innerHTML = html;
-    try { out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
-  }
+  const vez = ++_recsVez;
+  _srv('recomendar', { areas: [..._recsSel].slice(0, 12).join(','), lat: _r3(_recsLoc.lat), lng: _r3(_recsLoc.lng), km: raio }).then(areas => {
+    if (vez !== _recsVez) return;
+    let html = '';
+    for (const { area: k, total: quantas, itens } of areas) {
+      html += '<div class="recs-area"><div class="recs-area-t">' + _recsEsc(_recsLabel(k)) +
+        ' <span class="recs-area-n">' + quantas + ' ' + _recsEsc(t('recsInRadius')) + ' ' + raio + ' km</span></div>';
+      const juntas = _juntar(itens);
+      const top = itens.map(row => ({ c: juntas.find(c => c.id === Number(row.id)), d: row.km, prox: row.r_prox, ficha: row.r_ficha, aval: row.r_aval,
+        total: Math.round(100 * (0.4 * row.r_prox + 0.3 * row.r_ficha + 0.3 * row.r_aval)) })).filter(x => x.c);
+      if (top.length) {
+        html += '<div class="recs-cards">' + top.map(_recsCard).join('') + '</div>';
+        if (top.length >= 2) html += '<button type="button" class="recs-cmp" onclick="recsCompareTop(\'' + top.map(x => x.c.id).join(',') + '\')">⚖ ' + _recsEsc(t('recsCompare')) + '</button>';
+      } else {
+        html += '<div class="recs-none">' + _recsEsc(t('recsNoResults')) +
+          (raio < 200 ? ' <button type="button" class="recs-widen" onclick="recsWiden()">' + _recsEsc(t('recsWiden')) + ' (' + Math.min(200, raio * 2) + ' km)</button>' : '') + '</div>';
+      }
+      html += '</div>';
+    }
+    if (out) {
+      out.innerHTML = html;
+      try { out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+    }
+  }).catch(() => showToast(t('errCarga')));
 }
+let _recsVez = 0;
 function _recsCard(x, i) {
   const c = x.c;
   const medalha = ['🥇', '🥈', '🥉'][i] || '';
@@ -19929,21 +19509,16 @@ let _recsRadiusTimer = null;
 
 function _recsRaio() { return +((document.getElementById('recsRadius') || {}).value || 50); }
 
-// contagem de empresas por área dentro do raio (uma passagem pelo catálogo)
+// contagem de empresas por área dentro do raio; enquanto não chega, sem números
+const _recsContagens = new Map();
 function _recsCounts() {
   if (!_recsLoc) return null;
-  const raio = _recsRaio();
-  const n = {};
-  for (const c of companies) {
-    if (!isFinite(+c.lat) || !isFinite(+c.lng)) continue;
-    const d = _getCachedDistance(_recsLoc.lat, _recsLoc.lng, c);
-    if (!isFinite(d) || d > raio) continue;
-    const vistos = new Set();
-    if (c.sector) vistos.add(c.sector);
-    if (Array.isArray(c.sectors)) c.sectors.forEach(s => vistos.add(s));
-    for (const s of vistos) n[s] = (n[s] || 0) + 1;
-  }
-  return n;
+  const q = { lat: _r3(_recsLoc.lat), lng: _r3(_recsLoc.lng), km: _recsRaio() };
+  const k = q.lat + ',' + q.lng + ',' + q.km;
+  if (_recsContagens.has(k)) return _recsContagens.get(k);
+  _recsContagens.set(k, null);
+  _srv('facetas', q).then(f => { _recsContagens.set(k, f.setores); _recsRenderChips(''); }).catch(() => _recsContagens.delete(k));
+  return null;
 }
 
 function _recsToggleGroup(gi) {
@@ -20039,7 +19614,7 @@ function _renderSuggestZero(box) {
     html += rec.slice(0, 3).map((r, i) => '<div class="ss-item" onmousedown="_ssUseRecent(' + i + ')">🕘 ' + escHtml(r.label) + '</div>').join('');
   }
   const cont = {};
-  companies.forEach(c => { if (c.sector) cont[c.sector] = (cont[c.sector] || 0) + 1; });
+  Object.assign(cont, (_facetas && _facetas.principais) || {});
   const trz = translations[currentLang] || translations.pt;
   const top = Object.entries(cont).sort((a, b) => b[1] - a[1]).slice(0, 4);
   if (top.length) {
@@ -20460,23 +20035,14 @@ function _tnLerPasso1() {
 }
 // Localidade pelo próprio catálogo: mediana das empresas dessa cidade (a
 // mediana ignora homónimos distantes). Não depende de serviços externos.
+// (depois de _pesqPreparar(q))
 function _tnGeoCatalogo(q, minimo) {
-  const norm = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-  const alvo = norm(String(q).split(',')[0]);
-  if (!alvo || typeof companies === 'undefined') return null;
-  let hits = companies.filter(c => norm(c.city) === alvo && Number.isFinite(+c.lat) && Number.isFinite(+c.lng));
-  // Homónimos noutros países: primeiro Portugal, senão o país com mais empresas
-  const pais = c => String(c.country || 'pt').toLowerCase();
-  const n = {};
-  hits.forEach(c => { n[pais(c)] = (n[pais(c)] || 0) + 1; });
-  const cc = n.pt ? 'pt' : Object.keys(n).sort((a, b) => n[b] - n[a])[0];
-  hits = hits.filter(c => pais(c) === cc);
-  if (hits.length < (minimo || 1)) return null;
-  const med = (arr) => arr.slice().sort((x, y) => x - y)[Math.floor(arr.length / 2)];
-  return { lat: med(hits.map(c => +c.lat)), lng: med(hits.map(c => +c.lng)), cc: String(hits[0].country || 'pt').toLowerCase() };
+  const g = _pesqCidade(_pesqNorm(String(q).split(',')[0]));
+  return g && g.n >= (minimo || 1) ? { lat: g.lat, lng: g.lng, cc: g.cc } : null;
 }
 // Catálogo (cidade com várias empresas) → Photon/Nominatim (máx. 7 s) → catálogo (qualquer correspondência)
 async function _tnGeocodificar(q) {
+  try { await _pesqPreparar(q); } catch (_) {}
   let g = _tnGeoCatalogo(q, 3);
   if (g) return g;
   const cat = _tnGeoCatalogo(q, 1);
@@ -21260,7 +20826,7 @@ Object.assign(window, {
 // atividades) e Até que distância? — e "Ver N empresas" abre a lista: as
 // destacadas primeiro (decisão do dono) e depois por proximidade ao ponto
 // escolhido, dentro do raio. Os filtros são os do computador (activeSectors,
-// radiusSlider, currentMapCenter, getFiltered); muda só o ecrã. O botão
+// radiusSlider, currentMapCenter); muda só o ecrã. O botão
 // "Filtros" e o "voltar" do telemóvel regressam aos filtros (history).
 // O #smApp, com o título e um esqueleto dos filtros, já vem no index.html
 // (pinta no 1.º paint); este bloco reaproveita-o.
@@ -21274,11 +20840,9 @@ const _SM_PAGINA = 12;
 var _smPronto = false;
 var _smTela = 'filtros';
 var _smOnde = null;          // { label, lat, lng, fonte: 'gps' | 'local' | 'ip', cc }
-var _smFiltrados = null;     // resultado de getFiltered() com os filtros extra
-var _smOrdenadas = null;     // [[empresa, km], …] por ordem (calcula-se ao mostrar a lista)
+var _smRes = null;           // a resposta do servidor: { total, itens, mais() }
 var _smMostradas = 0;
 var _smExtra = { alvara: false, gerida: false };
-var _smCidadesCache = null;
 var _smSugT = null;
 var _smGpsGen = 0;
 
@@ -21338,11 +20902,8 @@ function _smDefinirOnde(o, semAplicar) {
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
   _smOnde = { label: String(o.label || ''), lat, lng, fonte: o.fonte || 'local', cc: o.cc || null };
   currentMapCenter = [lat, lng];
-  try { invalidateDistanceCache(); } catch (_) {}
-  _smOrdenadas = null;
   _smGuardarOnde();
   _smAtualizarOnde();
-  try { if (o.cc && String(o.cc).toLowerCase() !== 'pt') garantirPais(String(o.cc).toLowerCase()); } catch (_) {}
   if (!semAplicar) applyFilters();
 }
 // Nome de empresa escrito em "Onde?": mostra-se ali mesmo, com um × para voltar a ver todas
@@ -21382,14 +20943,8 @@ function _smLocalCurto() {
 // do catálogo (sem pedidos externos) ou, longe de todas, o Nominatim.
 async function _smNomeDoLugar(lat, lng) {
   try {
-    let melhor = null, dmin = 8;
-    for (let i = 0; i < companies.length; i++) {
-      const c = companies[i];
-      if (!c.city) continue;
-      const d = calculateDistance(lat, lng, c.lat, c.lng);
-      if (d < dmin) { dmin = d; melhor = c; }
-    }
-    if (melhor) return _moradaLegivel(melhor.city) || melhor.city;
+    const r = await _srv('terras', { lat: _r3(lat), lng: _r3(lng) });
+    if (r[0] && r[0].cidade) return _moradaLegivel(r[0].cidade) || r[0].cidade;
   } catch (_) {}
   try {
     const ctl = new AbortController();
@@ -21430,38 +20985,22 @@ function _smGps(modo) {
     }, { enableHighAccuracy: false, maximumAge: modo === 'toque' ? 0 : 120000, timeout: modo === 'toque' ? 30000 : 15000 });
   } catch (_) { fim(); }
 }
-// Localidades do catálogo (com o número de empresas) para as sugestões
-function _smCidades() {
-  const n = Array.isArray(companies) ? companies.length : 0;
-  if (_smCidadesCache && _smCidadesCache.n === n) return _smCidadesCache.m;
-  const m = new Map();
-  for (let i = 0; i < n; i++) {
-    const nome = String(companies[i].city || '').trim();
-    if (!nome) continue;
-    const k = _normTxt(nome);
-    const o = m.get(k);
-    if (o) o.n++; else m.set(k, { nome: _moradaLegivel(nome) || nome, n: 1 });
-  }
-  _smCidadesCache = { n, m };
-  return m;
-}
 function _smLocalInput(v) {
   clearTimeout(_smSugT);
   _smSugT = setTimeout(() => _smSugestoes(v), 120);
 }
-function _smSugestoes(v) {
+let _smSugVez = 0;
+async function _smSugestoes(v) {
+  const vez = ++_smSugVez;
   const ul = document.getElementById('smSug');
   if (!ul) return;
   const bruto = String(v || '').trim();
   const q = _normTxt(bruto);
   if (q.length < 2) { ul.hidden = true; ul.innerHTML = ''; return; }
-  const comeca = [], contem = [];
-  for (const [k, o] of _smCidades()) {
-    if (k.startsWith(q)) comeca.push(o); else if (k.includes(q)) contem.push(o);
-  }
-  const porN = (a, b) => b.n - a.n;
-  const hits = comeca.sort(porN).concat(contem.sort(porN)).slice(0, 6);
-  ul.innerHTML = _pesqSugestoes(bruto).map(o =>
+  const [combos, rows] = await Promise.all([_pesqSugestoes(bruto), _srv('terras', { p: _pesqNorm(bruto) }).catch(() => [])]);
+  if (vez !== _smSugVez) return;   // entretanto escreveu mais
+  const hits = rows.slice(0, 6).map(r => ({ nome: _moradaLegivel(r.cidade) || r.cidade, n: r.n }));
+  ul.innerHTML = combos.map(o =>
     '<li><button type="button" class="sm-sug-of" data-v="' + escHtml(o.v) + '" onclick="_smLocalEscolher(this.dataset.v)"><i data-lucide="hammer"></i><span>' + escHtml(o.label) + '</span>' +
     '<small>' + o.n.toLocaleString(_tnLocale()) + '</small></button></li>').join('') +
     hits.map(o =>
@@ -21483,6 +21022,8 @@ async function _smLocalEscolher(v) {
   const _meu = ++_smLocN;
   _pesqNova(v);
   _smTiraNome(true);
+  try { await _pesqPreparar(v, v.includes(',') ? v.slice(v.indexOf(',') + 1) : ''); } catch (_) {}
+  if (_meu !== _smLocN) return;
   const _virg = v.includes(',') && !_pesqCidade(_pesqNorm(v)) && !!_lerPesquisa(v.slice(v.indexOf(',') + 1));
   const p = !_virg && _pesqSoTerra(v) ? null : _pesqDecide(v);
   const escolheOficio = () => { activeSectors.clear(); p.ks.forEach(k => activeSectors.add(k)); _smSetoresMudaram(); };
@@ -21645,44 +21186,24 @@ function _smExtraMuda(k, on) { _smExtra[k] = !!on; _smGuardar(); applyFilters();
 // ── Contagem e lista ──
 // Chamada pelo _runApplyFilters em vez dos marcadores, do painel lateral e da
 // folha de resultados (que não existem sem mapa).
-function _smAtualizar(filtrados) {
-  if (!_smPronto) return;
-  // Sem local escolhido não há "perto de": o raio só conta depois de haver
-  // um ponto (GPS, localidade ou o aproximado pelo IP)
-  if (!_smOnde && _smSlider() < 100) {
-    const s = document.getElementById('radiusSlider');
-    const v = s.value;
-    s.value = 100;
-    try { filtrados = getFiltered(); } finally { s.value = v; }
-  }
-  if (_smExtra.alvara) filtrados = filtrados.filter(c => c.alvara);
-  if (_smExtra.gerida) filtrados = filtrados.filter(c => c.created_by != null && Number(c.created_by) !== 7);
-  // dentro de um raio só entram empresas com coordenadas (sem elas a distância não se mede)
-  if (_smOnde && _smSlider() < 100) filtrados = filtrados.filter(c => Number.isFinite(parseFloat(c.lat)) && Number.isFinite(parseFloat(c.lng)));
-  _smFiltrados = filtrados;
-  _smOrdenadas = null;
+function _smAtualizar(L) {
+  _smRes = L;
   // outra pesquisa: o sino "Guardar" volta a estar por guardar
   const sino = document.getElementById('smGuardar');
   if (sino) sino.classList.remove('on');
   _smAtualizarBotao();
   if (_smTela === 'resultados') _smPreencherLista();
-  try { const al = document.getElementById('ariaLive'); if (al) al.textContent = filtrados.length + ' ' + t('resultsCount'); } catch (_) {}
-  try { const tc = document.getElementById('trustCompanyCount'); if (tc) tc.textContent = companies.length; } catch (_) {}
+  try { const al = document.getElementById('ariaLive'); if (al) al.textContent = L.total + ' ' + t('resultsCount'); } catch (_) {}
+  _contarCatalogo();
 }
 function _smAtualizarBotao() {
   const b = document.getElementById('smVer');
   if (!b) return;
-  const carregado = Array.isArray(companies) && companies.length > 0;
-  const n = _smFiltrados ? _smFiltrados.length : 0;
+  const carregado = !!_smRes;
+  const n = carregado ? _smRes.total : 0;
   b.disabled = !carregado && !window._cargaFalhou;
   b.textContent = !carregado && window._cargaFalhou ? t('retryBtn') : !carregado ? t('smACarregar') : n === 0 ? t('smVer0') : n === 1 ? t('smVer1') : _tnFmt(t('smVerN'), { n: n.toLocaleString(_tnLocale()) });
   b.classList.toggle('sm-ver-zero', carregado && n === 0);
-}
-function _smOrdenar() {
-  const [rl, rg] = currentMapCenter;
-  const dist = (c) => { const d = calculateDistance(rl, rg, parseFloat(c.lat), parseFloat(c.lng)); return Number.isFinite(d) ? d : Infinity; };
-  _smOrdenadas = (_smFiltrados || []).map(c => [c, dist(c)])
-    .sort((a, b) => ((b[0].featured ? 1 : 0) - (a[0].featured ? 1 : 0)) || (a[1] - b[1]));
 }
 function _smResumo() {
   const tr = translations[currentLang] || translations.pt;
@@ -21703,7 +21224,7 @@ function _smResumo() {
   return areas + ' · ' + (v >= 100 || !_smOnde ? t('smTodoPais') : _tnFmt(t('smAte'), { km: sliderToKm(v) }));
 }
 function _smCabecalho() {
-  const n = _smOrdenadas ? _smOrdenadas.length : (_smFiltrados ? _smFiltrados.length : 0);
+  const n = _smRes ? _smRes.total : 0;
   const a = document.getElementById('smResN');
   if (a) a.textContent = n === 1 ? t('smEmpresas1') : _tnFmt(t('smEmpresasN'), { n: n.toLocaleString(_tnLocale()) });
   const d = document.getElementById('smResDesc');
@@ -21714,27 +21235,26 @@ function _smCabecalho() {
 function _smPreencherLista() {
   const box = document.getElementById('smLista');
   if (!box) return;
-  if (!_smFiltrados) _smFiltrados = [];
-  if (!_smOrdenadas) _smOrdenar();
   _smCabecalho();
   _smMostradas = 0;
   box.innerHTML = '';
   const fimEl = document.getElementById('smFim');
-  if (fimEl) fimEl.hidden = !_smOrdenadas.length;
-  if (!_smOrdenadas.length) {
-    if (Array.isArray(companies) && companies.length) { box.innerHTML = _smVazioHtml(); refreshLucide(); }
+  if (fimEl) fimEl.hidden = !(_smRes && _smRes.total);
+  if (!_smRes || !_smRes.total) {
+    if (_smRes) { box.innerHTML = _smVazioHtml(); refreshLucide(); }
     else box.innerHTML = '<p class="sm-a-carregar">' + escHtml(t('smACarregar')) + '</p>';
     return;
   }
   _smAcrescentar(box);
 }
 function _smAcrescentar(box, antesDe) {
-  const ini = _smMostradas, fim = Math.min(ini + _SM_PAGINA, _smOrdenadas.length);
+  const L = _smRes, ini = _smMostradas, fim = L.itens.length;
   const frag = document.createDocumentFragment();
-  const empresas = _smOrdenadas.slice(ini, fim).map(p => p[0]);
-  _appendListCards(frag, empresas, 0, empresas.length);
+  _appendListCards(frag, L.itens, ini, fim);
+  const [rl, rg] = currentMapCenter;
   [...frag.children].forEach((card, i) => {
-    const [c, km] = _smOrdenadas[ini + i];
+    const c = L.itens[ini + i];
+    const d = calculateDistance(rl, rg, parseFloat(c.lat), parseFloat(c.lng)), km = Number.isFinite(d) ? d : Infinity;
     const meta = card.querySelector('.slc-meta');
     const txt = _smKm(km);
     if (meta && txt) {
@@ -21752,10 +21272,12 @@ function _smAcrescentar(box, antesDe) {
   if (antesDe) box.insertBefore(frag, antesDe);
   else {
     box.appendChild(frag);
-    if (_smMostradas < _smOrdenadas.length) {
-      box.appendChild(_moreButton(_smMostradas, _smOrdenadas.length, (btn) => {
+    if (_smMostradas < L.total) {
+      box.appendChild(_moreButton(_smMostradas, L.total, async (btn) => {
+        await L.mais();
+        if (L !== _smRes) return [L.total, L.total];
         _smAcrescentar(box, btn);
-        return [_smMostradas, _smOrdenadas.length];
+        return [_smMostradas, L.total];
       }));
     }
   }

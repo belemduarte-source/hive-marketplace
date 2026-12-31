@@ -11,7 +11,6 @@ async function visita(f, { largura = 390, conta } = {}) {
   const movel = largura <= 1024;
   const c = await b.newContext({ viewport: { width: largura, height: 844 }, isMobile: movel, hasTouch: movel, locale: 'pt-PT', serviceWorkers: 'block' });
   await c.route(u => u.origin !== a.web, r => r.abort());
-  await c.route('**/demo-companies.js', r => r.abort());   // em localhost o site mostraria empresas de demonstração
   await c.addInitScript(() => { localStorage.setItem('hive_cookie_consent', 'rejected'); });
   const p = await c.newPage(), erros = [];
   p.setDefaultTimeout(8000);
@@ -34,26 +33,25 @@ test('1. procurar por local e abrir uma ficha', () => visita(async p => {
 }));
 
 test('2. a API falha: aviso com botão, e tentar de novo resolve', () => visita(async (p, c) => {
-  await c.route('**/api/companies?**', falhaApi);
+  await c.route('**/api/companies/**', falhaApi);
   await p.goto(a.web);
   await p.locator('#erroCarga button').waitFor({ timeout: 20000 });
-  await c.unroute('**/api/companies?**');
+  await c.unroute('**/api/companies/**');
   await p.click('#erroCarga button');
   await p.waitForFunction(() => /7/.test(document.getElementById('smVer').textContent));
   await p.locator('#erroCarga').waitFor({ state: 'hidden' });
 }));
 
-test('3. sem API, a cópia guardada no telemóvel serve', () => visita(async (p, c) => {
+test('3. o nome de uma empresa procura-se no servidor, sem descarregar o catálogo', () => visita(async p => {
+  const pedidos = [];
+  p.on('request', r => { const u = new URL(r.url()); if (u.pathname.startsWith('/api/companies')) pedidos.push(u.pathname + u.search); });
   await p.goto(a.web);
-  await p.waitForFunction(() => /7/.test(document.getElementById('smVer').textContent));
-  await p.evaluate(async () => {
-    const rows = Array.from({ length: 250 }, (_, i) => ({ id: 5000 + i, name: 'Guardada ' + i, sector: 'pintores', city: 'Porto', country: 'pt', lat: 41.1 + i / 1000, lng: -8.6 }));
-    await new Promise(r => { const o = indexedDB.open('hivex', 1); o.onsuccess = () => { const tx = o.result.transaction('kv', 'readwrite'); tx.objectStore('kv').put({ t: Date.now() - 3 * 864e5, tNaoPT: 0, rows }, 'catalogo'); tx.oncomplete = r; }; });
-  });
-  await c.route('**/api/**', falhaApi);
-  await p.goto(a.web);
-  await p.waitForFunction(() => /250/.test(document.getElementById('smVer').textContent), null, { timeout: 20000 });
-  await p.locator('#offlineBanner').waitFor();
+  await p.fill('#smLocal', 'canalizacoes do norte'); await p.press('#smLocal', 'Enter');
+  await p.waitForFunction(() => /\b1\b/.test(document.getElementById('smVer').textContent));
+  await p.click('#smVer');
+  assert.deepEqual((await p.locator('#smLista .slc-name').allTextContents()).map(x => x.trim()), ['Canalizações do Norte, Lda']);
+  assert.ok(pedidos.some(u => u.includes('/pesquisa?') && u.includes('q=canalizacoes')), 'a pesquisa foi ao servidor');
+  assert.deepEqual(pedidos.filter(u => /^\/api\/companies(\?|$)/.test(u)), [], 'nunca pede o catálogo');
 }));
 
 test('4. mudar só o telefone de uma ficha não muda mais nada', () => visita(async p => {

@@ -63,6 +63,14 @@ function filtros(q) {
       onde.push(`${dist} <= ${p(km)}`);
     }
   }
+  // clat,clng: o ponto de onde se ordena, quando não é o centro do raio
+  // (a lista "Próximas" ordena pelo centro da vista, dentro do raio pesquisado)
+  const clat = num(q.clat, -90, 90), clng = num(q.clng, -180, 180);
+  if (clat != null && clng != null) {
+    const a = p(clat), b = p(clng);
+    dist = kmAte(a, b);
+    onde.push(`${a}::float8 IS NOT NULL AND ${b}::float8 IS NOT NULL`);
+  }
   // Zona visível do mapa: oeste,sul,este,norte
   const bb = String(q.bbox || '').split(',').map(Number);
   if (bb.length === 4 && bb.every(Number.isFinite)) {
@@ -272,7 +280,7 @@ async function recomendar(q, COLS) {
 // novo, que a CDN não conhece, e com ele mais uma leitura.
 const FILTRO = ['q', 'areas', 'tag', 'pais', 'aval', 'top', 'ver', 'novo', 'alvara', 'comalvara', 'gerida', 'dest', 'semdest', 'ordem', 'lat', 'lng', 'km', 'bbox'];
 const ACEITES = {
-  pesquisa: new Set([...FILTRO, 'destprimeiro', 'n', 'de', 'ids', 'nif']),
+  pesquisa: new Set([...FILTRO, 'clat', 'clng', 'destprimeiro', 'n', 'de', 'ids', 'nif']),
   mapa: new Set([...FILTRO, 'z']),
   facetas: new Set(FILTRO),
   interpretar: new Set(['q', 't']),

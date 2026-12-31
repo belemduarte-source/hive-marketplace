@@ -226,3 +226,69 @@ test('15. registar uma empresa: NIF, certidão e aprovação', async () => {
   ok(await p('admin', 'PUT', `/admin/companies/${nova.id}/status`, { status: 'approved' }));
   assert.equal(ok(await p(null, 'GET', '/companies/' + nova.id)).name, 'Obra Nova, Lda');
 });
+
+test('16. pesquisa no servidor: filtros, texto sem acentos, mapa, contagens e terras', async () => {
+  const pede = async (caminho) => {
+    const r = await a.pede(null, 'GET', '/companies/' + caminho);
+    assert.equal(r.status, 200, caminho + ' ' + r.texto);
+    return r.corpo;
+  };
+  const ids = (r) => r.itens.map(x => Number(x.id)).sort((x, y) => x - y);
+  const todas = await pede('pesquisa?n=100');
+  assert.equal(todas.total, todas.itens.length);
+  assert.ok(todas.itens.every(x => !('certidao_permanente' in x)), 'o código da certidão não sai');
+  // áreas, raio e país
+  assert.deepEqual(ids(await pede('pesquisa?areas=pintores&lat=41.15&lng=-8.62&km=25')), [105]);
+  assert.deepEqual(ids(await pede('pesquisa?pais=de')), [108]);
+  // a mais perto primeiro, com a distância
+  const perto = await pede('pesquisa?areas=pintores&clat=41.55&clng=-8.42&n=2');
+  assert.ok(perto.total >= 3);
+  assert.equal(Number(perto.itens[0].id), 106);
+  assert.ok(perto.itens[0].km < 1 && perto.itens[1].km >= perto.itens[0].km);
+  // páginas
+  assert.deepEqual((await pede('pesquisa?ordem=nome&n=2&de=2')).itens.length, 2);
+  // texto sem acentos; gralhas só quando o exato não encontra nada
+  assert.deepEqual(ids(await pede('pesquisa?q=canalizacoes')), [104]);
+  assert.ok((await pede('pesquisa?q=eletrecidade')).total >= 3);
+  // por id e por NIF
+  assert.deepEqual(ids(await pede('pesquisa?ids=101,104')), [101, 104]);
+  assert.deepEqual(ids(await pede('pesquisa?nif=500000131')), [104]);
+  // mapa: poucas empresas vão todas
+  const mapa = await pede('mapa?bbox=-10,36.9,-6,42.2&z=7');
+  assert.equal(mapa.total, mapa.itens.length);
+  assert.deepEqual(mapa.grupos, []);
+  // contagens
+  const f = await pede('facetas');
+  assert.equal(f.total, todas.total);
+  assert.equal(f.setores.pintores, 3);
+  assert.equal(f.paises.de, 1);
+  // o que o catálogo sabe do texto
+  const i = await pede('interpretar?q=' + encodeURIComponent('canalizações do norte') + '&t=porto|norte');
+  assert.equal(i.terras.porto.pt.n, 2);
+  assert.deepEqual(i.nome, { tudo: true, seguido: true, palavras: true });
+  assert.equal((await pede('terras?p=por&areas=pintores'))[0].k, 'porto');
+  assert.equal((await pede('terras?lat=41.151&lng=-8.611'))[0].cidade, 'Porto');
+  const top = await pede('recomendar?areas=eletricistas&lat=38.72&lng=-9.14&km=25');
+  assert.equal(top[0].total, 3);
+  assert.equal(top[0].itens.length, 3);
+  // parâmetros desconhecidos não chegam à base; texto com aspas não parte nada
+  assert.equal((await a.pede(null, 'GET', '/companies/pesquisa?inventado=1')).status, 400);
+  assert.equal((await pede("pesquisa?q=" + encodeURIComponent("'; DROP TABLE companies; --"))).total, 0);
+});
+
+test('17. pesquisa no servidor: com muitas empresas o mapa devolve grupos', async () => {
+  await a.sql(`INSERT INTO companies (id, name, created_by, sector, sectors, city, country, lat, lng, status)
+    SELECT 2000 + i, 'Grupo ' || i, 7, 'pintores', ARRAY['pintores'], 'Sintra', 'pt', 38.8 + (i % 30) * 0.001, -9.38 + (i % 25) * 0.001, 'approved'
+    FROM generate_series(1, 700) i`);
+  try {
+    const r = await a.pede(null, 'GET', '/companies/mapa?bbox=-10,36.9,-6,42.2&z=7');
+    const { total, grupos, itens } = r.corpo;
+    assert.ok(total > 700);
+    assert.equal(grupos.reduce((n, g) => n + g[2], 0) + itens.length, total);
+    assert.ok(itens.length < 20 && grupos.length >= 1, 'as juntas vão em grupo');
+    const pagina = (await a.pede(null, 'GET', '/companies/pesquisa?n=100')).corpo;
+    assert.equal(pagina.itens.length, 100);
+    assert.ok(pagina.total > 700);
+    assert.equal((await a.pede(null, 'GET', '/companies/pesquisa?n=5000')).corpo.itens.length, 10, 'nunca a tabela inteira');
+  } finally { await a.sql(`DELETE FROM companies WHERE id > 2000 AND id <= 2700`); }
+});
