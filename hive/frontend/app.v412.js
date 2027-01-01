@@ -1,4 +1,5 @@
 // Hivex app bundle — extracted from index.html (served immutable; bump-assets.js versions it)
+var _pqAoAbrir = history.state && history.state.pq;   // a pesquisa de antes de recarregar: lê-se antes de o arranque escrever por cima
 // ── TRANSLATIONS ───────────────────────────────────────────────────────────────
 const translations = {
   pt: {
@@ -7,8 +8,9 @@ const translations = {
     pfVer30:"Últimos 30 dias: {v} visitas à ficha, {s} cliques no site, {c} contactos", pfMsgs:"Mensagens", pfStats:"Estatísticas", pfDest:"Destacar", recsOrdem:"Por ordem de distância, ficha completa e avaliações", recsCmpN:"Comparar estas empresas", cmpAval:"Avaliações", cmpResp:"Tempo de resposta", cmpDist:"Distância", cmpLocal:"Localidade", cmpAlv:"Alvará ou licença", cmpVerif:"Empresa verificada", cmpSim:"Sim", cmpAtiv:"Atividade", cmpCont:"Contactos", cmpEsp:"Especialidades", cmpMelhor:"Melhor", cmpEmpate:"Estas empresas estão empatadas nos critérios principais. Veja as fichas para os detalhes.", favVazio:"Ainda não guardou nenhuma empresa", favVazioSub:"Toque no coração de uma empresa para a guardar aqui.", estAprov:"Aprovada", estPend:"A aguardar aprovação", estRej:"Rejeitada",
     dpMoreAcoes:"Mais",
     dpMsg:"Mensagem", dpMais:"Mais ações", dpRua:"Vista de rua", dpEdit:"Editar", dpSemAval:"Ainda sem avaliações", dpEscAval:"Escrever avaliação", dpFotos:"Trabalhos feitos", dpEstrelas:"{n} de 5",
-    iniSub:"Escolha uma área ou pesquise entre {n} empresas.", ordenar:"Ordenar", ordPerto:"Mais perto", ordFicha:"Mais completas", ccComTel:"Com telefone", ccComSite:"Com site", ccTel:"Telefone", ccSite:"Site", colTodas:"Todas nesta zona", colOutras:"Outras empresas", siteVerMapa:"Ver o mapa", siteAAbrir:"A abrir o site…", siteFora:"Abrir noutro separador", siteRecusa:"Este site não se pode mostrar aqui dentro.", siteFalha:"O site desta empresa não respondeu.", siteDe:"Site de {n}", ccVerTel:"Ver telefone", ccMostrar:"Mostrar", ccQualquer:"Qualquer", colNoMapa:"{n} empresas no mapa", rfqFrase:"Descreva o trabalho uma vez e peça orçamento a várias empresas.",
-    pqOque:"O que precisa?", pqOquePh:"Serviço ou empresa", pqOndePh:"Cidade ou vila", pqPaises:"Países", arEscolha:"Ou escolha uma área", arTudo:"Tudo em {x}", arVarias:"Escolha uma ou mais atividades", arN1:"1 atividade escolhida", arN:"{n} atividades escolhidas", arFora:"Também escolheu:", ondeTit:"Onde é o trabalho?", ondeSub:"Precisamos do local para mostrar as empresas mais perto.", ondeEscrever:"Escrever a cidade ou vila", ondeFalta:"Falta o local: escreva a cidade ou use a sua localização.", ondeObrig:"obrigatório", smVerOnde:"Diga onde é o trabalho", ccServ:"Serviço", ccServN:"{n} serviços", smMudar:"Mudar a pesquisa",
+    ordenar:"Ordenar", ordPerto:"Mais perto", ordFicha:"Mais completas", ccComTel:"Com telefone", ccComSite:"Com site", ccTel:"Telefone", ccSite:"Site", colTodas:"Todas nesta zona", colOutras:"Outras empresas", siteVerMapa:"Ver o mapa", siteAAbrir:"A abrir o site…", siteFora:"Abrir noutro separador", siteRecusa:"Este site não se pode mostrar aqui dentro.", siteFalha:"O site desta empresa não respondeu.", siteDe:"Site de {n}", ccVerTel:"Ver telefone", ccMostrar:"Mostrar", ccQualquer:"Qualquer", colNoMapa:"{n} empresas no mapa", rfqFrase:"Descreva o trabalho uma vez e peça orçamento a várias empresas.",
+    fiSub:"Preencha só o que quiser. Nada é obrigatório.", fiArea:"Área de atividade", fiTrabalho:"Que trabalho precisa?", fiTrabalhoSub:"Escolha aqui, ou abra uma área para ver todas as atividades.", fiContacto:"Contacto por", fiRaioSem:"Diga primeiro a cidade", ccEmail:"Email", ccComEmail:"Com email",
+    pqOque:"O que precisa?", pqOquePh:"Serviço ou empresa", pqOndePh:"Cidade ou vila", pqPaises:"Países", arEscolha:"Ou escolha uma área", arTudo:"Tudo em {x}", arVarias:"Escolha uma ou mais atividades", arN1:"1 atividade escolhida", arN:"{n} atividades escolhidas", arFora:"Também escolheu:", ccServ:"Serviço", ccServN:"{n} serviços", smMudar:"Mudar a pesquisa",
     pqRetirar:"Retirar {x}", pqMais:"{x} e mais {n}", pqTodos:"Todos os serviços", colEmpresas:"Empresas", colPerto:"{s} perto de {x}", colPertoSi:"{s} perto de si", colZona:"{n} empresas nesta zona do mapa", colZona1:"1 empresa nesta zona do mapa", colLonge:"Nenhuma nesta zona do mapa. Estas são as mais próximas", iniAjuda:"Não sabe quem escolher? Responda a 3 perguntas", favGuardar:"Guardar",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Gerir esta ficha',
@@ -164,7 +166,7 @@ const translations = {
     smTodoPais:'Todo o país',
     smVerN:'Ver {n} empresas',
     smVer1:'Ver 1 empresa',
-    smVer0:'Nenhuma empresa: alargue a distância',
+    smVer0:'Nenhuma empresa com estes filtros',
     smACarregar:'A carregar empresas…',
     smResOrdem:'Destacadas, depois as mais próximas de {l}',
     smAte:'até {km} km',
@@ -1057,8 +1059,9 @@ const translations = {
     pfVer30:"Last 30 days: {v} page views, {s} website clicks, {c} contacts", pfMsgs:"Messages", pfStats:"Statistics", pfDest:"Feature", recsOrdem:"Ranked by distance, complete listing and reviews", recsCmpN:"Compare these companies", cmpAval:"Reviews", cmpResp:"Response time", cmpDist:"Distance", cmpLocal:"Town", cmpAlv:"Licence", cmpVerif:"Verified company", cmpSim:"Yes", cmpAtiv:"Trade", cmpCont:"Contact", cmpEsp:"Specialties", cmpMelhor:"Best", cmpEmpate:"These companies are level on the main criteria. Open each listing for the details.", favVazio:"You have not saved any companies yet", favVazioSub:"Tap the heart on a company to save it here.", estAprov:"Approved", estPend:"Awaiting approval", estRej:"Rejected",
     dpMoreAcoes:"More",
     dpMsg:"Message", dpMais:"More actions", dpRua:"Street View", dpEdit:"Edit", dpSemAval:"No reviews yet", dpEscAval:"Write a review", dpFotos:"Past work", dpEstrelas:"{n} of 5",
-    iniSub:"Pick a category or search {n} companies.", ordenar:"Sort", ordPerto:"Nearest", ordFicha:"Most complete", ccComTel:"With phone", ccComSite:"With website", ccTel:"Phone", ccSite:"Website", colTodas:"All in this area", colOutras:"Other companies", siteVerMapa:"See the map", siteAAbrir:"Opening the website…", siteFora:"Open in a new tab", siteRecusa:"This website can’t be shown in here.", siteFalha:"This company’s website didn’t respond.", siteDe:"{n} website", ccVerTel:"Show phone", ccMostrar:"Show", ccQualquer:"Any", colNoMapa:"{n} companies on the map", rfqFrase:"Describe the job once and ask several companies for a quote.",
-    pqOque:"What do you need?", pqOquePh:"Service or company", pqOndePh:"Town or city", pqPaises:"Countries", arEscolha:"Or pick a category", arTudo:"Everything in {x}", arVarias:"Choose one or more trades", arN1:"1 trade selected", arN:"{n} trades selected", arFora:"Also selected:", ondeTit:"Where is the job?", ondeSub:"We need the place to show you the nearest companies.", ondeEscrever:"Type a town or city", ondeFalta:"Place missing: type a town or use your location.", ondeObrig:"required", smVerOnde:"Tell us where the job is", ccServ:"Service", ccServN:"{n} services", smMudar:"Change search",
+    ordenar:"Sort", ordPerto:"Nearest", ordFicha:"Most complete", ccComTel:"With phone", ccComSite:"With website", ccTel:"Phone", ccSite:"Website", colTodas:"All in this area", colOutras:"Other companies", siteVerMapa:"See the map", siteAAbrir:"Opening the website…", siteFora:"Open in a new tab", siteRecusa:"This website can’t be shown in here.", siteFalha:"This company’s website didn’t respond.", siteDe:"{n} website", ccVerTel:"Show phone", ccMostrar:"Show", ccQualquer:"Any", colNoMapa:"{n} companies on the map", rfqFrase:"Describe the job once and ask several companies for a quote.",
+    fiSub:"Fill in only what you want. Nothing is required.", fiArea:"Type of work", fiTrabalho:"What job do you need done?", fiTrabalhoSub:"Choose here, or open a category to see every trade.", fiContacto:"Contact by", fiRaioSem:"Choose a town first", ccEmail:"Email", ccComEmail:"With email",
+    pqOque:"What do you need?", pqOquePh:"Service or company", pqOndePh:"Town or city", pqPaises:"Countries", arEscolha:"Or pick a category", arTudo:"Everything in {x}", arVarias:"Choose one or more trades", arN1:"1 trade selected", arN:"{n} trades selected", arFora:"Also selected:", ccServ:"Service", ccServN:"{n} services", smMudar:"Change search",
     pqRetirar:"Remove {x}", pqMais:"{x} and {n} more", pqTodos:"All services", colEmpresas:"Companies", colPerto:"{s} near {x}", colPertoSi:"{s} near you", colZona:"{n} companies in this map area", colZona1:"1 company in this map area", colLonge:"None in this map area. These are the closest", iniAjuda:"Not sure who to choose? Answer 3 questions", favGuardar:"Save",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Manage this listing',
@@ -1214,7 +1217,7 @@ const translations = {
     smTodoPais:'Whole country',
     smVerN:'See {n} companies',
     smVer1:'See 1 company',
-    smVer0:'No companies: widen the distance',
+    smVer0:'No companies match these filters',
     smACarregar:'Loading companies…',
     smResOrdem:'Featured, then the nearest to {l}',
     smAte:'up to {km} km',
@@ -2098,8 +2101,9 @@ const translations = {
     pfVer30:"30 derniers jours : {v} vues, {s} clics vers le site, {c} contacts", pfMsgs:"Messages", pfStats:"Statistiques", pfDest:"Mettre en avant", recsOrdem:"Classées par distance, fiche complète et avis", recsCmpN:"Comparer ces entreprises", cmpAval:"Avis", cmpResp:"Temps de réponse", cmpDist:"Distance", cmpLocal:"Localité", cmpAlv:"Licence", cmpVerif:"Entreprise vérifiée", cmpSim:"Oui", cmpAtiv:"Activité", cmpCont:"Contact", cmpEsp:"Spécialités", cmpMelhor:"Meilleur", cmpEmpate:"Ces entreprises sont à égalité sur les critères principaux. Consultez les fiches pour plus de détails.", favVazio:"Vous n’avez encore enregistré aucune entreprise", favVazioSub:"Touchez le cœur d’une entreprise pour l’enregistrer ici.", estAprov:"Approuvée", estPend:"En attente d’approbation", estRej:"Refusée",
     dpMoreAcoes:"Plus",
     dpMsg:"Message", dpMais:"Plus d’actions", dpRua:"Vue de la rue", dpEdit:"Modifier", dpSemAval:"Pas encore d’avis", dpEscAval:"Écrire un avis", dpFotos:"Réalisations", dpEstrelas:"{n} sur 5",
-    iniSub:"Choisissez un domaine ou cherchez parmi {n} entreprises.", ordenar:"Trier", ordPerto:"Plus proches", ordFicha:"Plus complètes", ccComTel:"Avec téléphone", ccComSite:"Avec site", ccTel:"Téléphone", ccSite:"Site web", colTodas:"Toutes dans cette zone", colOutras:"Autres entreprises", siteVerMapa:"Voir la carte", siteAAbrir:"Ouverture du site…", siteFora:"Ouvrir dans un nouvel onglet", siteRecusa:"Ce site ne peut pas être affiché ici.", siteFalha:"Le site de cette entreprise n’a pas répondu.", siteDe:"Site de {n}", ccVerTel:"Voir le numéro", ccMostrar:"Afficher", ccQualquer:"Toutes", colNoMapa:"{n} entreprises sur la carte", rfqFrase:"Décrivez les travaux une seule fois et demandez un devis à plusieurs entreprises.",
-    pqOque:"De quoi avez-vous besoin ?", pqOquePh:"Service ou entreprise", pqOndePh:"Ville ou village", pqPaises:"Pays", arEscolha:"Ou choisissez un domaine", arTudo:"Tout dans {x}", arVarias:"Choisissez une ou plusieurs activités", arN1:"1 activité choisie", arN:"{n} activités choisies", arFora:"Aussi choisies :", ondeTit:"Où se trouve le chantier ?", ondeSub:"Il nous faut le lieu pour montrer les entreprises les plus proches.", ondeEscrever:"Saisir la ville ou le village", ondeFalta:"Lieu manquant : saisissez la ville ou utilisez votre position.", ondeObrig:"obligatoire", smVerOnde:"Indiquez le lieu des travaux", ccServ:"Service", ccServN:"{n} services", smMudar:"Modifier la recherche",
+    ordenar:"Trier", ordPerto:"Plus proches", ordFicha:"Plus complètes", ccComTel:"Avec téléphone", ccComSite:"Avec site", ccTel:"Téléphone", ccSite:"Site web", colTodas:"Toutes dans cette zone", colOutras:"Autres entreprises", siteVerMapa:"Voir la carte", siteAAbrir:"Ouverture du site…", siteFora:"Ouvrir dans un nouvel onglet", siteRecusa:"Ce site ne peut pas être affiché ici.", siteFalha:"Le site de cette entreprise n’a pas répondu.", siteDe:"Site de {n}", ccVerTel:"Voir le numéro", ccMostrar:"Afficher", ccQualquer:"Toutes", colNoMapa:"{n} entreprises sur la carte", rfqFrase:"Décrivez les travaux une seule fois et demandez un devis à plusieurs entreprises.",
+    fiSub:"Remplissez seulement ce que vous voulez. Rien n’est obligatoire.", fiArea:"Domaine d’activité", fiTrabalho:"De quels travaux avez-vous besoin ?", fiTrabalhoSub:"Choisissez ici, ou ouvrez un domaine pour voir toutes les activités.", fiContacto:"Contact par", fiRaioSem:"Indiquez d’abord la ville", ccEmail:"E-mail", ccComEmail:"Avec e-mail",
+    pqOque:"De quoi avez-vous besoin ?", pqOquePh:"Service ou entreprise", pqOndePh:"Ville ou village", pqPaises:"Pays", arEscolha:"Ou choisissez un domaine", arTudo:"Tout dans {x}", arVarias:"Choisissez une ou plusieurs activités", arN1:"1 activité choisie", arN:"{n} activités choisies", arFora:"Aussi choisies :", ccServ:"Service", ccServN:"{n} services", smMudar:"Modifier la recherche",
     pqRetirar:"Retirer {x}", pqMais:"{x} et {n} autres", pqTodos:"Tous les services", colEmpresas:"Entreprises", colPerto:"{s} près de {x}", colPertoSi:"{s} près de vous", colZona:"{n} entreprises dans cette zone de la carte", colZona1:"1 entreprise dans cette zone de la carte", colLonge:"Aucune dans cette zone. Voici les plus proches", iniAjuda:"Vous hésitez ? Répondez à 3 questions", favGuardar:"Enregistrer",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Gérer cette fiche',
@@ -2255,7 +2259,7 @@ const translations = {
     smTodoPais:'Tout le pays',
     smVerN:'Voir {n} entreprises',
     smVer1:'Voir 1 entreprise',
-    smVer0:'Aucune entreprise : élargissez la distance',
+    smVer0:'Aucune entreprise avec ces filtres',
     smACarregar:'Chargement des entreprises…',
     smResOrdem:'Mises en avant, puis les plus proches de {l}',
     smAte:'jusqu’à {km} km',
@@ -3143,8 +3147,9 @@ const translations = {
     pfVer30:"Últimos 30 días: {v} visitas a la ficha, {s} clics en la web, {c} contactos", pfMsgs:"Mensajes", pfStats:"Estadísticas", pfDest:"Destacar", recsOrdem:"Por orden de distancia, ficha completa y valoraciones", recsCmpN:"Comparar estas empresas", cmpAval:"Valoraciones", cmpResp:"Tiempo de respuesta", cmpDist:"Distancia", cmpLocal:"Localidad", cmpAlv:"Licencia", cmpVerif:"Empresa verificada", cmpSim:"Sí", cmpAtiv:"Actividad", cmpCont:"Contacto", cmpEsp:"Especialidades", cmpMelhor:"Mejor", cmpEmpate:"Estas empresas están empatadas en los criterios principales. Consulte las fichas para más detalles.", favVazio:"Aún no ha guardado ninguna empresa", favVazioSub:"Toque el corazón de una empresa para guardarla aquí.", estAprov:"Aprobada", estPend:"Pendiente de aprobación", estRej:"Rechazada",
     dpMoreAcoes:"Más",
     dpMsg:"Mensaje", dpMais:"Más acciones", dpRua:"Vista de calle", dpEdit:"Editar", dpSemAval:"Aún sin valoraciones", dpEscAval:"Escribir valoración", dpFotos:"Trabajos realizados", dpEstrelas:"{n} de 5",
-    iniSub:"Elija un área o busque entre {n} empresas.", ordenar:"Ordenar", ordPerto:"Más cercanas", ordFicha:"Más completas", ccComTel:"Con teléfono", ccComSite:"Con web", ccTel:"Teléfono", ccSite:"Web", colTodas:"Todas en esta zona", colOutras:"Otras empresas", siteVerMapa:"Ver el mapa", siteAAbrir:"Abriendo la web…", siteFora:"Abrir en otra pestaña", siteRecusa:"Esta web no se puede mostrar aquí dentro.", siteFalha:"La web de esta empresa no ha respondido.", siteDe:"Web de {n}", ccVerTel:"Ver teléfono", ccMostrar:"Mostrar", ccQualquer:"Cualquiera", colNoMapa:"{n} empresas en el mapa", rfqFrase:"Describa el trabajo una vez y pida presupuesto a varias empresas.",
-    pqOque:"¿Qué necesita?", pqOquePh:"Servicio o empresa", pqOndePh:"Ciudad o pueblo", pqPaises:"Países", arEscolha:"O elija un área", arTudo:"Todo en {x}", arVarias:"Elija una o más actividades", arN1:"1 actividad elegida", arN:"{n} actividades elegidas", arFora:"También ha elegido:", ondeTit:"¿Dónde es el trabajo?", ondeSub:"Necesitamos el lugar para mostrarle las empresas más cercanas.", ondeEscrever:"Escribir la ciudad o el pueblo", ondeFalta:"Falta el lugar: escriba la ciudad o use su ubicación.", ondeObrig:"obligatorio", smVerOnde:"Diga dónde es el trabajo", ccServ:"Servicio", ccServN:"{n} servicios", smMudar:"Cambiar la búsqueda",
+    ordenar:"Ordenar", ordPerto:"Más cercanas", ordFicha:"Más completas", ccComTel:"Con teléfono", ccComSite:"Con web", ccTel:"Teléfono", ccSite:"Web", colTodas:"Todas en esta zona", colOutras:"Otras empresas", siteVerMapa:"Ver el mapa", siteAAbrir:"Abriendo la web…", siteFora:"Abrir en otra pestaña", siteRecusa:"Esta web no se puede mostrar aquí dentro.", siteFalha:"La web de esta empresa no ha respondido.", siteDe:"Web de {n}", ccVerTel:"Ver teléfono", ccMostrar:"Mostrar", ccQualquer:"Cualquiera", colNoMapa:"{n} empresas en el mapa", rfqFrase:"Describa el trabajo una vez y pida presupuesto a varias empresas.",
+    fiSub:"Rellene solo lo que quiera. Nada es obligatorio.", fiArea:"Área de actividad", fiTrabalho:"¿Qué trabajo necesita?", fiTrabalhoSub:"Elija aquí, o abra un área para ver todas las actividades.", fiContacto:"Contacto por", fiRaioSem:"Diga primero la ciudad", ccEmail:"Email", ccComEmail:"Con email",
+    pqOque:"¿Qué necesita?", pqOquePh:"Servicio o empresa", pqOndePh:"Ciudad o pueblo", pqPaises:"Países", arEscolha:"O elija un área", arTudo:"Todo en {x}", arVarias:"Elija una o más actividades", arN1:"1 actividad elegida", arN:"{n} actividades elegidas", arFora:"También ha elegido:", ccServ:"Servicio", ccServN:"{n} servicios", smMudar:"Cambiar la búsqueda",
     pqRetirar:"Quitar {x}", pqMais:"{x} y {n} más", pqTodos:"Todos los servicios", colEmpresas:"Empresas", colPerto:"{s} cerca de {x}", colPertoSi:"{s} cerca de usted", colZona:"{n} empresas en esta zona del mapa", colZona1:"1 empresa en esta zona del mapa", colLonge:"Ninguna en esta zona. Estas son las más cercanas", iniAjuda:"¿No sabe a quién elegir? Responda a 3 preguntas", favGuardar:"Guardar",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Gestionar esta ficha',
@@ -3300,7 +3305,7 @@ const translations = {
     smTodoPais:'Todo el país',
     smVerN:'Ver {n} empresas',
     smVer1:'Ver 1 empresa',
-    smVer0:'Ninguna empresa: amplíe la distancia',
+    smVer0:'Ninguna empresa con estos filtros',
     smACarregar:'Cargando empresas…',
     smResOrdem:'Destacadas, después las más cercanas a {l}',
     smAte:'hasta {km} km',
@@ -4180,8 +4185,9 @@ const translations = {
     pfVer30:"Letzte 30 Tage: {v} Aufrufe, {s} Website-Klicks, {c} Kontakte", pfMsgs:"Nachrichten", pfStats:"Statistik", pfDest:"Hervorheben", recsOrdem:"Nach Entfernung, vollständigem Eintrag und Bewertungen", recsCmpN:"Diese Unternehmen vergleichen", cmpAval:"Bewertungen", cmpResp:"Antwortzeit", cmpDist:"Entfernung", cmpLocal:"Ort", cmpAlv:"Lizenz", cmpVerif:"Geprüftes Unternehmen", cmpSim:"Ja", cmpAtiv:"Gewerk", cmpCont:"Kontakt", cmpEsp:"Fachgebiete", cmpMelhor:"Beste", cmpEmpate:"Diese Unternehmen liegen in den Hauptkriterien gleichauf. Details finden Sie in den Einträgen.", favVazio:"Sie haben noch keine Unternehmen gespeichert", favVazioSub:"Tippen Sie auf das Herz eines Unternehmens, um es hier zu speichern.", estAprov:"Freigegeben", estPend:"Wartet auf Freigabe", estRej:"Abgelehnt",
     dpMoreAcoes:"Mehr",
     dpMsg:"Nachricht", dpMais:"Weitere Aktionen", dpRua:"Straßenansicht", dpEdit:"Bearbeiten", dpSemAval:"Noch keine Bewertungen", dpEscAval:"Bewertung schreiben", dpFotos:"Referenzen", dpEstrelas:"{n} von 5",
-    iniSub:"Wählen Sie einen Bereich oder suchen Sie in {n} Unternehmen.", ordenar:"Sortieren", ordPerto:"Am nächsten", ordFicha:"Vollständigste", ccComTel:"Mit Telefon", ccComSite:"Mit Website", ccTel:"Telefon", ccSite:"Website", colTodas:"Alle in diesem Gebiet", colOutras:"Weitere Unternehmen", siteVerMapa:"Karte ansehen", siteAAbrir:"Website wird geöffnet…", siteFora:"In neuem Tab öffnen", siteRecusa:"Diese Website lässt sich hier nicht anzeigen.", siteFalha:"Die Website dieses Unternehmens hat nicht geantwortet.", siteDe:"Website von {n}", ccVerTel:"Telefon", ccMostrar:"Anzeigen", ccQualquer:"Beliebig", colNoMapa:"{n} Unternehmen auf der Karte", rfqFrase:"Beschreiben Sie die Arbeit einmal und fragen Sie mehrere Unternehmen an.",
-    pqOque:"Was brauchen Sie?", pqOquePh:"Dienst oder Firma", pqOndePh:"Stadt oder Ort", pqPaises:"Länder", arEscolha:"Oder Bereich wählen", arTudo:"Alles in {x}", arVarias:"Wählen Sie eine oder mehrere Tätigkeiten", arN1:"1 Tätigkeit ausgewählt", arN:"{n} Tätigkeiten ausgewählt", arFora:"Ebenfalls ausgewählt:", ondeTit:"Wo ist der Auftrag?", ondeSub:"Wir brauchen den Ort, um Ihnen die nächsten Unternehmen zu zeigen.", ondeEscrever:"Stadt oder Ort eingeben", ondeFalta:"Ort fehlt: Stadt eingeben oder Standort verwenden.", ondeObrig:"Pflichtfeld", smVerOnde:"Ort der Arbeiten angeben", ccServ:"Leistung", ccServN:"{n} Leistungen", smMudar:"Suche ändern",
+    ordenar:"Sortieren", ordPerto:"Am nächsten", ordFicha:"Vollständigste", ccComTel:"Mit Telefon", ccComSite:"Mit Website", ccTel:"Telefon", ccSite:"Website", colTodas:"Alle in diesem Gebiet", colOutras:"Weitere Unternehmen", siteVerMapa:"Karte ansehen", siteAAbrir:"Website wird geöffnet…", siteFora:"In neuem Tab öffnen", siteRecusa:"Diese Website lässt sich hier nicht anzeigen.", siteFalha:"Die Website dieses Unternehmens hat nicht geantwortet.", siteDe:"Website von {n}", ccVerTel:"Telefon", ccMostrar:"Anzeigen", ccQualquer:"Beliebig", colNoMapa:"{n} Unternehmen auf der Karte", rfqFrase:"Beschreiben Sie die Arbeit einmal und fragen Sie mehrere Unternehmen an.",
+    fiSub:"Füllen Sie nur aus, was Sie möchten. Nichts ist Pflicht.", fiArea:"Arbeitsbereich", fiTrabalho:"Welche Arbeit brauchen Sie?", fiTrabalhoSub:"Hier wählen oder einen Bereich öffnen, um alle Tätigkeiten zu sehen.", fiContacto:"Kontakt per", fiRaioSem:"Zuerst den Ort angeben", ccEmail:"E-Mail", ccComEmail:"Mit E-Mail",
+    pqOque:"Was brauchen Sie?", pqOquePh:"Dienst oder Firma", pqOndePh:"Stadt oder Ort", pqPaises:"Länder", arEscolha:"Oder Bereich wählen", arTudo:"Alles in {x}", arVarias:"Wählen Sie eine oder mehrere Tätigkeiten", arN1:"1 Tätigkeit ausgewählt", arN:"{n} Tätigkeiten ausgewählt", arFora:"Ebenfalls ausgewählt:", ccServ:"Leistung", ccServN:"{n} Leistungen", smMudar:"Suche ändern",
     pqRetirar:"{x} entfernen", pqMais:"{x} und {n} weitere", pqTodos:"Alle Leistungen", colEmpresas:"Unternehmen", colPerto:"{s} in der Nähe von {x}", colPertoSi:"{s} in Ihrer Nähe", colZona:"{n} Unternehmen in diesem Kartenausschnitt", colZona1:"1 Unternehmen in diesem Kartenausschnitt", colLonge:"Keine in diesem Ausschnitt. Das sind die nächsten", iniAjuda:"Unsicher? Beantworten Sie 3 Fragen", favGuardar:"Merken",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Diesen Eintrag verwalten',
@@ -4337,7 +4343,7 @@ const translations = {
     smTodoPais:'Ganzes Land',
     smVerN:'{n} Unternehmen ansehen',
     smVer1:'1 Unternehmen ansehen',
-    smVer0:'Keine Unternehmen: Entfernung erweitern',
+    smVer0:'Keine Unternehmen mit diesen Filtern',
     smACarregar:'Unternehmen werden geladen…',
     smResOrdem:'Hervorgehobene, dann die nächsten zu {l}',
     smAte:'bis {km} km',
@@ -5795,6 +5801,7 @@ function heroSearch() {
   const companyName = mode === 'company' ? (document.getElementById('heroCompanyName')?.value.trim() || '') : '';
 
   showTab('search');
+  _verLista = true;
   activeSectors.clear();
   _keywordFilter = '';
 
@@ -5822,48 +5829,62 @@ function heroSearch() {
 }
 
 // ── INÍCIO ───────────────────────────────────────────────────────────────────
-// Computador: o topo da coluna (#colInicio, no index.html) enquanto nada foi
-// pesquisado. Telemóveis e tablets: o ecrã de filtros. O logótipo volta aqui.
+// Computador: primeiro só os filtros (#colFiltros e as áreas) e depois, no botão "Ver N
+// empresas" ou na pesquisa do cabeçalho, as empresas (pedido do dono, 01/01/2027). Nenhum
+// filtro é obrigatório. _verLista diz em que passo se está; o CSS usa html.hx-pesq.
+// Telemóveis e tablets: o ecrã de filtros. O logótipo volta aqui.
+var _verLista = false;
 function showWelcome() {
   showTab('search');
   if (_semMapa()) { _smVerFiltros(); return; }
-  _areaAberta = '';
-  if (_pesqAtiva()) clearAllFilters(true); else renderSectorFilters();
-  const side = _ccSide();
-  if (side) side.scrollTop = 0;
+  clearAllFilters(true, true);
 }
 window.showWelcome = showWelcome;
 // Há uma pesquisa em curso (serviço, lugar ou nome)
 function _pesqAtiva() { return !!(activeSectors.size || _ccLugar || _keywordFilter || activeTag); }
-// "‹ Todas as áreas" e o × do serviço: volta-se ao passo anterior, com a área ainda
-// aberta para se escolher outro serviço. O sítio e os outros filtros ficam.
-function pesqVolta() {
-  const g = _ccAreaDe();
-  pqTira('oque');
-  _areaAberta = g; _pqHistLote = false;
-  renderSectorFilters();
+// "Ver N empresas": o que ainda estiver só escrito no "Onde?" ou no cabeçalho também conta
+function filtrosVer() {
+  if (_pqSujo) { pesqEnviar(); return; }
+  _abreLista();
+  document.getElementById('colVolta').focus({ preventScroll: true });
+}
+function _abreLista() {
+  _hideSuggest();
+  _verLista = true;
+  _areaAberta = '';
   _ccSide().scrollTop = 0;
-  const b = document.querySelector('#sectorFilters .ar-area' + (g ? '[data-g="' + g + '"]' : ''));
+  applyFilters.now();
+}
+// "‹ Mudar a pesquisa": volta aos filtros, com tudo o que se escolheu
+function pesqVolta() {
+  _fichaSai(); _ccFechaPops();
+  _verLista = false;
+  _areaAberta = _ccAreaDe();
+  applyFilters.now();
+  _ccSide().scrollTop = 0;
+  const b = document.querySelector('#sectorFilters .ar-area' + (_areaAberta ? '[data-g="' + _areaAberta + '"]' : ''));
   if (b) b.focus({ preventScroll: true });
 }
+window.filtrosVer = filtrosVer;
 window.pesqVolta = pesqVolta;
 
 // ── O "voltar" do browser (computador) ───────────────────────────────────────
-// Cada pesquisa ou filtro é uma entrada do histórico: voltar atrás desfaz a última
-// escolha e repõe o mapa onde estava, em vez de sair do site. (No telemóvel são os ecrãs.)
+// Nos resultados, cada pesquisa ou filtro é uma entrada do histórico: voltar atrás desfaz
+// a última escolha e repõe o mapa onde estava, em vez de sair do site; antes da primeira
+// estão os filtros, como ficaram. Preencher os filtros não cria entradas. (No telemóvel são os ecrãs.)
 var _pqHist = null, _pqHistQ = 0, _pqHistLote = false, _pqVistas = {}, _pqRepoe = null;   // _pqVistas: onde ficou o mapa em cada pesquisa
 function _pqFoto() {
   const sl = document.getElementById('radiusSlider'), v = sl ? parseInt(sl.value, 10) : 100, a = _pesqRaioAntes;
   // r: a distância que a pessoa escolheu; ra: a que está posta (ao pesquisar uma terra, a pesquisa põe-na sozinha)
-  return { s: [...activeSectors], k: _keywordFilter || '', t: activeTag || null, c: window._countryFilter || null, l: _ccLugar, f: { ..._ccFiltros }, r: a && a.posto === v ? a.antes : v, ra: v };
+  return { v: _verLista, s: [...activeSectors], k: _keywordFilter || '', t: activeTag || null, c: window._countryFilter || null, l: _ccLugar, f: { ..._ccFiltros }, r: a && a.posto === v ? a.antes : v, ra: v };
 }
-function _pqChave(f) { return JSON.stringify([f.s, f.k, f.t, f.c, f.l && f.l.nome, f.f, f.r]); }
+function _pqChave(f) { return JSON.stringify([!!f.v, f.s, f.k, f.t, f.c, f.l && f.l.nome, f.f, f.r]); }
 function _pqHistoria() {
   if (location.pathname === '/marketplace') return;
-  const f = _pqFoto(), antes = _pqHist, nova = antes && !_pqRepoe && _pqChave(antes) !== _pqChave(f);
+  const f = _pqFoto(), antes = _pqHist, nova = antes && (antes.v || f.v) && !_pqRepoe && _pqChave(antes) !== _pqChave(f);
   // o serviço e a terra da mesma pesquisa chegam um a seguir ao outro: contam como uma
   // e as atividades escolhidas de seguida no mesmo painel são uma só escolha
-  const junta = nova && (Date.now() - _pqHistQ < 1000 || (_areaAberta && _pqHistLote));
+  const junta = nova && antes.v === f.v && (Date.now() - _pqHistQ < 1000 || (_areaAberta && _pqHistLote));
   if (nova) _pqHistLote = !!_areaAberta;
   if (nova && !junta) _pqHistQ = Date.now();
   _pqHist = f;
@@ -5877,17 +5898,22 @@ function _pqGuardaVista() {
     if (!_vistaNova && !ml.isMoving() && ml.getContainer().offsetWidth) _pqVistas[_pqChave(_pqHist)] = { center: [c.lng, c.lat], zoom: ml.getZoom() };
   } catch (_) {}   // sem mapa, ou antes da primeira pesquisa
 }
+function _pqPoe(f) {
+  activeSectors.clear();
+  f.s.forEach(k => { if (SUB_TO_SECTOR[k]) activeSectors.add(k); });
+  _verLista = !!f.v;
+  _keywordFilter = f.k; activeTag = f.t; window._countryFilter = f.c; _ccLugar = f.l;
+  for (const k in _ccFiltros) _ccFiltros[k] = !!f.f[k];
+  _pesqPoeRaio(f.ra);
+  _pesqRaioAntes = f.ra !== f.r ? { antes: f.r, posto: f.ra, lugar: true } : null;
+  _areaAberta = _verLista ? '' : _ccAreaDe();
+}
 window.addEventListener('popstate', (e) => {
   const f = e.state && e.state.pq;
   if (_semMapa() || !f || !_pqHist || location.pathname === '/marketplace' || _pqChave(f) === _pqChave(_pqHist)) return;
   _pqVez++; _suqPedido++; _pesqVez++;      // o que ainda vinha a caminho já não conta
   _hideSuggest(); _ccFechaPops();
-  activeSectors.clear();
-  f.s.forEach(k => activeSectors.add(k));
-  _keywordFilter = f.k; activeTag = f.t; window._countryFilter = f.c; _ccLugar = f.l;
-  for (const k in _ccFiltros) _ccFiltros[k] = !!f.f[k];
-  _pesqPoeRaio(f.ra);
-  _pesqRaioAntes = f.ra !== f.r ? { antes: f.r, posto: f.ra, lugar: true } : null;
+  _pqPoe(f);
   const v = _pqVistas[_pqChave(f)];
   _pqHist = f;   // antes de mexer no mapa: a vista reposta é desta pesquisa, não da que se deixou
   if (_ccSabeOnde()) {
@@ -5895,8 +5921,8 @@ window.addEventListener('popstate', (e) => {
     try { radiusCircle.setLatLng(currentMapCenter); } catch (_) {}
   }
   try { if (v) map._ml.jumpTo(v); else if (f.l) map.setView([f.l.lat, f.l.lng], 11, { animate: false }); } catch (_) {}
-  _pqSujo = false; _areaAberta = '';
-  if (document.activeElement && /^search(Unified|Onde)$/.test(document.activeElement.id)) document.activeElement.blur();
+  _pqSujo = false;
+  if (document.activeElement && /^(search(Unified|Onde)|fiOnde)$/.test(document.activeElement.id)) document.activeElement.blur();
   _pqRepoe = { v };
   updateSectorActiveStates();
   _ccSide().scrollTop = 0;
@@ -5927,32 +5953,35 @@ var _pqSabe = {};   // sugestão escolhida em cada campo: { oque: { txt, ks }, o
 function _pqTxtOque() { return _pesqServicoTxt() || _keywordFilter || ''; }
 function _pqTxtOnde() { return _ccLugar ? _ccLugar.nome : window._countryFilter ? _paisNome(window._countryFilter) : ''; }
 function _pqSync() {
-  const u = document.getElementById('searchUnified'), o = document.getElementById('searchOnde');
-  if (!u || !o) return;
-  // com serviço, nome ou etiqueta a coluna passa a resultados; sem o lugar, ou com uma área
-  // ainda aberta (pode juntar-se mais do que uma atividade), ficam as áreas
-  const comServico = !!(activeSectors.size || _keywordFilter || activeTag) && _podeMostrar() && (!_areaAberta || _servAberto()), h = document.documentElement;
-  h.classList.toggle('hx-pesq', comServico);
-  if (!_pqSujo) {
-    if (document.activeElement !== u) u.value = _pqTxtOque();
-    if (document.activeElement !== o) o.value = _pqTxtOnde();
-  }
+  const u = document.getElementById('searchUnified'), ondes = ['searchOnde', 'fiOnde'].map(id => document.getElementById(id));   // o "Onde?" do cabeçalho e o dos filtros são o mesmo
+  if (!u || !ondes[0]) return;
+  document.documentElement.classList.toggle('hx-pesq', _verLista);
   const aqui = _ccTemGps() && !_pqTxtOnde();   // a localização da pessoa lê-se como um campo preenchido
-  o.placeholder = !aqui ? t('pqOndePh') : _geoPos && _geoPos.nome ? _tnFmt(t('smPertoDe'), { l: _geoPos.nome }) : t('smPerto');
-  o.classList.toggle('pq-aqui', aqui);
-  _ondeSync();
+  if (!_pqSujo && document.activeElement !== u) u.value = _pqTxtOque();
   document.getElementById('pqXoque').hidden = !u.value;
-  document.getElementById('pqXonde').hidden = !o.value;
-  if (_pqTam !== comServico) { _pqTam = comServico; renderSectorFilters(); }
+  for (const o of ondes) {
+    if (!_pqSujo && document.activeElement !== o) o.value = _pqTxtOnde();
+    o.placeholder = !aqui ? t('pqOndePh') : _geoPos && _geoPos.nome ? _tnFmt(t('smPertoDe'), { l: _geoPos.nome }) : t('smPerto');
+    o.classList.toggle('pq-aqui', aqui);
+    o.parentElement.querySelector('.pq-x').hidden = !o.value;
+  }
+  if (_pqTam !== _verLista) { _pqTam = _verLista; renderSectorFilters(); }
+  _filtrosPinta();
 }
 function pqEscreve(el) {
   _pqSujo = true;
   _suqPedido++; _pesqVez++;      // uma resposta atrasada do mapa já não mexe no que se está a escrever
-  if (el.id === 'searchOnde') { _pqSabe.onde = null; _ondeSugerir(el.value); } else { _pqSabe.oque = null; _renderSearchSuggest(el.value); }
-  document.getElementById(el.id === 'searchOnde' ? 'pqXonde' : 'pqXoque').hidden = !el.value;
+  if (el.id === 'searchUnified') { _pqSabe.oque = null; _renderSearchSuggest(el.value); }
+  else {
+    if (el.id === 'fiOnde') document.getElementById('searchOnde').value = el.value;
+    _pqSabe.onde = null; _ondeSugerir(el.value, el);
+  }
+  el.parentElement.querySelector('.pq-x').hidden = !el.value;
 }
 // O × de cada campo
 function pqTira(qual) {
+  _pqVez++;      // o que ainda vinha a caminho já não conta
+  const sujo = _pqSujo && _pqPorEnviar(false, qual === 'oque' ? 'searchOnde' : 'searchUnified');   // o outro campo
   _hideSuggest();
   _fichaSai();
   if (qual === 'oque') {
@@ -5964,10 +5993,18 @@ function pqTira(qual) {
     _ccFechaPops();
     updateSectorActiveStates();
   } else {
-    document.getElementById('searchOnde').value = '';
+    ['searchOnde', 'fiOnde'].forEach(id => { document.getElementById(id).value = ''; });
     _ondeTira();
   }
+  _pqSujo = sujo;
   applyFilters.now();
+}
+// Há texto escrito num dos campos que ainda não foi pedido. `foco`: só conta o que tem o teclado
+function _pqPorEnviar(comFoco, ...ids) {
+  return (ids.length ? ids : ['searchUnified', 'searchOnde']).some(id => {
+    const el = document.getElementById(id), foco = document.activeElement;
+    return el.value.trim() !== (id === 'searchUnified' ? _pqTxtOque() : _pqTxtOnde()) && (!comFoco || foco === el || (id === 'searchOnde' && foco.id === 'fiOnde'));
+  });
 }
 // O país escrito em "Onde?" ("Espanha", "Spain"), se lá houver empresas
 function _pqPais(txt) {
@@ -6002,17 +6039,19 @@ async function _pqVaiA(txt, vez) {
   _flyToPlace({ ...hit, label: hit.label || txt });
   return true;
 }
-async function pesqEnviar(semOnde) {
+// `fica`: preenche os filtros e continua onde se está (escolher uma sugestão, sair do campo);
+// sem ele (Enter e "Pesquisar" no cabeçalho) mostra as empresas
+async function pesqEnviar(fica) {
   const u = document.getElementById('searchUnified'), o = document.getElementById('searchOnde');
   if (!u || !o) return;
   const a = u.value.trim(), b = o.value.trim(), vez = ++_pqVez;
   _fichaSai();
   const novoA = a !== _pqTxtOque(), novoB = b !== _pqTxtOnde();
   _hideSuggest();
-  _areaAberta = '';
+  if (!fica) _areaAberta = '';
+  let achou = true;   // um sítio que não existe não leva a lado nenhum
   try {
-    if (!a && !b) { if (novoB) _ondeTira(); clearAllFilters(true); return; }
-    if (!novoA && !novoB) { applyFilters.now(); return; }
+    if (!novoA && !novoB) return;
     if (!novoA) {                       // mudou só o lugar: o serviço fica
       if (!b) { _ondeTira(); applyFilters(); return; }
       try { await _pesqPreparar(b); } catch (_) {}
@@ -6020,13 +6059,14 @@ async function pesqEnviar(semOnde) {
       const p = _pqSabe.onde || _pesqSoTerra(b) ? null : _pesqDecide(b);
       if (p && p.tipo !== 'nome') { await submitUnifiedSearch(b); return; }   // "eletricista Porto" escrito aqui
       _pesqNova(b);
-      await _pqVaiA(b, vez);
+      achou = await _pqVaiA(b, vez);
       applyFilters();
       return;
     }
     if (!a) {
       activeSectors.clear(); _nomeLarga(); updateSectorActiveStates();
-      if (novoB && b) { _pesqNova(b); await _pqVaiA(b, vez); } else if (novoB) _ondeTira();
+      activeTag = null;
+      if (novoB && b) { _pesqNova(b); achou = await _pqVaiA(b, vez); } else if (novoB) _ondeTira();
       applyFilters();
       return;
     }
@@ -6042,7 +6082,7 @@ async function pesqEnviar(semOnde) {
       _nomeLarga();
       _pesqSoOficio(p.ks);
       if (!b) { if (novoB) _ondeTira(); }
-      else if (novoB) await _pqVaiA(b, vez);
+      else if (novoB) achou = await _pqVaiA(b, vez);
       else if (_ccLugar) _pesqRaioDoLugar();
       if (vez === _pqVez) applyFilters();
       return;
@@ -6050,27 +6090,24 @@ async function pesqEnviar(semOnde) {
     await submitUnifiedSearch(a);       // nome de empresa, terra, ou serviço e terra no mesmo campo
     if (vez === _pqVez && b && novoB && _keywordFilter && !_ccLugar) { await _pqVaiA(b, vez); applyFilters(); }
   } finally {
-    if (vez === _pqVez) { _pqSujo = false; _pqSabe = {}; _pqSync(); if (!semOnde && !_podeMostrar()) _ondeFalta(); }
+    if (vez === _pqVez) { _pqSujo = !!fica && _pqPorEnviar(true); _pqSabe = {}; if (!fica && achou) _abreLista(); else _pqSync(); }
   }
 }
 // A minha localização, com o serviço que já estiver escrito
 async function pqPerto() {
   const u = document.getElementById('searchUnified'), o = document.getElementById('searchOnde');
   _hideSuggest();
-  if (o) o.value = '';
+  _pqVez++;
+  for (const el of [o, document.getElementById('fiOnde')]) if (el) el.value = '';
   if (u && u.value.trim() && u.value.trim() !== _pqTxtOque()) await pesqEnviar(true);
+  else _pqSujo = false;
   detectUserLocation(false);
 }
-// ── O sítio é obrigatório (pedido do dono, 01/01/2027) ───────────────────────
-// Sem saber onde é o trabalho não se mostram empresas: só o nome de uma empresa se
-// procura em todo o lado. Conta a localização do aparelho, uma terra ou um país ditos
-// pela pessoa; nunca um palpite (o IP, a língua do browser). Fica para a próxima visita.
+// ── O sítio ──────────────────────────────────────────────────────────────────
+// Não é obrigatório. Conta a localização do aparelho, uma terra ou um país ditos pela
+// pessoa; nunca um palpite (o IP, a língua do browser). Fica para a próxima visita.
 const _ONDE_LS = 'hivex_sm_onde';   // a mesma chave do telemóvel
-var _ondeErro = false;    // pediram-se empresas sem dizer onde
-var _ondeDepois = false;  // assim que se souber onde, abrem-se os resultados
-var _ondeEspera = false;  // o arranque ainda está a saber onde a pessoa está
 function _temOnde() { return _semMapa() ? !!_smOnde : _ccSabeOnde() || !!window._countryFilter; }
-function _podeMostrar() { return _temOnde() || !!_keywordFilter; }
 function _ondeLe() { try { return JSON.parse(localStorage.getItem(_ONDE_LS) || 'null') || {}; } catch (_) { return {}; } }
 function _ondeGuarda() {
   if (_keywordFilter || !_temOnde()) return;
@@ -6091,10 +6128,22 @@ function _ondeRepoe() {
   } else return;
   try { radiusCircle.setLatLng(currentMapCenter); } catch (_) {}
 }
-function _ondeTira() {
+// Tira o sítio. Sem saber de onde, a distância também não conta. `gps`: larga também a
+// localização do aparelho
+function _ondeTira(gps) {
   _pesqTiraLugar();
   window._countryFilter = null;
   try { localStorage.removeItem(_ONDE_LS); } catch (_) {}
+  if (gps) {
+    _geoGen++; if (_geoPara) _geoPara();
+    _geoInProgress = _locationObtained = false;
+    if (userLocationMarker) { userLocationMarker.remove(); userLocationMarker = null; }
+    _geoPos = null;
+    ['btnLocate', 'btnMyLocation'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.remove('geo-active', 'locating'); });
+  }
+  if (_ccSabeOnde()) currentMapCenter = _ccRef();
+  else { _pesqRaioAntes = null; _pesqPoeRaio(100); currentMapCenter = LISBON; }
+  try { radiusCircle.setLatLng(currentMapCenter); } catch (_) {}
 }
 // Deixou de procurar pelo nome: volta o sítio que já estava dito
 function _nomeLarga() {
@@ -6102,56 +6151,40 @@ function _nomeLarga() {
   _keywordFilter = '';
   if (tinha && !_semMapa() && !_temOnde()) { _pesqRepoeRaio(); _ondeRepoe(); }
 }
-// O quadro "Onde é o trabalho?" e o campo do cabeçalho (computador)
-function _ondeSync() {
-  const q = document.getElementById('colOnde');
-  if (!q || _semMapa()) return;
-  const falta = !_podeMostrar() && !_ondeEspera, procura = falta && _geoInProgress;
-  if (!falta) _ondeErro = false;
-  const erro = _ondeErro && !procura;
-  document.documentElement.classList.toggle('hx-sem-onde', falta);
-  q.classList.toggle('erro', erro);
-  document.getElementById('ondeMsg').textContent = t(procura ? 'routeLocating' : erro ? 'ondeFalta' : 'ondeSub');
-  document.getElementById('ondeGps').setAttribute('aria-busy', procura);
-  document.querySelector('.pq-onde').classList.toggle('falta', erro);
-  document.getElementById('pqObrig').hidden = !falta;
-  document.getElementById('searchOnde').setAttribute('aria-invalid', erro);
-}
-function _ondeFalta() {
-  if (_semMapa()) { _smOndeFalta(); return; }
-  _ondeDepois = true;
-  _ondeErro = true;
-  _ondeSync();
-  if (_geoInProgress || _ondeEspera) return;
-  _ccSide().scrollTop = 0;
-  // quem veio do cabeçalho continua nele; senão, o botão do quadro
-  document.getElementById(document.activeElement && document.activeElement.closest('#pqBarra') ? 'searchOnde' : 'ondeGps').focus({ preventScroll: true });
-}
-function ondeEscreve() { document.getElementById('searchOnde').focus(); }
-// Já se sabe se há ou não localização: acaba a espera do arranque
-function _ondeChegou() {
-  const esperava = _ondeEspera;
-  _ondeEspera = false;
-  if (esperava && !_podeMostrar()) applyFilters.now(); else _ondeSync();
-}
-// Sem sítio não há pedido: nem lista, nem contagem, nem pins
-function _semOnde() {
-  _res = null; _vista = null;
-  _contarCatalogo();
-  if (_semMapa()) {
-    _smRes = null;
-    if (_smPronto) { _smCampos(); _smAtualizarBotao(); if (_smTela === 'resultados') _smMostrar('filtros'); }
-    return;
+// O campo "Onde?" de que se está a tratar: o dos filtros ou, nos resultados, o do cabeçalho
+function _ondeFoca() { document.getElementById(_verLista ? 'searchOnde' : 'fiOnde').focus(); }
+
+// ── Os filtros do 1.º passo (computador) ─────────────────────────────────────
+// O estado é o mesmo dos resultados: aqui só se pinta. As áreas são do renderSectorFilters.
+function _filtrosPinta() {
+  const box = document.getElementById('colFiltros'), r = document.getElementById('fiRaios');
+  if (!box || _semMapa() || !_SM_RAIOS) return;
+  const sabe = _ccSabeOnde(), b = document.getElementById('fiPerto');
+  b.setAttribute('aria-pressed', _ccTemGps() && !_pqTxtOnde());
+  b.setAttribute('aria-busy', !!(_geoInProgress && window._geoToque));
+  const h = _ccOpcoes('raio').map(([v, txt, on, ico]) => '<button type="button" class="fi-op" data-v="' + v + '" aria-pressed="' + !!on + '" onclick="fiRaio(' + v + ')">' + ico + '<span>' + escHtml(txt) + '</span></button>').join('');
+  if (r._html !== h) {
+    const f = r.contains(document.activeElement) ? document.activeElement.dataset.v : null;
+    r._html = r.innerHTML = h;
+    if (f != null) r.querySelector('[data-v="' + f + '"]').focus({ preventScroll: true });
   }
-  _colPergunta = '';
-  document.getElementById('searchPane').classList.remove('a-pesquisar');
-  _colTrocar(true);
-  // o que já se escolheu fica à vista, na sua área
-  if (activeSectors.size && !_areaAberta && !_ondeEspera) { _areaAberta = _ccAreaDe(); _ondeDepois = true; renderSectorFilters(); }
-  try { _colTitulo(); } catch (_) {}
-  if (map) _atualizarVista();
+  // sem saber de onde, a distância não quer dizer nada
+  r.classList.toggle('sem', !sabe);
+  document.getElementById('fiRaioSem').hidden = sabe;
+  document.getElementById('fiLimpa').hidden = !(_pesqAtiva() || _temOnde() || getRadiusKm() < 99999 || Object.values(_ccFiltros).some(Boolean));
+  _arVerTxt();
 }
-Object.assign(window, { pqEscreve, pqTira, pesqEnviar, pqPerto, ondeEscreve });
+async function fiRaio(sv) {
+  if (_pqSujo) await pesqEnviar(true);   // a terra acabada de escrever
+  if (_ccSabeOnde()) _expandRadiusTo(sv); else _ondeFoca();
+}
+// Liga e desliga
+function fiPerto() {
+  if (document.getElementById('fiPerto').getAttribute('aria-pressed') !== 'true') { pqPerto(); return; }
+  _ondeTira(true);
+  applyFilters.now();
+}
+Object.assign(window, { pqEscreve, pqTira, pesqEnviar, pqPerto, fiRaio, fiPerto });
 
 // ── Título da coluna: o que se está a ver e de onde se contam as distâncias ──
 function _colTitulo() {
@@ -6165,7 +6198,6 @@ function _colTitulo() {
     : _ccTemGps() ? String(t('colPertoSi')).replace('{s}', s) : s;
   const naLista = _naLista();
   _arVerTxt();
-  if (!_podeMostrar()) { h2.textContent = t('routeLocating'); sub.textContent = ''; document.getElementById('colVarias').hidden = true; return; }   // só se vê à espera do arranque (_ondeEspera)
   let n = null, txt = '';
   if (_colEspera) ;   // ainda são os números da pergunta anterior
   else if (naLista) { n = _res ? _res.total : null; if (n != null) txt = _ccNum(n, 0) + ' ' + t(n === 1 ? 'resultCompany' : 'resultCompanies'); }
@@ -6178,7 +6210,7 @@ function _colTitulo() {
   if (so) h2.textContent = naLista ? txt : _tnFmt(t(_vista && _vista.total != null ? 'colNoMapa' : 'colZona'), { n: _ccNum(n, 0) });
   sub.textContent = n === 0 || so ? '' : txt || t('smACarregar');
   // um só pedido para várias empresas: com um serviço escolhido e mais do que uma empresa
-  document.getElementById('colVarias').hidden = !activeSectors.size || !document.documentElement.classList.contains('hx-pesq') || (n != null && n < 2);
+  document.getElementById('colVarias').hidden = !_verLista || !activeSectors.size || (n != null && n < 2);
 }
 window._colTitulo = _colTitulo;
 
@@ -6212,8 +6244,7 @@ window.addEventListener('hx-intro-fim', (e) => {
   _ev('area');
   if (_semMapa()) { _smSetoresMudaram(); _smVerResultados(); return; }
   updateSectorActiveStates();
-  applyFilters.now();
-  if (!_podeMostrar()) _ondeFalta();
+  _abreLista();
 });
 window.openIntro = openIntro;
 if (document.documentElement.classList.contains('hx-intro')) document.addEventListener('DOMContentLoaded', () => setTimeout(openIntro, 0));
@@ -6275,6 +6306,7 @@ function lpCatSearch(groupKey) {
   }
   updateSectorActiveStates();
   renderSectorFilters();
+  _verLista = true;
   applyFilters.now();
   if (window.innerWidth <= 768) setTimeout(() => { try { openResultsSheet(); } catch (_) {} }, 350);
 }
@@ -6342,21 +6374,11 @@ function lpOpenCompany(companyId) {
   } catch (_) {}
 })();
 
-// A frase do início leva o total do servidor (/companies/totals); sem ele não se
-// mostra número. Um catálogo a começar (até 10 empresas) não se anuncia.
-function _iniFrase(total) {
-  const p = document.getElementById('wProof');
-  total = total || (window._hxTotals && window._hxTotals.total) || 0;
-  if (p && total > 10) p.textContent = _tnFmt(t('iniSub'), { n: _ccNum(total, 0) });
-}
-
 function updateLandingStats() {
   // Empresas registadas — real count
   const total = (window._hxTotals && window._hxTotals.total) || (_facetas && _facetas.total) || 0;
   const elCompanies = document.getElementById('lpStatCompanies');
   if (elCompanies && total) elCompanies.textContent = total;
-
-  _iniFrase(total);
 
   // Painel lateral de Empresas Destacadas (25% à direita das categorias)
   try { renderLpFeatured(); } catch (_) {}
@@ -6537,7 +6559,6 @@ function applyI18n() {
   renderSectorFilters();
   renderTagCloud();
   document.title = t('siteTitle');
-  _iniFrase();
   applyFilters.now();
 
   // Skip home-page-only renders when the user isn't looking at the home tab.
@@ -8370,7 +8391,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (perm.state === 'granted') {
         detectUserLocation(true);            // already allowed → silent auto-center
       } else {
-        _ondeChegou();
         // 'prompt' or 'denied' — do NOT prompt or open the modal on load. Just a
         // gentle pulse on the locate button so the user knows they can opt in.
         const b = document.getElementById('btnLocate');
@@ -9048,29 +9068,32 @@ const _SETA_ESQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function _servAberto() { const s = _ccSide(); return !!s && s.classList.contains('cc-serv-aberto'); }
 // Cada área é a mesma casa da intro, na fase certa da obra (hive/scripts/gerar-areas.js)
 const AREAS_IMG = 1;
+const AREAS_COMUNS = ['eletricistas', 'picheleiros', 'pintores', 'climatizacao_avac', 'caixilharia', 'carpinteiros', 'telhados_coberturas', 'pavimentos', 'pedreiros'];
 function renderSectorFilters() {
   const sm = _semMapa(), box = document.getElementById(sm ? 'smAreas' : 'sectorFilters');
   if (!box) return;
   const tr = translations[currentLang] || translations.pt, sg = tr.sectorGroups || {}, sc = tr.sectors || {};
   const areas = Object.keys(SECTOR_HIERARCHY), g = SECTOR_HIERARCHY[_areaAberta] ? _areaAberta : '';
   const nome = g => escHtml(sg[g] || SECTOR_HIERARCHY[g].label), foto = x => '<img src="/areas/' + x + '.v' + AREAS_IMG + '.webp" alt="" width="400" height="200" decoding="async"/>';
+  const form = !sm && !_servAberto();   // o passo dos filtros; senão, o filtro "Serviço" dos resultados
   let h = '';
   if (!sm || !g) {
-    h = '<h2 class="ar-tit">' + escHtml(t('arEscolha')) + '</h2><div class="ar-grelha' + (g ? ' com-aberta' : '') + '">' + areas.map(x => {
+    h = '<h2 class="ar-tit">' + escHtml(t(sm ? 'arEscolha' : 'fiArea')) + '</h2><div class="ar-grelha' + (g ? ' com-aberta' : '') + '">' + areas.map(x => {
       const q = _smSubsDe(x).filter(k => activeSectors.has(k)).length;
       return '<button type="button" class="ar-area' + (x === g || (sm && q) ? ' on' : '') + (q ? ' com' : '') + '" data-g="' + x + '"' + (sm ? '' : ' aria-expanded="' + (x === g) + '"') + ' onclick="areaAbre(\x27' + x + '\x27)">' + foto(x) + '<span>' + nome(x) + '</span>' + (q ? '<em>' + q + '</em>' : '') + '</button>';
     }).join('') + '</div>';
   }
-  if (g) {
-    const subs = _smSubsDe(g), aqui = subs.filter(k => activeSectors.has(k)).length, fora = [...activeSectors].filter(k => !subs.includes(k));
+  if (g || form) {
+    // sem área aberta, nos filtros, ficam à mão os trabalhos mais comuns
+    const subs = g ? _smSubsDe(g) : AREAS_COMUNS, aqui = subs.filter(k => activeSectors.has(k)).length, fora = [...activeSectors].filter(k => !subs.includes(k));
     const linha = (k, txt, on) => '<button type="button" class="ar-serv' + (on ? ' on' : '') + '" data-k="' + k + '" role="checkbox" aria-checked="' + on + '" onclick="areaServico(\x27' + k + '\x27)"><span>' + escHtml(txt) + '</span></button>';
     h += (sm ? '<button type="button" class="ar-volta" data-volta onclick="areaAbre(\x27\x27)">' + _SETA_ESQ + '<span>' + escHtml(t('smTodas')) + '</span></button>' : '') +
-      '<section class="ar-sub" style="--i:' + areas.indexOf(g) + '" aria-label="' + nome(g) + '"><div class="ar-cab">' + foto(g) + '<div><h2 class="ar-tit">' + nome(g) + '</h2><p>' + escHtml(!aqui ? t('arVarias') : aqui === 1 ? t('arN1') : _tnFmt(t('arN'), { n: aqui })) + '</p></div>' +
-      (aqui ? '<button type="button" class="ar-limpa" data-k="-" onclick="areaServico(\x27-\x27)">' + escHtml(t('compareClear')) + '</button>' : '') + '</div>' +
+      '<section class="ar-sub" style="--i:' + areas.indexOf(g) + '" aria-labelledby="arSubT"><div class="ar-cab">' + (g ? foto(g) : '') + '<div><h2 class="ar-tit" id="arSubT">' + (g ? nome(g) : escHtml(t('fiTrabalho'))) + '</h2><p>' + escHtml(!aqui ? t(g ? 'arVarias' : 'fiTrabalhoSub') : aqui === 1 ? t('arN1') : _tnFmt(t('arN'), { n: aqui })) + '</p></div>' +
+      (aqui && g ? '<button type="button" class="ar-limpa" data-k="-" onclick="areaServico(\x27-\x27)">' + escHtml(t('compareClear')) + '</button>' : '') + '</div>' +
       '<div class="ar-corpo"><div class="ar-lista">' + subs.map(k => linha(k, sc[k] || k, activeSectors.has(k))).join('') +
-      (subs.length > 1 ? linha('*', _tnFmt(t('arTudo'), { x: sg[g] || SECTOR_HIERARCHY[g].label }), aqui === subs.length) : '') + '</div>' +
+      (g && subs.length > 1 ? linha('*', _tnFmt(t('arTudo'), { x: sg[g] || SECTOR_HIERARCHY[g].label }), aqui === subs.length) : '') + '</div>' +
       (fora.length ? '<div class="ar-fora"><span>' + escHtml(t('arFora')) + '</span>' + fora.map(k => '<button type="button" data-k="' + escHtml(k) + '" aria-label="' + escHtml(_tnFmt(t('pqRetirar'), { x: _smNomeSub(k, sc) })) + '" onclick="areaServico(this.dataset.k)">' + escHtml(_smNomeSub(k, sc)) + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>').join('') + '</div>' : '') + '</div>' +
-      (sm ? '' : '<button type="button" class="bt bt-forte ar-ver" onclick="areaVe(event)"' + (activeSectors.size ? '' : ' disabled') + '></button>') + '</section>';
+      (sm || form ? '' : '<button type="button" class="bt bt-forte ar-ver" onclick="ccChipServ(event)"></button>') + '</section>';
   }
   if (box._html === h) return;
   // o teclado continua no mesmo botão depois de redesenhar
@@ -9082,12 +9105,13 @@ function renderSectorFilters() {
   _arVerTxt();
   if (f) { const b = [...box.querySelectorAll('button')].find(x => (f.k && x.dataset.k === f.k) || (f.g && x.dataset.g === f.g)); if (b) b.focus({ preventScroll: true }); }
 }
-// "Ver 24 empresas": quantas há com o que está escolhido, quando já se sabe onde
+// "Ver 24 empresas", nos filtros e no painel do filtro "Serviço"
 function _arVerTxt() {
-  const b = document.querySelector('#sectorFilters .ar-ver');
-  if (!b) return;
-  const n = activeSectors.size && _temOnde() && !_colEspera && _res ? _res.total : null;
-  b.textContent = n == null ? t('areaVer') : n === 0 ? t('smVer0') : n === 1 ? t('smVer1') : _tnFmt(t('smVerN'), { n: _ccNum(n, 0) });
+  const n = !_colEspera && _res ? _res.total : null;
+  const txt = n == null ? t('areaVer') : n === 0 ? t('smVer0') : n === 1 ? t('smVer1') : _tnFmt(t('smVerN'), { n: _ccNum(n, 0) });
+  document.querySelectorAll('#sectorFilters .ar-ver, #fiVer span').forEach(b => { b.textContent = txt; });
+  const v = document.getElementById('fiVer');
+  if (v) v.classList.toggle('zero', n === 0);
 }
 function areaAbre(g) {
   const antes = _areaAberta, sm = _semMapa();
@@ -9097,7 +9121,7 @@ function areaAbre(g) {
   const box = document.getElementById(sm ? 'smAreas' : 'sectorFilters');
   const b = box && sm && box.querySelector(g ? '[data-volta]' : '[data-g="' + antes + '"]');
   if (b) b.focus({ preventScroll: true });
-  const sub = !sm && box && box.querySelector('.ar-sub');
+  const sub = !sm && !(_naLista() && !_verLista) && box && box.querySelector('.ar-sub');   // nos filtros da Lista o painel está ao lado
   if (sub) sub.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 // Uma atividade (liga e desliga), a área inteira ('*') ou nenhuma desta área ('-')
@@ -9118,17 +9142,6 @@ function areaServico(k) {
   if (k === '-') { const b = document.querySelector('#sectorFilters .ar-serv'); if (b) b.focus({ preventScroll: true }); }
   applyFilters();
 }
-// O botão do painel: fecha as áreas e mostra as empresas
-function areaVe(e) {
-  if (_servAberto()) { ccChipServ(e); return; }
-  if (!_podeMostrar()) { _ondeFalta(); return; }
-  _areaAberta = '';
-  renderSectorFilters();
-  _colTitulo();
-  _ccSide().scrollTop = 0;
-  document.getElementById('ccChipServ').focus({ preventScroll: true });
-}
-window.areaVe = areaVe;
 window.areaAbre = areaAbre;
 window.areaServico = areaServico;
 
@@ -10100,7 +10113,7 @@ function _pesqPoeRaio(sv) {
 // Só o ofício ("canalizador") não diz onde: a localização pedida continua a valer.
 function _pesqNova(val) {
   _suqPedido++; _pesqVez++;
-  _areaAberta = '';
+  if (_verLista) _areaAberta = '';
   const l = val ? _lerPesquisa(val) : null;
   if (val && !(l && !l.limpo && !l.aqui)) {
     if (window._geoToque && _geoPara) { _geoPara(); const g = ++_geoGen; _geoCleanup(g); }
@@ -10143,6 +10156,7 @@ function _pesqSoOficio(ks) {
   activeSectors.clear();
   ks.forEach(k => activeSectors.add(k));
   _keywordFilter = '';
+  if (!_semMapa() && !_verLista) _areaAberta = _ccAreaDe();
   updateSectorActiveStates();
   _pesqAreasSm();
 }
@@ -10207,7 +10221,8 @@ function suggestPickTexto(v) {
   try { _ssRemember({ t: 'texto', label: v }); } catch (_) {}
   _pqSujo = false;
   _hideSuggest();
-  submitUnifiedSearch(v);
+  const feito = submitUnifiedSearch(v);
+  if (!_semMapa()) feito.then(_abreLista);
 }
 window.suggestPickTexto = suggestPickTexto;
 
@@ -10342,16 +10357,14 @@ async function _runApplyFilters() {
   const vez = ++_resVez;
   if (!_semMapa()) {
     _colVoltar = true;
-    if (_ondeDepois && _podeMostrar()) { _ondeDepois = false; _areaAberta = ''; renderSectorFilters(); }
     _ondeGuarda();
     document.getElementById('searchPane').classList.add('a-pesquisar');
-    const pergunta = JSON.stringify(_srvParams());
-    if (pergunta !== _colPergunta) { _colPergunta = pergunta; _vistaNova = _pesqAtiva() && !(_pqRepoe && _pqRepoe.v); _colTrocar(true); }
+    const pergunta = JSON.stringify([_verLista, _srvParams()]);
+    if (pergunta !== _colPergunta) { _colPergunta = pergunta; _vistaNova = _verLista && _pesqAtiva() && !(_pqRepoe && _pqRepoe.v); _colTrocar(true); }
     _pqHistoria();
     try { _colTitulo(); } catch (_) {}
     if (_colEspera) _colAoTopo();
   }
-  if (!_podeMostrar()) { _semOnde(); return; }
   try {
     if (_semMapa()) await _correrSemMapa(vez); else await _correrComMapa(vez);
     if (vez === _resVez) { _erroCarga(null); document.getElementById('searchPane').classList.remove('a-pesquisar'); }   // tira a faixa de um erro anterior
@@ -10369,8 +10382,7 @@ async function _runApplyFilters() {
 async function _correrSemMapa(vez) {
   if (!_smPronto) return;
   const p = _srvFiltros();
-  if (_smExtra.tel) p.tel = 1;
-  if (_smExtra.gerida) p.gerida = 1;
+  for (const k in _smExtra) if (_smExtra[k]) p[k] = 1;
   const [lat, lng] = currentMapCenter;
   Object.assign(p, { clat: _r3(lat), clng: _r3(lng) });
   // Sem local escolhido não há "perto de": o raio só conta depois de haver
@@ -10395,6 +10407,14 @@ async function _correrSemMapa(vez) {
 }
 
 async function _correrComMapa(vez) {
+  if (!_verLista) {   // nos filtros basta saber quantas há; no Mapa, os pins acompanham
+    const [L] = await Promise.all([_srvLista(_srvParams(), 0), _naLista() ? null : _atualizarVista()]);
+    if (vez !== _resVez) return;
+    _res = L;
+    _colTrocar(false);
+    _pintarContagens();
+    return;
+  }
   // sem saber de onde, o servidor põe as destacadas todas à frente: pedem-se mais algumas
   const [L] = await Promise.all([_srvLista(_srvParams(), _naLista() && !_ccSabeOnde() ? 20 : _LIST_PAGE), _naLista() ? null : _atualizarVista()]);
   if (vez !== _resVez) return;
@@ -10409,7 +10429,7 @@ function _naLista() { return !_semMapa() && document.getElementById('searchPane'
 // que o servidor pôs à frente (até 25 km) ficam na faixa dourada; as outras, por baixo.
 function _listaPinta() {
   const L = _res;
-  if (!L) return;
+  if (!L || !_verLista) return;
   let k = 0;
   while (k < L.itens.length && L.itens[k].featured) k++;
   _vista = { total: L.total, destacadas: L.itens.slice(0, k), perto: { naVista: true, acima: k, L: { itens: L.itens.slice(k), total: L.total - k, mais: () => L.mais() } } };
@@ -10467,20 +10487,14 @@ function _destNaZona(bb) {
 async function _atualizarVista() {
   const vez = ++_vistaVez;
   if (!map || _naLista()) return;
-  if (!_podeMostrar()) {   // sem sítio, só o pin da ficha aberta
-    _hxGrupos = [];
-    updateMarkers(companies.filter(x => selectedId != null && x.id === selectedId));
-    _hxApplyClusterData();
-    return;
-  }
   const f = _srvParams(), filtros = _soFiltros(f);
   const bb = _nearbyViewBounds();
   const z = Math.round(map.getZoom());
   const fp = document.getElementById('featPanel');
   const coluna = !!fp && getComputedStyle(fp).display !== 'none';
   const chips = {};
-  for (const k of ['pais', 'areas', 'tel', 'site']) if (filtros[k]) chips[k] = filtros[k];
-  const destP = _srv('pesquisa', { ...chips, dest: 1, n: 100 }).then(r => _juntar(r.itens));
+  for (const k of ['pais', 'areas', 'tel', 'email', 'site']) if (filtros[k]) chips[k] = filtros[k];
+  const destP = !_verLista ? Promise.resolve([]) : _srv('pesquisa', { ...chips, dest: 1, n: 100 }).then(r => _juntar(r.itens));
   const mapaP = bb ? _srv('mapa', { ...filtros, bbox: _bboxVista(bb, 90 / Math.pow(2, z)), z }) : Promise.resolve(null);
 
   // Só as da zona visível; "Mais perto" conta do mesmo sítio que a distância do cartão
@@ -10492,6 +10506,7 @@ async function _atualizarVista() {
   if (coluna) Object.assign(base, { semdest: 1, destprimeiro: 0 });
   const naZona = _destNaZona(bb);
   const pertoP = (async () => {
+    if (!_verLista) return null;
     const destacadas = (await destP).filter(naZona);
     let acima = coluna && bb ? destacadas.filter(c => _naVista(bb, c)).length : 0;
     // há destacadas à vista: só contam as que passam em todos os filtros
@@ -10504,7 +10519,7 @@ async function _atualizarVista() {
   })();
 
   const [todasDest, m, perto] = await Promise.all([destP, mapaP, pertoP]);
-  if (vez !== _vistaVez || !perto) return;
+  if (vez !== _vistaVez || (!perto && _verLista)) return;
   if (m) {
     let pins = _juntar(m.itens);
     // a empresa da ficha aberta fica sempre com o seu pin
@@ -10516,6 +10531,7 @@ async function _atualizarVista() {
     updateMarkers(pins);
     _hxApplyClusterData();
   }
+  if (!perto) return;   // o passo dos filtros: só os pins
   // Com a ficha aberta o mapa aproxima-se da empresa e a lista ficava só
   // com ela ("1 · 0,0 km"): mantém-se a de antes; o closeDetail refresca-a.
   if (_vista && document.body.classList.contains('dp-aberto')) { if (_colEspera) { _colTrocar(false); _colTitulo(); } return; }
@@ -10641,9 +10657,10 @@ function updateMarkers(filtered) {
   _visibleMarkerIds = newIds;
 }
 
-function clearAllFilters(semAviso) {
-  // o sítio não é um filtro: fica (tira-se no × do "Onde?")
+// Volta aos filtros, vazios. `comSitio`: o sítio fica (o logótipo)
+function clearAllFilters(semAviso, comSitio) {
   _nomeLarga();
+  _verLista = false;
   _pesqRaioAntes = null;
   _pqSujo = false;
   _areaAberta = '';
@@ -10660,6 +10677,7 @@ function clearAllFilters(semAviso) {
   const _ir = document.getElementById('ignoreRadius');
   if (_ir && _ir.checked) { _ir.checked = false; toggleIgnoreRadius(); }
   updateRadius(100);
+  if (!_semMapa()) { if (!comSitio) _ondeTira(true); _ccFechaPops(); _ccSide().scrollTop = 0; }
   renderTagCloud();
   updateSectorActiveStates();
   applyFilters.now();
@@ -10703,7 +10721,7 @@ async function _vistaMuda(lista) {
   _ccLimpaPin();
   _colVoltar = true;
   if (lista) { _listaPinta(); return true; }
-  _colTrocar(true);
+  if (_verLista) _colTrocar(true);
   map.invalidateSize();
   const aberta = document.body.classList.contains('dp-aberto');
   if (!window._mapEverShown) _mapaPrimeiraVista();
@@ -11124,12 +11142,9 @@ var _colVoltar = false;
 function _colAoTopo() {
   if (!_colVoltar) return;
   _colVoltar = false;
-  if (_areaAberta) return;   // ainda se escolhem atividades: a página não foge de baixo do rato
-  const side = _ccSide(), feat = document.getElementById('colTopo');
-  if (!side || !feat) return;
-  const s = side.getBoundingClientRect(), antes = feat.previousElementSibling;   // o que está por cima diz onde o cabeçalho pertence
-  const y = document.documentElement.classList.contains('hx-pesq') || !antes ? 0 : (antes.getBoundingClientRect().bottom - s.top) / (s.height / side.offsetHeight || 1) + side.scrollTop;
-  if (side.scrollTop > y) side.scrollTop = y;
+  if (!_verLista || _areaAberta) return;   // ainda se escolhe: a página não foge de baixo do rato
+  const side = _ccSide();
+  if (side && side.scrollTop) side.scrollTop = 0;
 }
 function renderNearbyPanel() {
   const listEl = document.getElementById('nearbyList');
@@ -11533,9 +11548,9 @@ window._ccPinSobre = _ccPinSobre;
 
 // ── Cabeçalho dos resultados (computador): ordem e filtros ────────────────────
 // Tudo no servidor: pins, contagens e listas batem certo. "Serviço" abre as áreas,
-// "Distância" e "Ordenar" abrem uma lista (#ccMenu); telefone e site são botões, que se
+// "Distância" e "Ordenar" abrem uma lista (#ccMenu); telefone, email e site são botões, que se
 // ligam e desligam num clique. As cores (classes f-) são as do CSS.
-var _ccFiltros = { tel: false, site: false };
+var _ccFiltros = { tel: false, email: false, site: false };
 function ccFiltra(k) {
   _ccFiltros[k] = !_ccFiltros[k];
   _ccFechaPops();
@@ -11563,6 +11578,8 @@ const _CC_ICOS = {
   nota: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/>',
   nome: '<path d="M4 11V6.5a2.5 2.5 0 0 1 5 0V11M4 8.5h5M4 14h5l-5 6h5M16 5v14M12.5 15.5 16 19l3.5-3.5"/>',
   tel: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  email: '<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+  site: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>',
   gerida: '<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 11-5.7M15.5 19l2 2 4-4.5"/>',
 };
 var _ccMenuDe = '';   // 'raio' | 'ordem' | ''
@@ -11701,12 +11718,12 @@ function _ccChipsSync() {
   // o desenho da área escolhida (só uma); senão, a chave
   const areas = Object.keys(SECTOR_HIERARCHY).filter(g => _smSubsDe(g).some(k => activeSectors.has(k))), ico = document.querySelector('#ccChipServ > i'), qual = areas.length === 1 ? SECTOR_HIERARCHY[areas[0]].icon : '';
   if (ico && (ico.dataset.de || '') !== qual) { ico.dataset.de = qual; ico.innerHTML = qual ? '<i data-lucide="' + qual + '"></i>' : _CC_ICO(_CC_ICOS.serv); if (qual) refreshLucide(); }
-  bar.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', _ccFiltros[b.dataset.f]));
+  document.querySelectorAll('#ccChips [data-f], #colFiltros [data-f]').forEach(b => b.setAttribute('aria-pressed', _ccFiltros[b.dataset.f]));
   cel('ccChipOrdem', t(_CC_ORDENS[_ccOrdem()]), false, _ccMenuDe === 'ordem');
   // "Limpar tudo" só quando há mais do que um filtro: um só tira-se no seu ×
   const v0 = document.getElementById('colVolta'), lt = document.getElementById('colLimpa');
-  v0.hidden = !document.documentElement.classList.contains('hx-pesq');
-  lt.hidden = (q || _keywordFilter ? 1 : 0) + (todo ? 0 : 1) + Object.values(_ccFiltros).filter(Boolean).length < 2;
+  v0.hidden = !_verLista;
+  lt.hidden = (q || _keywordFilter ? 1 : 0) + (_ccLugar || window._countryFilter ? 1 : 0) + (todo ? 0 : 1) + Object.values(_ccFiltros).filter(Boolean).length < 2;
   v0.parentElement.hidden = v0.hidden && lt.hidden;
 }
 // Fecha os popovers ao clicar fora e com Escape (o foco volta ao chip)
@@ -12571,6 +12588,8 @@ async function openDetail(id) {
 function _sizeDetailPanel() {
   const panel = document.getElementById('detailPanel');
   if (!panel) return;
+  const k = _verLista ? 'dpVoltar' : 'mkAnterior';
+  document.querySelectorAll('.dp-volta span, .ds-volta span').forEach(e => { e.setAttribute('data-i18n', k); e.textContent = t(k); });
   const clear = () => { panel.style.removeProperty('--dp-w'); panel.style.removeProperty('--dp-right'); document.body.classList.remove('dp-coluna'); _dpColuna(); };
   if (window.innerWidth <= 1023) { siteFecha(); clear(); return; }
   const homeEl = document.getElementById('tab-home');
@@ -14646,7 +14665,7 @@ else setTimeout(showCookieBannerIfNeeded, 800);
 // ── GEOLOCATION ────────────────────────────────────────────────────────────────
 let userLocationMarker = null;
 let _locationObtained  = false;
-var _geoInProgress     = false;   // var: _ondeSync corre antes desta linha
+var _geoInProgress     = false;   // var: _filtrosPinta pode correr antes desta linha
 // Generation counter — incremented on every call. Callbacks compare their
 // captured generation to the current one; stale results are discarded.
 // This lets a user tap always override a pending auto-detect without blocking.
@@ -14709,7 +14728,7 @@ function _geoCleanup(gen) {
   // Only clear flags if this callback belongs to the CURRENT request
   if (gen !== _geoGen) return false; // stale — caller should discard result
   _geoInProgress = false;
-  setTimeout(_ondeChegou, 0);   // depois de quem chamou guardar a localização
+  setTimeout(_pqSync, 0);   // depois de quem chamou guardar a localização
   const b  = document.getElementById('btnLocate');
   const b2 = document.getElementById('btnMyLocation');
   if (b)  { b.classList.remove('locating');  b.title = t('ccMinhaLoc'); }
@@ -14737,7 +14756,7 @@ function detectUserLocation(auto = false) {
   window._geoToque = !auto;  // pedido por um toque: uma pesquisa nova anula-o
   const myGen = _geoGen;
   _geoInProgress = true;
-  _ondeSync();
+  _pqSync();
 
   // Show loading state on both locate buttons
   const btn   = document.getElementById('btnLocate');
@@ -14755,7 +14774,7 @@ function detectUserLocation(auto = false) {
     // Nem a terra se sabe (computador sem Wi-Fi, VPN): não se finge que sim
     if (erro > GPS_VAGA) {
       if (_locationObtained) acende();
-      if (!auto) { showToast(t('toastLocVaga')); const o = document.getElementById('searchOnde'); if (o) o.focus(); }
+      if (!auto) { showToast(t('toastLocVaga')); _ondeFoca(); }
       return;
     }
     const antes = dada;
@@ -14929,7 +14948,7 @@ function closeGeoHelp() {
 // Recusada a localização, o caminho é escrever a terra
 function geoEscreve() {
   closeGeoHelp();
-  if (_semMapa()) { if (_smTela !== 'filtros') _smMostrar('filtros'); _smCampo('onde').focus(); } else ondeEscreve();
+  if (_semMapa()) { if (_smTela !== 'filtros') _smMostrar('filtros'); _smCampo('onde').focus(); } else _ondeFoca();
 }
 window.geoEscreve = geoEscreve;
 
@@ -16783,6 +16802,7 @@ function openSectorLanding(sector) {
   // Activate the sector filter instead of building a separate page
   activeSectors.clear();
   activeSectors.add(sector);
+  _verLista = true;
   applyFilters.now();
   history.replaceState(null, '', '#setor/' + encodeURIComponent(sector));
   document.title = sector + ' — Hivex';
@@ -18319,8 +18339,8 @@ function _renderSearchSuggest(val) {
   _sugT = setTimeout(() => _sugerir(box, val, vez), 220);
 }
 // "Onde?": perto de mim, as terras do catálogo e os países
-function _ondeSugerir(val) {
-  const input = document.getElementById('searchOnde');
+function _ondeSugerir(val, campo) {
+  const input = campo || document.getElementById('searchOnde');
   if (!input) return;
   const box = _sugCaixa(input), q = _pesqNorm(val || '');
   clearTimeout(_sugT);
@@ -18345,19 +18365,19 @@ function _ondeSugerir(val) {
     box.style.display = box.innerHTML ? 'block' : 'none';
   }, 200);
 }
-// Escolher o lugar pesquisa logo, com o serviço que já estiver escrito
+// Escolher o lugar preenche os filtros (nos resultados, pesquisa logo), com o serviço que já estiver escrito
 function suggestPickOnde(l, lat, lng) {
   _ssRemember({ t: 'city', label: l, lat, lng });
   document.getElementById('searchOnde').value = l;
   _pqSabe.onde = { txt: l, lat, lng };
   _pqSujo = true;
-  pesqEnviar();
+  pesqEnviar(true);
 }
 function suggestPickPais(cc) {
   document.getElementById('searchOnde').value = _paisNome(cc);
   _pqSabe.onde = null;
   _pqSujo = true;
-  pesqEnviar();
+  pesqEnviar(true);
 }
 Object.assign(window, { _ondeSugerir, suggestPickOnde, suggestPickPais });
 let _sugT = null, _sugVez = 0;
@@ -18410,10 +18430,12 @@ function suggestPickSector(key) {
   u.value = nome;
   _pqSabe.oque = { txt: nome, ks: [key] };
   _pqSujo = true;
-  pesqEnviar();
+  pesqEnviar(true);
 }
 function suggestPickCompany(id, nome) {
   try { const n = nome || (companies.find(x => x.id === id) || {}).name; if (n) _ssRemember({ t: 'company', id: id, label: n.slice(0, 40) }); } catch (_) {}
+  const u = document.getElementById('searchUnified');
+  if (u && !_semMapa()) { u.value = _pqTxtOque(); _pqSujo = _pqPorEnviar(); }   // o que se escreveu serviu para a encontrar
   _hideSuggest(); openDetail(id);
 }
 window.suggestPickCity = suggestPickCity;
@@ -19415,6 +19437,13 @@ window.addEventListener('offline', () => { if (!companies.length) _offlineBanner
   if (el) el.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.isComposing && !e.defaultPrevented) { e.preventDefault(); el.blur(); pesqEnviar(); }
   });
+});
+// Nos filtros, sair de um campo também conta (e continua-se nos filtros)
+['searchUnified', 'searchOnde', 'fiOnde'].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (id === 'fiOnde') el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing && !e.defaultPrevented) { e.preventDefault(); el.blur(); } });
+  el.addEventListener('blur', () => { if (!_verLista && _pqSujo && _pqPorEnviar()) pesqEnviar(true); });
 });
 
 // (Removido o auto-centro por IP: a geolocalização do IP cai muitas vezes na
@@ -20542,10 +20571,10 @@ Object.assign(window, {
 // ══ SEM MAPA: telemóveis e tablets (pedido do dono, 2026-10-30) ══════════════
 // Até 1024px de largura no arranque (classe hx-sem-mapa no <html>, posta no
 // <head>) não há mapa: o MapLibre não arranca. Como no idealista (pedido do dono,
-// 01/01/2027), o 1.º ecrã tem só os dois campos do computador — "O que precisa?" e
-// "Onde?" — e as áreas; "Ver N empresas" abre a lista: as destacadas primeiro
-// (decisão do dono) e depois por proximidade ao ponto escolhido, dentro do raio. A
-// distância e os outros filtros estão junto da lista. Os filtros são os do
+// 01/01/2027), o 1.º ecrã tem só os filtros — "O que precisa?", "Onde?", a distância, o
+// contacto e as áreas —, todos opcionais; "Ver N empresas" abre a lista: as destacadas
+// primeiro (decisão do dono) e depois por proximidade ao ponto escolhido, dentro do raio.
+// A distância e o contacto mudam-se também junto da lista. Os filtros são os do
 // computador (activeSectors, radiusSlider, currentMapCenter); muda só o ecrã. A
 // pílula do topo da lista e o "voltar" do telemóvel regressam à pesquisa (history).
 // O #smApp, com o título e um esqueleto dos filtros, já vem no index.html
@@ -20553,7 +20582,7 @@ Object.assign(window, {
 function _semMapa() { return document.documentElement.classList.contains('hx-sem-mapa'); }
 
 // [km, valor do radiusSlider] — o slider é logarítmico (sliderToKm); 0 = todo o país
-const _SM_RAIOS = [[5, 0], [10, 15], [25, 35], [50, 50], [100, 65], [0, 100]];
+var _SM_RAIOS = [[5, 0], [10, 15], [25, 35], [50, 50], [100, 65], [0, 100]];
 const _SM_PAGINA = 12;
 // var (e não let): o _runApplyFilters e o showTab podem chamar este bloco
 // antes de ele correr no arranque — _smPronto diz quando já está montado
@@ -20562,7 +20591,7 @@ var _smTela = 'filtros';
 var _smOnde = null;          // { label, lat, lng, fonte: 'gps' | 'local', cc }
 var _smRes = null;           // a resposta do servidor: { total, itens, mais() }
 var _smMostradas = 0;
-var _smExtra = { tel: false, gerida: false };
+var _smExtra = { tel: false, email: false, site: false, gerida: false };
 var _smSugT = null;
 var _smGpsGen = 0, _smGpsPara = null;
 
@@ -20627,15 +20656,6 @@ function _smDefinirOnde(o, semAplicar) {
 }
 // Os dois campos mostram o que está pedido; enquanto alguém escreve (_smSujo), não lhes mexe
 var _smSujo = { oque: false, onde: false };
-var _smFalta = false;   // quis ver as empresas sem dizer onde
-function _smOndeFalta() {
-  _smFalta = true;
-  if (_smTela !== 'filtros') _smMostrar('filtros');
-  _smCampos();
-  const o = _smCampo('onde');
-  o.closest('.sm-pesq').scrollIntoView({ block: 'nearest' });
-  o.focus({ preventScroll: true });
-}
 const _smCampo = qual => document.getElementById(qual === 'oque' ? 'smServico' : 'smLocal');
 function _smOndeTxt() {
   if (!_smOnde) return '';
@@ -20654,12 +20674,6 @@ function _smCampos() {
   document.getElementById('smXonde').hidden = !o.value;
   document.getElementById('smPerto').classList.toggle('on', !!(_smOnde && _smOnde.fonte === 'gps'));
   // para quem ouve a página: o que ficou escolhido
-  const falta = !_podeMostrar(), erro = falta && _smFalta;
-  if (!falta) _smFalta = false;
-  document.getElementById('smObrig').hidden = !falta;
-  document.getElementById('smFaltaTxt').hidden = !erro;
-  o.closest('.sm-c').classList.toggle('falta', erro);
-  o.setAttribute('aria-invalid', erro);
   const el = document.getElementById('smOndeAtual'), txt = [_pqTxtOque(), _smOndeTxt()].filter(Boolean).join(' · ');
   if (el && el.textContent !== txt) el.textContent = txt;
 }
@@ -20862,9 +20876,8 @@ function _smSetoresMudaram() {
   if (_smTela === 'resultados') _smCabecalho();
 }
 
-// ── Filtros da lista: distância e duas caixas ──
-function _smHtmlRaios() {
-  if (!_smOnde) return '';   // sem saber de onde, a distância não quer dizer nada
+// ── A distância e o contacto, no 1.º ecrã e junto da lista ──
+function _smRaioOps() {
   const v = _smSlider();
   // a distância marcada é a mais próxima do raio atual (o slider pode ter outro valor)
   let marcado = 100;
@@ -20872,25 +20885,35 @@ function _smHtmlRaios() {
     let dmin = Infinity;
     for (const [km, sv] of _SM_RAIOS) if (km && Math.abs(sv - v) < dmin) { dmin = Math.abs(sv - v); marcado = sv; }
   }
-  return _CC_ICO(_CC_ICOS.perto) + '<select class="sm-chip sm-dist' + (marcado < 100 ? ' on' : '') + '" aria-label="' + escHtml(t('smDist')) + '" onchange="_smRaio(Number(this.value))">' + _SM_RAIOS.map(([km, sv]) =>
-    '<option value="' + sv + '"' + (sv === marcado ? ' selected' : '') + '>' + escHtml(km ? String(t('ccAteKm')).replace('{x}', km + ' km') : t('smTodoPais')) + '</option>').join('') + '</select>';
+  return [marcado, _SM_RAIOS.map(([km, sv]) => '<option value="' + sv + '"' + (sv === marcado ? ' selected' : '') + '>' + escHtml(km ? String(t('ccAteKm')).replace('{x}', km + ' km') : t('smTodoPais')) + '</option>').join('')];
+}
+function _smHtmlRaios() {
+  if (!_smOnde) return '';   // sem saber de onde, a distância não quer dizer nada
+  const [marcado, ops] = _smRaioOps();
+  return _CC_ICO(_CC_ICOS.perto) + '<select class="sm-chip sm-dist' + (marcado < 100 ? ' on' : '') + '" aria-label="' + escHtml(t('smDist')) + '" onchange="_smRaio(Number(this.value))">' + ops + '</select>';
 }
 function _smPintaRaio() {
+  const f = document.getElementById('smDistancia');
+  if (f) {
+    f.innerHTML = _smOnde ? _smRaioOps()[1] : '<option>' + escHtml(t('fiRaioSem')) + '</option>';
+    f.disabled = !_smOnde;
+  }
   const b = document.getElementById('smRaios');
   if (!b) return;
   const foco = b.contains(document.activeElement);
   b.innerHTML = _smHtmlRaios();
   if (foco && b.lastChild) b.lastChild.focus();
 }
+const _SM_CONTACTOS = [['tel', 'ccTel'], ['email', 'ccEmail'], ['site', 'ccSite']];
+const _smHtmlExtra = (k, r, f) => '<button type="button" class="sm-chip ' + f + (_smExtra[k] ? ' on' : '') + '" data-x="' + k + '" aria-pressed="' + _smExtra[k] + '" onclick="_smExtraMuda(\'' + k + '\')">' + _CC_ICO(_CC_ICOS[k]) + escHtml(t(r)) + '</button>';
 function _smRaio(sv) {
   _expandRadiusTo(sv);
   _smGuardar();
   _smPintaRaio();
 }
-function _smExtraMuda(k, btn) {
+function _smExtraMuda(k) {
   _smExtra[k] = !_smExtra[k];
-  btn.classList.toggle('on', _smExtra[k]);
-  btn.setAttribute('aria-pressed', _smExtra[k]);
+  document.querySelectorAll('#smApp [data-x="' + k + '"]').forEach(b => { b.classList.toggle('on', _smExtra[k]); b.setAttribute('aria-pressed', _smExtra[k]); });
   applyFilters();
 }
 
@@ -20913,7 +20936,6 @@ function _smAtualizarBotao() {
   if (!b) return;
   const carregado = !!_smRes;
   const n = carregado ? _smRes.total : 0;
-  if (!_podeMostrar() && !window._cargaFalhou) { b.disabled = false; b.textContent = t('smVerOnde'); b.classList.remove('sm-ver-zero'); return; }
   b.disabled = !carregado && !window._cargaFalhou;
   b.textContent = !carregado && window._cargaFalhou ? t('retryBtn') : !carregado ? t('smACarregar') : n === 0 ? t('smVer0') : n === 1 ? t('smVer1') : _tnFmt(t('smVerN'), { n: n.toLocaleString(_tnLocale()) });
   b.classList.toggle('sm-ver-zero', carregado && n === 0);
@@ -20992,7 +21014,7 @@ function _smRenderFiltros() {
   if (tit.textContent !== t('smTitulo')) tit.textContent = t('smTitulo');
   while (cab.nextSibling) cab.nextSibling.remove();
   const x = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
-  const campo = (qual, id, rot, ph, sug, extra) => '<div class="sm-c sm-c-' + qual + '"><label for="' + id + '">' + escHtml(t(rot)) + (qual === 'onde' ? '<em class="obrig" id="smObrig" hidden>' + escHtml(t('ondeObrig')) + '</em>' : '') + '</label>' +
+  const campo = (qual, id, rot, ph, sug, extra) => '<div class="sm-c sm-c-' + qual + '"><label for="' + id + '">' + escHtml(t(rot)) + '</label>' +
     '<input id="' + id + '" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="' + escHtml(t(ph)) + '" oninput="_smEscreve(\'' + qual + '\',this)" onblur="_smSai(\'' + qual + '\',this)" onkeydown="if(event.key===\'Enter\'&&!event.isComposing){event.preventDefault();this.value.trim()?_smEscolher(this.value,\'' + qual + '\'):this.blur()}"/>' +
     '<button type="button" class="pq-x" id="smX' + qual + '" onclick="_smLimpa(\'' + qual + '\')" aria-label="' + escHtml(t('compareClear')) + '" hidden>' + x + '</button>' + (extra || '') + '</div>' +
     // tocar numa sugestão não tira o foco ao campo: senão o texto a meio contava como pesquisa
@@ -21002,7 +21024,9 @@ function _smRenderFiltros() {
       '<div class="sm-pesq-c">' + campo('oque', 'smServico', 'pqOque', 'pqOquePh', 'smSugO') + '</div>' +
       '<div class="sm-pesq-c">' + campo('onde', 'smLocal', 'smOnde', 'pqOndePh', 'smSug',
         '<button type="button" class="pq-loc" id="smPerto" onclick="_smGps(\'toque\')" aria-label="' + escHtml(t('ccMinhaLoc')) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>') + '</div>' +
-      '<p class="sm-falta" id="smFaltaTxt" role="alert" hidden>' + escHtml(t('ondeFalta')) + '</p><p class="sr-only" id="smOndeAtual" aria-live="polite"></p></div>' +
+      '<div class="sm-c sm-c-dist"><label for="smDistancia">' + escHtml(t('ccDistancia')) + '</label><select id="smDistancia" onchange="_smRaio(Number(this.value))"></select></div>' +
+      '<div class="sm-cont" role="group" aria-labelledby="smContT"><span id="smContT">' + escHtml(t('fiContacto')) + '</span>' + _SM_CONTACTOS.map(([k, r]) => _smHtmlExtra(k, r, 'f-cont')).join('') + '</div>' +
+      '<p class="sr-only" id="smOndeAtual" aria-live="polite"></p></div>' +
     '<div class="areas" id="smAreas"></div>' +
     '<button type="button" class="ini-ajuda" onclick="openRecs()"><span>' + escHtml(t('iniAjuda')) + '</span><i data-lucide="chevron-right"></i></button>' +
     '<p class="sm-dono">' + escHtml(t('authOwnerHint')) + ' <button type="button" class="auth-link" onclick="startCompanyFlow()">' + escHtml(t('smDonoCta')) + '</button></p>' +
@@ -21020,7 +21044,7 @@ function _smRenderResultados() {
     '<div class="sm-res-topo"><button type="button" class="sm-pil" onclick="_smVerFiltros()"><i data-lucide="search"></i><span><span class="sr-only">' + escHtml(t('smMudar')) + ': </span><strong id="smPilS"></strong><small id="smPilL"></small></span></button>' +
     '<button type="button" class="sm-guardar" id="smGuardar" onclick="_smGuardarPesquisa(this)" title="' + escHtml(t('smGuardar')) + '" aria-label="' + escHtml(t('smGuardar')) + '"><i data-lucide="bell"></i><span>' + escHtml(t('smGuardarCurto')) + '</span></button></div>' +
     '<div class="sm-filtros"><span id="smRaios" class="f-raio">' + _smHtmlRaios() + '</span>' +
-    [['tel', 'ccComTel', 'f-cont'], ['gerida', 'tnBadgeClaimed', 'f-alv']].map(([k, r, f]) => '<button type="button" class="sm-chip ' + f + (_smExtra[k] ? ' on' : '') + '" aria-pressed="' + _smExtra[k] + '" onclick="_smExtraMuda(\'' + k + '\',this)">' + _CC_ICO(_CC_ICOS[k]) + escHtml(t(r)) + '</button>').join('') + '</div>' +
+    _SM_CONTACTOS.map(([k, r]) => _smHtmlExtra(k, r, 'f-cont')).join('') + _smHtmlExtra('gerida', 'tnBadgeClaimed', 'f-alv') + '</div>' +
     '<p class="sm-res-n"><strong id="smResN"></strong> <span id="smResOrdem"></span></p>' +
     '<div class="sm-lista" id="smLista"></div>' +
     '<div class="sm-fim" id="smFim" hidden><p>' + escHtml(t('smFimTitulo')) + '</p>' +
@@ -21041,7 +21065,6 @@ function _smMostrar(tela) {
 }
 function _smVerResultados() {
   if (window._cargaFalhou) { retryLoadCompanies(); return; }
-  if (!_podeMostrar()) { _smOndeFalta(); return; }
   _ev('lista');
   if (_smTela !== 'resultados') { try { history.pushState({ sm: 'resultados' }, ''); } catch (_) {} }
   _smMostrar('resultados');
@@ -21116,11 +21139,12 @@ function _smIniciar() {
 }
 _smIniciar();
 // Computador: o sítio da última visita, antes do primeiro pedido
-if (!_semMapa()) {
-  _ondeRepoe();
-  _ondeEspera = !_ccLugar && !window._countryFilter && _ondeLe().fonte === 'gps' && !!navigator.geolocation && !!navigator.permissions;
-  if (_ondeEspera) setTimeout(_ondeChegou, 12000);
-}
+if (!_semMapa()) _ondeRepoe();
+// Recarregar a página, ou voltar a ela vindo de outro site, não perde a pesquisa
+try {
+  const f = _pqAoAbrir;
+  if (f && !_semMapa() && location.pathname === '/' && !location.hash) { _pqPoe(f); if (_ccSabeOnde()) { currentMapCenter = _ccRef(); radiusCircle.setLatLng(currentMapCenter); } }
+} catch (_) {}
 
 Object.assign(window, {
   _semMapa, _smGps, _smEscreve, _smSai, _smLimpa, _smEscolher, _smServicoSug, _smRaio, _smExtraMuda,

@@ -4597,7 +4597,7 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 .hxc-esq{height:190px;border:1px solid var(--border);border-radius:var(--rad-md);background:linear-gradient(var(--border),var(--border)) 18px 18px/96px 96px no-repeat,linear-gradient(var(--border),var(--border)) 132px 24px/46% 17px no-repeat,linear-gradient(var(--border),var(--border)) 132px 58px/30% 14px no-repeat,var(--surface)}
 
 /* ── computador ── */
-.ini,.col-topo,.col-pe{display:none}
+.ini,.fi,.fi-pe,.col-topo,.col-pe{display:none}
 #featPanel.feat-sem{display:none !important}
 @media (min-width:1025px){
   /* barra recolhida: o que foi pedido, numa linha */
@@ -4606,12 +4606,10 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   #searchPane > .filter-sidebar{position:relative;border-right:1px solid var(--border) !important;background:var(--bg)}
   #searchPane > .filter-sidebar > .filter-result{display:none}
   .ini{display:block;padding:20px 16px 0;background:var(--surface)}
-  html.hx-pesq .ini{display:none}
   .ini h1{margin:0;font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-.015em;color:var(--text);text-wrap:balance}
   .ini-prova{min-height:25px;margin:4px 0 0;font-size:17px;line-height:1.45;color:var(--text-secondary);text-wrap:pretty}
   /* cabeçalho dos resultados: preso ao topo enquanto se rola */
   .col-topo{display:block;position:sticky;top:0;z-index:30;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--surface)}
-  html:not(.hx-pesq) .col-topo{margin-top:8px;border-top:1px solid var(--border)}
   .col-cab h2{margin:0;font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.015em;color:var(--text);text-wrap:balance;font-variant-numeric:tabular-nums}
   .col-cab p{margin:2px 0 0;font-size:17px;line-height:1.35;color:var(--text-secondary);font-variant-numeric:tabular-nums}
   .col-cab p:empty{display:none}
@@ -4664,7 +4662,7 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   .cc-tipo[aria-pressed="true"]::after{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/20px no-repeat}
   :is(.cc-cel,.cc-tipo,.cc-x,.col-volta,.col-limpa):focus-visible{outline:3px solid var(--primary);outline-offset:2px}
   /* coluna estreita: com serviço e distância escolhidos, os três botões passam à fila de baixo */
-  @container (max-width:600px){html.hx-pesq .cc-tipos{flex-basis:100%}}
+  @container (max-width:600px){.cc-tipos{flex-basis:100%}}
   @container (max-width:520px){.cc-barra{gap:6px}.cc-tipos{gap:6px}.cc-tipo{gap:6px;padding:0 8px}.cc-tipo svg{width:18px;height:18px}}
   /* lista do Ordenar e círculos da Distância */
   .cc-menu{position:absolute;z-index:45;width:max-content;max-width:calc(100% - 32px);padding:6px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:0 12px 32px rgba(15,23,42,.18)}
@@ -4732,20 +4730,14 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   #searchPane.vista-lista .view-toggle-bar{right:24px;box-shadow:none}
   .view-toggle-btn[aria-busy="true"]{opacity:.55;cursor:progress}
   #searchPane.vista-lista .ini{position:sticky;top:0;z-index:15;min-height:104px;padding:20px 450px 0 24px;background:var(--surface)}   /* preso ao topo: por baixo do Lista | Mapa não passa nada */
-  #searchPane.vista-lista > .filter-sidebar:not(.cc-serv-aberto) .areas{padding:14px 24px 0}
-  #searchPane.vista-lista > .filter-sidebar:not(.cc-serv-aberto) .ar-grelha{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
-  #searchPane.vista-lista > .filter-sidebar:not(.cc-serv-aberto) .ar-area{height:96px;padding:9px 11px}
-  #searchPane.vista-lista > .filter-sidebar:not(.cc-serv-aberto) .ar-lista{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-  #searchPane.vista-lista .ini-ajuda{padding:0 24px}
   #searchPane.vista-lista .col-topo{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:10px 16px;flex:none;min-height:104px;padding:12px 450px 12px 24px}   /* à direita fica o Lista | Mapa */
   #searchPane.vista-lista :is(#colCima,.col-l1){display:contents}
   /* 1.ª linha: voltar às áreas, o título e limpar tudo; 2.ª: os filtros */
   #searchPane.vista-lista .col-l0:not([hidden]){display:contents}
   #searchPane.vista-lista .col-volta:not([hidden]){display:inline-flex;min-height:48px;margin:0;padding:0 16px 0 8px;border:1.5px solid #cbd5e1;border-radius:12px;background:var(--surface)}
   [data-theme="dark"] #searchPane.vista-lista .col-volta{border-color:#475569}
-  #searchPane.vista-lista .col-limpa{order:2;margin:0}
+  #searchPane.vista-lista #colLimpa{order:2;margin:0}
   #searchPane.vista-lista .col-cab{order:1;flex:1 1 40%}
-  html:not(.hx-pesq) #searchPane.vista-lista .col-cab{flex:0 1 auto}
   #searchPane.vista-lista .cc-barra{order:3;flex:1 0 100%;align-items:center;margin:0}
   #searchPane.vista-lista #ccChipOrdem{margin-left:8px}
   #searchPane.vista-lista .cc-par{flex:0 1 auto}
@@ -4873,38 +4865,7 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 .bn-abre{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
 .bn-abre:focus-visible{outline:3px solid #2563eb;outline-offset:-4px}
 
-/* o sítio é obrigatório: o quadro do início (computador) e o aviso dos campos */
-.onde{display:none}
-.obrig{margin-left:8px;color:#b45309;font-size:14px;font-style:normal;font-weight:600}
-.obrig[hidden]{display:none}
 .pq-campo input.pq-aqui::placeholder{color:#0f172a;font-weight:600}
-.pq-campo.falta{box-shadow:inset 0 0 0 2.5px #dc2626}
-.sm-c.falta{border-color:#dc2626;box-shadow:0 0 0 1px #dc2626}
-.sm-falta{margin:6px 2px 0;color:#b91c1c;font-size:16px;font-weight:600;line-height:1.35}
-.sm-falta[hidden]{display:none}
-[data-theme="dark"] .sm-pesq .obrig{color:#fbbf24}
-[data-theme="dark"] .sm-falta,[data-theme="dark"] .onde.erro p{color:#fca5a5}
-@media (min-width:1025px){
-  .hx-sem-onde .onde{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:16px 16px 4px;padding:18px 20px;border:2px solid var(--fc);border-radius:14px;background:var(--fb)}
-  .hx-sem-onde :is(#featPanel,#nearbyPanel,#colVazia,.col-topo,.col-varias,.col-esq){display:none !important}
-  .hx-sem-onde #searchPane > .filter-sidebar{background:var(--surface)}
-  .hx-sem-onde #searchPane.vista-lista .onde{margin-inline:24px}
-  .onde > i{flex:none;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:12px;background:var(--fc);color:#fff}
-  .onde > i svg{width:32px;height:32px}
-  .onde-txt{flex:1 1 240px;min-width:0}
-  .onde h2{margin:0;font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.015em;color:var(--text)}
-  .onde p{margin:3px 0 0;font-size:18px;line-height:1.4;color:var(--text-secondary);text-wrap:pretty}
-  .onde-acoes{display:flex;flex-wrap:wrap;gap:10px;flex:0 1 auto}
-  .onde .bt{min-height:54px;padding:0 20px;font-size:18px}
-  .onde .bt svg{width:24px;height:24px}
-  .onde .bt-sec{border-color:var(--fl)}
-  .onde [aria-busy="true"] svg{animation:pqGira 1s linear infinite}
-  .onde.erro{border-color:#dc2626}
-  .onde.erro p{color:#b91c1c;font-weight:600}
-  @media (prefers-reduced-motion:reduce){.onde [aria-busy="true"] svg{animation:none;opacity:.5}}
-  #searchPane:not(.vista-lista) .onde-acoes{flex:1 1 100%}
-  #searchPane:not(.vista-lista) .onde-acoes .bt{flex:1 1 220px}
-}
 
 /* áreas e serviços (coluna do computador e 1.º ecrã do telemóvel) */
 .ar-tit{margin:0 0 10px;font-size:18px;font-weight:600;line-height:1.3;color:var(--text)}
@@ -4958,15 +4919,107 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 @media (min-width:1025px){
   .areas{display:block;padding:14px 16px 0;background:var(--surface)}
   .ar-sub{display:flex;flex-direction:column;margin-top:18px;scroll-margin-bottom:20px}
-  /* na Lista há largura: o botão fica no cimo do painel, sempre à vista; no Mapa fica no fundo */
-  #searchPane.vista-lista .ar-cab{min-height:82px;padding-right:340px}
+  /* no filtro "Serviço" da Lista há largura: o botão fica no cimo do painel, sempre à vista; no Mapa fica no fundo */
+  #searchPane.vista-lista .cc-serv-aberto .ar-cab{padding-right:340px}
   #searchPane.vista-lista .ar-ver{position:absolute;top:13px;right:14px;min-width:300px;margin:0}
-  #searchPane.vista-lista .ar-sub{scroll-margin-top:120px}
   /* na Lista as áreas estão numa fila: uma seta sai do painel para a que está aberta */
-  #searchPane.vista-lista .ar-sub::before{content:"";position:absolute;top:-11px;left:calc((100% - 7 * var(--vao,10px)) / 8 * (var(--i) + .5) + var(--vao,10px) * var(--i));width:18px;height:18px;margin-left:-9px;border:solid var(--fd);border-width:2px 0 0 2px;background:var(--fs);clip-path:polygon(0 0,100% 0,100% 14%,14% 100%,0 100%);transform:rotate(45deg)}
-  [data-theme="dark"] #searchPane.vista-lista .ar-sub::before{background:#5c3021}
-  #sectorFilters > .ar-tit{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}   /* a frase de cima já o diz */
-  html.hx-pesq .filter-sidebar:not(.cc-serv-aberto) > :is(.areas,.ini-ajuda){display:none}
+  #searchPane.vista-lista .cc-serv-aberto .ar-sub::before{content:"";position:absolute;top:-11px;left:calc((100% - 7 * var(--vao,10px)) / 8 * (var(--i) + .5) + var(--vao,10px) * var(--i));width:18px;height:18px;margin-left:-9px;border:solid var(--fd);border-width:2px 0 0 2px;background:var(--fs);clip-path:polygon(0 0,100% 0,100% 14%,14% 100%,0 100%);transform:rotate(45deg)}
+  [data-theme="dark"] #searchPane.vista-lista .cc-serv-aberto .ar-sub::before{background:#5c3021}
+  .cc-serv-aberto #sectorFilters > .ar-tit{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+  html.hx-pesq .filter-sidebar:not(.cc-serv-aberto) > .areas{display:none}
+  /* 1.º passo: só os filtros, a encher o espaço. Na Lista, o sítio, a distância e o contacto numa faixa, e as
+     áreas ao lado das atividades; no Mapa, tudo em coluna. O botão fica sempre à vista no fundo */
+  html:not(.hx-pesq) #searchPane :is(.col-topo,#featPanel,#nearbyPanel,#colVazia,.col-varias,.col-esq){display:none !important}
+  html:not(.hx-pesq) #searchPane > .filter-sidebar{background:var(--surface)}
+  html.hx-pesq :is(.ini,.fi,.fi-pe){display:none}
+  .fi{display:flex;flex-wrap:wrap;gap:16px 28px;padding:14px 16px 0}
+  .fi-g{flex:1 1 100%;min-width:0}
+  .fi-t,html:not(.hx-pesq) #sectorFilters > .ar-tit{display:flex;align-items:center;gap:8px;min-height:26px;margin:0 0 8px;font-size:19px;font-weight:600;line-height:1.3;color:var(--text)}
+  .fi-t svg{flex:none;width:24px;height:24px;color:var(--fi)}
+  .fi-t small{font-size:17px;font-weight:500;color:var(--ft)}
+  .fi-l{display:flex;gap:8px}
+  .fi-campo{position:relative;flex:1 1 200px;min-width:0}
+  .fi-campo input{box-sizing:border-box;width:100%;height:100%;padding:0 48px 0 16px;border:1.5px solid #94a3b8;border-radius:12px;background:var(--surface);color:var(--text);font:600 20px/1.3 Inter,system-ui,sans-serif;text-overflow:ellipsis;outline:0}
+  .fi-campo input::placeholder{color:var(--muted);font-weight:400;opacity:1}
+  .fi-campo input.pq-aqui::placeholder{color:var(--text);font-weight:600}
+  .fi-campo input:focus{border-color:var(--fc);box-shadow:0 0 0 1px var(--fc)}
+  .fi-campo .pq-x{color:var(--text-secondary)}
+  .fi-campo .pq-x:hover{background:var(--border-light)}
+  .fi-campo .search-suggest-box{top:calc(100% + 6px);min-width:100%;max-height:min(420px,50vh);border:1px solid var(--border)}
+  .fi-campo .search-suggest-box .ss-item{padding:12px 15px;gap:10px;font-size:18px}
+  .fi-campo .search-suggest-box :is(.ss-group,.ss-n){font-size:15px}
+  .fi-op{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:1 1 auto;min-width:0;height:72px;padding:0 8px;border:1.5px solid #cbd5e1;border-radius:12px;background:var(--surface);color:var(--text);font:600 17px/1.15 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+  .fi-op svg{flex:none;width:26px;height:26px;color:var(--fi)}
+  .fi-op:hover{border-color:var(--fc);background:var(--fb)}
+  .fi-op[aria-pressed="true"]{border-color:var(--fc);background:var(--fc);color:#fff}
+  .fi-op[aria-pressed="true"] svg{color:#fff}
+  .fi-op[aria-busy="true"] svg{animation:pqGira 1s linear infinite}
+  @media (prefers-reduced-motion:reduce){.fi-op[aria-busy="true"] svg{animation:none;opacity:.5}}
+  .fi :is(button,.fi-op):focus-visible,.fi-ver:focus-visible,#fiLimpa:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+  #fiPerto{flex:none;padding:0 16px}
+  /* a distância vê-se: o círculo cresce a cada passo */
+  #fiRaios{gap:6px}
+  #fiRaios .fi-op{flex:1 1 auto;padding:0 5px}
+  #fiRaios svg{width:34px;height:34px}
+  #fiRaios .r{fill:var(--fs);stroke:var(--fc);stroke-width:2.5}
+  #fiRaios .todo{fill:none;stroke-dasharray:5 5}
+  #fiRaios .p{fill:var(--fc)}
+  #fiRaios [aria-pressed="true"] .r{fill:rgba(255,255,255,.25);stroke:#fff}
+  #fiRaios [aria-pressed="true"] .p{fill:#fff}
+  #fiRaios.sem .fi-op{border-style:dashed;background:none;color:var(--text-secondary)}
+  #fiRaios.sem svg{opacity:.55}
+  #fiRaios.sem [aria-pressed="true"]{border:1.5px solid var(--fl);background:var(--fb);color:var(--ft)}
+  #fiRaios.sem [aria-pressed="true"] :is(.r,.p){stroke:var(--fc)}
+  [data-theme="dark"] :is(.fi-op,.fi-campo input){border-color:#475569}
+  [data-theme="dark"] .fi-op[aria-pressed="true"]{border-color:var(--fc)}
+  /* áreas e atividades */
+  html:not(.hx-pesq) .areas{padding-top:18px}
+  html:not(.hx-pesq) .ar-grelha{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html:not(.hx-pesq) .ar-area{height:72px;font-size:17px}
+  html:not(.hx-pesq) .ar-sub{margin-top:12px;scroll-margin-bottom:96px}
+  html:not(.hx-pesq) .ar-serv{min-height:52px;font-size:18px}
+  .ini-ajuda{width:100%;min-height:52px;padding:0 16px;font-size:17px}
+  .fi-acoes{display:flex;align-items:center;justify-content:flex-end;gap:12px 24px}
+  html:not(.hx-pesq) #searchPane:not(.vista-lista) .fi-pe{display:contents}
+  #searchPane:not(.vista-lista) .fi-ver{flex:1 1 auto}
+  #searchPane:not(.vista-lista) .fi-acoes,html:not(.hx-pesq) #searchPane.vista-lista .fi-pe{position:sticky;bottom:0;z-index:14;padding:12px 16px;border-top:1px solid var(--border);background:var(--surface)}
+  .fi-ver{flex:0 1 420px;min-height:60px;padding:0 24px;border-radius:12px;font-size:21px}
+  .fi-ver svg{width:24px;height:24px}
+  .fi-ver.zero{border-color:#cbd5e1;background:var(--surface);color:var(--text)}
+  .fi-ver.zero svg{display:none}
+  #fiLimpa{order:-1;flex:none;min-height:52px;margin:0;font-size:18px;white-space:nowrap}
+  html:not(.hx-pesq) #searchPane.vista-lista .fi{gap:16px 28px;padding:10px 24px 0}
+  #searchPane.vista-lista .fi-onde{flex:1.25 1 330px}
+  #searchPane.vista-lista .fi-dist{flex:1.5 1 440px}
+  #searchPane.vista-lista .fi-cont{flex:1 1 300px}
+  html:not(.hx-pesq) #searchPane.vista-lista .areas{display:grid;grid-template-columns:clamp(360px,32%,600px) minmax(0,1fr);gap:0 24px;align-items:stretch;padding:18px 24px 0}
+  html:not(.hx-pesq) #searchPane.vista-lista .areas > .ar-tit{grid-column:1/-1}
+  /* as fotografias enchem a altura que o ecrã tiver */
+  html:not(.hx-pesq) #searchPane.vista-lista .ar-grelha{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(clamp(60px,calc((100vh / var(--z,1) - var(--nav-h) - 400px) / 4),124px),1fr)}
+  html:not(.hx-pesq) #searchPane.vista-lista .ar-area{height:auto;padding:10px 13px;font-size:18px}
+  html:not(.hx-pesq) #searchPane.vista-lista .ar-sub{margin:0}
+  html:not(.hx-pesq) #searchPane.vista-lista .ar-cab{box-sizing:border-box;height:62px;padding-block:4px}
+  html:not(.hx-pesq) #searchPane.vista-lista .ar-cab:not(:has(img)){padding-left:16px}
+  html:not(.hx-pesq) #searchPane.vista-lista .ar-cab img{width:92px;height:50px}
+  html:not(.hx-pesq) #searchPane.vista-lista .ar-corpo{flex:1 1 auto;display:flex;flex-direction:column}
+  html:not(.hx-pesq) #searchPane.vista-lista .ar-lista{flex:1 1 auto;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));grid-auto-rows:minmax(48px,84px);align-content:start}
+  /* com muitas, as linhas repartem a altura das fotografias em vez de a fazerem crescer */
+  html:not(.hx-pesq) #searchPane.vista-lista .ar-lista:has(> :nth-child(7)){grid-auto-rows:minmax(48px,1fr)}
+  html:not(.hx-pesq) #searchPane.vista-lista .ar-serv{min-height:0;max-height:112px;padding-block:1px}
+  #searchPane.vista-lista .ini-ajuda{width:auto;margin-right:auto;padding:0}
+  html:not(.hx-pesq) #searchPane.vista-lista .fi-pe{display:flex;align-items:center;gap:12px 24px;margin-top:20px;padding:12px 24px}
+  #searchPane.vista-lista .fi-acoes{flex:1 1 auto}
+  @media (max-height:800px){
+    .fi-op{height:60px;gap:3px}
+    html:not(.hx-pesq) #searchPane.vista-lista .fi{padding-top:4px}
+    html:not(.hx-pesq) #searchPane.vista-lista .areas{padding-top:12px}
+    html:not(.hx-pesq) #searchPane.vista-lista .ar-grelha{grid-auto-rows:minmax(54px,1fr)}
+    html:not(.hx-pesq) #searchPane.vista-lista .ar-lista{padding-block:10px}
+    #fiRaios svg{width:28px;height:28px}
+    .fi-op svg{width:23px;height:23px}
+    html:not(.hx-pesq) #searchPane.vista-lista .fi-pe{margin-top:14px;padding-block:9px}
+    .fi-ver{min-height:54px;font-size:20px}
+  }
   /* as mesmas áreas no filtro "Serviço" */
   #searchPane > .filter-sidebar.cc-serv-aberto .areas{display:flex;flex-direction:column;position:absolute;top:var(--cc-pop-top,100px);left:12px;width:calc(100% - 24px);max-width:640px;max-height:min(640px,calc(100vh / var(--z,1) - var(--nav-h) - var(--cc-pop-y,100px) - var(--cmp-h,0px) - 24px));z-index:40;padding:14px 16px 16px;border:1px solid var(--border);border-radius:var(--rad-md);background:var(--surface);box-shadow:var(--shadow-lg)}
   .cc-serv-aberto .ar-grelha{flex:none}
@@ -4975,11 +5028,8 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   .cc-serv-aberto .ar-corpo{flex:0 1 auto;min-height:0;overflow-y:auto}
   .cc-serv-aberto .ar-cab img{width:84px;height:48px}
   #searchPane.vista-lista .cc-serv-aberto .ar-cab{min-height:70px}
-  .ini-ajuda{width:100%;padding:0 16px;border-radius:0;background:var(--surface)}
-  .cc-serv-aberto .ini-ajuda{display:none}
   .ar-ver{flex:none;min-height:54px;margin:0 14px 14px;font-size:19px}
   .ar-ver:disabled{border-color:transparent;background:var(--fs);color:var(--text-secondary);cursor:default}
-  html:not(.hx-pesq) .cc-par:has(> #ccChipServ){display:none}
   #searchPane.vista-lista > .filter-sidebar.cc-serv-aberto .areas{left:var(--cc-pop-x,12px);max-width:1040px}
   #searchPane.vista-lista > .filter-sidebar.cc-serv-aberto .ar-grelha{grid-template-columns:repeat(8,minmax(0,1fr))}
   #searchPane.vista-lista > .filter-sidebar.cc-serv-aberto .ar-area{height:72px}
@@ -5007,6 +5057,17 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 .sm-pesq .sm-sug{position:absolute;top:100%;left:0;right:0;z-index:20;margin-top:4px;box-shadow:var(--shadow-lg)}
 .sm-c{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:66px;padding:6px 52px 6px 14px;border:1.5px solid #94a3b8;border-radius:10px;background:var(--surface)}
 .sm-c-onde{padding-right:100px}
+.sm-c-dist{padding-right:14px}
+.sm-c select{width:calc(100% + 14px);margin-right:-14px;padding:2px 30px 2px 0;border:0;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;color:var(--text);font-family:inherit;font-size:19px;font-weight:600;line-height:1.35;outline:0}
+.sm-c select:disabled{color:var(--muted);font-weight:400;opacity:1}
+.sm-c select option{background:var(--surface);color:var(--text)}
+.sm-cont{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.sm-cont > span{flex:1 1 100%;margin:4px 2px -2px;font-size:15px;font-weight:600;line-height:1.3;color:var(--text-secondary)}
+.sm-cont .sm-chip{display:flex;font-weight:600;align-items:center;justify-content:center;gap:8px;flex:1 1 auto;min-height:50px;padding:6px 10px;border-color:#94a3b8;border-radius:10px;color:var(--text);font-size:17px}
+.sm-cont .sm-chip svg{flex:none;width:21px;height:21px;color:var(--fi)}
+.sm-cont .sm-chip.on{border-color:var(--fc);background:var(--fc);color:#fff}
+.sm-cont .sm-chip.on svg{color:#fff}
+[data-theme="dark"] .sm-cont .sm-chip:not(.on){border-color:#5b6b86}
 .sm-c:focus-within{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
 .sm-c label{font-size:15px;font-weight:600;line-height:1.3;color:var(--text-secondary)}
 .sm-c input{width:100%;min-width:0;padding:2px 0;border:0;background:none;color:var(--text);font-family:inherit;font-size:19px;font-weight:600;line-height:1.35;outline:0;text-overflow:ellipsis}
@@ -5088,8 +5149,10 @@ select.sm-dist.on{background-color:var(--primary);background-repeat:no-repeat;ba
 .sm-esq .sm-ver{display:block;opacity:.35}
 .sm-esq b{display:block;flex:none;height:12px;border-radius:6px;background:var(--border)}
 @media (min-width:600px){
-  .sm-pesq{grid-template-columns:1.25fr 1fr;align-items:start}
+  .sm-pesq{grid-template-columns:1fr 1fr;align-items:start}
+  .sm-cont .sm-chip{padding-inline:6px}
 }
+@media (min-width:600px) and (max-width:767px){.sm-c-dist,.sm-cont{grid-column:1/-1}}
 
 [data-theme="dark"] :is(.tn-rfq-link,.mk-card-sem,.mk-prop-emp,.tn-kicker){color:#93c5fd}
 /* ══ FICHA DA EMPRESA (2027) ══
