@@ -6379,3 +6379,77 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 
 /* o display:flex da faixa passava por cima do atributo hidden */
 .welcome-proof[hidden], .welcome-proof span[hidden] { display: none !important; }
+
+/* ══ INTRO 3D — a casa a ser construída (intro-casa.vN.js) ═══════════════════
+   Azul do cabeçalho, letra branca; o azul vivo fica só no botão final. Acima de tudo (13000),
+   avisos do site incluídos: voltam a ver-se quando ela fecha. Cada
+   profissional é um texto sublinhado cujo traço continua até à peça da casa,
+   como numa planta. .ao-alto = ecrã ao alto: casa em cima, painel em baixo. */
+.intro{display:none;position:fixed;inset:0;z-index:13000;outline:none !important;border-radius:0 !important;background:radial-gradient(90% 80% at 62% 48%,#1a2b52 0%,#121d38 52%,#0f172a 100%);color:#fff;overflow:hidden;font-family:inherit;user-select:none;-webkit-user-select:none}
+.hx-intro .intro,.intro.a-sair{display:block}
+.intro.a-sair{opacity:0;pointer-events:none;transition:opacity .38s ease}
+.intro-tela,.intro-noite,.intro-linhas{position:absolute;inset:0;width:100%;height:100%}
+.intro-tela{opacity:0;transition:opacity .5s ease}
+.intro.pronta .intro-tela{opacity:1}
+.intro-noite{opacity:0;background:linear-gradient(180deg,#080e20 0%,#0f1c3b 45%,#1d3560 78%,#2c4a7c 100%)}
+.intro-linhas{pointer-events:none}
+.intro:not(.ao-alto)::before{content:'';position:absolute;z-index:1;inset:0 auto 0 0;width:44%;background:linear-gradient(90deg,rgba(12,19,38,.82) 0%,rgba(12,19,38,.6) 52%,rgba(12,19,38,0) 100%);pointer-events:none}
+.intro::after{content:'';position:absolute;z-index:1;inset:auto 0 0 0;height:190px;background:linear-gradient(0deg,rgba(12,19,38,.88) 0%,rgba(12,19,38,.62) 48%,rgba(12,19,38,0) 100%);pointer-events:none}
+.intro-linhas{z-index:2}
+.intro-linhas path{fill:none;stroke:rgba(255,255,255,.62);stroke-width:1.5}
+.intro-linhas circle{fill:#0f172a;stroke:#fff;stroke-width:2}
+.intro-linhas g{animation:introSurge .3s ease both}
+.intro-marca{position:absolute;z-index:2;top:max(20px,env(safe-area-inset-top));left:28px;height:46px;display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800}
+.intro-marca .hx-brand-mark{width:42px;height:42px}
+.intro button{font-family:inherit;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.intro button:focus-visible{outline:3px solid #93c5fd;outline-offset:3px;border-radius:8px}
+.intro-acoes{position:absolute;z-index:3;top:max(20px,env(safe-area-inset-top));right:28px;display:flex;gap:10px}
+.intro-saltar,.intro-pausa{height:46px;border:1.5px solid rgba(255,255,255,.4);border-radius:8px;background:rgba(15,23,42,.55)}
+.intro-saltar{padding:0 20px;font-size:17px;font-weight:700}
+.intro-pausa{width:46px;display:flex;align-items:center;justify-content:center}
+.intro-saltar:hover,.intro-pausa:hover{background:rgba(255,255,255,.14)}
+.intro.no-fim .intro-acoes{display:none}
+.intro-painel{position:absolute;z-index:2;left:clamp(28px,4.5%,76px);top:50%;transform:translateY(-54%);width:min(330px,28%);min-width:270px}
+.intro-titulo{margin:0 0 18px;font-size:clamp(32px,3.4vw,50px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance;animation:introEntra .35s ease both}
+.intro-sub{margin:-4px 0 22px;font-size:19px;line-height:1.45;color:#dbe4f5}
+.intro-prof{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:8px 2px;border:0;border-bottom:1.5px solid rgba(255,255,255,.62);background:none;font-size:19px;font-weight:600;line-height:1.25;text-align:left;animation:introEntra .35s ease both}
+.intro-prof svg{flex-shrink:0;opacity:.75;transition:transform .2s ease}
+.intro-prof:hover{background:linear-gradient(90deg,rgba(255,255,255,.13),rgba(255,255,255,.03))}
+.intro-prof:hover svg{transform:translateX(4px);opacity:1}
+.intro .intro-cta{display:block;width:100%;min-height:56px;margin-bottom:14px;border:0;border-radius:8px;background:#2563eb;font-size:19px;font-weight:700}
+.intro .intro-cta:hover{background:#1d4ed8}
+.intro-barra{position:absolute;z-index:2;left:clamp(28px,4.5%,76px);right:clamp(28px,4.5%,76px);bottom:max(22px,env(safe-area-inset-bottom));display:flex;gap:10px}
+.intro-fase{flex:1;min-width:0;min-height:46px;padding:10px 0 4px;border:0;background:none;text-align:left}
+.intro-trilho{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.24);overflow:hidden}
+.intro-trilho i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.intro-nome{display:block;margin-top:9px;font-size:16px;font-weight:600;color:#c3cfe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intro-fase:hover .intro-nome,.intro-fase[aria-current] .intro-nome{color:#fff}
+.intro-fase:hover .intro-trilho{background:rgba(255,255,255,.45)}
+.intro.ao-alto .intro-linhas{display:none}
+.intro.ao-alto::after{height:400px}
+.intro.ao-alto .intro-marca{left:16px;font-size:22px}
+.intro.ao-alto .intro-marca .hx-brand-mark{width:34px;height:34px}
+.intro.ao-alto .intro-acoes{right:16px}
+.intro.ao-alto .intro-painel{left:20px;right:20px;top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 50px);width:auto;min-width:0;min-height:236px;transform:none}
+.intro.ao-alto .intro-titulo{margin-bottom:6px;font-size:30px}
+.intro.ao-alto .intro-prof{min-height:46px;padding:4px 2px;font-size:18px;border-bottom-color:rgba(255,255,255,.3)}
+.intro.ao-alto .intro-sub{margin:0 0 14px;font-size:18px}
+.intro.ao-alto .intro-cta{margin-bottom:6px}
+.intro.ao-alto .intro-barra{left:20px;right:20px;bottom:max(10px,env(safe-area-inset-bottom));gap:6px}
+.intro.ao-alto .intro-fase{padding:20px 0}
+.intro.ao-alto .intro-nome{display:none}
+@media (max-width:370px){
+  .intro.ao-alto .intro-marca span{display:none}
+  .intro.ao-alto .intro-titulo{font-size:25px}.intro.ao-alto .intro-prof{font-size:16px;line-height:1.15}
+  .intro.ao-alto .intro-sub{margin-bottom:10px;font-size:16px;line-height:1.35}.intro .intro-cta{min-height:50px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .intro-marca{top:12px;left:20px;font-size:20px}.intro-marca .hx-brand-mark{width:30px;height:30px}
+  .intro-acoes{top:12px}
+  .intro-painel{top:56px;transform:none}
+  .intro-titulo{font-size:26px;margin-bottom:6px}.intro-prof{min-height:44px;padding:2px;font-size:17px}
+  .intro-sub{margin:0 0 10px;font-size:16px}.intro .intro-cta{min-height:46px;margin-bottom:4px}
+  .intro-barra{bottom:6px}.intro-fase{padding:20px 0}.intro-nome{display:none}
+}
+@keyframes introEntra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes introSurge{from{opacity:0}to{opacity:1}}

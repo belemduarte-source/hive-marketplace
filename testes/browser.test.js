@@ -3,15 +3,17 @@ const { test, before, after } = require('node:test'), assert = require('node:ass
 const { chromium } = require('playwright-core');
 const { ambiente, ate } = require('./ambiente');
 let a, b;
-before(async () => { a = await ambiente(); b = await chromium.launch({ channel: 'chrome', headless: true }); });
+before(async () => { a = await ambiente(); b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-unsafe-swiftshader'] }); });   // a intro 3D sem placa gráfica, no CI
 after(async () => { if (b) await b.close(); if (a) await a.fecha(); });
 
 // Cada percurso num separador limpo; um erro de JavaScript na página faz o teste falhar
-async function visita(f, { largura = 390, conta } = {}) {
+async function visita(f, { largura = 390, conta, pessoa } = {}) {
   const movel = largura <= 1024;
   const c = await b.newContext({ viewport: { width: largura, height: 844 }, isMobile: movel, hasTouch: movel, locale: 'pt-PT', serviceWorkers: 'block' });
   await c.route(u => u.origin !== a.web, r => r.abort());
   await c.addInitScript(() => { localStorage.setItem('hive_cookie_consent', 'rejected'); });
+  // `pessoa`: esconde que é um teste (a intro 3D não aparece a browsers automáticos)
+  if (pessoa) await c.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
   const p = await c.newPage(), erros = [];
   p.setDefaultTimeout(8000);
   p.on('pageerror', e => erros.push(e.message));
@@ -116,3 +118,35 @@ test('5. abrir o Marketplace e comparar propostas pelo total com IVA', () => vis
   await p.evaluate(() => _mkMensagem(102));
   await p.waitForFunction(() => Number(selectedId) === 102);
 }, { largura: 1440, conta: 'cliente' }));
+
+const naIntro = () => document.documentElement.classList.contains('hx-intro');
+test('8. a intro 3D aparece só na 1.ª visita à página inicial, e salta-se', () => visita(async (p, c) => {
+  await p.goto(a.web + '/?company=101');
+  assert.equal(await p.evaluate(naIntro), false, 'link direto: sem intro');
+  await p.evaluate(() => { localStorage.clear(); });
+  await p.goto(a.web);
+  assert.equal(await p.evaluate(naIntro), true, '1.ª visita: com intro');
+  await p.click('#introSaltar');
+  await p.locator('#introCasa').waitFor({ state: 'hidden' });
+  await p.locator('#smLocal').waitFor();
+  await p.reload();
+  assert.equal(await p.evaluate(naIntro), false, '2.ª visita: sem intro');
+}, { pessoa: true }));
+
+for (const largura of [390, 1440]) test(`9. na intro 3D, clicar num profissional abre a pesquisa dele (${largura} px)`, { timeout: 60000 }, () => visita(async p => {
+  const pedidos = [];
+  p.on('request', r => { const u = new URL(r.url()); if (u.pathname.endsWith('/companies/pesquisa')) pedidos.push(u.searchParams.get('areas')); });
+  await p.goto(a.web + '/?intro=1');
+  await p.locator('#introCasa.pronta').waitFor({ timeout: 30000 });
+  await p.locator('#introCasa').getByRole('button', { name: 'Instalações', exact: true }).click();
+  await p.locator('.intro-prof', { hasText: 'Eletricistas' }).click({ timeout: 30000 });
+  await p.locator('#introCasa').waitFor({ state: 'hidden' });
+  assert.deepEqual(await p.evaluate(() => [...activeSectors]), ['eletricistas']);
+  await ate(async () => pedidos.includes('eletricistas'), 'a pesquisa dessa atividade chegar ao servidor');
+  // no computador a lista segue o mapa, que nos testes não existe (sem internet)
+  if (largura === 390) {
+    await p.getByText('Eletricidade Alfa, Lda').filter({ visible: true }).first().waitFor();
+    assert.equal(await p.getByText('Pinturas do Porto, Lda').filter({ visible: true }).count(), 0);
+  }
+  await p.waitForFunction(() => !document.querySelector('#introCasa canvas'));   // a cena sai da memória
+}, { largura }));

@@ -42,7 +42,7 @@ jobs:
       - name: Parse-check frontend JS files
         working-directory: hive/frontend
         run: |
-          for f in api.js audit.js serve.js sw.js app.v*.js; do
+          for f in api.js audit.js serve.js sw.js app.v*.js intro-casa.v*.js three-intro.v*.js; do
             [ -f "$f" ] && node --check "$f"
           done
 

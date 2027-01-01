@@ -47,3 +47,17 @@ test('os ficheiros com número de versão são os mesmos em todo o lado', () => 
   for (const x of ['.js', '.css']) assert.ok(fs.existsSync(path.join(FRONT, v[0] + x)));
   assert.equal(fs.readdirSync(FRONT).filter(f => /^app\.v\d+\.(js|css)$/.test(f)).length, 2, 'ficou uma versão antiga na pasta');
 });
+
+test('a intro 3D só usa ficheiros, atividades e textos que existem', () => {
+  const fich = [...html.match(/_introPedir=function[^\n]*/)[0].matchAll(/'([\w.-]+\.v\d+\.js)'/g)].map(m => m[1]);
+  assert.equal(fich.length, 2);
+  for (const f of fich) assert.ok(fs.existsSync(path.join(FRONT, f)), f);
+  const fases = corre(pedaco(fs.readFileSync(path.join(FRONT, fich[1]), 'utf8'), 'const INTRO_FASES = [', '\n];'), 'INTRO_FASES');
+  const site = corre(pedaco(app, 'const SECTOR_HIERARCHY = {', '\n};'), 'SECTOR_HIERARCHY');
+  const subs = Object.values(site).flatMap(a => Object.values(a.categories).flatMap(c => Object.keys(c.subcategories)));
+  const pt = corre(pedaco(app, 'const translations = {', '\n};'), 'translations').pt;
+  for (const f of fases) {
+    assert.ok(pt[f.nome], f.nome);
+    assert.deepEqual(Object.keys(f.prof).filter(k => !subs.includes(k)), [], f.nome);
+  }
+});

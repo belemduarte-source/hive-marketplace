@@ -59,6 +59,23 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <script>/* Telemóveis e tablets (até 1024px no arranque): sem mapa — pesquisa por filtros e lista por distância (pedido do dono, 2026-10-30). Decidido antes de pintar para o mapa nunca aparecer. */try{if(window.innerWidth<=1024)document.documentElement.classList.add('hx-sem-mapa')}catch(e){}</script>
+  <script>/* Intro 3D (a casa a ser construída): decide-se antes de pintar, para o site não piscar por baixo. Só na 1.ª visita de uma pessoa à página inicial: nunca em links diretos (qualquer parâmetro que não seja de campanha), a quem já cá esteve, a robôs e testes, com as animações reduzidas, em poupança de dados ou rede lenta. ?intro=1 mostra-a sempre. _introPedir descarrega os dois ficheiros (só aqui se escrevem os nomes); _introSair fecha e avisa a app com 'hx-intro-fim' (detail = atividade escolhida). */(function(){
+    var d=document.documentElement,pedido=null;
+    window._introPedir=function(){return pedido||(pedido=Promise.all(['three-intro.v1.js','intro-casa.v1.js'].map(function(f){return new Promise(function(r,x){var s=document.createElement('script');s.src='/'+f;s.async=false;s.onload=r;s.onerror=x;document.head.appendChild(s)})})).catch(function(e){pedido=null;throw e}))};
+    window._introSair=function(k){if(!d.classList.contains('hx-intro'))return;var e=document.getElementById('introCasa');d.classList.remove('hx-intro');if(e){e.classList.add('a-sair');setTimeout(function(){e.classList.remove('a-sair')},400)}window.dispatchEvent(new CustomEvent('hx-intro-fim',{detail:k||''}))};
+    try{
+      var q=new URLSearchParams(location.search),L=localStorage,c=navigator.connection||{};
+      if(q.get('intro')!=='1'){
+        if(location.pathname!=='/'||location.hash||window.__hxConcurso||window.__hxProva)return;
+        var direto=false;q.forEach(function(v,n){if(!/^(utm_\w+|gclid|fbclid|gad_\w+|gbraid|wbraid|msclkid)$/.test(n))direto=true});
+        if(direto||['hivex_intro_vista','hivex_seen','hivex_bemvindo_visto','hivex_vid','hive_user'].some(function(n){return L.getItem(n)}))return;
+        if(navigator.webdriver||/bot|crawl|spider|slurp|google|bingpreview|lighthouse/i.test(navigator.userAgent))return;
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/^(slow-)?[23]g$/.test(c.effectiveType||'')||navigator.deviceMemory<2)return;
+      }
+      L.setItem('hivex_intro_vista','1');
+      d.classList.add('hx-intro');window._introPedir().catch(function(){window._introSair()});
+    }catch(e){}
+  })()</script>
   <script>/* Só telemóveis e tablets: a Inter do título e do subtítulo do ecrã de filtros (~6 KB por peso, ver .sm-cab na CSS) pede-se já, para estar pronta quando eles pintam no 1.º paint. O subtítulo é um <p>: 400, ou 700 no tema escuro. hx-sem-mapa-largo (>768px) diz ao script no início do <nav> que é cabeçalho de uma linha: ler innerWidth lá, com o body já parcialmente lido, forçava um layout antes do 1.º paint. */(function(){var d=document.documentElement;if(!d.classList.contains('hx-sem-mapa'))return;if(window.innerWidth>768)d.classList.add('hx-sem-mapa-largo');['800',d.getAttribute('data-theme')==='dark'?'700':'400'].forEach(function(w){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='/fonts/inter-sm-'+w+'.v1.woff2';document.head.appendChild(l)})})()</script>
   <!-- O mapa só se descarrega nos computadores (>1024px no arranque): MapLibre
        (~280 KB transferidos, JS + CSS) e as ligações aos servidores do mapa
@@ -188,7 +205,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v390.css"/>
+  <link rel="stylesheet" href="app.v391.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -269,6 +286,15 @@
   window.addEventListener('orientationchange', function () { setTimeout(apply, 100); });
 })();
 </script>
+
+<!-- ── INTRO 3D — a casa a ser construída (1.ª visita). Aqui só o fundo, a marca
+     e o "Saltar", para pintar logo; a cena e os textos vêm do intro-casa.vN.js.
+     Se não arrancar em 6 segundos, sai e mostra o site. -->
+<div id="introCasa" class="intro" role="dialog" aria-modal="true" aria-label="A casa a ser construída">
+  <div class="intro-marca"><svg class="hx-brand-mark" viewBox="10 10 44 44" aria-hidden="true"><g fill="none" stroke="#f97316" stroke-width="2.4" stroke-linejoin="round"><polygon transform="translate(45 32) scale(.84)" points="0,-7.5 6.5,-3.75 6.5,3.75 0,7.5 -6.5,3.75 -6.5,-3.75"/><polygon transform="translate(38.5 20.75) scale(.84)" points="0,-7.5 6.5,-3.75 6.5,3.75 0,7.5 -6.5,3.75 -6.5,-3.75"/><polygon transform="translate(25.5 20.75) scale(.84)" points="0,-7.5 6.5,-3.75 6.5,3.75 0,7.5 -6.5,3.75 -6.5,-3.75"/><polygon transform="translate(19 32) scale(.84)" points="0,-7.5 6.5,-3.75 6.5,3.75 0,7.5 -6.5,3.75 -6.5,-3.75"/><polygon transform="translate(25.5 43.25) scale(.84)" points="0,-7.5 6.5,-3.75 6.5,3.75 0,7.5 -6.5,3.75 -6.5,-3.75"/><polygon transform="translate(38.5 43.25) scale(.84)" points="0,-7.5 6.5,-3.75 6.5,3.75 0,7.5 -6.5,3.75 -6.5,-3.75"/></g><polygon transform="translate(32 32) scale(.84)" points="0,-7.5 6.5,-3.75 6.5,3.75 0,7.5 -6.5,3.75 -6.5,-3.75" fill="#2563eb"/><circle cx="32" cy="32" r="2.2" fill="#fff"/></svg><span>Hivex</span></div>
+  <div class="intro-acoes"><button type="button" class="intro-saltar" id="introSaltar" onclick="_introSair()">Saltar</button></div>
+</div>
+<script>(function(){if(!document.documentElement.classList.contains('hx-intro'))return;var e=document.getElementById('introCasa');document.getElementById('introSaltar').textContent={en:'Skip',fr:'Passer',de:'Überspringen'}[document.documentElement.lang]||'Saltar';setTimeout(function(){if(!e.classList.contains('pronta'))window._introSair()},6000)})()</script>
 
 <noscript>
   <div style="position:fixed;inset:0;background:#0f172a;color:#fff;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:'Segoe UI',system-ui,sans-serif">
@@ -479,6 +505,10 @@
     <button class="mobile-nav-link" onclick="openHow();closeMobileNavPanel()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
       <span data-i18n="navHow">Como funciona</span>
+    </button>
+    <button class="mobile-nav-link" onclick="openIntro();closeMobileNavPanel()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></svg>
+      <span data-i18n="introRever">Ver a casa a ser construída</span>
     </button>
     <button class="mobile-nav-link" onclick="openHelp();closeMobileNavPanel()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -1796,6 +1826,7 @@
     <div class="welcome-owner"><span data-i18n="authOwnerHint">Tem uma empresa?</span> <button type="button" class="auth-link" onclick="closeWelcome();startCompanyFlow()" data-i18n="welcomeOwnerCta">Apareça no mapa — registe ou reclame a sua ficha →</button></div>
     <div class="welcome-trust"><span><i data-lucide="shield-check" class="wc-ico" aria-hidden="true"></i><span data-i18n="welcomeTrustMod">Alvará ou licença à vista na ficha</span></span><span><i data-lucide="lock" class="wc-ico" aria-hidden="true"></i>SSL</span><span><i data-lucide="send" class="wc-ico" aria-hidden="true"></i><span data-i18n="welcomeTrustEu">Pedir orçamentos é grátis</span></span></div>
     <div class="welcome-links">
+      <a href="/?intro=1" onclick="openIntro();return false" data-i18n="introRever">Ver a casa a ser construída</a> ·
       <a href="#legal/terms" onclick="openLegal('terms');return false" data-i18n="footerTerms">Termos de Serviço</a> ·
       <a href="#legal/privacy" onclick="openLegal('privacy');return false" data-i18n="footerPrivacy">Política de Privacidade</a> ·
       <a href="#legal/cookies" onclick="openLegal('cookies');return false" data-i18n="footerCookies">Cookies</a> ·
@@ -2168,7 +2199,7 @@
      vetoriais OpenFreeMap sem chave, clustering nativo e 3D) entra nesta fila
      pelo <head>, e só nos computadores (ver hx-sem-mapa). -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v390.js"></script>
+<script defer src="app.v391.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->
