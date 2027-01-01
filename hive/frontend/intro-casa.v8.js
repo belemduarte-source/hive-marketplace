@@ -17,9 +17,9 @@
    jardim é y=0. Este ficheiro tem cache de 1 ano: ao mudá-lo, mudar o número no
    nome e nas referências (index.html). */
 
-// Velocidade da obra: 2 = cada segundo no ecrã são dois das durações em baixo (pedido do
-// dono, 2027-01-01). A família, a água e o fumo têm relógio próprio (`seg`), ao ritmo normal.
-const INTRO_RITMO = 2;
+// Velocidade da obra: 1,5 = cada segundo no ecrã é segundo e meio das durações em baixo
+// (pedido do dono, 2027-01-01). A família, a água e o fumo têm relógio próprio (`seg`), ao ritmo normal.
+const INTRO_RITMO = 1.5;
 // Fases: duração em segundos (a dividir por INTRO_RITMO) e, por profissional, [x, y, z, q]: o ponto da casa que a
 // etiqueta indica e a fração da fase em que chega a vez dele. Enquanto é a vez dele, as
 // peças que ele fez (ver `zona`) acendem-se. As chaves são as atividades de
