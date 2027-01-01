@@ -177,6 +177,51 @@ test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telem
   });
 });
 
+// O aparelho responde por alto (a 4 km) e, um segundo depois, com precisão; sem `certa`, nunca melhora
+const aparelho = (estado, porAlto, certa) => `(() => {
+  const P = a => ({ coords: { latitude: a[0], longitude: a[1], accuracy: a[2] }, timestamp: Date.now() }), vivas = {}; let n = 0;
+  Object.defineProperty(navigator, 'geolocation', { value: {
+    getCurrentPosition(ok) { setTimeout(() => ok(P(${JSON.stringify(porAlto)})), 100); },
+    watchPosition(ok, nao, o) { const i = ++n; vivas[i] = 1; const diz = (a, ms) => a && setTimeout(() => vivas[i] && ok(P(a)), ms); diz(${JSON.stringify(porAlto)}, 100); if (o && o.enableHighAccuracy) diz(${JSON.stringify(certa || null)}, 1000); return i; },
+    clearWatch(i) { delete vivas[i]; },
+  } });
+  const q = navigator.permissions.query.bind(navigator.permissions);
+  navigator.permissions.query = d => d.name === 'geolocation' ? Promise.resolve({ state: '${estado}' }) : q(d);
+})()`;
+const BRAGA = [41.5454, -8.4265, 20], AO_LADO = [41.57, -8.39, 3400], LONGE = [38.7223, -9.1393, 60000];
+
+test('13. a minha localização: fica a mais certa, no computador e no telemóvel', async () => {
+  // já autorizada: ao abrir, conta-se logo daqui; no computador o mapa vai até lá
+  await visita(async (p, c) => {
+    await c.addInitScript(aparelho('granted', AO_LADO, BRAGA));
+    await p.goto(a.web);
+    await p.waitForFunction(([la, lo]) => { const r = currentMapCenter; return Math.abs(r[0] - la) < .001 && Math.abs(r[1] - lo) < .001; }, BRAGA);
+    // sem internet não há mapa: um de faz de conta regista o voo; não se leva quem já lhe mexeu
+    const voos = await p.evaluate(async () => {
+      const v = [], real = map; map = { flyTo: x => v.push(x.join()) };
+      _geoVoou = false; await _askLocationOnMapOpen(); await _askLocationOnMapOpen();
+      _geoVoou = false; _geoMexeu = true; await _askLocationOnMapOpen();
+      map = real; return v;
+    });
+    assert.deepEqual(voos, [BRAGA.slice(0, 2).join()]);
+  }, { largura: 1440 });
+  await visita(async (p, c) => {
+    await c.addInitScript(aparelho('prompt', AO_LADO, BRAGA));
+    await p.goto(a.web);
+    await p.click('#smPerto');
+    await p.waitForFunction(([la, lo]) => _smOnde && _smOnde.fonte === 'gps' && _smOnde.lat === la && _smOnde.lng === lo, BRAGA);
+  });
+});
+
+test('13b. uma estimativa a dezenas de quilómetros não passa por localização', { timeout: 40000 }, () => visita(async (p, c) => {
+  await c.addInitScript(aparelho('prompt', LONGE));
+  await p.goto(a.web);
+  const antes = await p.evaluate(() => currentMapCenter.join());
+  await p.click('#btnLocate');
+  await p.waitForFunction(() => document.getElementById('toast').classList.contains('show') && document.getElementById('toast').textContent === t('toastLocVaga'), null, { timeout: 15000 });
+  assert.deepEqual(await p.evaluate(() => [currentMapCenter.join(), _ccTemGps(), document.activeElement.id]), [antes, false, 'searchOnde']);
+}, { largura: 1440 }));
+
 test('4. mudar só o telefone de uma ficha não muda mais nada', () => visita(async p => {
   const ficha = async () => (await a.sql(`SELECT name, city, country, address, postal_code, lat, lng, nif, email, sectors, phone FROM companies WHERE id = 101`))[0];
   const antes = await ficha();

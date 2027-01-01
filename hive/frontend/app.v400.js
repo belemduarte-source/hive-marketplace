@@ -665,7 +665,7 @@ const translations = {
     compareOfThree:"de 3 selecionadas",
     // ── JS-string coverage (toasts, dynamic labels) ──
     contactSendTo:"Enviar mensagem para", sendingBtn:"A enviar...",
-    toastSelectMin2:"Selecione pelo menos 2 empresas para comparar.", toastMapUnavailable:"Mapa indisponível — verifique a sua ligação", toastPlaceNotFound:"Local não encontrado. Tente outro nome.", toastLocationDetected:"Localização detetada!",
+    toastSelectMin2:"Selecione pelo menos 2 empresas para comparar.", toastMapUnavailable:"Mapa indisponível — verifique a sua ligação", toastPlaceNotFound:"Local não encontrado. Tente outro nome.", toastLocationDetected:"Localização detetada!", toastLocAprox:"Localização aproximada (erro até {n} km). Se não estiver certa, escreva a localidade em «Onde?».", toastLocVaga:"O seu aparelho não sabe ao certo onde está. Escreva a localidade em «Onde?».", geoAqui:"A sua localização", geoErro:"Erro até {n}",
     toastEnterEmail:"Indique o seu email", toastEnterEmail2:"Introduza um email", toastPwdReset:"Palavra-passe redefinida! Pode iniciar sessão.", toastLoginToRegister:"Inicie sessão para registar a sua empresa.", toastPwdChanged:"Palavra-passe alterada.", toastAccountDeleted:"Conta eliminada.", toastCompanyGone:"Esta empresa já não está disponível na Hivex.",
     toastSelectRating:"Selecione uma classificação (1-5 estrelas)", toastReviewPublished:"Avaliação publicada!", toastWriteReply:"Escreva uma resposta", toastReplyPublished:"Resposta publicada", toastMsgTooShort:"Mensagem demasiado curta", toastMsgSent:"Mensagem enviada com sucesso!",
     toastReportUpdated:"Reporte atualizado", toastCompanyApproved:"Empresa aprovada", toastCompanyRejected:"Empresa rejeitada", toastCompanyRemoved:"Empresa removida", toastLoadingStats:"A carregar estatísticas...", toastStatsError:"Erro ao carregar estatísticas",
@@ -1715,7 +1715,7 @@ const translations = {
     compareOfThree:"of 3 selected",
     // ── JS-string coverage (toasts, dynamic labels) ──
     contactSendTo:"Send message to", sendingBtn:"Sending...",
-    toastSelectMin2:"Select at least 2 companies to compare.", toastMapUnavailable:"Map unavailable — check your connection", toastPlaceNotFound:"Place not found. Try another name.", toastLocationDetected:"Location detected!",
+    toastSelectMin2:"Select at least 2 companies to compare.", toastMapUnavailable:"Map unavailable — check your connection", toastPlaceNotFound:"Place not found. Try another name.", toastLocationDetected:"Location detected!", toastLocAprox:"Approximate location (within {n} km). If it is not right, type your town in “Where?”.", toastLocVaga:"Your device is not sure where you are. Type your town in “Where?”.", geoAqui:"Your location", geoErro:"Within {n}",
     toastEnterEmail:"Enter your email", toastEnterEmail2:"Enter an email", toastPwdReset:"Password reset! You can sign in.", toastLoginToRegister:"Sign in to register your company.", toastPwdChanged:"Password changed.", toastAccountDeleted:"Account deleted.", toastCompanyGone:"This company is no longer available on Hivex.",
     toastSelectRating:"Select a rating (1-5 stars)", toastReviewPublished:"Review published!", toastWriteReply:"Write a reply", toastReplyPublished:"Reply published", toastMsgTooShort:"Message too short", toastMsgSent:"Message sent successfully!",
     toastReportUpdated:"Report updated", toastCompanyApproved:"Company approved", toastCompanyRejected:"Company rejected", toastCompanyRemoved:"Company removed", toastLoadingStats:"Loading statistics...", toastStatsError:"Error loading statistics",
@@ -2756,7 +2756,7 @@ const translations = {
     compareOfThree:"sur 3 sélectionnées",
     // ── JS-string coverage (toasts, dynamic labels) ──
     contactSendTo:"Envoyer un message à", sendingBtn:"Envoi...",
-    toastSelectMin2:"Sélectionnez au moins 2 entreprises à comparer.", toastMapUnavailable:"Carte indisponible — vérifiez votre connexion", toastPlaceNotFound:"Lieu introuvable. Essayez un autre nom.", toastLocationDetected:"Localisation détectée !",
+    toastSelectMin2:"Sélectionnez au moins 2 entreprises à comparer.", toastMapUnavailable:"Carte indisponible — vérifiez votre connexion", toastPlaceNotFound:"Lieu introuvable. Essayez un autre nom.", toastLocationDetected:"Localisation détectée !", toastLocAprox:"Position approximative (à {n} km près). Si elle n’est pas juste, écrivez votre ville dans « Où ? ».", toastLocVaga:"Votre appareil ne sait pas exactement où vous êtes. Écrivez votre ville dans « Où ? ».", geoAqui:"Votre position", geoErro:"À {n} près",
     toastEnterEmail:"Indiquez votre e-mail", toastEnterEmail2:"Saisissez un e-mail", toastPwdReset:"Mot de passe réinitialisé ! Vous pouvez vous connecter.", toastLoginToRegister:"Connectez-vous pour enregistrer votre entreprise.", toastPwdChanged:"Mot de passe modifié.", toastAccountDeleted:"Compte supprimé.", toastCompanyGone:"Cette entreprise n'est plus disponible sur Hivex.",
     toastSelectRating:"Sélectionnez une note (1-5 étoiles)", toastReviewPublished:"Avis publié !", toastWriteReply:"Écrivez une réponse", toastReplyPublished:"Réponse publiée", toastMsgTooShort:"Message trop court", toastMsgSent:"Message envoyé avec succès !",
     toastReportUpdated:"Signalement mis à jour", toastCompanyApproved:"Entreprise approuvée", toastCompanyRejected:"Entreprise rejetée", toastCompanyRemoved:"Entreprise supprimée", toastLoadingStats:"Chargement des statistiques...", toastStatsError:"Erreur lors du chargement des statistiques",
@@ -3801,7 +3801,7 @@ const translations = {
     compareOfThree:"de 3 seleccionadas",
     // ── JS-string coverage (toasts, dynamic labels) ──
     contactSendTo:"Enviar mensaje a", sendingBtn:"Enviando...",
-    toastSelectMin2:"Selecciona al menos 2 empresas para comparar.", toastMapUnavailable:"Mapa no disponible — comprueba tu conexión", toastPlaceNotFound:"Lugar no encontrado. Prueba otro nombre.", toastLocationDetected:"¡Ubicación detectada!",
+    toastSelectMin2:"Selecciona al menos 2 empresas para comparar.", toastMapUnavailable:"Mapa no disponible — comprueba tu conexión", toastPlaceNotFound:"Lugar no encontrado. Prueba otro nombre.", toastLocationDetected:"¡Ubicación detectada!", toastLocAprox:"Ubicación aproximada (error de hasta {n} km). Si no es correcta, escriba su localidad en «¿Dónde?».", toastLocVaga:"Su dispositivo no sabe con certeza dónde está. Escriba su localidad en «¿Dónde?».", geoAqui:"Su ubicación", geoErro:"Error de hasta {n}",
     toastEnterEmail:"Indica tu correo", toastEnterEmail2:"Introduce un correo", toastPwdReset:"¡Contraseña restablecida! Ya puedes iniciar sesión.", toastLoginToRegister:"Inicia sesión para registrar tu empresa.", toastPwdChanged:"Contraseña cambiada.", toastAccountDeleted:"Cuenta eliminada.", toastCompanyGone:"Esta empresa ya no está disponible en Hivex.",
     toastSelectRating:"Selecciona una valoración (1-5 estrellas)", toastReviewPublished:"¡Valoración publicada!", toastWriteReply:"Escribe una respuesta", toastReplyPublished:"Respuesta publicada", toastMsgTooShort:"Mensaje demasiado corto", toastMsgSent:"¡Mensaje enviado con éxito!",
     toastReportUpdated:"Reporte actualizado", toastCompanyApproved:"Empresa aprobada", toastCompanyRejected:"Empresa rechazada", toastCompanyRemoved:"Empresa eliminada", toastLoadingStats:"Cargando estadísticas...", toastStatsError:"Error al cargar estadísticas",
@@ -4838,7 +4838,7 @@ const translations = {
     compareOfThree:"von 3 ausgewählt",
     // ── JS-string coverage (toasts, dynamic labels) ──
     contactSendTo:"Nachricht senden an", sendingBtn:"Wird gesendet...",
-    toastSelectMin2:"Wählen Sie mindestens 2 Unternehmen zum Vergleich.", toastMapUnavailable:"Karte nicht verfügbar — prüfen Sie Ihre Verbindung", toastPlaceNotFound:"Ort nicht gefunden. Versuchen Sie einen anderen Namen.", toastLocationDetected:"Standort erkannt!",
+    toastSelectMin2:"Wählen Sie mindestens 2 Unternehmen zum Vergleich.", toastMapUnavailable:"Karte nicht verfügbar — prüfen Sie Ihre Verbindung", toastPlaceNotFound:"Ort nicht gefunden. Versuchen Sie einen anderen Namen.", toastLocationDetected:"Standort erkannt!", toastLocAprox:"Ungefährer Standort (auf {n} km genau). Falls er nicht stimmt, geben Sie Ihren Ort bei „Wo?“ ein.", toastLocVaga:"Ihr Gerät kennt Ihren Standort nicht genau. Geben Sie Ihren Ort bei „Wo?“ ein.", geoAqui:"Ihr Standort", geoErro:"Auf {n} genau",
     toastEnterEmail:"Geben Sie Ihre E-Mail-Adresse an", toastEnterEmail2:"Geben Sie eine E-Mail-Adresse ein", toastPwdReset:"Passwort zurückgesetzt! Sie können sich anmelden.", toastLoginToRegister:"Melden Sie sich an, um Ihr Unternehmen zu registrieren.", toastPwdChanged:"Passwort geändert.", toastAccountDeleted:"Konto gelöscht.", toastCompanyGone:"Dieses Unternehmen ist auf Hivex nicht mehr verfügbar.",
     toastSelectRating:"Wählen Sie eine Bewertung (1-5 Sterne)", toastReviewPublished:"Bewertung veröffentlicht!", toastWriteReply:"Schreiben Sie eine Antwort", toastReplyPublished:"Antwort veröffentlicht", toastMsgTooShort:"Nachricht zu kurz", toastMsgSent:"Nachricht erfolgreich gesendet!",
     toastReportUpdated:"Meldung aktualisiert", toastCompanyApproved:"Unternehmen genehmigt", toastCompanyRejected:"Unternehmen abgelehnt", toastCompanyRemoved:"Unternehmen entfernt", toastLoadingStats:"Statistiken werden geladen...", toastStatsError:"Fehler beim Laden der Statistiken",
@@ -5362,12 +5362,9 @@ function showTab(name) {
             // empresas suficientes, o mapa abre lá (Portugal é o fallback)
             try { _maybeFocusVisitorCountry(); } catch (_) {}
           }
-          if (!_locationObtained) {
-            // Abrir o mapa É a ação explícita: pede a localização e voa para
-            // lá (pedido do dono; antes só auto-centrava quem já tinha dado
-            // permissão e um bloco por IP mandava o mapa p/ a cidade do ISP).
-            setTimeout(() => _introDepois(_askLocationOnMapOpen), 300);
-          }
+          // Abrir o mapa É a ação explícita: pede a localização e voa para lá
+          // (pedido do dono), também a quem já a autorizou noutra visita.
+          setTimeout(() => _introDepois(_askLocationOnMapOpen), 300);
         }
       }
     });
@@ -5914,7 +5911,7 @@ function _pqSync() {
     if (document.activeElement !== u) u.value = _pqTxtOque();
     if (document.activeElement !== o) o.value = _pqTxtOnde();
   }
-  o.placeholder = t(_ccTemGps() ? 'smPerto' : 'pqOndePh');
+  o.placeholder = !_ccTemGps() ? t('pqOndePh') : _geoPos && _geoPos.nome ? _tnFmt(t('smPertoDe'), { l: _geoPos.nome }) : t('smPerto');
   document.getElementById('pqXoque').hidden = !u.value;
   document.getElementById('pqXonde').hidden = !o.value;
   if (_pqTam !== comServico) { _pqTam = comServico; renderSectorFilters(); }
@@ -8132,7 +8129,11 @@ if (_semMapa()) {
   _ml.on('moveend', _hxScheduleSync);
   // Gesto do utilizador (arrastar, roda, pinça, botões +/−, teclado, balão de
   // cluster) com a ficha aberta: ao fechá-la a câmara fica onde ele a deixou.
-  _ml.on('movestart', (e) => { if (e && e.originalEvent && window._vistaAntesFicha) window._vistaAntesFicha.mexeu = true; });
+  _ml.on('movestart', (e) => {
+    if (!e || !e.originalEvent) return;
+    _geoMexeu = true;   // quem já anda a ver o mapa não é levado para a sua localização
+    if (window._vistaAntesFicha) window._vistaAntesFicha.mexeu = true;
+  });
   _ml.on('zoomend', _hxScheduleSync);
   _ml.on('sourcedata', (e) => { if (!e || e.sourceId === 'hx-companies') _hxScheduleSync(); });
   // 3D: ao aproximar (zoom Leaflet ≥16) a câmara inclina e os edifícios
@@ -8188,19 +8189,18 @@ async function autoDetectLocationIfGranted() {
 // e voa para lá — pedido do dono. Negado/ignorado → fica a vista por defeito
 // (Portugal), em silêncio. Nunca interferir com um deep link de empresa.
 async function _askLocationOnMapOpen() {
-  if (_locationObtained || !navigator.geolocation) return;
+  if (!navigator.geolocation) return;
   if (typeof selectedId !== 'undefined' && selectedId != null) return;
   // Link de um concurso (empresa convidada ou painel): sem pedido de localização
   if (_tnLinkAtivo() || document.querySelector('#tenderOverlay.open,#tenderPanelOverlay.open,#tenderInviteOverlay.open')) return;
+  let estado = null;
+  try { if (navigator.permissions) estado = (await navigator.permissions.query({ name: 'geolocation' })).state; } catch (_) {}
+  if (estado === 'denied') return;   // respeitar a recusa — sem nag
   // 1.ª visita: o pedido espera pela primeira pesquisa (_runApplyFilters); o
-  // início já tem o botão "Usar a minha localização"
-  try { if (!localStorage.getItem('hivex_bemvindo_visto')) return; } catch (_) {}
-  try {
-    if (navigator.permissions) {
-      const perm = await navigator.permissions.query({ name: 'geolocation' });
-      if (perm.state === 'denied') return;   // respeitar a recusa — sem nag
-    }
-  } catch (_) {}
+  // início já tem o botão "Usar a minha localização". Já autorizado, nada se pergunta.
+  try { if (estado !== 'granted' && !localStorage.getItem('hivex_bemvindo_visto')) return; } catch (_) {}
+  // o arranque já a sabe (pedido silencioso): falta só levar lá o mapa, uma vez
+  if (_locationObtained) { if (!_geoVoou) _geoVoa(); return; }
   try { detectUserLocation('soft'); } catch (_) {}
 }
 document.addEventListener('DOMContentLoaded', async () => {
@@ -9804,7 +9804,7 @@ function _pesqNova(val) {
   _suqPedido++; _pesqVez++;
   const l = val ? _lerPesquisa(val) : null;
   if (val && !(l && !l.limpo && !l.aqui)) {
-    if (window._geoToque && _geoInProgress) { const g = ++_geoGen; _geoCleanup(g); }
+    if (window._geoToque && _geoPara) { _geoPara(); const g = ++_geoGen; _geoCleanup(g); }
     window._geoToque = false;
   }
   _pesqRepoeRaio();
@@ -12009,9 +12009,7 @@ async function routeToCompany(id) {
     if (!navigator.geolocation) { showToast(t('toastGeoNotSupported')); return; }
     showToast(t('routeLocating'));
     try {
-      const pos = await new Promise((res, rej) =>
-        navigator.geolocation.getCurrentPosition(res, rej,
-          { enableHighAccuracy: false, timeout: 15000, maximumAge: 30000 }));
+      const pos = await _localizarUma(30000);
       origin = [pos.coords.latitude, pos.coords.longitude];
       // Drop a lightweight "you are here" marker WITHOUT running the locate
       // flow (detectUserLocation), which narrows the search radius to 50 km and
@@ -13435,7 +13433,7 @@ function showToast(msg, type) {
   el.textContent = msg;
   el.classList.toggle('toast-error', type === 'error');
   el.classList.add('show');
-  _toastTimer = setTimeout(() => { el.classList.remove('show'); _toastTimer = null; }, 3000);
+  _toastTimer = setTimeout(() => { el.classList.remove('show'); _toastTimer = null; }, Math.max(3000, String(msg).length * 65));   // os compridos dão tempo de ler
 }
 
 // ── Modal a11y: focus trap + Escape to close + restore focus ───────────────
@@ -14214,6 +14212,57 @@ let _geoInProgress     = false;
 // captured generation to the current one; stale results are discarded.
 // This lets a user tap always override a pending auto-detect without blocking.
 let _geoGen = 0;
+var _geoPos = null;      // a última localização aceite: { lat, lng, erro } (erro em metros)
+var _geoPara = null;     // larga o pedido que está a decorrer
+var _geoVoar = false;    // esse pedido leva o mapa até lá
+var _geoVoou = false, _geoMexeu = false;
+
+// Onde está o visitante. O aparelho responde muitas vezes primeiro por alto (pela
+// rede, a quilómetros) e só depois com precisão (Wi-Fi ou GPS). Por isso pede-se a
+// precisa e entrega-se a primeira que sirva ou, passados 3 s, a melhor que houver;
+// até ao fim só se volta a chamar por uma bem melhor. Devolve a função que o larga.
+const GPS_CERTA = 60, GPS_SERVE = 1000, GPS_VAGA = 10000;   // erro, em metros
+function _localizar(aoSaber, aoFalhar, recente) {
+  const geo = navigator.geolocation;
+  let melhor = null, dada = null, vigia = null, tMeio = 0, tFim = 0, fechado = false;
+  const para = () => { fechado = true; clearTimeout(tMeio); clearTimeout(tFim); if (vigia != null) geo.clearWatch(vigia); };
+  const entrega = () => { if (!fechado && melhor !== dada) { dada = melhor; aoSaber(melhor); } };
+  const chegou = (pos) => {
+    const erro = pos.coords.accuracy;
+    if (fechado || (melhor && erro >= melhor.coords.accuracy)) return;
+    melhor = pos;
+    if (erro <= GPS_CERTA) { entrega(); para(); return; }
+    if (dada ? erro <= dada.coords.accuracy / 2 : erro <= GPS_SERVE) entrega();
+    if (tFim) return;
+    // uma estimativa a mais de 10 km só conta se até ao fim não vier outra
+    tMeio = setTimeout(() => { if (!dada && melhor.coords.accuracy <= GPS_VAGA) entrega(); }, 3000);
+    tFim = setTimeout(() => { entrega(); para(); }, 8000);
+  };
+  const falhou = (err) => {
+    if (fechado || (melhor && err.code !== 1)) return;
+    if (vigia != null) { geo.clearWatch(vigia); vigia = null; }
+    if (err.code === 1) { para(); aoFalhar(err); return; }
+    // sem GPS nem Wi-Fi: fica a da rede
+    geo.getCurrentPosition(chegou, (e) => { if (!fechado) { para(); aoFalhar(e); } },
+      { enableHighAccuracy: false, maximumAge: recente || 0, timeout: 15000 });
+  };
+  vigia = geo.watchPosition(chegou, falhou, { enableHighAccuracy: true, maximumAge: recente || 0, timeout: 10000 });
+  return para;
+}
+// A mesma coisa para quem só precisa de um ponto de partida; uma estimativa vaga conta como falha
+function _localizarUma(recente) {
+  return new Promise((sim, nao) => {
+    const para = _localizar((pos) => { setTimeout(() => para(), 0); if (pos.coords.accuracy <= GPS_VAGA) sim(pos); else nao(new Error('vaga')); }, nao, recente);
+  });
+}
+// O erro, para se ler: "35 m", "3 km"
+const _geoErroTxt = (m) => m < 1000 ? Math.max(1, Math.round(m)) + ' m' : Math.round(m / 1000) + ' km';
+// Leva o mapa até ao visitante: quanto menos certa a localização, mais de longe
+function _geoVoa() {
+  if (!map || !_geoPos || _geoMexeu || _ccLugar) return;
+  _geoVoou = true;
+  map.flyTo([_geoPos.lat, _geoPos.lng], _geoPos.erro <= GPS_SERVE ? 13 : _geoPos.erro <= 4000 ? 12 : 11, { duration: 1.8 });
+}
 
 function _geoCleanup(gen) {
   // Only clear flags if this callback belongs to the CURRENT request
@@ -14221,7 +14270,7 @@ function _geoCleanup(gen) {
   _geoInProgress = false;
   const b  = document.getElementById('btnLocate');
   const b2 = document.getElementById('btnMyLocation');
-  if (b)  { b.classList.remove('locating');  b.title = 'Usar localização atual'; }
+  if (b)  { b.classList.remove('locating');  b.title = t('ccMinhaLoc'); }
   if (b2) b2.classList.remove('locating');
   document.querySelectorAll('.cc-minha-loc').forEach(b3 => b3.classList.remove('a-ver'));
   return true; // current — caller should process result
@@ -14235,9 +14284,14 @@ function detectUserLocation(auto = false) {
   if (auto && _locationObtained) return;
   // Auto calls don't stack; user taps always proceed (they bump the generation
   // so any pending auto callback is discarded when it eventually fires)
-  if (auto && _geoInProgress) return;
+  // (a abertura do mapa só acrescenta ao pedido silencioso que o mapa vá até lá)
+  if (auto && _geoInProgress) { if (auto === 'soft') _geoVoar = true; return; }
 
   _geoGen++;                 // invalidates any pending callback
+  if (_geoPara) _geoPara();
+  _geoVoar = auto !== true;
+  if (!auto) _geoMexeu = false;
+  let dada = null;           // o que este pedido já mostrou
   window._geoToque = !auto;  // pedido por um toque: uma pesquisa nova anula-o
   const myGen = _geoGen;
   _geoInProgress = true;
@@ -14247,33 +14301,53 @@ function detectUserLocation(auto = false) {
   const mapBtn = document.getElementById('btnMyLocation');
   // Drop the "active" flash while a fresh fix is in progress (the spinner /
   // ping state takes over); it's re-applied on success.
-  if (btn)   { btn.classList.remove('pulse-hint', 'geo-active'); btn.classList.add('locating'); btn.title = 'A detetar…'; }
+  if (btn)   { btn.classList.remove('pulse-hint', 'geo-active'); btn.classList.add('locating'); btn.title = t('routeLocating'); }
   if (mapBtn) { mapBtn.classList.remove('geo-active'); if (!auto) mapBtn.classList.add('locating'); }
 
-  // Auto: allow a cached position (up to 30 s old), short timeout so failure
-  // is quick and silent. User tap: fresh position, long timeout (user is waiting).
-  const geoOpts = {
-    enableHighAccuracy: false, // cell/Wi-Fi — fast on mobile, <2 s typical
-    maximumAge: auto ? 30000 : 0,
-    timeout:    auto ? 10000 : 30000,
-  };
-
+  // Pode ser chamada mais de uma vez: primeiro por alto, depois com precisão
   function onGeoSuccess(pos) {
     if (!_geoCleanup(myGen)) return; // stale result from a superseded request
-    const { latitude: lat, longitude: lng, accuracy } = pos.coords;
+    const { latitude: lat, longitude: lng, accuracy: erro } = pos.coords;
+    const acende = () => ['btnLocate', 'btnMyLocation'].forEach(id => { const b = document.getElementById(id); if (b) b.classList.add('geo-active'); });
+    // Nem a terra se sabe (computador sem Wi-Fi, VPN): não se finge que sim
+    if (erro > GPS_VAGA) {
+      if (_locationObtained) acende();
+      if (!auto) { showToast(t('toastLocVaga')); const o = document.getElementById('searchOnde'); if (o) o.focus(); }
+      return;
+    }
+    const antes = dada;
+    const andou = antes ? calculateDistance(antes.lat, antes.lng, lat, lng) : Infinity;
+    dada = _geoPos = { lat, lng, erro };
     _locationObtained = true;
+    acende();
 
-    // Location is now active — flash both locate buttons orange until a new
-    // request supersedes this fix.
-    const lb = document.getElementById('btnLocate');
-    const mb = document.getElementById('btnMyLocation');
-    if (lb) lb.classList.add('geo-active');
-    if (mb) mb.classList.add('geo-active');
+    if (!auto && !antes) _ccLugar = null;   // pediu "a minha localização": deixa de contar do lugar pesquisado
+    // Resposta tardia, com um lugar já pesquisado: fica só o ponto azul — o mapa,
+    // o centro e a caixa de pesquisa continuam nesse lugar.
+    const soPonto = !!_ccLugar;
 
-    if (!auto) _ccLugar = null;   // pediu "a minha localização": deixa de contar do lugar pesquisado
-    // Resposta tardia do pedido automático, com um lugar já pesquisado: fica só o
-    // ponto azul — o mapa, o centro e a caixa de pesquisa continuam nesse lugar.
-    const soPonto = !!auto && !!_ccLugar;
+    // O ponto "está aqui" vai sempre para a mais certa
+    if (map) {
+      if (antes && userLocationMarker) userLocationMarker.setLatLng([lat, lng]);
+      else {
+        if (userLocationMarker) userLocationMarker.remove();
+        userLocationMarker = new HxMarker([lat, lng], {
+          html: `<div style="position:relative;width:28px;height:28px">
+          <div style="position:absolute;inset:0;background:rgba(37,99,235,.22);border-radius:50%;animation:pulse 2s infinite"></div>
+          <div style="position:absolute;inset:6px;background:#2563eb;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 10px rgba(37,99,235,.7)"></div>
+        </div>`,
+          anchor: 'center', zIndex: 1000, popupAlways: true,
+        }).addTo(map)
+          .bindPopup(() => `<strong>${escHtml(t('geoAqui'))}</strong><br><small style="color:#6b7280">${escHtml(_tnFmt(t('geoErro'), { n: _geoErroTxt(_geoPos.erro) }))}</small>`);
+      }
+      if (!auto && !soPonto) userLocationMarker.openPopup();
+    }
+    if (!auto && !soPonto) {
+      if (erro > GPS_SERVE) { if (!antes) showToast(_tnFmt(t('toastLocAprox'), { n: Math.round(erro / 1000) })); }
+      else if (!antes || antes.erro > GPS_SERVE) showToast(t('toastLocationDetected'));
+    }
+    if (andou < .15) return;   // a mesma rua: não se pesquisa outra vez
+
     if (!soPonto) {
       currentMapCenter = [lat, lng];
       if (radiusCircle) radiusCircle.setLatLng([lat, lng]);
@@ -14284,55 +14358,22 @@ function detectUserLocation(auto = false) {
     // used to do this too, which made most of the country's companies vanish
     // a second after the map appeared — reported as "companies disappeared".
     const slider = document.getElementById('radiusSlider');
-    if (!auto && slider && parseInt(slider.value, 10) >= 100) {
-      slider.value = 50;
-      updateRadius(50);
-    }
+    if (!auto && !antes && slider && parseInt(slider.value, 10) >= 100) slider.value = 50;
+    updateRadius(slider ? slider.value : 50);
 
-    // Zoom à localização no toque manual (auto=false) E no pedido feito ao
-    // abrir o mapa (auto='soft' — "pergunta e vai lá", pedido do dono). Só a
-    // deteção silenciosa de arranque (auto=true) mantém o mapa afastado.
-    if (map && auto !== true && !soPonto) map.flyTo([lat, lng], 13, { duration: 1.8 });
-    if (typeof updateRadius === 'function') {
-      const _rs = document.getElementById('radiusSlider');
-      updateRadius(_rs ? _rs.value : 50);
-    }
+    // O mapa vai até lá no toque e ao abrir o mapa (pedido do dono)
+    if (_geoVoar) _geoVoa();
+    // as distâncias da coluna passam a contar-se daqui
+    if (map) { try { if (_vista) renderNearbyPanel(); } catch (_) {} }
 
-    // Place/update the "you are here" marker
-    if (userLocationMarker) { userLocationMarker.remove(); userLocationMarker = null; }
-    if (map) {
-      userLocationMarker = new HxMarker([lat, lng], {
-        html: `<div style="position:relative;width:28px;height:28px">
-          <div style="position:absolute;inset:0;background:rgba(37,99,235,.22);border-radius:50%;animation:pulse 2s infinite"></div>
-          <div style="position:absolute;inset:6px;background:#2563eb;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 10px rgba(37,99,235,.7)"></div>
-        </div>`,
-        anchor: 'center', zIndex: 1000, popupAlways: true,
-      }).addTo(map)
-        .bindPopup(`<strong>A sua localização</strong><br><small style="color:#6b7280">Precisão: ±${Math.round(accuracy)} m</small>`);
-      if (!auto) userLocationMarker.openPopup();
-      // as distâncias da coluna passam a contar-se daqui
-      try { if (_vista) renderNearbyPanel(); } catch (_) {}
-    }
-
-    // Reverse-geocode to fill city inputs — fire-and-forget, never blocks UX
-    fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&accept-language=pt`)
+    // O nome da terra, no campo "Onde?": vê-se logo se a localização está certa
+    _smNomeDoLugar(lat, lng).then(nome => { if (_geoPos && _geoPos.lat === lat && _geoPos.lng === lng) { _geoPos.nome = nome; _pqSync(); } });
+    // Remember the user's current country so the "Todo o país" radius can scope to it.
+    if (andou > 20) fetch(`https://nominatim.openstreetmap.org/reverse?lat=${_r3(lat)}&lon=${_r3(lng)}&format=json&accept-language=pt`)
       .then(r => r.json())
-      .then(data => {
-        const a = data.address || {};
-        // Remember the user's current country so the "Todo o país" radius can scope to it.
-        if (a.country_code) window._userCountry = String(a.country_code).toLowerCase();
-        const city  = a.city || a.town || a.village || a.municipality || '';
-        const label = [city, a.country].filter(Boolean).join(', ');
-        if (label && !_ccLugar) {
-          const hero = document.getElementById('heroLocation');
-          if (hero && !hero.value) hero.value = label;
-          const cityEl = document.querySelector('[data-i18n="mapCity"]');
-          if (cityEl) cityEl.textContent = label;
-        }
-      })
+      .then(data => { const a = data.address || {}; if (a.country_code) window._userCountry = String(a.country_code).toLowerCase(); })
       .catch(() => {});
 
-    if (!auto) showToast(t('toastLocationDetected'));
     applyFilters();
   }
 
@@ -14375,7 +14416,7 @@ function detectUserLocation(auto = false) {
   }
 
   try {
-    navigator.geolocation.getCurrentPosition(onGeoSuccess, onGeoError, geoOpts);
+    _geoPara = _localizar(onGeoSuccess, onGeoError, auto ? 30000 : 0);
   } catch(e) {
     // Synchronous exception (rare) — reset state so button isn't stuck
     _geoInProgress = false;
@@ -18676,10 +18717,9 @@ function _recsPaintCount() {
 }
 function recsUseGps() {
   if (!navigator.geolocation) { showToast(t('recsLocNeeded')); return; }
-  navigator.geolocation.getCurrentPosition(
+  _localizarUma(120000).then(
     p => { _recsLoc = { lat: p.coords.latitude, lng: p.coords.longitude, label: t('recsMyLocation') }; _recsPaintLoc(); _recsRenderChips(''); _recsRefreshUi(); },
-    () => showToast(t('recsLocNeeded')),
-    { enableHighAccuracy: false, timeout: 9000, maximumAge: 120000 });
+    () => showToast(t('recsLocNeeded')));
 }
 function recsGeocodeCity() {
   const inp = document.getElementById('recsCity');
@@ -20095,7 +20135,7 @@ var _smRes = null;           // a resposta do servidor: { total, itens, mais() }
 var _smMostradas = 0;
 var _smExtra = { alvara: false, tel: false, gerida: false };
 var _smSugT = null;
-var _smGpsGen = 0;
+var _smGpsGen = 0, _smGpsPara = null;
 
 function _smSlider() {
   const s = document.getElementById('radiusSlider');
@@ -20149,6 +20189,7 @@ function _smGuardarOnde() {
 function _smDefinirOnde(o, semAplicar) {
   const lat = Number(o.lat), lng = Number(o.lng);
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+  if (o.fonte === 'local') _smGpsGen++;   // escolheu uma terra: a localização ainda a afinar já não a troca
   _smOnde = { label: String(o.label || ''), lat, lng, fonte: o.fonte || 'local', cc: o.cc || null };
   currentMapCenter = [lat, lng];
   _smGuardarOnde();
@@ -20211,13 +20252,20 @@ function _smGps(modo) {
   const gen = ++_smGpsGen;
   const fim = () => { const b = document.getElementById('smPerto'); if (b) b.classList.remove('a-procurar'); };
   if (modo === 'toque') { const b = document.getElementById('smPerto'); if (b) b.classList.add('a-procurar'); }
+  if (_smGpsPara) _smGpsPara();
+  let dada = null;
   try {
-    navigator.geolocation.getCurrentPosition((pos) => {
+    _smGpsPara = _localizar((pos) => {
       if (gen !== _smGpsGen) return;
       fim();
-      const lat = pos.coords.latitude, lng = pos.coords.longitude;
+      const { latitude: lat, longitude: lng, accuracy: erro } = pos.coords;
+      if (erro > GPS_VAGA) { if (modo === 'toque') showToast(t('toastLocVaga')); return; }
+      if (dada && calculateDistance(dada.lat, dada.lng, lat, lng) < .15) return;
+      if (modo === 'toque' && !dada && erro > GPS_SERVE) showToast(_tnFmt(t('toastLocAprox'), { n: Math.round(erro / 1000) }));
+      const nomeAntes = dada && _smOnde ? _smOnde.label : '';   // ao afinar, o nome não pisca
+      dada = { lat, lng };
       _locationObtained = true;
-      _smDefinirOnde({ lat, lng, label: '', fonte: 'gps' });
+      _smDefinirOnde({ lat, lng, label: nomeAntes, fonte: 'gps' });
       _smNomeDoLugar(lat, lng).then(nome => {
         if (nome && _smOnde && _smOnde.fonte === 'gps' && _smOnde.lat === lat && _smOnde.lng === lng) {
           _smOnde.label = nome; _smGuardarOnde(); _smAtualizarOnde();
@@ -20229,7 +20277,7 @@ function _smGps(modo) {
       if (modo !== 'toque') return;
       if (err && err.code === 1) openGeoHelp();
       else showToast(t(err && err.code === 3 ? 'toastGeoTimeout' : 'toastGeoPositionUnavailable'), 'error');
-    }, { enableHighAccuracy: false, maximumAge: modo === 'toque' ? 0 : 120000, timeout: modo === 'toque' ? 30000 : 15000 });
+    }, modo === 'toque' ? 0 : 120000);
   } catch (_) { fim(); }
 }
 function _smEscreve(qual, el) {
@@ -21345,10 +21393,7 @@ async function _mkOrdenar(v) {
     if (e) { _mkF.lat = +e.lat; _mkF.lng = +e.lng; }
     else if (typeof _smOnde !== 'undefined' && _smOnde && Number.isFinite(+_smOnde.lat)) { _mkF.lat = +_smOnde.lat; _mkF.lng = +_smOnde.lng; }
     else {
-      const pos = await new Promise(res => {
-        try { navigator.geolocation.getCurrentPosition(p => res(p), () => res(null), { enableHighAccuracy: false, maximumAge: 600000, timeout: 15000 }); }
-        catch (_) { res(null); }
-      });
+      const pos = navigator.geolocation ? await _localizarUma(600000).catch(() => null) : null;
       if (pos) { _mkF.lat = pos.coords.latitude; _mkF.lng = pos.coords.longitude; }
       else { showToast(t('mkSemLocal'), 'error'); const s = document.getElementById('mkOrdem'); if (s) s.value = _mkF.sort; return; }
     }
