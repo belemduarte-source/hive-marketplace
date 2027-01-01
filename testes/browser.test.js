@@ -61,6 +61,64 @@ test('3. o nome de uma empresa procura-se no servidor, sem descarregar o catálo
   assert.deepEqual(pedidos.filter(u => /^\/api\/companies(\?|$)/.test(u)), [], 'nunca pede o catálogo');
 }));
 
+test('3b. no telemóvel: área, serviço e, na lista, a distância', () => visita(async p => {
+  await p.goto(a.web);
+  await p.fill('#smServico', 'pintor'); await p.click('.sm-titulo');   // sem Enter: sair do campo também conta
+  await p.waitForFunction(() => document.getElementById('smServico').value === 'Pintores' && /\b3\b/.test(document.getElementById('smVer').textContent));
+  await p.click('#smXoque');
+  await p.click('.ar-area[data-g="instalacoes"]');
+  await p.click('.ar-serv[data-k="picheleiros"]');
+  await p.fill('#smLocal', 'Lisboa'); await p.press('#smLocal', 'Enter');
+  await p.waitForFunction(() => document.getElementById('smVer').classList.contains('sm-ver-zero'));   // a 25 km de Lisboa não há
+  await p.click('#smVer');
+  await p.selectOption('#smRaios select', '100');
+  await p.locator('#smLista .slc-name', { hasText: 'Canalizações do Norte, Lda' }).waitFor();
+  await p.click('.sm-pil');
+  assert.deepEqual(await p.evaluate(() => [smServico.value, smLocal.value]), ['Picheleiros / Canalizadores', 'Lisboa']);
+}));
+
+// No computador a lista segue o mapa, que nos testes não existe (sem internet): vê-se o que vai ao servidor
+test('3c. no computador: os dois campos, as áreas e o × de cada um', () => visita(async p => {
+  let ultimo = null;
+  p.on('request', r => { const u = new URL(r.url()); if (u.pathname.endsWith('/companies/pesquisa') && !u.searchParams.has('dest')) ultimo = Object.fromEntries(u.searchParams); });
+  const campos = () => p.evaluate(() => [searchUnified.value, searchOnde.value, document.documentElement.classList.contains('hx-pesq')]);
+  await p.goto(a.web);
+  await p.locator('#sectorFilters .ar-area').first().waitFor();
+  await p.fill('#searchUnified', 'pintor'); await p.fill('#searchOnde', 'Porto'); await p.press('#searchOnde', 'Enter');
+  await ate(async () => ultimo && ultimo.areas === 'pintores' && Math.abs(ultimo.clat - 41.15) < 0.1, 'o serviço e o lugar chegarem ao servidor');
+  assert.deepEqual(await campos(), ['Pintores', 'Porto', true]);
+  await p.fill('#searchOnde', 'Lisboa'); await p.click('#btnSearch');
+  await ate(async () => ultimo.areas === 'pintores' && Math.abs(ultimo.clat - 38.72) < 0.1, 'mudar só o lugar, com o mesmo serviço');
+  await p.click('#pqXoque');
+  await p.click('#sectorFilters [data-g="instalacoes"]');
+  await p.click('#sectorFilters [data-k="picheleiros"]');
+  await ate(async () => ultimo.areas === 'picheleiros', 'escolher o serviço na lista das áreas');
+  assert.deepEqual(await campos(), ['Picheleiros / Canalizadores', 'Lisboa', true]);
+  await p.fill('#searchUnified', 'pinturas do porto'); await p.press('#searchUnified', 'Enter');
+  await ate(async () => ultimo.q === 'pinturas do porto' && !ultimo.areas, 'procurar pelo nome, em todas as áreas');
+  await p.waitForFunction(() => searchOnde.value === '');   // um nome procura-se em todo o país
+  await p.click('#pqXoque');
+  assert.deepEqual(await campos(), ['', '', false]);
+  assert.deepEqual(await p.evaluate(() => [_keywordFilter, activeSectors.size]), ['', 0]);
+}, { largura: 1440 }));
+
+test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telemóvel não se descarrega', async () => {
+  await visita(async p => {
+    await p.goto(a.web);
+    await p.locator('#bannerCasa video').waitFor({ state: 'attached' });
+    assert.deepEqual(await p.evaluate(() => { const v = document.querySelector('#bannerCasa video'); return [v.loop, v.muted, v.playbackRate, v.defaultPlaybackRate]; }), [true, true, 1, 1]);
+    await p.click('.bn-pausa');
+    assert.deepEqual(await p.evaluate(() => [document.querySelector('#bannerCasa video').paused, document.querySelector('.bn-pausa').getAttribute('aria-label') === t('introContinuar')]), [true, true]);
+  }, { largura: 1440 });
+  await visita(async p => {
+    const pedidos = [];
+    p.on('request', r => pedidos.push(new URL(r.url()).pathname));
+    await p.goto(a.web);
+    await p.waitForTimeout(1500);
+    assert.deepEqual(pedidos.filter(u => /banner/.test(u)), []);
+  });
+});
+
 test('4. mudar só o telefone de uma ficha não muda mais nada', () => visita(async p => {
   const ficha = async () => (await a.sql(`SELECT name, city, country, address, postal_code, lat, lng, nif, email, sectors, phone FROM companies WHERE id = 101`))[0];
   const antes = await ficha();
