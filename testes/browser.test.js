@@ -552,6 +552,25 @@ test('10. na intro 3D, cada atividade acende-se à sua vez, com a etiqueta na ca
   });
   assert.deepEqual(mal, []);
 }, { largura: 390 }));
+test('10b. na intro 3D, no computador, um traço liga a atividade da lista ao sítio da casa', { timeout: 60000 }, () => visita(async p => {
+  await abreIntro(p);
+  const mal = await p.evaluate(() => {
+    const { ini, ver, total } = hxIntro.agora, r = [], R = s => document.querySelector(s).getBoundingClientRect(), e = R('#introCasa').width / introCasa.clientWidth;
+    INTRO_FASES.slice(0, -1).forEach((f, i) => Object.entries(f.prof).forEach(([k, ponto]) => {
+      ver(ini[i] + f.dur * ponto[3] + 0.3);
+      document.getAnimations().forEach(x => x.finish());   // a lista desliza uns pixéis ao entrar
+      const b = R('.intro-prof.na-vez'), lista = R('.intro-painel'), barra = R('.intro-barra'), d = document.querySelector('.intro-linhas path').getAttribute('d').match(/-?[\d.]+/g).map(x => x * e), q = R('.intro-linhas g circle:last-child');
+      const sai = Math.abs(d[0] - b.right) < 3 && Math.abs(d[1] - b.bottom) < 3, chega = Math.abs(d[3] - q.left - q.width / 2) < 2 && Math.abs(d[4] - q.top - q.height / 2) < 2;
+      if (!sai || !chega || d[3] < lista.right + 16 || d[3] > innerWidth || d[4] < 0 || d[4] > barra.top || lista.bottom > barra.top + 1) r.push(k + ' ' + d.map(Math.round));
+      if (!document.querySelector('.intro-etiqueta').hidden) r.push(k + ': o nome aparece duas vezes');
+    }));
+    if (parseFloat(getComputedStyle(document.querySelector('.intro-prof')).fontSize) < 28) r.push('letra pequena');   // pedido do dono
+    ver(total);
+    if (getComputedStyle(document.querySelector('.intro-linhas')).display !== 'none') r.push('no fim não há traço');
+    return r;
+  });
+  assert.deepEqual(mal, []);
+}, { largura: 1440 }));
 for (const largura of [1100, 1440, 1920]) test(`11. na intro 3D, os nomes das fases são grandes e cabem (${largura} px)`, { timeout: 60000 }, () => visita(async p => {
   await abreIntro(p);
   const nomes = await p.evaluate(() => [...document.querySelectorAll('.intro-nome')].map(n => {

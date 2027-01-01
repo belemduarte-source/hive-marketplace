@@ -20,19 +20,19 @@
 // Velocidade da obra: 1,5 = cada segundo no ecrã é segundo e meio das durações em baixo
 // (pedido do dono, 2027-01-01). A família, a água e o fumo têm relógio próprio (`seg`), ao ritmo normal.
 const INTRO_RITMO = 1.5;
-// Fases: duração em segundos (a dividir por INTRO_RITMO) e, por profissional, [x, y, z, q]: o ponto da casa que a
-// etiqueta indica e a fração da fase em que chega a vez dele. Enquanto é a vez dele, as
+// Fases: duração em segundos (a dividir por INTRO_RITMO) e, por profissional, [x, y, z, q]: o ponto da casa para onde
+// aponta o traço e a fração da fase em que chega a vez dele. Enquanto é a vez dele, as
 // peças que ele fez (ver `zona`) acendem-se. As chaves são as atividades de
 // SECTOR_HIERARCHY (testes/copias.test.js confirma).
 const INTRO_FASES = [
-  { nome: 'introProjeto', dur: 2.4, prof: { topografia: [-9.5, 0, 9, 0], arquitetura_projetos: [-7, 0, 0.9, 0.3], engenharia_civil: [-1.5, 3.35, 2.5, 0.64] } },
+  { nome: 'introProjeto', dur: 2.4, prof: { topografia: [-5, 0, 9, 0], arquitetura_projetos: [-7, 0, 0.9, 0.3], engenharia_civil: [-1.5, 3.35, 2.5, 0.64] } },
   { nome: 'introFundacoes', dur: 2.4, prof: { escavacao: [-5.5, -0.6, 5.8, 0], betao_cimento: [-4.4, 0.12, -0.6, 0.55] } },
-  { nome: 'introEstrutura', dur: 4, prof: { cofragem: [-1.5, 3.3, 1.5, 0], pedreiros: [-7.1, 1.3, -0.9, 0.34], alvenaria: [-1.45, 4.6, -1.6, 0.66] } },
+  { nome: 'introEstrutura', dur: 4, prof: { cofragem: [-1.5, 3.3, 1.5, 0], pedreiros: [-7.1, 1.3, -0.9, 0.34], alvenaria: [-1.45, 4.7, -2.7, 0.66] } },
   { nome: 'introCobertura', dur: 2.6, prof: { isolamento: [-4.6, 3.5, -1.6, 0], impermeabilizacao: [2.6, 6.7, 0.4, 0.3], telhados_coberturas: [-1.95, 7.9, -3.12, 0.64] } },
-  { nome: 'introInstalacoes', dur: 4.4, prof: { eletricistas: [6.42, 1.5, 2.6, 0], picheleiros: [-5.6, 1, -4.9, 0.27], climatizacao_avac: [9.6, 5.05, 1.2, 0.5], energias_renovaveis: [2.7, 7.1, -1.2, 0.77] } },
-  { nome: 'introJanelas', dur: 3.4, prof: { caixilharia: [-3.6, 2.72, 1.05, 0], vidraceiros: [-3, 1.5, 1.02, 0.27], portoes_vedacoes: [8.8, 2.3, 2.4, 0.54], serralharia: [-4.4, 4.68, 1.05, 0.79] } },
-  { nome: 'introAcabamentos', dur: 3.8, prof: { pintores: [-1.5, 5.9, 1.2, 0], pavimentos: [-3.4, 0.16, 0.5, 0.24], carpinteiros: [5.6, 6, 2.45, 0.48], moveis_medida: [-3.4, 1.05, -3.1, 0.74] } },
-  { nome: 'introExterior', dur: 3.6, prof: { vedacoes_muros: [-12.9, 0.5, 2, 0], piscinas: [-5.5, 0, 6.4, 0.24], calcetamento: [8.8, 0.05, 6, 0.49], paisagismo_jardins: [-10.9, 3.2, -5.9, 0.74] } },
+  { nome: 'introInstalacoes', dur: 4.4, prof: { eletricistas: [6.42, 1.5, 2.6, 0], picheleiros: [0.4, 3.4, -5.2, 0.27], climatizacao_avac: [9.6, 4.5, 1.32, 0.5], energias_renovaveis: [2.7, 7.1, -1.2, 0.77] } },
+  { nome: 'introJanelas', dur: 3.4, prof: { caixilharia: [-3.6, 2.72, 1.05, 0], vidraceiros: [-3, 1.5, 1.02, 0.27], portoes_vedacoes: [9.3, 1.3, 2.4, 0.54], serralharia: [-4.4, 4.68, 1.05, 0.79] } },
+  { nome: 'introAcabamentos', dur: 3.8, prof: { pintores: [0.6, 6.75, 2.52, 0], pavimentos: [-2.5, 0.17, -0.2, 0.24], carpinteiros: [5.6, 6, 2.45, 0.48], moveis_medida: [-3.4, 1.05, -3.1, 0.74] } },
+  { nome: 'introExterior', dur: 3.6, prof: { vedacoes_muros: [-7.5, 1.5, -8.74, 0], piscinas: [-5.5, 0, 6.4, 0.24], calcetamento: [8.8, 0.05, 6, 0.49], paisagismo_jardins: [-10.9, 0.4, 6.4, 0.74] } },
   { nome: 'introFim', dur: 2.6, prof: { chave_na_mao_moradia: [-7, 0.6, 1.1, 0] } },
 ];
 // Cada atividade tem um número: é assim que a placa gráfica sabe que peças acender
@@ -1331,8 +1331,8 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     };
   }
 
-  // ── ECRÃ: painel dos profissionais, etiqueta na casa, barra das fases ────────
-  const SETA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  // ── ECRÃ: painel dos profissionais, traço até à casa, barra das fases ────────
+  const SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const PAUSA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
   const TOCA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.3-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg>';
 
@@ -1344,13 +1344,13 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     // os ícones das atividades são os do site (SECTOR_ICONS, biblioteca lucide); se ela não chegou, fica só o nome
     const icone = (k) => { try { const n = SECTOR_ICONS[k].replace(/(^|-)([a-z0-9])/g, (_, a, b) => b.toUpperCase()), e = lucide.createElement(lucide[n] || lucide.icons[n]); e.setAttribute('aria-hidden', 'true'); e.classList.add('intro-ico'); return e; } catch (_) { return ''; } };
     const canvas = el('canvas', 'intro-tela'), noite = el('div', 'intro-noite'), linhas = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), etiqueta = el('div', 'intro-etiqueta'), painel = el('div', 'intro-painel'), barra = el('div', 'intro-barra'), pausa = el('button', 'intro-pausa', PAUSA);
-    canvas.setAttribute('aria-hidden', 'true'); linhas.setAttribute('class', 'intro-linhas'); linhas.setAttribute('aria-hidden', 'true'); linhas.innerHTML = '<path/><circle r="5"/>'; etiqueta.setAttribute('aria-hidden', 'true'); pausa.type = 'button';
+    canvas.setAttribute('aria-hidden', 'true'); linhas.setAttribute('class', 'intro-linhas'); linhas.setAttribute('aria-hidden', 'true'); linhas.innerHTML = '<path class="sombra" pathLength="1"/><path pathLength="1"/><g><circle r="13"/><circle r="6"/></g>'; etiqueta.setAttribute('aria-hidden', 'true'); pausa.type = 'button';
     barra.setAttribute('role', 'group');
     let cena;
     try { cena = criaCena(T, canvas, window.matchMedia('(pointer:coarse)').matches || window.innerWidth <= 1024); }
     catch (e) { console.warn('[intro]', e && e.message); window._introSair(); return false; }
 
-    let tempo = 0, seg = 0, antes = 0, rodando = true, vivo = true, faseVista = -1, paraEm = null, salto = null, ponteiro = [0, 0], desvio = { az: 0, el: 0 }, profs = [], naEtiqueta = null, larguraEt = 0, alturaEt = 0, margem = 0, lentos = 0, medidos = 0, presos = 0;
+    let tempo = 0, seg = 0, antes = 0, rodando = true, vivo = true, faseVista = -1, paraEm = null, salto = null, ponteiro = [0, 0], desvio = { az: 0, el: 0 }, profs = [], naEtiqueta = null, larguraEt = 0, alturaEt = 0, daqui = [0, 0], lentos = 0, medidos = 0, presos = 0;
     const saltar = document.getElementById('introSaltar'), lingua = document.getElementById('introLingua');
     INTRO_FASES.slice(0, FIM).forEach((f, i) => {
       const b = el('button', 'intro-fase', '<span class="intro-trilho"><i></i></span><span class="intro-nome"></span>'); b.type = 'button';
@@ -1382,27 +1382,42 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       const p = alvo || profs[n], u = alvo ? 1 : suave((tempo - p.hora) / 0.25), fecho = faseVista === FIM - 1 ? 1 - entre(tempo, INI[FIM] - 0.25, INI[FIM]) : 1;
       return { p, k: INTRO_ZONA[p.k], f: u * fecho, k0: !alvo && n ? INTRO_ZONA[profs[n - 1].k] : 0, f0: !alvo && n ? 1 - u : 0 };
     }
-    // A etiqueta fica por cima do ponto, sem sair do ecrã nem tapar o painel
-    function poeEtiqueta(p) {
+    // Da lista à casa (pedido do dono, 2027-01-01): o sublinhado da atividade que está a trabalhar
+    // continua até ao sítio onde ela trabalha, na horizontal e, no fim, a 45°. Num ecrã ao alto a
+    // lista está por baixo da casa e o traço passaria por cima das outras: aí o nome vai numa
+    // etiqueta por cima do ponto, sem sair do ecrã.
+    function poeTraco(p) {
+      const alto = raiz.classList.contains('ao-alto');
       if (p !== naEtiqueta) {
         naEtiqueta = p; profs.forEach(x => x.b.classList.toggle('na-vez', x === p));
-        etiqueta.hidden = !p; linhas.style.display = p ? '' : 'none'; if (!p) return;
-        etiqueta.replaceChildren(icone(p.k), nome(p.k)); etiqueta.onclick = () => window._introSair(p.k); etiqueta.style.translate = ''; larguraEt = etiqueta.offsetWidth; alturaEt = etiqueta.offsetHeight;
-        for (const e of [etiqueta, linhas]) { e.style.animation = 'none'; void e.getBoundingClientRect(); e.style.animation = ''; }
+        etiqueta.hidden = !p || !alto; linhas.style.display = p ? '' : 'none'; if (!p) return;
+        if (alto) { etiqueta.replaceChildren(icone(p.k), nome(p.k)); etiqueta.onclick = () => window._introSair(p.k); etiqueta.style.translate = ''; larguraEt = etiqueta.offsetWidth; alturaEt = etiqueta.offsetHeight; }
+        else {   // onde acaba o sublinhado: pela posição no painel, que o deslizar de entrada não muda (o body tem zoom)
+          const r = raiz.getBoundingClientRect(), q = painel.getBoundingClientRect(), e = r.width / raiz.clientWidth || 1;
+          daqui = [(q.left - r.left) / e + p.b.offsetLeft + p.b.offsetWidth - 1, (q.top - r.top) / e + p.b.offsetTop + p.b.offsetHeight - 0.5];
+        }
+        for (const e of [etiqueta, ...linhas.children]) { e.style.animation = 'none'; void e.getBoundingClientRect(); e.style.animation = ''; }
       }
       if (!p) return;
-      const [a, b] = cena.projeta(p.ponto), x = lim(a, margem + larguraEt / 2, raiz.clientWidth - 12 - larguraEt / 2), y = Math.max(b - 54, 78 + alturaEt);
-      etiqueta.style.translate = `${(x - larguraEt / 2).toFixed(1)}px ${(y - alturaEt).toFixed(1)}px`;
-      linhas.firstChild.setAttribute('d', `M${lim(a, x - larguraEt / 2 + 12, x + larguraEt / 2 - 12).toFixed(1)} ${y.toFixed(1)}L${a.toFixed(1)} ${b.toFixed(1)}`); linhas.lastChild.setAttribute('cx', a.toFixed(1)); linhas.lastChild.setAttribute('cy', b.toFixed(1));
+      const [px, b] = cena.projeta(p.ponto), a = lim(px, 16, raiz.clientWidth - 16), n = (v) => v.toFixed(1); let d;
+      if (alto) {
+        const x = lim(a, 12 + larguraEt / 2, raiz.clientWidth - 12 - larguraEt / 2), y = Math.max(b - 54, 78 + alturaEt);
+        etiqueta.style.translate = `${n(x - larguraEt / 2)}px ${n(y - alturaEt)}px`;
+        d = `M${n(lim(a, x - larguraEt / 2 + 12, x + larguraEt / 2 - 12))} ${n(y)}L${n(a)} ${n(b)}`;
+      } else {
+        const [x, y] = daqui;
+        d = `M${n(x)} ${n(y)}H${n(Math.max(x + 16, a - Math.abs(b - y)))}L${n(a)} ${n(b)}`;
+      }
+      const [s1, s2, g] = linhas.children; s1.setAttribute('d', d); s2.setAttribute('d', d); g.setAttribute('transform', `translate(${n(a)} ${n(b)})`);
     }
     function mede() {
       const w = raiz.clientWidth, h = raiz.clientHeight, alto = w < h * 1.1; if (!w || !h) return;
       raiz.classList.toggle('ao-alto', alto);
       // os nomes das fases são grandes: se não couberem numa linha, passam a duas de quatro
       barra.classList.remove('dupla'); barra.classList.toggle('dupla', barra.scrollWidth > barra.clientWidth + 1); painel.style.setProperty('--barra', barra.offsetHeight + 'px');
-      const topo = alto ? 64 : 40, base = alto ? 296 : barra.offsetHeight + 40, lado = alto ? 0 : Math.min(420, w * 0.34);
+      const topo = alto ? 64 : 40, base = alto ? 296 : barra.offsetHeight + 40, lado = alto ? 0 : painel.offsetLeft + painel.offsetWidth + 10;
       cena.mede(w, h, alto, alto ? { x: 10, y: topo, w: w - 20, h: Math.max(150, h - topo - base) } : { x: lado, y: topo, w: w - lado - 30, h: h - topo - base });
-      margem = alto ? 12 : painel.offsetLeft + painel.offsetWidth + 16;
+      naEtiqueta = null;   // a lista mudou de sítio: o traço volta a medir-se
     }
     function mostraPausa() { pausa.innerHTML = rodando ? PAUSA : TOCA; pausa.setAttribute('aria-label', t(rodando ? 'introPausa' : 'introContinuar')); }
     // Uma fase escolhida na barra corre até ao fim e fica parada, para dar tempo de ler
@@ -1430,7 +1445,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     function desenhaInstante() {
       const fim = entre(tempo, em(FIM, 0.5), TOTAL);
       desvio.az += (ponteiro[0] * 5 + fim * 7 * Math.sin(seg * 0.22) - desvio.az) * 0.06; desvio.el += (ponteiro[1] * 2 - desvio.el) * 0.06;
-      const vez = aVez(); noite.style.opacity = cena.estado(tempo, seg, desvio, vez).toFixed(3); cena.desenha(); poeEtiqueta(vez.p);
+      const vez = aVez(); noite.style.opacity = cena.estado(tempo, seg, desvio, vez).toFixed(3); cena.desenha(); poeTraco(vez.p);
       enche.forEach((e, i) => { e.style.transform = 'scaleX(' + lim((tempo - INI[i]) / INTRO_FASES[i].dur).toFixed(3) + ')'; });
     }
     const mexe = (e) => { if (e.pointerType === 'mouse') ponteiro = [e.clientX / window.innerWidth * 2 - 1, e.clientY / window.innerHeight * 2 - 1]; };
