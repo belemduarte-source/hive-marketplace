@@ -2,6 +2,12 @@
 // ── TRANSLATIONS ───────────────────────────────────────────────────────────────
 const translations = {
   pt: {
+    mapaEmpresas:"empresas, aproximar", lgAria:"mudar de língua", fecharAria:"Fechar",
+    mkVazioTit:"Ainda não há trabalhos publicados. O seu pode ser o primeiro", mkP1:"Diga o que precisa", mkP1d:"Escolha o tipo de trabalho, descreva-o e junte fotografias.", mkP2:"As empresas respondem", mkP2d:"Só empresas com ficha confirmada enviam proposta, e só você vê os preços.", mkP3:"Compare e escolha", mkP3d:"Preço, prazo e o que está incluído, lado a lado.", mkQueTipo:"Que trabalho precisa?", mkLimpar:"Limpar filtros",
+    pfVer30:"Últimos 30 dias: {v} visitas à ficha, {s} cliques no site, {c} contactos", pfMsgs:"Mensagens", pfStats:"Estatísticas", pfDest:"Destacar", recsOrdem:"Por ordem de distância, ficha completa e avaliações", recsCmpN:"Comparar estas empresas", cmpAval:"Avaliações", cmpResp:"Tempo de resposta", cmpDist:"Distância", cmpLocal:"Localidade", cmpAlv:"Alvará ou licença", cmpVerif:"Empresa verificada", cmpSim:"Sim", cmpAtiv:"Atividade", cmpCont:"Contactos", cmpEsp:"Especialidades", cmpMelhor:"Melhor", cmpEmpate:"Estas empresas estão empatadas nos critérios principais. Veja as fichas para os detalhes.", favVazio:"Ainda não guardou nenhuma empresa", favVazioSub:"Toque no coração de uma empresa para a guardar aqui.", estAprov:"Aprovada", estPend:"A aguardar aprovação", estRej:"Rejeitada",
+    dpMoreAcoes:"Mais",
+    dpMsg:"Mensagem", dpMais:"Mais ações", dpRua:"Vista de rua", dpEdit:"Editar", dpSemAval:"Ainda sem avaliações", dpEscAval:"Escrever avaliação", dpFotos:"Trabalhos feitos", dpEstrelas:"{n} de 5",
+    pqMudar:"Mudar de serviço", pqRetirar:"Retirar {x}", pqMais:"{x} e mais {n}", pqTodos:"Todos os serviços", colEmpresas:"Empresas", colPerto:"{s} perto de {x}", colPertoSi:"{s} perto de si", colZona:"{n} empresas nesta zona do mapa", colZona1:"1 empresa nesta zona do mapa", colLonge:"Nenhuma nesta zona do mapa. Estas são as mais próximas", colVarias:"Pedir orçamento a várias", colVariasTip:"Um só pedido de orçamento para várias empresas", iniCasa:"Serviços para a casa", iniAjuda:"Não sabe quem escolher? Responda a 3 perguntas", iniObra:"Tem uma obra? Publique o trabalho e receba propostas", iniEmpresa:"Tem uma empresa? Registe ou reclame a sua ficha", favGuardar:"Guardar",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Gerir esta ficha',
     gfIntro:'Para gerir esta ficha, prove que tem acesso ao email público da empresa: enviamos-lhe um código de 6 dígitos. Depois a Hivex confirma o pedido e passa a poder editar os dados, responder a avaliações e receber pedidos.',
@@ -147,7 +153,7 @@ const translations = {
     smSub:'Diga onde, o serviço e até que distância. As empresas aparecem por ordem de proximidade.',
     smOnde:'Onde?',
     smPerto:'Perto de mim',
-    smLocalPh:'Ou escreva a cidade, vila ou freguesia',
+    smLocalPh:'Cidade, vila ou freguesia',
     smOndeAqui:'Na sua localização atual',
     smOndeGps:'Perto de {l} (a sua localização)',
     smOndeIp:'{l}, aproximadamente. Toque em «Perto de mim» para mais precisão.',
@@ -170,7 +176,7 @@ const translations = {
     smVer0:'Nenhuma empresa: alargue a distância',
     smACarregar:'A carregar empresas…',
     smFiltros:'Filtros',
-    smResOrdem:'Destacadas primeiro, depois as mais próximas de {l}.',
+    smResOrdem:'Destacadas, depois as mais próximas de {l}',
     smAte:'até {km} km',
     smDestacada:'Destacada',
     smVazio:'Nenhuma empresa com estes filtros.',
@@ -711,7 +717,7 @@ const translations = {
     detailNoActivities:'Sem áreas de atividade indicadas',
     credRequired:'Obrigatória', credOptional:'Opcional',
     credLoginToView:'Inicie sessão para ver',
-    recsTitle:'Precisa de ajuda para encontrar as empresas certas?', recsBtn:'Encontramos as melhores empresas por si', recsBtnSub:'Responda a 3 perguntas e receba o Top 3 para o seu projeto', recsIntro:'Preencha o formulário e obtenha, em menos de 1 minuto, as empresas que melhor se adequam ao que procura.', recsAreas:'Áreas de atividade', recsFilterPh:'filtrar áreas…', recsLocationT:'Localização', recsUseGps:'Usar a minha localização', recsCityPh:'ou escreve uma cidade…', recsCityNotFound:'Cidade não encontrada', recsRadius:'Raio', recsGo:'Recomendar empresas', recsMyLocation:'A minha localização', recsMapCenter:'Centro do mapa', recsNoLoc:'Sem localização definida', recsPickOne:'Escolhe pelo menos uma área', recsLocNeeded:'Define primeiro a localização (GPS ou cidade)', recsInRadius:'no raio de', recsNoResults:'Sem empresas desta área no raio escolhido — experimenta aumentar o raio.', recsProximity:'Proximidade', recsProfileScore:'Ficha', recsReviewsScore:'Avaliações', recsSeeProfile:'Ver ficha', recsAreasWord:'áreas', fcAlvara:'Alvará', fcCall:'Ligar', fcRoute:'Como chegar', cmpSameArea:'Para comparar, escolha empresas da mesma área de atividade', mspMore:'Mais', heroNearMe:'Empresas perto de mim', installApp:'Instalar a app', iosInstallHint:'No Safari: toque em Partilhar e depois em \'Adicionar ao ecrã principal\'.', ssRecent:'Recentes', ssPopular:'Mais procuradas', offlineBanner:'Sem ligação — a mostrar dados guardados', ctTplQuote:'Pedir orçamento', ctTplVisit:'Pedir visita técnica', ctTplAvail:'Disponibilidade', ctTplQuoteTxt:'Olá! Gostaria de pedir um orçamento para um trabalho de {setor} em {cidade}. Podem contactar-me? Obrigado.', ctTplVisitTxt:'Olá! Gostaria de agendar uma visita técnica em {cidade} para avaliar um trabalho. Qual é a vossa disponibilidade?', ctTplAvailTxt:'Olá! Têm disponibilidade para um novo trabalho nas próximas semanas? Obrigado.', recsWiden:'Procurar num raio maior', recsCompare:'Comparar estes 3',
+    recsTitle:'Precisa de ajuda para encontrar as empresas certas?', recsBtn:'Encontramos as melhores empresas por si', recsBtnSub:'Responda a 3 perguntas e receba o Top 3 para o seu projeto', recsIntro:'Preencha o formulário e obtenha, em menos de 1 minuto, as empresas que melhor se adequam ao que procura.', recsAreas:'Áreas de atividade', recsFilterPh:'filtrar áreas…', recsLocationT:'Localização', recsUseGps:'Usar a minha localização', recsCityPh:'ou escreva uma cidade…', recsCityNotFound:'Cidade não encontrada', recsRadius:'Raio', recsGo:'Recomendar empresas', recsMyLocation:'A minha localização', recsMapCenter:'Centro do mapa', recsNoLoc:'Sem localização definida', recsPickOne:'Escolha pelo menos uma área', recsLocNeeded:'Indique primeiro a localização', recsInRadius:'no raio de', recsNoResults:'Sem empresas desta área no raio escolhido. Experimente aumentar o raio.', recsProximity:'Proximidade', recsProfileScore:'Ficha', recsReviewsScore:'Avaliações', recsSeeProfile:'Ver ficha', recsAreasWord:'áreas', fcAlvara:'Alvará', fcCall:'Ligar', fcRoute:'Como chegar', cmpSameArea:'Para comparar, escolha empresas da mesma área de atividade', mspMore:'Mais', heroNearMe:'Empresas perto de mim', installApp:'Instalar a app', iosInstallHint:'No Safari: toque em Partilhar e depois em \'Adicionar ao ecrã principal\'.', ssRecent:'Recentes', ssPopular:'Mais procuradas', offlineBanner:'Sem ligação — a mostrar dados guardados', ctTplQuote:'Pedir orçamento', ctTplVisit:'Pedir visita técnica', ctTplAvail:'Disponibilidade', ctTplQuoteTxt:'Olá! Gostaria de pedir um orçamento para um trabalho de {setor} em {cidade}. Podem contactar-me? Obrigado.', ctTplVisitTxt:'Olá! Gostaria de agendar uma visita técnica em {cidade} para avaliar um trabalho. Qual é a vossa disponibilidade?', ctTplAvailTxt:'Olá! Têm disponibilidade para um novo trabalho nas próximas semanas? Obrigado.', recsWiden:'Procurar num raio maior', recsCompare:'Comparar estes 3',
     alvaraNotApplicable:'Não aplicável', certidaoPending:'Em verificação',
     popupCertOk:'Certidão registada', popupAlvaraOk:'Alvará',
     noRatings:'Sem avaliações', reviews:'reviews',
@@ -1067,6 +1073,12 @@ const translations = {
     regCity:'Localidade / Cidade'
   },
   en: {
+    mapaEmpresas:"companies, zoom in", lgAria:"change language", fecharAria:"Close",
+    mkVazioTit:"No jobs posted yet. Yours could be the first", mkP1:"Say what you need", mkP1d:"Choose the type of job, describe it and add photos.", mkP2:"Companies reply", mkP2d:"Only companies with a confirmed listing can send a quote, and only you see the prices.", mkP3:"Compare and choose", mkP3d:"Price, timing and what is included, side by side.", mkQueTipo:"What do you need done?", mkLimpar:"Clear filters",
+    pfVer30:"Last 30 days: {v} page views, {s} website clicks, {c} contacts", pfMsgs:"Messages", pfStats:"Statistics", pfDest:"Feature", recsOrdem:"Ranked by distance, complete listing and reviews", recsCmpN:"Compare these companies", cmpAval:"Reviews", cmpResp:"Response time", cmpDist:"Distance", cmpLocal:"Town", cmpAlv:"Licence", cmpVerif:"Verified company", cmpSim:"Yes", cmpAtiv:"Trade", cmpCont:"Contact", cmpEsp:"Specialties", cmpMelhor:"Best", cmpEmpate:"These companies are level on the main criteria. Open each listing for the details.", favVazio:"You have not saved any companies yet", favVazioSub:"Tap the heart on a company to save it here.", estAprov:"Approved", estPend:"Awaiting approval", estRej:"Rejected",
+    dpMoreAcoes:"More",
+    dpMsg:"Message", dpMais:"More actions", dpRua:"Street View", dpEdit:"Edit", dpSemAval:"No reviews yet", dpEscAval:"Write a review", dpFotos:"Past work", dpEstrelas:"{n} of 5",
+    pqMudar:"Change service", pqRetirar:"Remove {x}", pqMais:"{x} and {n} more", pqTodos:"All services", colEmpresas:"Companies", colPerto:"{s} near {x}", colPertoSi:"{s} near you", colZona:"{n} companies in this map area", colZona1:"1 company in this map area", colLonge:"None in this map area. These are the closest", colVarias:"Ask several for a quote", colVariasTip:"One quote request to several companies", iniCasa:"Home services", iniAjuda:"Not sure who to choose? Answer 3 questions", iniObra:"Got a project? Post the job and get quotes", iniEmpresa:"Own a company? Register it or claim its page", favGuardar:"Save",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Manage this listing',
     gfIntro:'To manage this listing, show that you can access the company’s public email: we’ll send it a 6-digit code. Hivex then confirms the request and you can edit the details, reply to reviews and receive requests.',
@@ -1212,7 +1224,7 @@ const translations = {
     smSub:'Tell us where, the service and how far. Companies are listed by distance.',
     smOnde:'Where?',
     smPerto:'Near me',
-    smLocalPh:'Or type the city, town or parish',
+    smLocalPh:'City, town or parish',
     smOndeAqui:'At your current location',
     smOndeGps:'Near {l} (your location)',
     smOndeIp:'{l}, approximately. Tap “Near me” for more precision.',
@@ -1235,7 +1247,7 @@ const translations = {
     smVer0:'No companies: widen the distance',
     smACarregar:'Loading companies…',
     smFiltros:'Filters',
-    smResOrdem:'Featured first, then the nearest to {l}.',
+    smResOrdem:'Featured, then the nearest to {l}',
     smAte:'up to {km} km',
     smDestacada:'Featured',
     smVazio:'No companies match these filters.',
@@ -2123,6 +2135,12 @@ const translations = {
     regCity:'Locality / City'
   },
   fr: {
+    mapaEmpresas:"entreprises, zoomer", lgAria:"changer de langue", fecharAria:"Fermer",
+    mkVazioTit:"Aucun chantier publié pour l’instant. Le vôtre peut être le premier", mkP1:"Décrivez votre besoin", mkP1d:"Choisissez le type de travaux, décrivez-les et ajoutez des photos.", mkP2:"Les entreprises répondent", mkP2d:"Seules les entreprises à la fiche confirmée envoient une offre, et vous seul voyez les prix.", mkP3:"Comparez et choisissez", mkP3d:"Prix, délai et prestations, côte à côte.", mkQueTipo:"De quels travaux avez-vous besoin ?", mkLimpar:"Effacer les filtres",
+    pfVer30:"30 derniers jours : {v} vues, {s} clics vers le site, {c} contacts", pfMsgs:"Messages", pfStats:"Statistiques", pfDest:"Mettre en avant", recsOrdem:"Classées par distance, fiche complète et avis", recsCmpN:"Comparer ces entreprises", cmpAval:"Avis", cmpResp:"Temps de réponse", cmpDist:"Distance", cmpLocal:"Localité", cmpAlv:"Licence", cmpVerif:"Entreprise vérifiée", cmpSim:"Oui", cmpAtiv:"Activité", cmpCont:"Contact", cmpEsp:"Spécialités", cmpMelhor:"Meilleur", cmpEmpate:"Ces entreprises sont à égalité sur les critères principaux. Consultez les fiches pour plus de détails.", favVazio:"Vous n’avez encore enregistré aucune entreprise", favVazioSub:"Touchez le cœur d’une entreprise pour l’enregistrer ici.", estAprov:"Approuvée", estPend:"En attente d’approbation", estRej:"Refusée",
+    dpMoreAcoes:"Plus",
+    dpMsg:"Message", dpMais:"Plus d’actions", dpRua:"Vue de la rue", dpEdit:"Modifier", dpSemAval:"Pas encore d’avis", dpEscAval:"Écrire un avis", dpFotos:"Réalisations", dpEstrelas:"{n} sur 5",
+    pqMudar:"Changer de service", pqRetirar:"Retirer {x}", pqMais:"{x} et {n} autres", pqTodos:"Tous les services", colEmpresas:"Entreprises", colPerto:"{s} près de {x}", colPertoSi:"{s} près de vous", colZona:"{n} entreprises dans cette zone de la carte", colZona1:"1 entreprise dans cette zone de la carte", colLonge:"Aucune dans cette zone. Voici les plus proches", colVarias:"Devis à plusieurs", colVariasTip:"Une seule demande de devis à plusieurs entreprises", iniCasa:"Services pour la maison", iniAjuda:"Vous hésitez ? Répondez à 3 questions", iniObra:"Un chantier en vue ? Publiez-le et recevez des devis", iniEmpresa:"Vous avez une entreprise ? Inscrivez-la ou revendiquez sa fiche", favGuardar:"Enregistrer",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Gérer cette fiche',
     gfIntro:'Pour gérer cette fiche, prouvez que vous avez accès à l’e-mail public de l’entreprise : nous y envoyons un code à 6 chiffres. Hivex confirme ensuite la demande et vous pourrez modifier les données, répondre aux avis et recevoir des demandes.',
@@ -2268,7 +2286,7 @@ const translations = {
     smSub:'Indiquez où, le service et jusqu’à quelle distance. Les entreprises sont classées par proximité.',
     smOnde:'Où ?',
     smPerto:'Près de moi',
-    smLocalPh:'Ou saisissez la ville, le village ou la commune',
+    smLocalPh:'Ville, village ou commune',
     smOndeAqui:'À votre position actuelle',
     smOndeGps:'Près de {l} (votre position)',
     smOndeIp:'{l}, environ. Touchez « Près de moi » pour plus de précision.',
@@ -2291,7 +2309,7 @@ const translations = {
     smVer0:'Aucune entreprise : élargissez la distance',
     smACarregar:'Chargement des entreprises…',
     smFiltros:'Filtres',
-    smResOrdem:'Mises en avant d’abord, puis les plus proches de {l}.',
+    smResOrdem:'Mises en avant, puis les plus proches de {l}',
     smAte:'jusqu’à {km} km',
     smDestacada:'Mise en avant',
     smVazio:'Aucune entreprise ne correspond à ces filtres.',
@@ -3183,6 +3201,12 @@ const translations = {
   },
 
   es: {
+    mapaEmpresas:"empresas, acercar", lgAria:"cambiar de idioma", fecharAria:"Cerrar",
+    mkVazioTit:"Aún no hay trabajos publicados. El suyo puede ser el primero", mkP1:"Diga lo que necesita", mkP1d:"Elija el tipo de trabajo, descríbalo y añada fotos.", mkP2:"Las empresas responden", mkP2d:"Solo empresas con ficha confirmada envían propuesta, y solo usted ve los precios.", mkP3:"Compare y elija", mkP3d:"Precio, plazo y lo que incluye, lado a lado.", mkQueTipo:"¿Qué trabajo necesita?", mkLimpar:"Quitar filtros",
+    pfVer30:"Últimos 30 días: {v} visitas a la ficha, {s} clics en la web, {c} contactos", pfMsgs:"Mensajes", pfStats:"Estadísticas", pfDest:"Destacar", recsOrdem:"Por orden de distancia, ficha completa y valoraciones", recsCmpN:"Comparar estas empresas", cmpAval:"Valoraciones", cmpResp:"Tiempo de respuesta", cmpDist:"Distancia", cmpLocal:"Localidad", cmpAlv:"Licencia", cmpVerif:"Empresa verificada", cmpSim:"Sí", cmpAtiv:"Actividad", cmpCont:"Contacto", cmpEsp:"Especialidades", cmpMelhor:"Mejor", cmpEmpate:"Estas empresas están empatadas en los criterios principales. Consulte las fichas para más detalles.", favVazio:"Aún no ha guardado ninguna empresa", favVazioSub:"Toque el corazón de una empresa para guardarla aquí.", estAprov:"Aprobada", estPend:"Pendiente de aprobación", estRej:"Rechazada",
+    dpMoreAcoes:"Más",
+    dpMsg:"Mensaje", dpMais:"Más acciones", dpRua:"Vista de calle", dpEdit:"Editar", dpSemAval:"Aún sin valoraciones", dpEscAval:"Escribir valoración", dpFotos:"Trabajos realizados", dpEstrelas:"{n} de 5",
+    pqMudar:"Cambiar de servicio", pqRetirar:"Quitar {x}", pqMais:"{x} y {n} más", pqTodos:"Todos los servicios", colEmpresas:"Empresas", colPerto:"{s} cerca de {x}", colPertoSi:"{s} cerca de usted", colZona:"{n} empresas en esta zona del mapa", colZona1:"1 empresa en esta zona del mapa", colLonge:"Ninguna en esta zona. Estas son las más cercanas", colVarias:"Pedir presupuesto a varias", colVariasTip:"Una sola solicitud de presupuesto a varias empresas", iniCasa:"Servicios para el hogar", iniAjuda:"¿No sabe a quién elegir? Responda a 3 preguntas", iniObra:"¿Tiene una obra? Publique el trabajo y reciba presupuestos", iniEmpresa:"¿Tiene una empresa? Regístrela o reclame su ficha", favGuardar:"Guardar",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Gestionar esta ficha',
     gfIntro:'Para gestionar esta ficha, demuestre que tiene acceso al email público de la empresa: le enviamos un código de 6 dígitos. Después Hivex confirma la solicitud y podrá editar los datos, responder a reseñas y recibir solicitudes.',
@@ -3328,7 +3352,7 @@ const translations = {
     smSub:'Indique dónde, el servicio y hasta qué distancia. Las empresas aparecen por proximidad.',
     smOnde:'¿Dónde?',
     smPerto:'Cerca de mí',
-    smLocalPh:'O escriba la ciudad, pueblo o parroquia',
+    smLocalPh:'Ciudad, pueblo o parroquia',
     smOndeAqui:'En su ubicación actual',
     smOndeGps:'Cerca de {l} (su ubicación)',
     smOndeIp:'{l}, aproximadamente. Toque en «Cerca de mí» para más precisión.',
@@ -3351,7 +3375,7 @@ const translations = {
     smVer0:'Ninguna empresa: amplíe la distancia',
     smACarregar:'Cargando empresas…',
     smFiltros:'Filtros',
-    smResOrdem:'Destacadas primero, después las más cercanas a {l}.',
+    smResOrdem:'Destacadas, después las más cercanas a {l}',
     smAte:'hasta {km} km',
     smDestacada:'Destacada',
     smVazio:'Ninguna empresa con estos filtros.',
@@ -4235,6 +4259,12 @@ const translations = {
   },
 
   de: {
+    mapaEmpresas:"Unternehmen, heranzoomen", lgAria:"Sprache wechseln", fecharAria:"Schließen",
+    mkVazioTit:"Noch keine Aufträge. Ihrer kann der erste sein", mkP1:"Bedarf beschreiben", mkP1d:"Art der Arbeit wählen, beschreiben und Fotos hinzufügen.", mkP2:"Unternehmen antworten", mkP2d:"Nur bestätigte Unternehmen bieten, und nur Sie sehen die Preise.", mkP3:"Vergleichen und wählen", mkP3d:"Preis, Dauer und Leistungen nebeneinander.", mkQueTipo:"Welche Arbeit brauchen Sie?", mkLimpar:"Filter löschen",
+    pfVer30:"Letzte 30 Tage: {v} Aufrufe, {s} Website-Klicks, {c} Kontakte", pfMsgs:"Nachrichten", pfStats:"Statistik", pfDest:"Hervorheben", recsOrdem:"Nach Entfernung, vollständigem Eintrag und Bewertungen", recsCmpN:"Diese Unternehmen vergleichen", cmpAval:"Bewertungen", cmpResp:"Antwortzeit", cmpDist:"Entfernung", cmpLocal:"Ort", cmpAlv:"Lizenz", cmpVerif:"Geprüftes Unternehmen", cmpSim:"Ja", cmpAtiv:"Gewerk", cmpCont:"Kontakt", cmpEsp:"Fachgebiete", cmpMelhor:"Beste", cmpEmpate:"Diese Unternehmen liegen in den Hauptkriterien gleichauf. Details finden Sie in den Einträgen.", favVazio:"Sie haben noch keine Unternehmen gespeichert", favVazioSub:"Tippen Sie auf das Herz eines Unternehmens, um es hier zu speichern.", estAprov:"Freigegeben", estPend:"Wartet auf Freigabe", estRej:"Abgelehnt",
+    dpMoreAcoes:"Mehr",
+    dpMsg:"Nachricht", dpMais:"Weitere Aktionen", dpRua:"Straßenansicht", dpEdit:"Bearbeiten", dpSemAval:"Noch keine Bewertungen", dpEscAval:"Bewertung schreiben", dpFotos:"Referenzen", dpEstrelas:"{n} von 5",
+    pqMudar:"Leistung ändern", pqRetirar:"{x} entfernen", pqMais:"{x} und {n} weitere", pqTodos:"Alle Leistungen", colEmpresas:"Unternehmen", colPerto:"{s} in der Nähe von {x}", colPertoSi:"{s} in Ihrer Nähe", colZona:"{n} Unternehmen in diesem Kartenausschnitt", colZona1:"1 Unternehmen in diesem Kartenausschnitt", colLonge:"Keine in diesem Ausschnitt. Das sind die nächsten", colVarias:"Angebote anfragen", colVariasTip:"Eine Anfrage an mehrere Unternehmen", iniCasa:"Rund ums Haus", iniAjuda:"Unsicher? Beantworten Sie 3 Fragen", iniObra:"Bauprojekt geplant? Auftrag einstellen und Angebote erhalten", iniEmpresa:"Sie haben ein Unternehmen? Eintragen oder Eintrag übernehmen", favGuardar:"Merken",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Diesen Eintrag verwalten',
     gfIntro:'Um diesen Eintrag zu verwalten, zeigen Sie, dass Sie Zugriff auf die öffentliche E-Mail des Unternehmens haben: Wir senden dorthin einen 6-stelligen Code. Danach bestätigt Hivex die Anfrage und Sie können die Daten bearbeiten, auf Bewertungen antworten und Anfragen erhalten.',
@@ -4380,7 +4410,7 @@ const translations = {
     smSub:'Geben Sie Ort, Leistung und Entfernung an. Die Unternehmen erscheinen nach Nähe sortiert.',
     smOnde:'Wo?',
     smPerto:'In meiner Nähe',
-    smLocalPh:'Oder Stadt, Ort oder Gemeinde eingeben',
+    smLocalPh:'Stadt, Ort oder Gemeinde',
     smOndeAqui:'An Ihrem aktuellen Standort',
     smOndeGps:'In der Nähe von {l} (Ihr Standort)',
     smOndeIp:'{l}, ungefähr. Tippen Sie auf „In meiner Nähe“ für mehr Genauigkeit.',
@@ -4403,7 +4433,7 @@ const translations = {
     smVer0:'Keine Unternehmen: Entfernung erweitern',
     smACarregar:'Unternehmen werden geladen…',
     smFiltros:'Filter',
-    smResOrdem:'Hervorgehobene zuerst, dann die nächsten zu {l}.',
+    smResOrdem:'Hervorgehobene, dann die nächsten zu {l}',
     smAte:'bis {km} km',
     smDestacada:'Hervorgehoben',
     smVazio:'Keine Unternehmen mit diesen Filtern.',
@@ -5391,14 +5421,9 @@ function showTab(name) {
     }
   } catch (_) {}
 
-  // 'home' agora é o mapa com o cartão de boas-vindas por cima (fusão).
-  // Mostra o cartão diretamente — showWelcome() chama showTab e recursava.
+  // 'home' é a pesquisa, com o início no topo da coluna
   if (name === 'home') {
     name = 'search';
-    try {
-      const w = document.getElementById('welcomeOverlay');
-      if (w) { w.style.display = 'flex'; applyI18n(); }
-    } catch (_) {}
     // sem mapa, o "Início" é o ecrã de filtros
     try { if (_semMapa()) _smVerFiltros(); } catch (_) {}
   }
@@ -5406,25 +5431,6 @@ function showTab(name) {
   // Show selected tab
   if (name === 'search') {
     search.style.display = 'flex';
-
-    // First-time hint: tell users they can click pins to see details.
-    // localStorage flag means it shows only once per browser.
-    try {
-      // (não em links de concursos: a pessoa vem responder, não explorar o mapa)
-      if (!localStorage.getItem('hive_pin_hint_shown') && !_tnLinkAtivo() && !_semMapa()) {
-        _introDepois(() => setTimeout(() => {
-          showToast(t('mapPinHint') || 'Toque num pin para ver os detalhes da empresa.');
-          try { localStorage.setItem('hive_pin_hint_shown', '1'); } catch(_) {}
-        }, 1200));
-      }
-      // dica única da folha de resultados (só mobile)
-      if (window.innerWidth <= 768 && !localStorage.getItem('hive_sheet_hint_shown') && !_tnLinkAtivo() && !_semMapa()) {
-        setTimeout(() => {
-          showToast((t('sheetHint') || 'Toque em "Ver lista" para ver as empresas'));
-          try { localStorage.setItem('hive_sheet_hint_shown', '1'); } catch(_) {}
-        }, 3200);
-      }
-    } catch(_) {}
 
     // On mobile: render the mobile search panel (replaces desktop sidebar)
     if (window.innerWidth <= 768) {
@@ -5958,51 +5964,119 @@ function heroSearch() {
   if (window.innerWidth <= 768) setTimeout(() => { try { openResultsSheet(); } catch (_) {} }, 350);
 }
 
-// ── BOAS-VINDAS: o Início fundido sobre o mapa ───────────────────────────────
-// A app abre sempre no mapa; a 1.ª visita vê este cartão por cima (pitch,
-// pesquisa, áreas, selos). Pesquisar/escolher área/fechar recolhe-o e fica
-// memorizado; o botão "Início" volta a mostrá-lo. Deep links nunca o veem.
+// ── INÍCIO ───────────────────────────────────────────────────────────────────
+// Computador: o topo da coluna (#colInicio, no index.html) enquanto nada foi
+// pesquisado. Telemóveis e tablets: o ecrã de filtros. O logótipo volta aqui.
 function showWelcome() {
-  // Sem mapa, o ecrã de filtros é a porta de entrada (o cartão não aparece)
-  if (_semMapa()) { try { showTab('search'); _smVerFiltros(); } catch (_) {} return; }
-  const w = document.getElementById('welcomeOverlay');
-  if (!w) return;
-  try { showTab('search'); } catch (_) {}
-  w.style.display = 'flex';
-  try { applyI18n(); } catch (_) {}
-}
-function closeWelcome() {
-  const w = document.getElementById('welcomeOverlay');
-  if (w) w.style.display = 'none';
-  try { localStorage.setItem('hivex_bemvindo_visto', '1'); } catch (_) {}
-  // o pedido de localização fica suspenso enquanto o cartão está aberto
-  try { _askLocationOnMapOpen(); } catch (_) {}
-}
-function welcomeSearch() {
-  const v = ((document.getElementById('welcomeQuery') || {}).value || '').trim();
-  closeWelcome();
-  if (!v) return;
-  _ev('pesquisa');
-  const u = document.getElementById('searchUnified');
-  if (u) u.value = v;
-  try { submitUnifiedSearch(v); } catch (_) {}
-  try { applyFilters.now(); } catch (_) {}
-  if (window.innerWidth <= 768) setTimeout(() => { try { openResultsSheet(); } catch (_) {} }, 350);
-}
-function welcomeCat(k) {
-  _ev('area');
-  closeWelcome();
-  try { lpCatSearch(k); } catch (_) {}
-}
-function welcomeRegister() {
-  closeWelcome();
-  try { openLogin(); switchLoginTab('register'); } catch (_) {}
+  showTab('search');
+  if (_semMapa()) { _smVerFiltros(); return; }
+  if (_pesqAtiva()) clearAllFilters(true);
+  const side = _ccSide();
+  if (side) side.scrollTop = 0;
 }
 window.showWelcome = showWelcome;
-window.closeWelcome = closeWelcome;
-window.welcomeSearch = welcomeSearch;
-window.welcomeCat = welcomeCat;
-window.welcomeRegister = welcomeRegister;
+// Há uma pesquisa em curso (serviço, lugar ou nome)
+function _pesqAtiva() { return !!(activeSectors.size || _ccLugar || _keywordFilter || activeTag); }
+// Atalho do início: um serviço
+function iniServico(k) {
+  _ev('area');
+  activeSectors.clear();
+  activeSectors.add(k);
+  updateSectorActiveStates();
+  applyFilters.now();
+}
+window.iniServico = iniServico;
+const _INI_SERVICOS = ['eletricistas', 'picheleiros', 'pintores', 'telhados_coberturas', 'climatizacao_avac', 'caixilharia'];
+function _iniSync() {
+  const el = document.getElementById('iniServicos');
+  if (!el) return;
+  const sc = (translations[currentLang] || translations.pt).sectors || {}, n = (_facetas && _facetas.setores) || {};
+  const est = currentLang + '|' + _INI_SERVICOS.map(k => n[k] || 0).join();
+  if (el.dataset.est === est) return;
+  el.dataset.est = est;
+  el.innerHTML = _INI_SERVICOS.map(k => '<button type="button" class="ini-serv" onclick="iniServico(\x27' + k + '\x27)"><span>' + escHtml(sc[k] || k) + '</span>' + (n[k] ? '<small>' + _ccNum(n[k], 0) + '</small>' : '') + '</button>').join('');
+}
+
+// ── Barra das áreas recolhida ────────────────────────────────────────────────
+// Depois de pesquisar, os mosaicos dão lugar a uma linha com o que foi pedido:
+// cabem mais empresas no ecrã. "Mudar de serviço" volta a mostrá-los.
+function _pesqServicoTxt() {
+  if (!activeSectors.size) return '';
+  const tr = translations[currentLang] || translations.pt, sc = tr.sectors || {}, sg = tr.sectorGroups || {};
+  const todas = Object.keys(SUB_TO_SECTOR);
+  if (todas.length && todas.every(k => activeSectors.has(k))) return t('pqTodos');
+  for (const [g, grupo] of Object.entries(SECTOR_HIERARCHY)) {   // uma área inteira
+    const ks = Object.values(grupo.categories).flatMap(c => Object.keys(c.subcategories));
+    if (ks.length === activeSectors.size && ks.every(k => activeSectors.has(k))) return sg[g] || grupo.label;
+  }
+  const k = [...activeSectors][0], x = sc[k] || k, n = activeSectors.size - 1;
+  return n ? String(t('pqMais')).replace('{x}', x).replace('{n}', n) : x;
+}
+var _pqTam = null;
+function _pqSync() {
+  const faixa = document.getElementById('pqFaixa');
+  if (!faixa) return;
+  const ativa = _pesqAtiva(), h = document.documentElement;
+  // com um menu de área aberto (escolha múltipla) os mosaicos ficam
+  const aEscolher = !!document.querySelector('#sectorFilters .cat-item.open');
+  if (!ativa) h.classList.remove('hx-pesq', 'pq-aberta');
+  else if (!h.classList.contains('hx-pesq') && !aEscolher) h.classList.add('hx-pesq');
+  const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  const chip = (txt, f) => '<button type="button" class="pq-chip" onclick="' + f + '" aria-label="' + escHtml(String(t('pqRetirar')).replace('{x}', txt)) + '" title="' + escHtml(String(t('pqRetirar')).replace('{x}', txt)) + '"><span>' + escHtml(txt) + '</span>' + X + '</button>';
+  const serv = _pesqServicoTxt();
+  const html = (serv ? chip(serv, 'pqTira(\x27serv\x27)') : '') + (_ccLugar ? chip(_ccLugar.nome, 'pqTira(\x27lugar\x27)') : '') +
+    (_keywordFilter ? chip('“' + _keywordFilter + '”', 'pqTira(\x27nome\x27)') : '');
+  const box = document.getElementById('pqEscolhas');
+  if (box.dataset.est !== html) { box.dataset.est = html; box.innerHTML = html; }
+  const bt = document.getElementById('pqMudar');
+  bt.setAttribute('aria-expanded', h.classList.contains('pq-aberta') ? 'true' : 'false');
+  bt.firstElementChild.textContent = t(activeSectors.size ? 'pqMudar' : 'areaPergunta');
+  const tam = h.classList.contains('hx-pesq');
+  if (_pqTam !== tam) { _pqTam = tam; if (map) requestAnimationFrame(() => map.invalidateSize({ animate: false })); }
+}
+function pqMudar(e) {
+  if (e) e.stopPropagation();
+  _fechaMenusAreas('manter');   // fecha só os menus: quem abre ou recolhe os mosaicos é a linha a seguir
+  document.documentElement.classList.toggle('pq-aberta');
+  _pqSync();
+  if (document.documentElement.classList.contains('pq-aberta')) { fitSectorBar(); const a = document.querySelector('#sectorFilters .cat-alvo'); if (a) a.focus({ preventScroll: true }); }
+}
+function pqTira(o) {
+  const u = document.getElementById('searchUnified');
+  if (o === 'serv') { activeSectors.clear(); updateSectorActiveStates(); if (u) u.value = _ccLugar ? _ccLugar.nome : ''; }
+  else if (o === 'lugar') { _pesqTiraLugar(); if (u) u.value = _keywordFilter || (activeSectors.size === 1 ? _pesqServicoTxt() : ''); }
+  else { _keywordFilter = ''; if (u) u.value = _ccLugar ? _ccLugar.nome : ''; }
+  applyFilters.now();
+}
+window.pqMudar = pqMudar;
+window.pqTira = pqTira;
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !document.documentElement.classList.contains('pq-aberta') || document.querySelector('.cat-item.open')) return;
+  document.documentElement.classList.remove('pq-aberta'); _pqSync();
+  const b = document.getElementById('pqMudar'); if (b) b.focus();
+});
+
+// ── Título da coluna: o que se está a ver e de onde se contam as distâncias ──
+function _colTitulo() {
+  _pqSync(); _iniSync();
+  const h2 = document.getElementById('colTitulo'), sub = document.getElementById('colSub');
+  if (!h2) return;
+  const ativa = _pesqAtiva();
+  const s = _pesqServicoTxt() || (_keywordFilter ? '“' + _keywordFilter + '”' : t('colEmpresas'));
+  h2.textContent = _ccLugar ? String(t('colPerto')).replace('{s}', s).replace('{x}', _ccLugar.nome)
+    : _ccTemGps() ? String(t('colPertoSi')).replace('{s}', s) : s;
+  const naLista = document.getElementById('searchPane').classList.contains('vista-lista');
+  let n = null, txt = '';
+  if (naLista) { n = _res ? _res.total : null; if (n != null) txt = _ccNum(n, 0) + ' ' + t(n === 1 ? 'resultCompany' : 'resultCompanies'); }
+  else if (_vista && _vista.perto) {
+    n = _vista.total != null ? _vista.total : _vista.perto.L.total;
+    txt = _vista.total == null && n ? t('colLonge') : n === 1 ? t('colZona1') : String(t('colZona')).replace('{n}', _ccNum(n, 0));
+  }
+  sub.textContent = n === 0 ? '' : txt || t('smACarregar');
+  document.getElementById('colLoc').hidden = !!_ccLugar || _ccTemGps() || !ativa;
+  document.getElementById('colVarias').hidden = !ativa || !n;
+}
+window._colTitulo = _colTitulo;
 
 // ── INTRO 3D: a casa a ser construída ────────────────────────────────────────
 // A decisão de a mostrar e os nomes dos ficheiros estão no <head> do index.html
@@ -6026,8 +6100,6 @@ function _introDepois(f) {
 window.addEventListener('hx-intro-fim', (e) => {
   const k = e.detail;
   if (!k || !SUB_TO_SECTOR[k]) return;
-  const w = document.getElementById('welcomeOverlay');
-  if (w && w.style.display !== 'none') closeWelcome();
   showTab('search');
   activeSectors.clear();
   activeSectors.add(k);
@@ -6176,7 +6248,7 @@ function updateLandingStats() {
   try {
     const pc = document.getElementById('proofCompanies');
     const pn = document.getElementById('proofCountries');
-    // espelha também no cartão de boas-vindas (fusão Início+Mapa)
+    // espelha também no início (topo da coluna do computador)
     const wc = document.getElementById('wProofCompanies');
     const wn = document.getElementById('wProofCountries');
     // Fonte única: os totais do servidor (/companies/totals); sem eles não se mostram números
@@ -6371,9 +6443,7 @@ function applyI18n() {
   }[currentLang] || 'Cidade, empresa ou atividade...';
   const _uniEl = document.getElementById('searchUnified');
   if (_uniEl) _uniEl.placeholder = _uniPh;
-  // pesquisa do cartão de boas-vindas: mesmo placeholder
-  const _wq = document.getElementById('welcomeQuery');
-  if (_wq) _wq.placeholder = _uniPh;
+  try { _colTitulo(); } catch (_) {}
 
   // Chat input placeholder (lone element)
   const _chatIn = document.getElementById('chatInput');
@@ -6728,14 +6798,7 @@ async function syncFavouritesFromServer() {
     _favIds = new Set((remote || []).map(Number));
     _saveFavs();
     // Refresh any visible UI
-    document.querySelectorAll('.slc-fav').forEach(btn => {
-      const card = btn.closest('.search-list-card');
-      const id = card && Number(card.dataset.companyId);
-      if (!id) return;
-      const fav = _favIds.has(id);
-      btn.classList.toggle('is-fav', fav);
-      btn.textContent = fav ? '★' : '☆';
-    });
+    document.querySelectorAll('.hxc-fav').forEach(_favPinta);
     _updateFavBadge();
   } catch (e) {
     // 401 = session expired; silently fall back to local state
@@ -6744,6 +6807,12 @@ async function syncFavouritesFromServer() {
 }
 window.syncFavouritesFromServer = syncFavouritesFromServer;
 
+// Botão "Guardar" de um cartão: o coração cheio diz que já está guardada
+function _favPinta(b) {
+  const on = _favIds.has(Number(b.dataset.id));
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
 function toggleFavourite(id) {
   id = Number(id);
   const wasFav = _favIds.has(id);
@@ -6767,14 +6836,7 @@ function toggleFavourite(id) {
     });
   }
   // Sync any visible cards with the new state
-  document.querySelectorAll('.search-list-card').forEach(card => {
-    if (Number(card.dataset.companyId) !== id) return;
-    const btn = card.querySelector('.slc-fav');
-    if (!btn) return;
-    const fav = _favIds.has(id);
-    btn.classList.toggle('is-fav', fav);
-    btn.textContent = fav ? '★' : '☆';
-  });
+  document.querySelectorAll('.hxc-fav[data-id="' + id + '"]').forEach(_favPinta);
   // Sync the detail panel star if the same company is currently open
   if (typeof selectedId !== 'undefined' && Number(selectedId) === id) {
     try { _refreshDpFavBtn(); } catch (_) {}
@@ -6802,17 +6864,14 @@ function openMyFavourites() {
     _garantirIds(faltam).then(vieram => { if (vieram && ov.classList.contains('open')) openMyFavourites(); }).catch(() => {});
   }
   if (ids.length === 0) {
-    body.innerHTML = '<div style="text-align:center;color:var(--muted);padding:32px 12px;font-size:13px">Nenhuma empresa guardada ainda.<br><span style="font-size:12px">Toque na ☆ de uma empresa na pesquisa para a guardar aqui.</span></div>';
+    body.innerHTML = '<p class="jan-vazio"><strong>' + escHtml(t('favVazio')) + '</strong>' + escHtml(t('favVazioSub')) + '</p>';
   } else {
     const items = ids.map(id => companies.find(c => Number(c.id) === id)).filter(Boolean);
     body.innerHTML = items.map(c => `
-      <div class="mini-list-item" onclick="closeMyFavourites();openDetail(${c.id})">
-        <div class="mini-list-emoji logo-mono">${companyMonogram(c)}</div>
-        <div class="mini-list-text">
-          <div class="mini-list-name">${escHtml(c.name)}</div>
-          <div class="mini-list-sub">${c.rating ? '★ ' + c.rating.toFixed(1) + ' · ' : ''}${escHtml(c.city || c.address || '—')}</div>
-        </div>
-        <button class="mini-list-action" onclick="event.stopPropagation();toggleFavourite(${c.id});openMyFavourites()" title="Remover">×</button>
+      <div class="mini-list-item">
+        <button type="button" class="pf-abrir" onclick="closeMyFavourites();openDetail(${Number(c.id)})">${_hexHtml(c)}
+          <span><strong>${escHtml(c.name)}</strong><small>${c.rating ? '★ ' + _ccNum(c.rating, 1) + ' · ' : ''}${escHtml(c.city || c.address || '')}</small></span></button>
+        <button type="button" class="bt-ico" onclick="toggleFavourite(${Number(c.id)});openMyFavourites()" aria-label="${escHtml(t('pqRetirar'))} — ${escHtml(c.name)}">${_ic('x')}</button>
       </div>`).join('');
   }
   ov.classList.add('open');
@@ -6985,18 +7044,6 @@ function clearCompare() {
 }
 
 function _syncCompareCheckboxes() {
-  document.querySelectorAll('.search-list-card').forEach(card => {
-    const id = Number(card.dataset.companyId);
-    const cb = card.querySelector('.slc-compare input[type="checkbox"]');
-    if (cb) cb.checked = _compareIds.has(id);
-  });
-  // Nearby-panel cards carry the same toggle
-  document.querySelectorAll('.nearby-card').forEach(card => {
-    const id = Number(card.dataset.companyId);
-    const cb = card.querySelector('.nc-compare input[type="checkbox"]');
-    if (cb) cb.checked = _compareIds.has(id);
-  });
-  // Cartões da coluna do mapa (Destacadas e Próximas)
   document.querySelectorAll('.cc-card .cc-cmp').forEach(l => {
     const on = _compareIds.has(Number(l.closest('.cc-card').dataset.companyId));
     l.classList.toggle('on', on);
@@ -7054,7 +7101,7 @@ async function openCompareModal() {
   // same reference the "Empresas Próximas" panel uses.
   const [refLat, refLng] = _nearbyRefPoint();
   const dist = new Map(cos.map(c => [c.id, calculateDistance(refLat, refLng, c.lat, c.lng)]));
-  const fmtKm = d => d < 10 ? d.toFixed(1).replace('.', ',') + ' km' : Math.round(d) + ' km';
+  const fmtKm = _ccKm;
 
   // Winners per metric — the automatic part of the comparison: the best value
   // in each row gets a green "Melhor" highlight so the table reads itself.
@@ -7068,50 +7115,45 @@ async function openCompareModal() {
   // Tabela lado-a-lado SÓ com linhas que distinguem as empresas: linha vazia
   // em todas, ou com o mesmo valor em todas, é ruído e sai. O selo "Melhor"
   // só aparece quando há UM vencedor único (empate = sem selo).
-  const logoDe = c => c.logo
-    ? `<span class="compare-co-logo" style="background-image:url('${c.logo}')"></span>`
-    : `<span class="compare-co-emoji logo-mono" style="--mc:${getSectorColor(c)}">${companyMonogram(c)}</span>`;
   const fields = [
-    { label:'Pontuação', mode:'max',
+    { label: escHtml(t('cmpAval')), mode:'max',
       val: c => (c.rating||0) + '|' + (c.reviews||0),
       bestVal: c => c.rating || 0,
-      render: c => c.rating ? `<span class="compare-co-rating">★ ${c.rating.toFixed(1)}</span> <span class="cmp-sub">(${c.reviews||0} aval.)</span>` : null },
-    { label:'⚡ Tempo de resposta', mode:'min',
+      render: c => c.rating ? `<span class="compare-co-rating">★ ${c.rating.toFixed(1)}</span> <span class="cmp-sub">(${c.reviews||0})</span>` : null },
+    { label: escHtml(t('cmpResp')), mode:'min',
       val: c => c.response_minutes != null ? Number(c.response_minutes) : '',
       bestVal: c => c.response_minutes != null ? Number(c.response_minutes) : null,
       render: c => c.response_minutes != null ? `<strong>~${_fmtRespMins(Number(c.response_minutes))}</strong>` : null },
-    { label:'Distância', mode:'min',
+    { label: escHtml(t('cmpDist')), mode:'min',
       val: c => fmtKm(dist.get(c.id)),
       bestVal: c => dist.get(c.id),
       render: c => `<strong>${fmtKm(dist.get(c.id))}</strong>` },
-    { label:'Localização',
+    { label: escHtml(t('cmpLocal')),
       val: c => String(c.city || c.address || ''),
       render: c => c.city || c.address ? escHtml(c.city || c.address) : null },
-    { label:'Documentação', mode:'max',
+    { label: escHtml(t('cmpAlv')), mode:'max',
       val: c => (c.alvara ? 'A' : ''),
       bestVal: c => docCount(c),
       render: c => {
-        const b = [];
-        if (c.alvara) b.push(`<span class="compare-doc-badge">📜 Alvará ${escHtml(String(c.alvara).split(' ')[0])}</span>`);
-        return b.join(' ') || null;
+        const lic = _ccLicenca(c);
+        return lic ? `<span class="hxc-lic" title="${escHtml(lic.tip)}">${_CC_ESCUDO}${escHtml(lic.lbl)}</span>` : null;
       } },
-    { label:'Verificada', mode:'max',
+    { label: escHtml(t('cmpVerif')), mode:'max',
       val: c => c.verified ? 1 : 0,
       bestVal: c => c.verified ? 1 : 0,
-      render: c => c.verified ? '<span style="color:#16a34a;font-weight:800">✓ Sim</span>' : null },
-    { label:'Setor principal',
+      render: c => c.verified ? escHtml(t('cmpSim')) : null },
+    { label: escHtml(t('cmpAtiv')),
       val: c => String(c.sector || ''),
       render: c => c.sector ? escHtml((tr.sectors && tr.sectors[c.sector]) || c.sector) : null },
-    { label:'Contactos',
+    { label: escHtml(t('cmpCont')),
       val: c => (c.phone?'T':'') + (c.email?'E':'') + (c.website?'W':''),
       render: c => {
         const a = [];
-        if (c.phone) a.push(`<a class="cmp-ct" href="${escHtml(_telHref(c.phone))}" title="${escHtml(c.phone)}">📞</a>`);
-        if (c.email) a.push(`<a class="cmp-ct" href="mailto:${escHtml(c.email)}" title="${escHtml(c.email)}">✉️</a>`);
-        if (c.website) a.push(`<a class="cmp-ct" href="${escHtml(c.website)}" target="_blank" rel="noopener" title="${escHtml(c.website)}">🌐</a>`);
-        return a.join('') || null;
+        if (c.phone) a.push(`<a href="${escHtml(_telHref(c.phone))}">${escHtml((_telLista(c.phone)[0] || {}).txt || c.phone)}</a>`);
+        if (c.website) a.push(`<a href="${escHtml(/^https?:/i.test(c.website) ? c.website : 'https://' + c.website)}" target="_blank" rel="noopener">${escHtml(String(c.website).replace(/^https?:\/\/(www\.)?|\/$/g, ''))}</a>`);
+        return a.length ? '<span class="dp-ligs">' + a.join('') + '</span>' : null;
       } },
-    { label:'Especialidades',
+    { label: escHtml(t('cmpEsp')),
       val: c => (c.tags||[]).slice(0,4).join(','),
       render: c => (c.tags||[]).slice(0,4).map(tag => `<span class="tag">${escHtml(tag)}</span>`).join(' ') || null },
   ];
@@ -7137,22 +7179,22 @@ async function openCompareModal() {
   });
 
   let html = '<table class="compare-table cmp2"><thead><tr><th></th>' +
-    cos.map(c => `<th class="cmp-co"><div class="compare-co-header">${logoDe(c)}<span>${escHtml(c.name)}</span></div></th>`).join('') +
+    cos.map(c => `<th class="cmp-co"><div class="compare-co-header">${_hexHtml(c)}<span>${escHtml(c.name)}</span></div></th>`).join('') +
     '</tr></thead><tbody>';
   if (!rows.length) {
-    html += `<tr><td colspan="${cos.length + 1}" class="cmp-empate">Estas empresas estão empatadas nos critérios principais — vê os perfis para os detalhes.</td></tr>`;
+    html += `<tr><td colspan="${cos.length + 1}" class="cmp-empate">${escHtml(t('cmpEmpate'))}</td></tr>`;
   }
   rows.forEach(f => {
     html += `<tr><th>${f.label}</th>`;
     cos.forEach((c, i) => {
       const isBest = !!(f.vence && f.vence[i]);
       const conteudo = f.render(c);
-      html += `<td${isBest ? ' class="compare-best"' : ''}>${(conteudo == null || conteudo === '') ? '<span class="cmp-vazio">—</span>' : conteudo}${isBest ? ' <span class="compare-best-chip">Melhor</span>' : ''}</td>`;
+      html += `<td${isBest ? ' class="compare-best"' : ''}>${(conteudo == null || conteudo === '') ? '<span class="cmp-vazio">—</span>' : conteudo}${isBest ? ' <span class="compare-best-chip">' + escHtml(t('cmpMelhor')) + '</span>' : ''}</td>`;
     });
     html += '</tr>';
   });
   html += '<tr class="cmp-acao"><th></th>' +
-    cos.map(c => `<td><button class="btn-submit" style="font-size:20px;padding:14px 30px" onclick="closeCompareModal();setTimeout(()=>openDetail(${c.id}),200)">Ver perfil</button></td>`).join('') +
+    cos.map(c => `<td><button type="button" class="bt bt-suave" onclick="closeCompareModal();pedirOrcamento(${Number(c.id)})">${escHtml(t('ccPedirOrc'))}</button> <button type="button" class="bt bt-sec" onclick="closeCompareModal();setTimeout(()=>openDetail(${Number(c.id)}),200)">${escHtml(t('recsSeeProfile'))}</button></td>`).join('') +
     '</tr>';
   html += '</tbody></table>';
 
@@ -7419,7 +7461,7 @@ function updateAdminUI() {
   // c.created_by is a number after dbRowToCompany. Coerce both sides.
   const myId = me ? Number(me.id) : null;
   const isOwner = !!(me && c && c.created_by != null && c.created_by === myId);
-  editBtn.style.display = (isAdminMode || isOwner) ? 'flex' : 'none';
+  editBtn.style.display = (isAdminMode || isOwner) ? '' : 'none';
 }
 
 function openEditCompany() {
@@ -7998,6 +8040,10 @@ class HxMarker {
       + (this._cid != null && this._cid === window._hxPinHl ? ' hx-hl' : '');
     el.innerHTML = this._opts.htmlFn ? this._opts.htmlFn() : (this._opts.html || '');
     if (this._opts.zIndex) el.style.zIndex = String(this._opts.zIndex);
+    if (this._cid != null) {
+      const c = companies.find(x => Number(x.id) === Number(this._cid));
+      if (c) el.setAttribute('aria-label', (c.logo ? '' : companyMonogram(c) + ', ') + c.name);
+    }
     el.addEventListener('click', (e) => {
       e.stopPropagation();
       if (this._clickFn) this._clickFn();
@@ -8154,7 +8200,7 @@ if (_semMapa()) {
     mapEl.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:#6b7280;background:#f5f7fa;font-family:Segoe UI,system-ui,sans-serif">'
       + '<div style="margin-bottom:12px;color:#94a3b8"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></svg></div>'
       + '<div style="font-size:16px;font-weight:700;color:#374151;margin-bottom:6px">Não foi possível carregar o mapa</div>'
-      + '<div style="font-size:13px;max-width:340px;line-height:1.5">Verifique a sua ligação e recarregue a página. Se o problema persistir, alguma extensão do browser pode estar a bloquear o serviço de mapas.</div>'
+      + '<div style="font-size:14px;max-width:340px;line-height:1.5">Verifique a sua ligação e recarregue a página. Se o problema persistir, alguma extensão do browser pode estar a bloquear o serviço de mapas.</div>'
       + '<button onclick="location.reload()" style="margin-top:16px;background:#2563eb;color:#fff;border:0;padding:10px 24px;border-radius:8px;font-weight:700;cursor:pointer">Recarregar</button>'
       + '</div>';
   }
@@ -8193,12 +8239,9 @@ async function _askLocationOnMapOpen() {
   if (typeof selectedId !== 'undefined' && selectedId != null) return;
   // Link de um concurso (empresa convidada ou painel): sem pedido de localização
   if (_tnLinkAtivo() || document.querySelector('#tenderOverlay.open,#tenderPanelOverlay.open,#tenderInviteOverlay.open')) return;
-  // Cartão de boas-vindas aberto → o pedido fica para quando ele fechar
-  // (closeWelcome chama esta função outra vez).
-  try {
-    const w = document.getElementById('welcomeOverlay');
-    if (w && w.style.display !== 'none' && getComputedStyle(w).display !== 'none') return;
-  } catch (_) {}
+  // 1.ª visita: o pedido espera pela primeira pesquisa (_runApplyFilters); o
+  // início já tem o botão "Usar a minha localização"
+  try { if (!localStorage.getItem('hivex_bemvindo_visto')) return; } catch (_) {}
   try {
     if (navigator.permissions) {
       const perm = await navigator.permissions.query({ name: 'geolocation' });
@@ -8265,7 +8308,7 @@ function createMarkerIcon(c) {
   const glow = c.pinType === 'gold' ? 'rgba(245,158,11,.4)' : _hexToGlow(sectorColor);
   const featuredBorder = featured ? '3px solid #f59e0b' : '2.5px solid #fff';
   const featuredShadow = featured ? `0 3px 12px ${glow},0 0 0 4px rgba(245,158,11,.25)` : `0 3px 12px ${glow}`;
-  const featuredBadge  = featured ? `<span style="position:absolute;top:-8px;right:-6px;background:#f59e0b;color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:1px 4px;line-height:1.4;z-index:1">★</span>` : '';
+  const featuredBadge  = featured ? `<span style="position:absolute;top:-8px;right:-6px;background:#f59e0b;color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:1px 4px;line-height:1.4;z-index:1" aria-hidden="true">★</span>` : '';
   // Branded honeycomb/hexagon marker (pointy-top hex with a bottom vertex that
   // acts as the location "tip"). Border is simulated by a slightly larger hex
   // behind the coloured one; drop-shadow respects the clip-path.
@@ -8467,6 +8510,7 @@ function _hxMakeClusterMarker(f) {
   const el = document.createElement('div');
   el.className = 'hx-cluster ' + (n >= 1000 ? 'hx-cluster-lg' : n >= 100 ? 'hx-cluster-md' : 'hx-cluster-sm');
   el.innerHTML = '<span>' + (n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : n) + '</span>';
+  el.setAttribute('aria-label', el.textContent + ' ' + t('mapaEmpresas'));
   const cid = p.cluster_id, co = f.geometry.coordinates.slice();
   el.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -8842,7 +8886,7 @@ function renderSectorFilters() {
 
     // Build dropdown HTML with translated labels
     let dropdownHTML = `<div class="cat-dropdown">`;
-    dropdownHTML += `<div class="cat-dd-all" data-group="${groupKey}" role="button" tabindex="0">☰ ${t('sectorSelectAllHere')} · ${shortName}</div>`;
+    dropdownHTML += `<div class="cat-dd-all" data-group="${groupKey}" role="button" tabindex="0">${t('sectorSelectAllHere')} · ${shortName}</div>`;
 
     Object.entries(group.categories).forEach(([catKey, cat]) => {
       const catLabel = sg[catKey] || cat.label;
@@ -8973,13 +9017,21 @@ function renderSectorFilters() {
   refreshLucide();
 }
 
-function _fechaMenusAreas() {
+function _fechaMenusAreas(modo) {
   document.querySelectorAll('.cat-dropdown.show').forEach(d => d.classList.remove('show'));
   document.querySelectorAll('.cat-item.open').forEach(d => {
     d.classList.remove('open');
     const a = d.querySelector('.cat-alvo');
     if (a) a.setAttribute('aria-expanded', 'false');
   });
+  if (modo === 'manter') return;
+  // sem nenhum menu a abrir logo a seguir, os mosaicos recolhem (ver _pqSync)
+  setTimeout(() => {
+    if (document.querySelector('#sectorFilters .cat-item.open')) return;
+    const d = document.documentElement.classList;
+    if (d.contains('pq-aberta') && !(document.activeElement && document.activeElement.closest('#pqFaixa'))) d.remove('pq-aberta');
+    _pqSync();
+  }, 0);
 }
 
 // Texto ao lado da pergunta: o que fazer ou, já com escolhas, quantas são.
@@ -9009,7 +9061,7 @@ function refreshSectorFilterLabels() {
     const labelEl = item.querySelector('.cat-label');
     if (labelEl) labelEl.textContent = label;
     const all = item.querySelector('.cat-dd-all');
-    if (all) all.textContent = '☰ ' + t('sectorSelectAllHere') + ' · ' + label;
+    if (all) all.textContent = t('sectorSelectAllHere') + ' · ' + label;
     const ex = item.querySelector('.cat-ex');
     if (ex) ex.textContent = (t('areaExemplos') || {})[key] || '';
     const ver = item.querySelector('.cat-dd-ver');
@@ -9114,6 +9166,7 @@ function updateSectorActiveStates() {
   if (clearBtn) clearBtn.style.display = activeSectors.size > 0 ? '' : 'none';
   const dica = document.querySelector('#sectorFilters .cat-dica');
   if (dica) dica.textContent = _areaDicaTxt();
+  try { _pqSync(); } catch (_) {}
   // O ✕ e o separador ativo (a negrito) ocupam mais largura: volta a medir a
   // barra, senão o ✕ ficava cortado na borda direita.
   fitSectorBar();
@@ -9284,11 +9337,11 @@ function mspOpenSheet(type) {
     const kmLabels = {0:'5 km',25:'15 km',50:'50 km',75:'165 km',100:'Todo'};
     body.innerHTML = `
       <div style="padding:8px 4px 20px">
-        <div style="font-size:28px;font-weight:800;color:var(--text);text-align:center;margin-bottom:6px" id="mspRadiusDisplay">${kmLabels[currentVal]||'50 km'}</div>
-        <div style="color:var(--muted);font-size:12px;text-align:center;margin-bottom:20px">Distância máxima ao centro do mapa</div>
+        <div style="font-size:28px;font-weight:700;color:var(--text);text-align:center;margin-bottom:6px" id="mspRadiusDisplay">${kmLabels[currentVal]||'50 km'}</div>
+        <div style="color:var(--muted);font-size:14px;text-align:center;margin-bottom:20px">Distância máxima ao centro do mapa</div>
         <input type="range" class="radius-slider" min="0" max="100" step="25" value="${currentVal}"
           oninput="mspRadiusInput(this.value)" onchange="mspRadiusApply(this.value)"/>
-        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);margin-top:10px;padding:0 2px">
+        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--muted);margin-top:10px;padding:0 2px">
           <span>5 km</span><span>15 km</span><span>50 km</span><span>165 km</span><span>Todo</span>
         </div>
       </div>`;
@@ -9300,11 +9353,11 @@ function mspOpenSheet(type) {
       <div style="text-align:center;padding:12px 4px 20px">
         <div style="margin-bottom:12px;color:var(--primary)">${hasLoc ? '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>' : '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8" opacity=".35"/></svg>'}</div>
         <div style="font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px">${hasLoc ? 'Localização ativa' : 'Localização não ativada'}</div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.5">${hasLoc ? 'O mapa está centrado na sua posição atual.' : 'Ative o GPS para centrar o mapa na sua localização e encontrar fornecedores perto de si.'}</div>
+        <div style="font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.5">${hasLoc ? 'O mapa está centrado na sua posição atual.' : 'Ative o GPS para centrar o mapa na sua localização e encontrar fornecedores perto de si.'}</div>
         <button onclick="mspRequestLocation()" style="background:var(--primary);color:#fff;border:none;border-radius:10px;padding:13px 28px;font-size:14px;font-weight:700;cursor:pointer;width:100%;font-family:inherit">
           ${hasLoc ? 'Atualizar localização' : 'Ativar GPS'}
         </button>
-        ${hasLoc ? `<button onclick="mspClearLocation()" style="background:none;color:var(--muted);border:none;font-size:13px;cursor:pointer;margin-top:14px;font-family:inherit;width:100%">Limpar localização</button>` : ''}
+        ${hasLoc ? `<button onclick="mspClearLocation()" style="background:none;color:var(--muted);border:none;font-size:14px;cursor:pointer;margin-top:14px;font-family:inherit;width:100%">Limpar localização</button>` : ''}
       </div>`;
   }
 
@@ -9454,7 +9507,7 @@ function mspUpdateChips() {
   if (locChip && locLabel) {
     const hasLoc = !!window._locationObtained;
     locChip.classList.toggle('active', hasLoc);
-    locLabel.textContent = hasLoc ? '📍 Localizado' : 'Localização';
+    locLabel.textContent = hasLoc ? 'Localizado' : 'Localização';
   }
 
   // Chip "Mais" (fusão de Ordenar + Avaliação + Destaque)
@@ -10306,6 +10359,12 @@ function _suqResto(val, pedido) {
   });
 }
 window.submitUnifiedSearch = submitUnifiedSearch;
+// Barra do cabeçalho (botão e Enter). No tablet, sem mapa, a pesquisa só preenchia
+// os filtros: agora abre logo os resultados.
+async function _pesqDaBarra(val) {
+  await submitUnifiedSearch(val);
+  if (_semMapa() && val.trim() && _smTela === 'filtros' && _smPronto) _smVerResultados();
+}
 
 // ── RESULTADOS ────────────────────────────────────────────────────────────────
 // All filter UI calls go through here — rapid changes (slider, typing) are
@@ -10323,6 +10382,16 @@ let _res = null;    // a pesquisa atual: { total, itens, mais() }
 let _vista = null;  // o que se vê no mapa: { total, perto, destacadas }
 async function _runApplyFilters() {
   const vez = ++_resVez;
+  if (!_semMapa()) {
+    try { _colTitulo(); } catch (_) {}
+    // 1.ª pesquisa deste browser: agora sim, pede a localização (se não disse onde)
+    try {
+      if (_pesqAtiva() && !localStorage.getItem('hivex_bemvindo_visto')) {
+        localStorage.setItem('hivex_bemvindo_visto', '1');
+        if (!_ccLugar) _askLocationOnMapOpen();
+      }
+    } catch (_) {}
+  }
   try {
     if (_semMapa()) await _correrSemMapa(vez); else await _correrComMapa(vez);
     if (vez === _resVez) _erroCarga(null);   // tira a faixa de um erro anterior
@@ -10512,6 +10581,7 @@ function _pintarContagens() {
     }
   }
   _updateViewCount();
+  try { _colTitulo(); } catch (_) {}
   // Mobile results-sheet peek count
   const sheetCount = document.getElementById('mapSheetCount');
   if (sheetCount) sheetCount.textContent = total;
@@ -10549,7 +10619,7 @@ function updateMarkers(filtered) {
   _visibleMarkerIds = newIds;
 }
 
-function clearAllFilters() {
+function clearAllFilters(semAviso) {
   _ccLugar = null;
   _pesqCaixa = null;
   _pesqAMeio = false;
@@ -10573,8 +10643,9 @@ function clearAllFilters() {
   if (_ir && _ir.checked) { _ir.checked = false; toggleIgnoreRadius(); }
   updateRadius(100);
   renderTagCloud();
+  updateSectorActiveStates();
   applyFilters.now();
-  showToast(t('toastFiltersCleared'));
+  if (semAviso !== true) showToast(t('toastFiltersCleared'));
 }
 
 // ── MAP / LIST VIEW TOGGLE ──────────────────────────────────────────────────
@@ -10591,8 +10662,8 @@ function setSearchView(mode) {
     if (mode === 'list') openResultsSheet(); else closeResultsSheet();
     return;
   }
-  // Vista "Lista": os cartões ocupam toda a área até à margem direita — a
-  // coluna "Empresas Destacadas" sai (as destacadas já vêm primeiro na lista)
+  // Vista "Lista": a coluna passa a uma linha no topo (título e filtros) e os
+  // cartões ocupam toda a largura (as destacadas já vêm primeiro na lista)
   document.getElementById('searchPane')?.classList.toggle('vista-lista', mode === 'list');
   if (mode === 'list') {
     if (mapEl) mapEl.style.display = 'none';
@@ -10602,10 +10673,8 @@ function setSearchView(mode) {
     hints.forEach(h => h.style.visibility = 'hidden');
     _ccFechaPops();
     _ccLimpaPin();
-    try { _ccRefazProximas(); } catch (_) {}
-    // "Com alvará" só vale na vista Mapa (o chip não existe na Lista)
-    if (_ccSoAlvara) { try { applyFilters.now(); } catch (_) {} }
     renderSearchList();
+    try { _colTitulo(); } catch (_) {}
     try { _updateViewCount(); } catch (_) {}
     // mapa escondido: o tapa dá 0 e as variáveis da ficha saem (o Mapa | Lista
     // volta ao centro da lista)
@@ -10629,10 +10698,9 @@ function setSearchView(mode) {
         } catch (_) {}
       }
     }, 100);
-    // a coluna das destacadas esteve escondida: volta a preenchê-la
-    if (_ccSoAlvara) { try { applyFilters.now(); } catch (_) {} }
-    else { try { _ccRefazProximas(); } catch (_) {} }
-    try { if (_vista) renderFeaturedPanel(); } catch (_) {}
+    // a coluna esteve escondida: volta a preenchê-la
+    try { if (_vista) renderNearbyPanel(); } catch (_) {}
+    try { _colTitulo(); } catch (_) {}
     try { _updateViewCount(); } catch (_) {}
   }
 }
@@ -10679,7 +10747,7 @@ function _updateSheetCta() {
 // Scroll to + flash a card when its map pin is tapped (sheet open). Returns
 // false if the card isn't currently in the DOM so the caller can fall back.
 function _highlightSheetCard(id) {
-  const card = document.querySelector(`.search-list-card[data-company-id="${id}"]`);
+  const card = document.querySelector(`.hxc[data-company-id="${id}"]`);
   if (!card) return false;
   card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   card.classList.remove('slc-flash');
@@ -10841,64 +10909,46 @@ function _moreButton(mostradas, total, carregar) {
   return btn;
 }
 
-function _appendListCards(frag, data, start, end) {
-  const tr = translations[currentLang] || translations.pt;
-  for (let i = start; i < end; i++) {
-    const c = data[i];
-    const sectorLabel = (tr.sectors && tr.sectors[c.sector]) || c.sector || '';
-    const stars = c.rating > 0 ? '★'.repeat(Math.round(c.rating)) + ` ${c.rating.toFixed(1)}` : `<span class="badge-new">${t('newOnHivex')}</span>`;
-    const tags = (c.tags || []).slice(0, 3).map(tag => `<span class="slc-tag">${escHtml(tag)}</span>`).join('');
-    const phoneFrag = c.phone ? `<a class="slc-phone" href="${escHtml(_telHref(c.phone))}" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${c.phone}</a>` : '';
-    // WhatsApp: em PT converte 9 dígitos para +351; noutros países exige indicativo no número
-    const waNum = _waNumber(c);
-    const waFrag = waNum ? `<a class="slc-wa" href="https://wa.me/${waNum}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87zm8.42-18.29A11.8 11.8 0 0 0 12.04 0C5.46 0 .1 5.35.1 11.92c0 2.1.55 4.15 1.6 5.95L0 24l6.28-1.64a11.93 11.93 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.92 0-3.18-1.24-6.17-3.51-8.41z"/></svg></a>` : '';
-    const div = document.createElement('div');
-    div.className = 'search-list-card';
-    div.dataset.companyId = c.id;
-    div.onclick = () => _abrirDaLista(c.id);
-    const isCompared = _compareIds && _compareIds.has(c.id);
-    const isFav = _favIds && _favIds.has(c.id);
-    // Photo banner (shown on mobile only, hidden on desktop via CSS) — makes the
-    // card photo-led like Idealista. Image resolves from the company's sector.
-    const photo = companyPhoto(c);
-    const ratingPill = c.rating > 0
-      ? `★ ${c.rating.toFixed(1)}${c.reviews ? ` (${c.reviews})` : ''}`
-      : t('noRatingText');
-    const photoBadge = c.verified
-      ? '<span class="slc-photo-badge slc-badge-verified">✓ Verificado</span>'
-      : (c.topRated ? '<span class="slc-photo-badge slc-badge-top">★ Top</span>' : '');
-    div.innerHTML = `<div class="slc-photo" aria-hidden="true">
-        <img src="${photo}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'"/>
-        <div class="slc-photo-grad"></div>
-        ${photoBadge}
-        <span class="slc-photo-rating">${ratingPill}</span>
-      </div>
-      <div class="slc-header">
-        ${_logoHtml(c, 'slc-emoji')}
-        <div class="slc-info">
-          <div class="slc-name">${escHtml(c.name)}</div>
-          <div class="slc-sector-badge"><span class="slc-dot" style="background:${c.color}"></span>${escHtml(sectorLabel)}</div>
-          ${alvaraBadgeHtml(c) ? '<div class="nc-cred">' + alvaraBadgeHtml(c) + '</div>' : ''}
-        </div>
-        <div class="slc-actions">
-          <label class="slc-compare" onclick="event.stopPropagation()" title="Adicionar à comparação">
-            <input type="checkbox" ${isCompared ? 'checked' : ''} onchange="toggleCompare(${c.id})"/>
-            <span>${escHtml(t('dpCompare'))}</span>
-          </label>
-          <button class="slc-fav ${isFav ? 'is-fav' : ''}" onclick="event.stopPropagation();toggleFavourite(${c.id})" aria-label="Guardar favorito" title="Guardar favorito">${isFav ? '★' : '☆'}</button>
-        </div>
-      </div>
-      <div class="slc-meta"><span class="slc-address">${escHtml(_moradaLegivel(c.city || c.address) || 'Portugal')}</span>${c.rating > 0 ? `<span class="slc-rating">${stars}</span>` : ''}</div>
-      ${tags ? `<div class="slc-tags">${tags}</div>` : ''}
-      <div class="slc-footer">
-        ${phoneFrag}
-        ${waFrag}
-        ${(c.email && String(c.email).trim())
-          ? `<button class="btn-slc-contact" onclick="event.stopPropagation();pedirOrcamento(${c.id})" data-i18n="btnRequestQuote">${escHtml(t('btnRequestQuote'))}</button>`
-          : (c.phone ? '' : `<button class="btn-slc-contact" onclick="event.stopPropagation();_abrirDaLista(${c.id})" data-i18n="recsSeeProfile">${escHtml(t('recsSeeProfile'))}</button>`)}
-      </div>`;
-    frag.appendChild(div);
-  }
+// ── CARTÃO DE EMPRESA ─────────────────────────────────────────────────────────
+// Um só cartão em todo o site: coluna do mapa, Destacadas, vista Lista e
+// telemóvel. O hexágono com as iniciais (ou o logótipo) é o mesmo do pino no
+// mapa: a mesma empresa tem o mesmo aspeto em todo o lado.
+function _hexHtml(c, cls) {
+  const k = 'hex' + (cls ? ' ' + cls : ''), ini = escHtml(companyMonogram(c));
+  if (!c || !c.logo) return '<span class="' + k + '" aria-hidden="true"><span>' + ini + '</span></span>';
+  // logótipo que falha: caem as iniciais
+  return '<span class="' + k + ' hex-logo" data-ini="' + ini + '" aria-hidden="true"><span><img src="' + escHtml(_logoUrl(c.logo, 128)) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
+    'onerror="var s=this.parentNode,x=s.parentNode;x.classList.remove(\x27hex-logo\x27);s.textContent=x.dataset.ini"/></span></span>';
+}
+window._hexHtml = _hexHtml;
+// o: { km: texto da distância, desc: linha do que faz, abrir: nome da função }
+function _cartaoEl(c, o) {
+  o = o || {};
+  const id = Number(c.id), sc = (translations[currentLang] || translations.pt).sectors || {};
+  const s = _ccOficioEscolhido(c) || c.sector || '', local = _ccLocal(c);
+  const km = o.km != null ? o.km : (_ccSabeOnde() ? _ccDist(c) : '');
+  const lic = _ccLicenca(c), rv = Number(c.rating) || 0, n = Number(c.reviews) || 0;
+  const meta = s || local ? '<span>' + escHtml([sc[s] || s, local].filter(Boolean).join('\u00a0·\u00a0')) + '</span>' : '';
+  const sinais = (lic ? '<span class="hxc-lic' + (lic.par ? ' hxc-par' : '') + '" title="' + escHtml(lic.tip) + '">' + _CC_ESCUDO + escHtml(lic.lbl) + '</span>' : '') +
+    (c.verified === true ? '<span class="hxc-lic" title="' + escHtml(t('verifiedTooltip') || '') + '">' + _CC_ESCUDO + escHtml(t('ccEmpresaVerif')) + '</span>' : '') +
+    (rv > 0 && n > 0 ? '<span class="hxc-aval" title="' + escHtml(String(t('ccAvalTip')).replace('{n}', n)) + '">★ <strong>' + _ccNum(rv, 1) + '</strong> (' + n + ')</span>' : '');
+  const desc = o.desc ? _ccTextoReal(c) : '';
+  const el = document.createElement('div');
+  el.className = 'hxc cc-card' + (c.featured ? ' hxc-dest' : '');
+  el.dataset.companyId = c.id;
+  // O cartão é clicável com o rato; para o teclado e leitores de ecrã o controlo
+  // é o nome (ligação para a ficha).
+  el.onclick = () => (o.abrir || openDetail)(c.id);
+  el.innerHTML = '<div class="hxc-topo">' + _hexHtml(c) +
+      '<div class="hxc-txt"><div class="hxc-nome slc-name">' + _ccNomeHtml(c) + '</div>' +
+      '<div class="hxc-meta">' + meta + sinais + '</div>' +
+      (desc ? '<p class="hxc-desc">' + escHtml(desc) + '</p>' : '') + '</div>' +
+      (km || c.featured ? '<div class="hxc-lado">' + (km ? '<span class="hxc-km">' + escHtml(km) + '</span>' : '') + (c.featured ? '<span class="hxc-sel">' + escHtml(t('featuredBadge')) + '</span>' : '') + '</div>' : '') +
+    '</div>' + _ccAcoesHtml(c) + _ccTelHtml(c);
+  return el;
+}
+function _appendListCards(frag, data, start, end, kmDe) {
+  for (let i = start; i < end; i++) frag.appendChild(_cartaoEl(data[i], { abrir: _abrirDaLista, km: kmDe ? kmDe(data[i]) : null }));
 }
 
 // ── NEARBY COMPANIES PANEL (right side of the map, desktop) ───────────────────
@@ -10985,14 +11035,14 @@ try { if (map) map.on('moveend', _scheduleNearbyRefresh); } catch (_) {}
 
 function renderNearbyPanel() {
   const listEl = document.getElementById('nearbyList');
-  const countEl = document.getElementById('nearbyCount');
   const panel = document.getElementById('nearbyPanel');
   if (!listEl || !panel || !_vista) return;
   const { L, naVista, acima } = _vista.perto;
   try { renderFeaturedPanel(); } catch (_) {}
   const todas = L.total + acima;
+  try { _colTitulo(); } catch (_) {}
   const vazia = document.getElementById('colVazia');
-  if (vazia) vazia.hidden = !!todas || !_ccColunaAtiva();
+  if (vazia) { vazia.hidden = !!todas || !_ccColunaAtiva(); if (!todas) _colVazia(vazia); }
   // Skip work when the panel is hidden by layout (mobile/tablet bottom sheet,
   // or the map tab is inactive). Our own empty-state display:none must NOT be
   // treated as "layout-hidden", otherwise a later re-show would be blocked.
@@ -11006,29 +11056,11 @@ function renderNearbyPanel() {
   if (!todas) {
     panel.style.display = 'none';
     _nearbyData = []; _nearbyRendered = 0;
-    if (countEl) countEl.textContent = 0;
     return;
   }
   panel.style.display = '';   // restore the CSS default (flex) when populated
-  try { renderNearbyChips(); renderCountryPills(); } catch (_) {}
-  // Sem GPS, os "N km" dos cartões contam-se a partir do centro do mapa
-  // (_nearbyLabelDist) — dizê-lo, em vez de parecer a distância ao utilizador.
-  const _refEl = document.getElementById('nearbyRef');
-  if (_refEl) {
-    const _gps = _ccTemGps() && !_ccLugar;
-    _refEl.hidden = _gps;
-    // Redesenha-se só quando muda: o botão não pode perder o foco a cada movimento do mapa
-    const est = _gps ? '' : _ccLugar ? String(t('ccDistDe')).replace('{x}', _ccLugar.nome) : _ccColunaAtiva() ? t('ccMinhaLoc') : t('nearbyRefCentro');
-    if (!_gps && _refEl.dataset.est !== est) {
-      _refEl.dataset.est = est;
-      if (!_ccLugar && _ccColunaAtiva()) _refEl.innerHTML = '<button type="button" class="cc-minha-loc" onclick="this.classList.add(\x27a-ver\x27);detectUserLocation(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>' + escHtml(est) + '</button>';
-      else _refEl.textContent = est;
-    }
-  }
-
-  // "18 026 nesta zona": o número diz o que conta (as empresas na zona visível)
+  try { renderCountryPills(); } catch (_) {}
   _ccNearbyN = todas;
-  if (countEl) countEl.textContent = _ccContaTxt(_ccNearbyN);
   _nearbyData = L.itens.map(c => ({ c, v: naVista }));
   listEl.innerHTML = '';
   _nearbyRendered = 0;
@@ -11078,90 +11110,20 @@ function _openStatus(c) {
     mins >= w[0] * 60 + w[1] && mins < w[2] * 60 + w[3]);
 }
 
-function _openBadgeHtml(c) {
-  const open = _openStatus(c);
-  return `<span class="nc-open ${open ? 'is-open' : 'is-closed'}">● ${open ? t('openNow') : t('closedNow')}</span>`;
-}
-
 function _appendNearbyCards(listEl, upTo, sentinel) {
-  // Vista Lista (a coluna é a de antes, 380px): os cartões de sempre
-  if (!_ccColunaAtiva()) return _appendNearbyCardsLista(listEl, upTo, sentinel);
-  const tr = translations[currentLang] || translations.pt;
-  const sc = tr.sectors || {};
   const frag = document.createDocumentFragment();
-  for (let i = _nearbyRendered; i < upTo; i++) {
-    const { c } = _nearbyData[i];
-    const sectorLabel = sc[c.sector] || c.sector || '';
-    // Cartão da coluna do mapa (computador): ícone do ofício sem logótipo, uma
-    // linha do que a empresa faz (só texto real) e um rodapé com "Localidade ·
-    // N km", os sinais de confiança legíveis (o n.º do alvará fica na ficha e no
-    // title) e as ações rápidas no hover. A morada completa continua na ficha.
-    const desc = _ccDescricao(c, sectorLabel);
-    const confia = _ccConfiancaHtml(c);
-    const div = document.createElement('div');
-    div.className = 'nearby-card cc-card';
-    div.dataset.companyId = c.id;
-    div.dataset.g = _ccGrupo(c);   // cor da área (--g na CSS)
-    // O cartão é clicável com o rato; para o teclado e leitores de ecrã o
-    // controlo é o nome (ligação para a ficha) — um role="button" com botões
-    // e uma caixa de seleção dentro esconderia as ações aos leitores de ecrã.
-    div.onclick = () => openDetail(c.id);
-    div.innerHTML = `
-      <div class="nc-top">
-        ${_ccLogoHtml(c, 'nc-logo')}
-        <div class="nc-main">
-          <div class="nc-name">${_ccNomeHtml(c)}</div>
-          ${_ccOficiosHtml(c, 1)}
-          ${desc ? '<div class="cc-desc" title="' + escHtml(desc) + '">' + escHtml(desc) + '</div>' : ''}
-        </div>
-        ${c.featured ? '<div class="nc-side"><span class="nc-feat-badge">★ ' + escHtml(t('featuredBadge')) + '</span></div>' : ''}
-      </div>
-      <div class="cc-linha">${_ccLocalHtml(c, 'cc-local')}${confia}</div>
-      <div class="feat-foot cc-foot nc-foot">${_ccAcoesHtml(c)}</div>${_ccTelHtml(c)}`;
-    frag.appendChild(div);
-  }
+  for (let i = _nearbyRendered; i < upTo; i++) frag.appendChild(_cartaoEl(_nearbyData[i].c));
   if (sentinel) listEl.insertBefore(frag, sentinel); else listEl.appendChild(frag);
   _nearbyRendered = upTo;
 }
-function _appendNearbyCardsLista(listEl, upTo, sentinel) {
-  const tr = translations[currentLang] || translations.pt;
-  const sc = tr.sectors || {};
-  const frag = document.createDocumentFragment();
-  for (let i = _nearbyRendered; i < upTo; i++) {
-    const { c } = _nearbyData[i];
-    const d = _nearbyLabelDist(c);
-    const distStr = d < 10 ? d.toFixed(1).replace('.', ',') + ' km' : Math.round(d) + ' km';
-    const sectorLabel = sc[c.sector] || c.sector || '';
-    const rating = c.rating > 0
-      ? `<span class="nc-stars">${'★'.repeat(Math.round(c.rating))}</span> <strong>${c.rating.toFixed(1)}</strong> <span class="nc-reviews">(${c.reviews || 0})</span>`
-      : `<span class="badge-new">${t('newOnHivex')}</span>`;
-    const logo = _logoHtml(c, 'nc-logo');
-    const div = document.createElement('div');
-    div.className = 'nearby-card';
-    div.dataset.companyId = c.id;
-    div.tabIndex = 0;
-    div.setAttribute('role', 'button');
-    div.onclick = () => openDetail(c.id);
-    div.innerHTML = `
-      <div class="nc-top">
-        ${logo}
-        <div class="nc-main">
-          <div class="nc-name">${escHtml(c.name)}${c.verified ? ' <span class="badge-verified" title="Empresa verificada">✓ Verificada</span>' : ''}</div>
-          <div class="nc-sector"><span class="nc-dot" style="background:${c.color}"></span>${escHtml(sectorLabel)}</div>
-          ${alvaraBadgeHtml(c) ? '<div class="nc-cred">' + alvaraBadgeHtml(c) + '</div>' : ''}
-        </div>
-        <div class="nc-side">${c.featured ? '<span class="nc-feat-badge">★ ' + escHtml(t('featuredBadge')) + '</span>' : ''}<span class="nc-dist">${distStr}</span></div>
-      </div>
-      ${c.rating > 0 ? `<div class="nc-rating">${rating}</div>` : ''}
-      ${c.address || c.city ? `<div class="nc-address">${escHtml(_moradaLegivel(c.address || c.city))}</div>` : ''}
-      <label class="nc-compare" onclick="event.stopPropagation()" title="Adicionar à comparação">
-        <input type="checkbox" ${_compareIds.has(Number(c.id)) ? 'checked' : ''} onchange="toggleCompare(${c.id})"/>
-        <span>${escHtml(t('dpCompare'))}</span>
-      </label>`;
-    frag.appendChild(div);
-  }
-  if (sentinel) listEl.insertBefore(frag, sentinel); else listEl.appendChild(frag);
-  _nearbyRendered = upTo;
+// Sem resultados: as saídas possíveis, da mais simples para a mais geral
+function _colVazia(el) {
+  const sl = document.getElementById('radiusSlider'), v = parseInt((sl || {}).value || 100, 10);
+  const b = (f, txt, sec) => '<button type="button" class="bt' + (sec ? ' bt-sec' : '') + '" onclick="' + f + '">' + escHtml(txt) + '</button>';
+  el.innerHTML = '<h3>' + escHtml(t('searchListEmpty')) + '</h3><p>' + escHtml(t('searchListEmptySub')) + '</p><div>' +
+    (v < 100 ? b('_expandRadiusTo(100)', t('smTodoPais')) : '') +
+    b('openRfqModal(\x27' + ([...activeSectors][0] || '') + '\x27)', t('smFimRfq'), v < 100) +
+    b('clearAllFilters()', t('clearFiltersBtn'), true) + '</div>';
 }
 
 /* ── Coluna do mapa: cartões, ligação cartão ↔ pin e barra de filtros ─────────
@@ -11176,26 +11138,14 @@ function _ccNum(v, casas) {
   catch (_) { return Number(v).toFixed(casas); }
 }
 // Distância como nos cartões: "3,6 km" abaixo de 10 km, "35 km" acima.
-function _ccDist(c) {
-  const d = _nearbyLabelDist(c);
-  return d < 10 ? _ccNum(d, 1) + ' km' : _ccNum(Math.round(d), 0) + ' km';
-}
+function _ccKm(d) { return _ccNum(d < 10 ? d : Math.round(d), d < 10 ? 1 : 0) + ' km'; }
+function _ccDist(c) { return _ccKm(_nearbyLabelDist(c)); }
 // Nome da empresa como ligação para a ficha (?company=id, o mesmo URL que a
 // ficha aberta põe na barra): é o controlo do cartão para teclado e leitores
 // de ecrã, e Ctrl/⌘+clique abre a ficha noutro separador. O clique normal
 // segue para o onclick do cartão (openDetail), sem navegar.
 function _ccNomeHtml(c) {
   return '<a class="cc-nome" href="?company=' + Number(c.id) + '" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey){event.stopPropagation()}else{event.preventDefault()}">' + escHtml(c.name) + '</a>';
-}
-// "Belver · 3,6 km" com a distância em destaque (a ordem por omissão é a
-// distância); a localidade corta com reticências, a distância nunca.
-function _ccLocalHtml(c, cls, maxKm) {
-  const l = _ccLocal(c);
-  // maxKm: acima disto a distância não ajuda ("1268 km") — fica a localidade
-  if (!_ccSabeOnde() && !l) return '';
-  if (!_ccSabeOnde() || (maxKm && l && _nearbyLabelDist(c) > maxKm)) return '<span class="' + cls + '"><span class="cc-cid">' + escHtml(l) + '</span></span>';
-  return '<span class="' + cls + '">' + (l ? '<span class="cc-cid">' + escHtml(l) + ' ·</span>' : '') +
-    '<strong class="cc-km">' + escHtml(_ccDist(c)) + '</strong></span>';
 }
 // "Belver · 3,6 km": a localidade (c.city ou, sem ela, o último troço da
 // morada sem o código postal), nunca a morada completa — essa fica na ficha.
@@ -11242,22 +11192,6 @@ function _ccTemLicenca(c) {
 }
 
 var _CC_ESCUDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
-// Linha de confiança: só sinais com dados por trás — alvará/licença, empresa
-// verificada (c.verified, o selo da Certidão Permanente) e estrelas só com
-// avaliações reais. Sem dados, nada (nunca "aberto agora" nem selos por omissão).
-function _ccConfiancaHtml(c) {
-  const out = [];
-  const lic = _ccLicenca(c);
-  // O texto vai num .cc-chip-txt: quando as ações rápidas aparecem numa coluna
-  // estreita, o selo fica só com o ícone (o texto continua para leitores de
-  // ecrã e no title) em vez de ficar tapado.
-  if (lic) out.push('<span class="cc-chip cc-chip-lic' + (lic.par ? ' cc-chip-par' : '') + '" title="' + escHtml(lic.tip) + '">' + _CC_ESCUDO + '<span class="cc-chip-txt">' + escHtml(lic.lbl) + '</span></span>');
-  if (c.verified === true) out.push('<span class="cc-chip cc-chip-ver" title="' + escHtml(t('verifiedTooltip') || '') + '"><span aria-hidden="true">✓</span><span class="cc-chip-txt">' + escHtml(t('ccEmpresaVerif')) + '</span></span>');
-  const rv = Number(c.rating) || 0, n = Number(c.reviews) || 0;
-  if (rv > 0 && n > 0) out.push('<span class="cc-chip cc-chip-aval" title="' + escHtml(String(t('ccAvalTip')).replace('{n}', n)) + '"><span class="nc-stars">★</span> <strong>' + _ccNum(rv, 1) + '</strong> <span class="nc-reviews cc-chip-txt">(' + n + ')</span></span>');
-  return out.length ? '<div class="cc-trust">' + out.join('') + '</div>' : '';
-}
-
 // Números de telefone de uma empresa, prontos a mostrar e a marcar. Há fichas com
 // vários números no mesmo campo ("+351 …;+351 …"), às vezes com o último cortado
 // ao meio: separa-os e deixa cair os restos. Devolve [{ txt, tel }].
@@ -11321,23 +11255,39 @@ window._ccTelCopiar = _ccTelCopiar;
 // Comparar, Ligar (só com telefone) e Pedir orçamento (só com email — o mesmo
 // critério dos cartões da Lista; abre o formulário de pedido dessa empresa sem
 // passar pela ficha, via pedirOrcamento). Nenhum clique abre a ficha.
-function _ccAcoesHtml(c, destacada) {
-  const id = Number(c.id);
-  const tel = _telLista(c.phone)[0];
-  const cmp = typeof _compareIds !== 'undefined' && _compareIds.has(id);
-  const cmpHtml = '<label class="cc-act cc-cmp' + (cmp ? ' on' : '') + '" title="' + escHtml(t('dpCompare')) + '">' +
-      '<input type="checkbox" aria-label="' + escHtml(t('dpCompare') + ' — ' + c.name) + '" ' + (cmp ? 'checked ' : '') + 'onchange="this.parentNode.classList.toggle(\x27on\x27,this.checked);toggleCompare(' + id + ')"/>' +
-      // ícone "comparar" (lucide git-compare-arrows): reconhece-se o controlo
-      // quando a coluna estreita esconde a palavra
-      '<svg class="cc-cmp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></svg>' +
-      '<span class="cc-act-txt">' + escHtml(t('dpCompare')) + '</span></label>';
-  const telHtml = (tel ? '<button type="button" class="cc-act cc-ligar" aria-expanded="' + (_ccTelAberto === id) + '" aria-controls="ccTel' + id + '" onclick="_ccLigar(' + id + ',this)" title="' + escHtml(tel.txt) + '" aria-label="' + escHtml(t('fcCall') + ' — ' + c.name) + '">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
-      '<span class="cc-act-txt">' + escHtml(t('fcCall')) + '</span></button>' : '');
-  const orcHtml = (String(c.email || '').trim() ? '<button type="button" class="cc-act cc-orc" onclick="_ccPedirOrc(' + id + ')">' + escHtml(t('ccPedirOrc')) + '</button>' : '');
-  // Pela ordem em que se veem; nas Destacadas sem o Comparar.
-  return '<div class="cc-acoes" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">' +
-    orcHtml + telHtml + (destacada ? '' : cmpHtml) + '</div>';
+// Ícones de linha para os textos montados em JS (o mesmo traço dos do index.html)
+const _IC = {
+  lapis: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  msg: '<path d="M22 6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2z"/><path d="m22 7-10 6L2 7"/>',
+  graf: '<path d="M4 20V10M12 20V4M20 20v-7"/>', estrela: '<path d="m12 3 2.800 5.700 6.200.9-4.500 4.400 1.100 6.200L12 17.300l-5.600 2.900 1.100-6.200L3 9.600l6.200-.9z"/>',
+  chave: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>', lixo: '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
+  sino: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  pin: '<path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>', emp: '<path d="M4 21V5l8-2v18M12 9h8v12M2 21h20M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01"/>',
+  obra: '<path d="m14 7 3-3 3 3-3 3zM15.500 8.500 4 20"/>', hora: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>', img: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',
+  tlm: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>', seta: '<path d="m9 6 6 6-6 6"/>', mais: '<path d="M12 5v14M5 12h14"/>', volta: '<path d="m15 6-6 6 6 6"/>',
+};
+const _ic = n => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + _IC[n] + '</svg>';
+const _ICO_TEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+const _ICO_CMP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></svg>';
+const _ICO_FAV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"/></svg>';
+function _ccAcoesHtml(c) {
+  const id = Number(c.id), tel = _telLista(c.phone)[0], nome = escHtml(c.name);
+  const cmp = typeof _compareIds !== 'undefined' && _compareIds.has(id), fav = _favIds && _favIds.has(id);
+  const orc = String(c.email || '').trim();
+  const ligTxt = _ICO_TEL + '<span>' + escHtml(t('fcCall')) + '</span>';
+  // No telemóvel "Ligar" marca logo; no computador mostra o número no cartão
+  const ligar = !tel ? '' : _semMapa()
+    ? '<a class="bt bt-sec cc-ligar" href="tel:' + escHtml(tel.tel) + '" onclick="_ev(\x27telefone\x27)">' + ligTxt + '<span class="so-leitor"> — ' + nome + '</span></a>'
+    : '<button type="button" class="bt bt-sec cc-ligar" aria-expanded="' + (_ccTelAberto === id) + '" aria-controls="ccTel' + id + '" onclick="_ccLigar(' + id + ',this)" title="' + escHtml(tel.txt) + '">' + ligTxt + '<span class="so-leitor"> — ' + nome + '</span></button>';
+  return '<div class="hxc-acoes" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">' +
+    (orc ? '<button type="button" class="bt bt-suave cc-orc" onclick="_ccPedirOrc(' + id + ')">' + escHtml(t('ccPedirOrc')) + '<span class="so-leitor"> — ' + nome + '</span></button>' : '') +
+    ligar +
+    (!orc && !tel ? '<button type="button" class="bt bt-suave" onclick="_abrirDaLista(' + id + ')">' + escHtml(t('recsSeeProfile')) + '<span class="so-leitor"> — ' + nome + '</span></button>' : '') +
+    '<span class="hxc-extra">' +
+    '<button type="button" class="bt-ico hxc-fav' + (fav ? ' on' : '') + '" data-id="' + id + '" aria-pressed="' + !!fav + '" onclick="toggleFavourite(' + id + ')" title="' + escHtml(t('favGuardar')) + '" aria-label="' + escHtml(t('favGuardar')) + ' — ' + nome + '">' + _ICO_FAV + '</button>' +
+    '<label class="bt-ico cc-cmp' + (cmp ? ' on' : '') + '" title="' + escHtml(t('dpCompare')) + '">' +
+      '<input type="checkbox" aria-label="' + escHtml(t('dpCompare')) + ' — ' + nome + '" ' + (cmp ? 'checked ' : '') + 'onchange="this.parentNode.classList.toggle(\x27on\x27,this.checked);toggleCompare(' + id + ')"/>' + _ICO_CMP + '</label></span></div>';
 }
 // "Pedir orçamento" num cartão com a ficha de OUTRA empresa aberta: o
 // formulário usa o selectedId global, que a ficha aberta também usa (favorito,
@@ -11354,52 +11304,12 @@ function _ccPedirOrc(id) {
 }
 window._ccPedirOrc = _ccPedirOrc;
 
-// Ícone do ofício (o mesmo lucide do grupo na barra de atividades e nos
-// filtros), na cor da empresa sobre um fundo claro, para quem não tem
-// logótipo — em vez das iniciais. Só nos cartões da coluna.
-var _ccIcoCache = null;
 // O ofício da empresa que o visitante escolheu na barra das áreas (quem procura
 // "Pintores" vê "Pintores", mesmo que a 1.ª atividade da empresa seja outra).
 function _ccOficioEscolhido(c) {
   if (typeof activeSectors === 'undefined' || !activeSectors.size) return '';
   return [c.sector, ...(c.sectors || [])].find(s => s && activeSectors.has(s)) || '';
 }
-function _ccGrupo(c) {
-  const g = s => SUB_TO_SECTOR[s] || (SECTOR_COLORS[s] ? s : '');
-  return g(_ccOficioEscolhido(c)) || g(c.sector) || (c.sectors || []).map(g).find(Boolean) || '';
-}
-function _ccIcoSvg(nome) {
-  if (!_ccIcoCache) _ccIcoCache = new Map();
-  if (_ccIcoCache.has(nome)) return _ccIcoCache.get(nome);
-  let svg = '';
-  try {
-    const pascal = nome.replace(/(^|-)([a-z0-9])/g, (_, __, ch) => ch.toUpperCase());
-    const node = typeof lucide !== 'undefined' && lucide.icons && lucide.icons[pascal];
-    if (node && typeof lucide.createElement === 'function') {
-      const el = lucide.createElement(node);
-      el.setAttribute('aria-hidden', 'true');
-      svg = el.outerHTML;
-    }
-  } catch (_) { svg = ''; }
-  if (svg) _ccIcoCache.set(nome, svg);   // sem lucide ainda: tenta de novo no próximo render
-  return svg;
-}
-function _ccLogoHtml(c, cls) {
-  if (c && c.logo) {
-    // Logótipo que falha: cai no ícone do ofício (não nas iniciais)
-    const ico = _ccIcoSvg(_iconesGrupos()[_ccGrupo(c)] || 'hard-hat');
-    let html = _logoHtml(c, cls);
-    if (ico) html = html.replace('class="' + cls + ' hx-logo hx-logo-img"', 'class="' + cls + ' hx-logo hx-logo-img" data-ico="' + escHtml(ico) + '"')
-      .replace("p.classList.add('logo-mono');p.textContent=p.dataset.ini", "if(p.dataset.ico){p.classList.add('cc-ico');p.innerHTML=p.dataset.ico}else{p.classList.add('logo-mono');p.textContent=p.dataset.ini}");
-    return html;
-  }
-  const ico = _ccIcoSvg(_iconesGrupos()[_ccGrupo(c)] || 'hard-hat');
-  if (!ico) return _logoHtml(c, cls);
-  let cor = (_ccOficioEscolhido(c) && SECTOR_COLORS[_ccGrupo(c)]) || c.color || '';
-  if (!/^#[0-9a-f]{3,8}$/i.test(cor)) { try { cor = getSectorColor(c); } catch (_) { cor = '#2563eb'; } }
-  return '<div class="' + cls + ' hx-logo cc-ico" style="--mc:' + cor + '">' + ico + '</div>';
-}
-
 // Uma linha do que a empresa faz — só texto real. As descrições geradas pelas
 // importações (alvará IMPIC, DGEG, RGE, RBQ, CSLB…) repetem dados de registo e
 // saem; listas de palavras-chave também. Sem texto útil: as etiquetas
@@ -11421,49 +11331,7 @@ function _ccDescReal(d) {
   if (d.length >= 60 && /\s[a-zà-ÿ]{1,2}$/.test(d)) return '';
   return d;
 }
-var _ccTagFreq = null, _ccTagFreqN = -1;
-function _ccTagsUteis(c, setorLbl) {
-  if (!c.tags || !c.tags.length) return [];
-  if (_ccTagFreqN !== _facetas) {
-    _ccTagFreqN = _facetas;
-    _ccTagFreq = new Map();
-    for (const [tg, n] of Object.entries((_facetas && _facetas.tags) || {})) {
-      const k = tg.toLowerCase().trim();
-      _ccTagFreq.set(k, (_ccTagFreq.get(k) || 0) + n);
-    }
-  }
-  const setor = _ccNorm(setorLbl || '');
-  const vistos = new Set();
-  return c.tags.map(v => String(v).trim()).filter(v => {
-    const k = v.toLowerCase();
-    if (!v || vistos.has(k)) return false;
-    vistos.add(k);
-    const n = _ccTagFreq.get(k) || 0;
-    if (n >= 30 || k.includes('_') || /registo|reabilitad|certific|impic|dgeg|licen[cç]|^so-|^osm/.test(k)) return false;
-    if (/^[a-z]+$/.test(k) && n >= 3) return false;   // valores OSM em inglês (locksmith…)
-    const kn = _ccNorm(v);
-    return !(setor && (setor.includes(kn) || kn.includes(setor)));
-  }).slice(0, 4).map(v => v[0].toUpperCase() + v.slice(1));
-}
-// Contador das Próximas: na coluna do mapa "18 026 nesta zona"; na vista
-// Lista só o número (como antes).
 var _ccNearbyN = 0;
-function _ccContaTxt(n) {
-  // na vista Lista fica como antes (só o número, pt-PT)
-  return _ccColunaAtiva() ? _ccNum(n || 0, 0) + ' ' + t('ccNaZona') : Number(n || 0).toLocaleString('pt-PT');
-}
-// Troca Mapa ↔ Lista: refaz os cartões já mostrados das Próximas no estilo da
-// vista (mesmos dados e quantidade; o "Mostrar mais" fica onde está).
-function _ccRefazProximas() {
-  const listEl = document.getElementById('nearbyList');
-  const countEl = document.getElementById('nearbyCount');
-  if (countEl && countEl.textContent !== '0') countEl.textContent = _ccContaTxt(_ccNearbyN);
-  if (!listEl || !_nearbyData.length || !_nearbyRendered) return;
-  const n = _nearbyRendered;
-  listEl.querySelectorAll('.nearby-card').forEach(el => el.remove());
-  _nearbyRendered = 0;
-  _appendNearbyCards(listEl, n, listEl.firstChild || null);
-}
 function _ccNorm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); }
 function _ccTextoReal(c) {
   let d = c.description;
@@ -11473,9 +11341,6 @@ function _ccTextoReal(c) {
     if (d.length >= 240) d = d.replace(/\s+\S*$/, '') + '…';
   }
   return _ccDescReal(d);
-}
-function _ccDescricao(c, setorLbl) {
-  return _ccTextoReal(c) || _ccTagsUteis(c, setorLbl).join(' · ');
 }
 // O catálogo (?compact=1) não traz descrições (só a ficha as usa); para as
 // Destacadas vem um resumo curto à parte (descricao_curta, só nas empresas com
@@ -11527,7 +11392,7 @@ function _ccRealcaPin(id) {
   } catch (_) {}
 }
 function _ccCartaoDe(alvo) {
-  return alvo && alvo.closest ? alvo.closest('#featList .feat-card, #nearbyList .nearby-card') : null;
+  return alvo && alvo.closest ? alvo.closest('#featList .hxc, #nearbyList .hxc') : null;
 }
 function _ccEntraCartao(card) {
   if (card === _ccHlCard) return;
@@ -11549,7 +11414,7 @@ function _ccEntraCartao(card) {
 function _ccPinSobre(id, dentro) {
   document.querySelectorAll('.cc-hl').forEach(el => el.classList.remove('cc-hl'));
   if (!dentro || id == null || !_ccColunaAtiva()) return;
-  const cards = document.querySelectorAll('#featList .feat-card[data-company-id="' + Number(id) + '"], #nearbyList .nearby-card[data-company-id="' + Number(id) + '"]');
+  const cards = document.querySelectorAll('#featList .hxc[data-company-id="' + Number(id) + '"], #nearbyList .hxc[data-company-id="' + Number(id) + '"]');
   if (!cards.length) return;
   cards.forEach(el => el.classList.add('cc-hl'));
   const side = document.querySelector('#searchPane > .filter-sidebar');
@@ -11571,12 +11436,7 @@ window._ccPinSobre = _ccPinSobre;
 // filtra (no servidor — pins, contagens e listas batem certo) e "Melhor
 // avaliados" é a mesma ordenação do cabeçalho das Próximas (_nearbySort).
 var _ccSoAlvara = false;
-// Sem teste de largura: uma janela de computador encolhida para ≤1024px
-// mantém o mapa e os pins, e o filtro tem de continuar a bater certo com eles.
-function _ccSoAlvaraAtivo() {
-  const sp = document.getElementById('searchPane');
-  return _ccSoAlvara && !!map && !!sp && !sp.classList.contains('vista-lista');
-}
+function _ccSoAlvaraAtivo() { return _ccSoAlvara && !!map; }
 function _ccSide() { return document.querySelector('#searchPane > .filter-sidebar'); }
 function _ccPopTopo() {
   const side = _ccSide(), bar = document.getElementById('ccChips');
@@ -11713,23 +11573,18 @@ function renderFeaturedPanel() {
   if (aCarregar) {
     try { feat = (JSON.parse(localStorage.getItem('hivex_featured_cache') || '[]') || []).filter(c => c && isFinite(+c.lat) && isFinite(+c.lng)); } catch (_) { feat = []; }
   }
-  const filtrou = !!(window._countryFilter || _ccSoAlvaraAtivo());
-  // Com um ofício escolhido, só as destacadas que o fazem; se nenhuma faz, o
-  // grupo sai e a coluna começa nas Próximas (decisão do dono, 20/12/2026)
-  if (activeSectors.size && !aCarregar && !feat.length) { list.innerHTML = ''; panel.classList.add('feat-sem'); return; }
-  const cnt = document.getElementById('featCount');
-  if (cnt) cnt.textContent = feat.length || (aCarregar ? '…' : 0);
-  if (!feat.length) { list.innerHTML = aCarregar ? '' : '<div class="feat-empty">' + escHtml(t(filtrou ? 'ccFeatSemFiltro' : 'featEmpty')) + '</div>'; return; }
+  // Sem destacadas não há grupo: a coluna começa nas Próximas
+  if (!feat.length) { list.innerHTML = ''; panel.classList.add('feat-sem'); return; }
   const [lat, lng] = _nearbyViewPoint();
   const ordem = feat.map(c => ({ c, d: calculateDistance(lat, lng, +c.lat, +c.lng) })).sort((a, b) => a.d - b.d);
   // Só as 3 primeiras (pedido do dono): com todas abertas as Próximas ficavam
   // muito abaixo. O botão abre/fecha as restantes.
   const mostra = _featTodas ? ordem : ordem.slice(0, _FEAT_INICIAIS);
-  list.innerHTML = mostra.map(o => _featCardHtml(o.c)).join('') +
-    (ordem.length > _FEAT_INICIAIS
-      ? '<button type="button" class="feat-todas" onclick="_featAlterna()">' +
-        escHtml(_featTodas ? t('featMenos') : String(t('featTodas')).replace('{n}', ordem.length)) + '</button>'
-      : '');
+  list.innerHTML = '';
+  // acima de 150 km a distância não ajuda: fica a localidade
+  mostra.forEach(o => list.appendChild(_cartaoEl(o.c, { desc: true, km: _ccSabeOnde() && _nearbyLabelDist(o.c) <= 150 ? _ccDist(o.c) : '', abrir: (id) => { _ev('destacada'); openDetail(id); } })));
+  if (ordem.length > _FEAT_INICIAIS) list.insertAdjacentHTML('beforeend', '<button type="button" class="col-mais" onclick="_featAlterna()">' +
+    escHtml(_featTodas ? t('featMenos') : String(t('featTodas')).replace('{n}', ordem.length)) + '</button>');
 }
 const _FEAT_INICIAIS = 3;
 let _featTodas = false;
@@ -11741,40 +11596,6 @@ function _featAlterna() {
 }
 window._featAlterna = _featAlterna;
 window.renderFeaturedPanel = renderFeaturedPanel;
-
-// Áreas da empresa em etiquetas, já traduzidas e na cor do grupo (a mesma dos
-// mosaicos da barra das áreas). Sem setor reconhecido, nada.
-function _ccOficiosHtml(c, max) {
-  const sc = (translations[currentLang] || translations.pt).sectors || {};
-  const todos = [...new Set([_ccOficioEscolhido(c), c.sector, ...(c.sectors || [])].filter(Boolean))].filter(s => sc[s] || s === c.sector);
-  return '<div class="cc-oficios">' + todos.slice(0, max).map(s =>
-    '<span class="cc-oficio" data-g="' + escHtml(SUB_TO_SECTOR[s] || (SECTOR_COLORS[s] ? s : '')) + '" title="' + escHtml(sc[s] || s) + '">' + escHtml(sc[s] || s) + '</span>').join('') + '</div>';
-}
-
-// Cartão das Destacadas, só com o que ajuda a escolher (pedido do dono,
-// 20/12/2026): logótipo, nome, ofício, onde fica, o que faz (texto real em duas
-// linhas ou, sem ele, os serviços) e dois botões. O cartão todo abre a ficha; o
-// Comparar está nas Próximas e na Lista. A distância só aparece até 150 km.
-const _FEAT_MAX_KM = 150;
-function _featCardHtml(c) {
-  const tr = translations[currentLang] || translations.pt;
-  const setor = (tr.sectors && tr.sectors[c.sector]) || c.sector || '';
-  const desc = _ccTextoReal(c);
-  const servicos = _ccTagsUteis(c, setor).slice(0, 3);
-  const g = _ccGrupo(c);
-  // Clique no cartão com o rato; o controlo de teclado é o nome (_ccNomeHtml)
-  return '<div class="feat-card cc-card" data-company-id="' + c.id + '" data-g="' + g + '" onclick="_ev(\x27destacada\x27);openDetail(' + c.id + ')">' +
-    '<div class="feat-top">' + _ccLogoHtml(c, 'feat-logo') +
-      '<div class="feat-main">' +
-        '<div class="feat-name">' + _ccNomeHtml(c) + '</div>' +
-        _ccOficiosHtml(c, 1) +
-        '<div class="feat-factos">' + _ccLocalHtml(c, 'feat-local', _FEAT_MAX_KM) + _ccConfiancaHtml(c) + '</div>' +
-      '</div><span class="feat-abre" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></div>' +
-    (desc ? '<div class="feat-texto" title="' + escHtml(desc) + '">' + escHtml(desc) + '</div>'
-      : servicos.length ? '<ul class="feat-servicos">' + servicos.map(s => '<li>' + escHtml(s) + '</li>').join('') + '</ul>' : '') +
-    '<div class="feat-foot cc-foot">' + _ccAcoesHtml(c, true) + '</div>' + _ccTelHtml(c) +
-  '</div>';
-}
 
 // Menu do cabeçalho (computador): "Encontrar empresas" volta ao mapa (sai do
 // Marketplace se lá estiver); "Para empresas" leva ao perfil quem já gere uma
@@ -12358,7 +12179,7 @@ function _startGpsFollow() {
         const te = document.getElementById('routeInfoTime');
         if (te) te.textContent = mins >= 60 ? Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min' : mins + ' min';
       }
-      if (rem < 0.05) { showToast('🏁 ' + t('routeArrived')); _stopGpsFollow(); }
+      if (rem < 0.05) { showToast(t('routeArrived')); _stopGpsFollow(); }
     } catch (_) {}
     if (_gpsFollow && typeof map !== 'undefined' && map) {
       try { map.panTo([la, lo], { animate: true }); } catch (_) {}
@@ -12464,18 +12285,6 @@ async function routeToCompany(id) {
 }
 window.routeToCompany = routeToCompany;
 
-// Expand/collapse the "Mais informação" (additional info) section in the panel.
-function toggleDpMore() {
-  const body = document.getElementById('dpMoreInfo');
-  const tgl  = document.getElementById('dpMoreToggle');
-  if (!body) return;
-  const willOpen = body.hidden;
-  body.hidden = !willOpen;
-  if (tgl) { tgl.classList.toggle('open', willOpen); tgl.setAttribute('aria-expanded', String(willOpen)); }
-  try { refreshLucide(); } catch (_) {}
-}
-window.toggleDpMore = toggleDpMore;
-
 // ── DETAIL PANEL ──────────────────────────────────────────────────────────────
 async function openDetail(id) {
   const c  = companies.find(x => x.id === id);
@@ -12492,14 +12301,6 @@ async function openDetail(id) {
     }
   } catch (_) {}
   try { clearRoute(); } catch (_) {}   // clear any route from a previously opened company
-  // Collapse the "additional information" section for each newly opened company.
-  try {
-    const _more = document.getElementById('dpMoreInfo');
-    const _mt = document.getElementById('dpMoreToggle');
-    if (_more) _more.hidden = true;
-    if (_mt) { _mt.classList.remove('open'); _mt.setAttribute('aria-expanded', 'false'); }
-  } catch (_) {}
-
   // Sync URL ?company=<id> so the panel is shareable + browser-back works.
   // _suppressCompanyHistory is flipped by the popstate listener and the
   // initial-load handler so we don't double-push.
@@ -12572,8 +12373,8 @@ async function openDetail(id) {
 /* Alinha o painel de detalhe com o que fica por baixo: no Início, a coluna
    Empresas Destacadas (as bordas coincidem); no Mapa, a borda direita do mapa
    (a coluna esquerda, com filtros, Destacadas e Próximas, fica à vista).
-   O painel tem zoom:.7 e o body zoom fluido (--z), por isso as medidas
-   visuais convertem-se em px de CSS dividindo por (z × .7). As larguras
+   O body tem zoom fluido (--z), por isso as medidas visuais convertem-se em
+   px de CSS dividindo por z. As larguras
    entram como variáveis CSS para não partir a animação de deslize. */
 function _sizeDetailPanel() {
   const panel = document.getElementById('detailPanel');
@@ -12587,19 +12388,18 @@ function _sizeDetailPanel() {
   const r = ref.getBoundingClientRect();
   if (r.width < 80 || r.height < 40) { clear(); return; }
   const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
-  const f = z * 0.7;
+  const f = z;
   // No Mapa a ficha ocupa 45% do mapa, à direita; o resto do mapa fica à
   // vista com o pin (o openDetail reserva o espaço tapado: _dpTapaMapa).
-  // Nunca mais estreita do que a largura por omissão (588px de painel): mais
-  // estreita, os botões partiam em duas linhas.
+  // Nunca mais estreita do que 440px: os botões partiam em duas linhas.
   const w = onHome ? r.width : r.width * 0.45;
-  panel.style.setProperty('--dp-w', Math.max(588, Math.round(w / f)) + 'px');
+  panel.style.setProperty('--dp-w', Math.max(440, Math.round(w / f)) + 'px');
   panel.style.setProperty('--dp-right', Math.max(0, Math.round((window.innerWidth - r.right) / f)) + 'px');
 }
 window._sizeDetailPanel = _sizeDetailPanel;
 // Quanto da direita do mapa fica por baixo da ficha, mais uma margem: o flyTo
 // do openDetail põe o pin na parte do mapa que se vê. A ficha mede-se como em
-// _sizeDetailPanel (zoom do body × .7); o #map tem contra-zoom (1/--z), por
+// _sizeDetailPanel (zoom do body); o #map tem contra-zoom (1/--z), por
 // isso os px do MapLibre já são px visuais e a sobreposição não se divide.
 function _dpTapaMapa() {
   try {
@@ -12607,7 +12407,7 @@ function _dpTapaMapa() {
     if (!map || !dp || window.innerWidth <= 1023) return 0;
     const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
     const dir = parseFloat(dp.style.getPropertyValue('--dp-right')) || 0;
-    const esq = window.innerWidth - dir * z * 0.7 - dp.getBoundingClientRect().width;
+    const esq = window.innerWidth - dir * z - dp.getBoundingClientRect().width;
     const tapa = map.getContainer().getBoundingClientRect().right - esq;
     return tapa > 0 ? Math.round(tapa + 24) : 0;
   } catch (_) { return 0; }
@@ -12662,20 +12462,8 @@ window.addEventListener('resize', () => { try { _sizeDetailPanel(); _dpMarcaTapa
 
 function _renderDetailPanel(c) {
   const tr = translations[currentLang];
-  const _dpLogoEl = document.getElementById('dpLogo');
-  try { _dpLogoEl.style.setProperty('--mc', getSectorColor(c)); } catch (_) {}
-  _dpLogoEl.style.background = '';
-  _dpLogoEl.dataset.ini = companyMonogram(c);
-  if (c.logo) {
-    _dpLogoEl.classList.remove('logo-mono'); _dpLogoEl.classList.add('hx-logo-img');
-    _dpLogoEl.innerHTML = '<img src="' + escHtml(_logoUrl(c.logo, 256)) + '" alt="" decoding="async" referrerpolicy="no-referrer" ' +
-      'onerror="var p=this.parentNode;p.classList.remove(\'hx-logo-img\');p.classList.add(\'logo-mono\');p.textContent=p.dataset.ini"/>';
-  } else {
-    _dpLogoEl.classList.remove('hx-logo-img'); _dpLogoEl.classList.add('logo-mono');
-    _dpLogoEl.textContent = companyMonogram(c);
-  }
-  document.getElementById('dpName').innerHTML =
-    escHtml(c.name) + (c.verified ? ' <span class="badge-verified" title="Empresa verificada">✓ Verificada</span>' : '') + alvaraBadgeHtml(c);
+  document.getElementById('dpLogo').innerHTML = _hexHtml(c);
+  document.getElementById('dpName').textContent = c.name;
 
   // Sub-line: primary activity + city, plus a compact rating when present.
   // The raw CAE classification code is intentionally dropped — it carries no
@@ -12687,14 +12475,16 @@ function _renderDetailPanel(c) {
   if (_primarySector) _subParts.push(_primarySector);
   if (c.city) _subParts.push(c.city);
   if (c.rating > 0) _subParts.push(`★ ${c.rating.toFixed(1)} (${c.reviews})`);
-  document.getElementById('dpSub').textContent = _subParts.join('  ·  ');
-  document.getElementById('dpAddress').textContent = _moradaLegivel(c.address);
+  document.getElementById('dpSub').textContent = _subParts.join(' · ');
+  const _mostra = (id, sim) => { const el = document.getElementById(id); if (el) el.style.display = sim ? '' : 'none'; };
+  const _morada = _moradaLegivel(c.address) || _ccLocal(c);
+  document.getElementById('dpAddress').textContent = _morada;
+  _mostra('dpFMorada', _morada || Number.isFinite(parseFloat(c.lat)));
 
-  // Specialties (free-form tags) — hidden entirely when the company has none.
-  document.getElementById('dpTags').innerHTML = c.tags.map(tag =>
-    `<span class="tag">${escHtml(tag)}</span>`).join('');
-  const specialtiesSection = document.getElementById('dpSpecialtiesSection');
-  if (specialtiesSection) specialtiesSection.style.display = (c.tags && c.tags.length) ? '' : 'none';
+  // Especialidades: só as que dizem algo a quem procura (as da importação,
+  // "registo IMPIC" e parecidas, repetem o alvará)
+  document.getElementById('dpTags').innerHTML = (c.tags || []).filter(x => !/registo|impic|dgeg|licen[cç]|certific|_|^so-|^osm/i.test(x)).slice(0, 8)
+    .map(tag => `<span class="tag">${escHtml(tag)}</span>`).join('');
 
   // Credenciais & Áreas de Atividade — sectors are public. O alvará também é
   // público (impic.pt; o backend envia-o a todos e o n.º já está no cabeçalho):
@@ -12704,46 +12494,30 @@ function _renderDetailPanel(c) {
   if (dpActivities) {
     const sc = (tr && tr.sectors) || {};
     const sectorsArr = (c.sectors && c.sectors.length) ? c.sectors : (c.sector ? [c.sector] : []);
-    dpActivities.innerHTML = sectorsArr.length
-      ? sectorsArr.map(s => `<span class="dp-cred-chip">${escHtml(sc[s] || s)}</span>`).join('')
-      : `<span class="dp-cred-empty">${escHtml((tr && tr.detailNoActivities) || '—')}</span>`;
+    dpActivities.textContent = sectorsArr.map(s => sc[s] || s).join(', ');
+    _mostra('dpFAtiv', sectorsArr.length);
   }
   // NIF — public registry identifier, shown to everyone; hidden only when absent.
-  const dpNifBlock = document.getElementById('dpNifBlock');
-  const dpNif = document.getElementById('dpNif');
-  if (dpNifBlock && dpNif) {
-    if (c.nif) {
-      dpNifBlock.style.display = '';
-      dpNif.textContent = c.nif;
-    } else {
-      dpNifBlock.style.display = 'none';
-    }
-  }
-  const _fillCredential = (el, value, emptyText, soComSessao) => {
-    if (!el) return;
-    el.classList.remove('empty', 'locked');
-    const doc = el.closest('.dp-cred-doc');
-    if (doc) doc.style.display = (soComSessao && !_isLoggedIn()) ? 'none' : '';
-    if (value) {
-      el.textContent = value;
-    } else {
-      el.classList.add('empty');
-      el.textContent = emptyText;
-    }
-  };
+  document.getElementById('dpNif').textContent = c.nif || '';
+  _mostra('dpNifBlock', c.nif);
   // O código da certidão só vem para quem gere a ficha e para a Hivex: aos outros
   // a linha não aparece
-  const _cert = document.getElementById('dpCertidao');
-  if (_cert) {
-    _fillCredential(_cert, c.certidao_permanente, '');
+  {
     let eu = null;
     try { eu = JSON.parse(localStorage.getItem('hive_user') || 'null'); } catch (_) {}
     const gere = !!eu && (eu.is_admin === true || (c.created_by != null && Number(c.created_by) === Number(eu.id)));
-    const doc = _cert.closest('.dp-cred-doc');
-    if (doc) doc.style.display = c.certidao_permanente && gere ? '' : 'none';
+    document.getElementById('dpCertidao').textContent = c.certidao_permanente || '';
+    _mostra('dpFCert', c.certidao_permanente && gere);
   }
-  _fillCredential(document.getElementById('dpAlvara'), c.alvara || (c.alvaraDeclarado ? c.alvaraDeclarado + ' (' + t('alvaraDeclarado') + ')' : ''),
-    (tr && tr.alvaraNotApplicable) || 'Não aplicável');
+  // Alvará ou licença: o selo só quando vem do registo oficial; o que a empresa
+  // indicou diz que foi ela a indicar. Sem nenhum, não há linha.
+  {
+    const lic = _ccLicenca(c);
+    document.getElementById('dpAlvaraT').textContent = lic ? lic.lbl : c.alvaraDeclarado ? t('detailAlvara') + ' ' + c.alvaraDeclarado : '';
+    document.getElementById('dpAlvara').textContent = lic ? lic.tip : c.alvaraDeclarado ? t('alvaraDeclarado') : '';
+    _mostra('dpFAlvara', lic || c.alvaraDeclarado);
+    document.getElementById('dpFAlvara').classList.toggle('dp-f-ok', !!lic && !lic.par);
+  }
 
   document.getElementById('chatName').textContent = c.name;
   // Sempre visível: escondê-la nas empresas 'Novo' (quase todo o catálogo)
@@ -12765,57 +12539,26 @@ function _renderDetailPanel(c) {
     if (tem) document.getElementById('dpVisionTxt').textContent = String(c.vision).trim();
   }
 
-  // Quick facts (founded year, business hours) — only render rows we have data for
-  const facts = document.getElementById('dpFacts');
-  if (facts) {
-    const items = [];
-    if (c.founded_year) {
-      const yrs = new Date().getFullYear() - Number(c.founded_year);
-      const yrLabel = yrs === 1 ? t('factYear') : t('factYears');
-      items.push(`<span class="dp-fact"><span class="dp-fact-icon">📅</span><span class="dp-fact-label">${t('factSince')}</span><span class="dp-fact-value">${c.founded_year}${yrs > 0 ? ` · ${yrs} ${yrLabel}` : ''}</span></span>`);
-    }
-    if (c.business_hours) {
-      items.push(`<span class="dp-fact"><span class="dp-fact-icon">🕒</span><span class="dp-fact-label">${t('factHours')}</span><span class="dp-fact-value">${escHtml(c.business_hours)}</span></span>`);
-      try { items.push('<span class="dp-fact">' + _openBadgeHtml(c) + '</span>'); } catch (_) {}
-    }
+  // Ano, horário e tempo de resposta: só o que se sabe
+  {
+    const it = [];
+    if (c.founded_year) it.push(t('factSince') + ' ' + c.founded_year);
+    if (c.business_hours) it.push(t('factHours') + ': ' + c.business_hours + ' (' + (_openStatus(c) ? t('openNow') : t('closedNow')).toLowerCase() + ')');
     if (c.response_minutes != null && isFinite(Number(c.response_minutes))) {
       const rm = Number(c.response_minutes);
-      const rmLabel = rm < 90 ? Math.max(1, Math.round(rm)) + ' min'
-        : rm < 2160 ? Math.round(rm / 60) + ' h'
-        : Math.round(rm / 1440) + ' d';
-      items.push(`<span class="dp-fact"><span class="dp-fact-icon">⚡</span><span class="dp-fact-label">${t('factResponds')}</span><span class="dp-fact-value">~${rmLabel}</span></span>`);
+      it.push(t('factResponds') + ' ~' + (rm < 90 ? Math.max(1, Math.round(rm)) + ' min' : rm < 2160 ? Math.round(rm / 60) + ' h' : Math.round(rm / 1440) + ' d'));
     }
-    if (c.verified) {
-      items.push(`<span class="dp-fact" title="${escHtml(t('verifiedTooltip') || '')}"><span class="dp-fact-icon" style="color:#16a34a">✓</span><span class="dp-fact-value" style="color:#166534">${t('factVerified')}</span></span>`);
-    }
-    if (items.length) {
-      facts.innerHTML = items.join('');
-      facts.style.display = 'flex';
-    } else {
-      facts.style.display = 'none';
-    }
+    document.getElementById('dpFactsTxt').textContent = it.join(' · ');
+    _mostra('dpFacts', it.length);
   }
 
-  // Website + social links row (lucide icons; brand colour on hover)
-  const socialEl = document.getElementById('dpSocial');
-  if (socialEl) {
+  // Site e redes sociais, pelo nome
+  {
     const norm = u => (/^https?:\/\//i.test(u) ? u : 'https://' + u);
-    const defs = [
-      ['website',   c.website,   'globe'],
-      ['facebook',  c.facebook,  'facebook'],
-      ['instagram', c.instagram, 'instagram'],
-      ['linkedin',  c.linkedin,  'linkedin'],
-    ];
-    const links = defs
-      .filter(([, u]) => u && String(u).trim())
-      .map(([key, u, icon]) => `<a href="${escHtml(norm(String(u).trim()))}" target="_blank" rel="noopener" class="dp-social-link dp-social-${key}" title="${key.charAt(0).toUpperCase() + key.slice(1)}" aria-label="${key}">${key === 'website' ? '<span class="dp-social-txt">Website</span>' : ''}<i data-lucide="${icon}"></i></a>`);
-    if (links.length) {
-      socialEl.innerHTML = links.join('');
-      socialEl.style.display = 'flex';
-      if (typeof refreshLucide === 'function') refreshLucide();
-    } else {
-      socialEl.style.display = 'none';
-    }
+    const sitio = u => { try { return new URL(norm(u)).hostname.replace(/^www\./, ''); } catch (_) { return 'Website'; } };
+    const ls = [[c.website, c.website && sitio(String(c.website).trim())], [c.facebook, 'Facebook'], [c.instagram, 'Instagram'], [c.linkedin, 'LinkedIn']].filter(([u]) => u && String(u).trim());
+    document.getElementById('dpSites').innerHTML = ls.map(([u, n]) => '<a href="' + escHtml(norm(String(u).trim())) + '" target="_blank" rel="noopener">' + escHtml(n) + '</a>').join('');
+    _mostra('dpSocial', ls.length);
   }
 
   // Portfolio gallery — render up to 12 thumbnails. Click opens the image
@@ -12848,43 +12591,17 @@ function _renderDetailPanel(c) {
   _dpTelFecha();
   const loggedIn = !!JSON.parse(localStorage.getItem('hive_user') || 'null');
   const quoteBar = document.getElementById('dpQuoteBar');
-  const loginGate = document.getElementById('dpLoginGate');
-  const gatedSections = document.getElementById('dpGatedSections');
-  if (quoteBar) {
-    quoteBar.style.display = '';
-    quoteBar.querySelectorAll('.qs-call').forEach(b => { b.style.display = (c.phone && String(c.phone).trim()) ? '' : 'none'; });
-    quoteBar.querySelectorAll('.qs-report').forEach(b => { b.style.display = loggedIn ? '' : 'none'; });
-    const waB = document.getElementById('dpWaBtn');
-    if (waB) {
-      let wa = null;
-      try { wa = typeof _waNumber === 'function' ? _waNumber(c) : null; } catch (_) {}
-      waB.style.display = wa ? '' : 'none';
-    }
-    // Empresas sem email não podem receber a mensagem (o backend responde
-    // 422): esconder o botão e apontar para telefone/site em vez de falhar.
-    const msgBtn = document.getElementById('btnRequestQuote');
-    if (msgBtn) {
-      const hasEmail = !!(c.email && String(c.email).trim());
-      msgBtn.style.display = hasEmail ? '' : 'none';
-      let hint = document.getElementById('dpNoEmailHint');
-      if (!hasEmail) {
-        if (!hint) {
-          hint = document.createElement('div');
-          hint.id = 'dpNoEmailHint';
-          // linha própria a 100% NO FIM da barra — a versão flex:1 no início
-          // disputava a linha com o "Como chegar" e esmagava-o contra o logo
-          hint.style.cssText = 'flex:1 1 100%;min-width:100%;order:99;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:2px';
-          quoteBar.appendChild(hint);
-        }
-        hint.textContent = t('dpNoEmail');
-        hint.style.display = '';
-      } else if (hint) {
-        hint.style.display = 'none';
-      }
-    }
+  quoteBar.querySelectorAll('.qs-call').forEach(b => { b.style.display = _telLista(c.phone).length ? '' : 'none'; });
+  document.querySelectorAll('#dpMoreMenu .qs-report').forEach(b => { b.style.display = loggedIn ? '' : 'none'; });
+  _mostra('dpWaBtn', _waNumber(c));
+  // Empresas sem email não podem receber a mensagem (o backend responde 422):
+  // sai o botão e fica o telefone ou o site.
+  {
+    const hasEmail = !!(c.email && String(c.email).trim());
+    _mostra('btnRequestQuote', hasEmail); _mostra('dpMsgBtn', hasEmail);
+    document.getElementById('dpNoEmailHint').hidden = hasEmail;
+    quoteBar.style.display = hasEmail || _telLista(c.phone).length ? '' : 'none';
   }
-  if (loginGate) loginGate.style.display = 'none';
-  if (gatedSections) gatedSections.style.display = '';
 
   // Claim row: hidden when the viewer already owns this listing.
   const claimRow = document.getElementById('dpClaimRow');
@@ -12892,10 +12609,6 @@ function _renderDetailPanel(c) {
     const me = JSON.parse(localStorage.getItem('hive_user') || 'null');
     const isOwner = !!(me && c.created_by != null && Number(c.created_by) === Number(me.id));
     claimRow.style.display = isOwner ? 'none' : '';
-    // Convite discreto no fim da ficha. "Esta ficha está incompleta" saiu:
-    // aparecia a visitantes em ~2/3 das fichas PT (sem logótipo).
-    const _dpBody = document.querySelector('#detailPanel .dp-body');
-    if (_dpBody && claimRow.parentNode !== _dpBody) _dpBody.appendChild(claimRow);
     // Convite, ou o estado do pedido desta pessoa ("Pedido em análise"…).
     if (!isOwner) _gfLinhaDaFicha(c, claimRow);
   }
@@ -12919,10 +12632,8 @@ function _refreshDpFavBtn() {
   const btn = document.getElementById('dpFavBtn');
   if (!btn || !selectedId) return;
   const fav = _favIds && _favIds.has(Number(selectedId));
-  btn.classList.toggle('is-fav', !!fav);
-  btn.textContent = fav ? '★' : '☆';
-  btn.setAttribute('aria-label', fav ? 'Remover dos favoritos' : 'Guardar nos favoritos');
-  btn.title = fav ? 'Remover dos favoritos' : 'Guardar nos favoritos';
+  btn.classList.toggle('on', !!fav);
+  btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
 }
 window.dpToggleFav = dpToggleFav;
 window._refreshDpFavBtn = _refreshDpFavBtn;
@@ -13563,7 +13274,7 @@ async function _loadOwnerThreads(foco, nomeFoco) {
       const last = th.items[th.items.length - 1];
       return {
         id: th.key, title: th.name || th.email,
-        sub: last ? (last.body || '📄 documento') : th.email,
+        sub: last ? (last.body || 'documento') : th.email,
         unread: th.items.filter(m => m.sender === 'client' && !m.read_at).length,
         initials: (th.name || th.email || '?').trim().charAt(0).toUpperCase(),
         at: last ? last.created_at : null,
@@ -13728,8 +13439,8 @@ function _renderMsgsInner(msgs, mySender, forceBottom) {
     const files = (m.files || []).map(f => {
       const isImg = /^image\//.test(f.mime || '');
       return isImg
-        ? `<button class="chat-file" data-fid="${f.id}" data-fname="${escHtml(f.name)}" onclick="chatPreviewImage(this.dataset.fid,this.dataset.fname)" title="Ver imagem">🖼️ ${escHtml(f.name)} <span>${_fmtSize(f.size)}</span></button>`
-        : `<button class="chat-file" data-fid="${f.id}" data-fname="${escHtml(f.name)}" onclick="chatDownload(this.dataset.fid,this.dataset.fname)" title="Transferir documento">📄 ${escHtml(f.name)} <span>${_fmtSize(f.size)}</span></button>`;
+        ? `<button class="chat-file" data-fid="${f.id}" data-fname="${escHtml(f.name)}" onclick="chatPreviewImage(this.dataset.fid,this.dataset.fname)" title="Ver imagem">${_ic('img')} ${escHtml(f.name)} <span>${_fmtSize(f.size)}</span></button>`
+        : `<button class="chat-file" data-fid="${f.id}" data-fname="${escHtml(f.name)}" onclick="chatDownload(this.dataset.fid,this.dataset.fname)" title="Transferir documento">${_ic('doc')} ${escHtml(f.name)} <span>${_fmtSize(f.size)}</span></button>`;
     }).join('');
     return sep + `<div class="chat-row ${mine ? 'mine' : ''}"><div class="chat-bubble">
       ${m.body ? `<div class="chat-text">${escHtml(m.body)}</div>` : ''}
@@ -13770,7 +13481,7 @@ function _renderPendingFiles() {
   const el = _chatEl('chatFiles');
   if (!el) return;
   el.innerHTML = _chatFiles.map((f, i) =>
-    `<span class="chat-file pending">📄 ${escHtml(f.name)} <button onclick="chatRemoveFile(${i})" aria-label="Remover anexo">×</button></span>`).join('');
+    `<span class="chat-file pending">${_ic('doc')} ${escHtml(f.name)} <button onclick="chatRemoveFile(${i})" aria-label="Remover anexo">×</button></span>`).join('');
 }
 function chatRemoveFile(i) { _chatFiles.splice(i, 1); _renderPendingFiles(); }
 
@@ -14230,10 +13941,10 @@ const LEGAL_DOCS = {
 // notice that the Portuguese original is the legally binding text. Have a lawyer
 // review before relying on these for compliance.
 const _legalNote = {
-  en: `<p style="font-size:12px;color:var(--muted);font-style:italic;margin-bottom:14px">Translation provided for convenience. The Portuguese version is the legally binding text.</p>`,
-  fr: `<p style="font-size:12px;color:var(--muted);font-style:italic;margin-bottom:14px">Traduction fournie à titre indicatif. La version portugaise constitue le texte juridiquement contraignant.</p>`,
-  es: `<p style="font-size:12px;color:var(--muted);font-style:italic;margin-bottom:14px">Traducción proporcionada por comodidad. La versión portuguesa es el texto jurídicamente vinculante.</p>`,
-  de: `<p style="font-size:12px;color:var(--muted);font-style:italic;margin-bottom:14px">Übersetzung zur Vereinfachung bereitgestellt. Die portugiesische Fassung ist der rechtlich verbindliche Text.</p>`,
+  en: `<p style="font-size:14px;color:var(--muted);font-style:italic;margin-bottom:14px">Translation provided for convenience. The Portuguese version is the legally binding text.</p>`,
+  fr: `<p style="font-size:14px;color:var(--muted);font-style:italic;margin-bottom:14px">Traduction fournie à titre indicatif. La version portugaise constitue le texte juridiquement contraignant.</p>`,
+  es: `<p style="font-size:14px;color:var(--muted);font-style:italic;margin-bottom:14px">Traducción proporcionada por comodidad. La versión portuguesa es el texto jurídicamente vinculante.</p>`,
+  de: `<p style="font-size:14px;color:var(--muted);font-style:italic;margin-bottom:14px">Übersetzung zur Vereinfachung bereitgestellt. Die portugiesische Fassung ist der rechtlich verbindliche Text.</p>`,
 };
 LEGAL_DOCS.en = {
   terms: { title:'Terms of Service', meta:'Last updated: 28 April 2026', html:`${_legalNote.en}
@@ -14815,7 +14526,7 @@ function detectUserLocation(auto = false) {
         </div>`,
         anchor: 'center', zIndex: 1000, popupAlways: true,
       }).addTo(map)
-        .bindPopup(`<strong>📍 A sua localização</strong><br><small style="color:#6b7280">Precisão: ±${Math.round(accuracy)} m</small>`);
+        .bindPopup(`<strong>A sua localização</strong><br><small style="color:#6b7280">Precisão: ±${Math.round(accuracy)} m</small>`);
       if (!auto) userLocationMarker.openPopup();
       // as distâncias da coluna passam a contar-se daqui
       try { if (_vista) renderNearbyPanel(); } catch (_) {}
@@ -15801,7 +15512,7 @@ function updateNavAuth() {
       c.created_by != null && c.created_by === myId
     );
     const badgeHtml = ownsCompany
-      ? `<div class="avatar-menu-type empresa">🏢 ${t('typeAdvertiserLabel')}</div>`
+      ? `<div class="avatar-menu-type empresa">${t('typeAdvertiserLabel')}</div>`
       : '';
     if (area) area.innerHTML = `
       <div class="avatar-wrap" onclick="toggleAvatarMenu(event)">
@@ -15885,9 +15596,8 @@ try {
   if (typeof lucide !== 'undefined') { try { lucide.createIcons(); } catch(e) { console.warn('Init skip: lucide', e); } }
 } catch(e) { console.error('Init error:', e); }
 
-// Fusão Início+Mapa: a app abre SEMPRE no mapa; a 1.ª visita vê o cartão de
-// boas-vindas por cima (o script inline do index.html já o escondeu pré-paint
-// para visitas repetidas e deep links — aqui só garantimos o separador).
+// Fusão Início+Mapa: a app abre SEMPRE no mapa, com o início na coluna
+// (#colInicio) — aqui só garantimos o separador.
 try { showTab('search'); } catch(e) { console.error('showTab error:', e); try { document.getElementById('tab-search').style.display = 'flex'; } catch(_) {} }
 
 // Setup radius slider event listeners
@@ -15912,7 +15622,7 @@ setTimeout(() => {
   const btnSearch = document.getElementById('btnSearch');
   if (btnSearch) {
     btnSearch.addEventListener('click', function() {
-      submitUnifiedSearch((document.getElementById('searchUnified') || {}).value || '');
+      _pesqDaBarra((document.getElementById('searchUnified') || {}).value || '');
     });
   }
 }, 100);
@@ -16485,50 +16195,27 @@ function openProfilePanel() {
   window._profCoFilter = '';
   setTimeout(() => { try { _renderMyAlerts(); } catch (_) {} }, 90);
 
-  const listControls = myCompanies.length > 0
-    ? `${myCompanies.length > 15 ? `<input id="profCoFilter" type="search" placeholder="${escHtml(t('profFilterPh'))}" oninput="profCoFilterInput(this.value)" style="width:100%;margin-bottom:10px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:10px 13px;font-size:13.5px;color:var(--text);font-family:inherit"/>` : ''}
-      <div id="profCoList"></div>
-      <div id="profCoMore" style="text-align:center;margin-top:10px"></div>`
-    : '';
-
+  const nova = "closeProfilePanel();startCompanyFlow()";
   document.getElementById('profilePanelBody').innerHTML = `
     <div class="profile-info-row">
-      <div class="profile-avatar-big">${escHtml(initials)}</div>
+      <div class="profile-avatar-big" aria-hidden="true">${escHtml(initials)}</div>
       <div class="profile-user-info">
         <div class="profile-user-name">${escHtml(user.name)}</div>
         <div class="profile-user-email">${escHtml(user.email)}</div>
       </div>
     </div>
-
-
-    <div style="margin-top:6px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-        <div class="profile-section-title" style="margin:0">${t('profileMyCompanies')}${myCompanies.length > 0 ? ` (${myCompanies.length})` : ''}</div>
-        <button onclick="closeProfilePanel();startCompanyFlow()" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> ${t('profileAdd')}
-        </button>
-      </div>
-      ${listControls || `<div class="profile-empty" style="text-align:center;padding:28px 16px;color:var(--muted)">
-        <div style="font-size:32px;margin-bottom:10px">🏢</div>
-        <div style="font-weight:700;margin-bottom:6px;color:var(--text)">${t('emptyTitle')}</div>
-        <div style="font-size:13px;margin-bottom:18px">${t('profileNoCompanyMsg')}</div>
-        <button onclick="closeProfilePanel();startCompanyFlow()" style="background:var(--primary);color:#fff;border:none;border-radius:10px;padding:12px 24px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;width:100%">${t('emptyBtn')}</button>
-      </div>`}
-    </div>
-
-    <div class="profile-account-section" style="margin-top:24px;padding-top:18px;border-top:1px solid var(--border)">
-      <div class="profile-section-title" style="margin:0 0 12px">${t('profileAccount')}</div>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <button type="button" onclick="openChangePassword()" class="profile-account-btn" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;font-family:inherit;text-align:left;width:100%">
-          <span style="display:flex;align-items:center;gap:8px">🔑 <span>${t('changePwdTitle')}</span></span>
-          <span style="color:var(--muted)">›</span>
-        </button>
-        <button type="button" onclick="openDeleteAccount()" class="profile-account-btn" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border:1px solid #fecaca;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:600;color:#b91c1c;cursor:pointer;font-family:inherit;text-align:left;width:100%">
-          <span style="display:flex;align-items:center;gap:8px">🗑️ <span>${t('delAccTitle')}</span></span>
-          <span style="color:#fca5a5">›</span>
-        </button>
-      </div>
-    </div>
+    <section>
+      <div class="pf-cab"><h3>${t('profileMyCompanies')}${myCompanies.length > 1 ? ` (${myCompanies.length})` : ''}</h3>
+        ${myCompanies.length ? `<button type="button" class="bt bt-sec" onclick="${nova}">${_ic('mais')}<span>${t('profileAdd')}</span></button>` : ''}</div>
+      ${myCompanies.length > 15 ? `<input id="profCoFilter" type="search" class="contact-input" placeholder="${escHtml(t('profFilterPh'))}" aria-label="${escHtml(t('profFilterPh'))}" oninput="profCoFilterInput(this.value)"/>` : ''}
+      ${myCompanies.length ? '<div id="profCoList"></div><div id="profCoMore"></div>'
+        : `<p class="dp-nota">${t('profileNoCompanyMsg')}</p><button type="button" class="bt bt-forte pf-largo" onclick="${nova}">${t('emptyBtn')}</button>`}
+    </section>
+    <section class="pf-conta">
+      <h3>${t('profileAccount')}</h3>
+      <button type="button" class="pf-lin" onclick="openChangePassword()">${_ic('chave')}<span>${t('changePwdTitle')}</span>${_ic('seta')}</button>
+      <button type="button" class="pf-lin pf-perigo" onclick="openDeleteAccount()">${_ic('lixo')}<span>${t('delAccTitle')}</span>${_ic('seta')}</button>
+    </section>
   `;
   document.getElementById('profilePanelOverlay').classList.add('open');
   try { _renderProfCoList(); } catch (_) {}
@@ -16732,6 +16419,8 @@ function fitSectorBar() {
     // 769px para cima, a largura 0 prendia o "volta a tentar" abaixo num ciclo
     // sem fim (uma leitura de layout a cada 200 ms).
     if (_semMapa()) return;
+    // recolhida depois de pesquisar (_pqSync): não há largura para medir
+    { const d = document.documentElement.classList; if (d.contains('hx-pesq') && !d.contains('pq-aberta')) return; }
     const ub = document.getElementById('sectorFilters');
     if (!ub) return;
     const container = ub.querySelector('.sector-filter-container');
@@ -17205,12 +16894,12 @@ let _reviewScores = { quality: 0, speed: 0, communication: 0, value: 0 };
 function setReviewStar(crit, n) {
   _reviewScores[crit] = n;
   const row = document.querySelector(`#reviewCriteria .rc-stars[data-crit="${crit}"]`);
-  if (row) row.querySelectorAll('span').forEach((el, i) => el.classList.toggle('active', i < n));
+  if (row) row.querySelectorAll('button').forEach((el, i) => el.classList.toggle('active', i < n));
 }
 
 function _resetReviewScores() {
   _reviewScores = { quality: 0, speed: 0, communication: 0, value: 0 };
-  document.querySelectorAll('#reviewCriteria .rc-stars span').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('#reviewCriteria .rc-stars button').forEach(el => el.classList.remove('active'));
 }
 
 function toggleReviewForm() {
@@ -17233,11 +16922,11 @@ async function loadReviews(companyId) {
   const list = document.getElementById('dpReviewsList');
   const toggle = document.getElementById('dpReviewFormToggle');
   if (!list) return;
-  list.innerHTML = '<div style="color:var(--muted);font-size:13px;text-align:center;padding:12px">A carregar avaliações...</div>';
+  list.innerHTML = '<p class="dp-nota">' + escHtml(t('smACarregar')) + '</p>';
   try {
     const reviews = await api.getReviews(companyId);
     if (reviews.length === 0) {
-      list.innerHTML = '<div class="dp-reviews-empty">Nenhuma avaliação ainda. Seja o primeiro!</div>';
+      list.innerHTML = '<p class="dp-nota">' + escHtml(t('dpSemAval')) + '</p>';
     } else {
       // Build a star-distribution histogram. Same average can come from very
       // different shapes (4.5 ⭢ all 4-5 vs. half 5★ and half 3★) so this
@@ -17311,7 +17000,7 @@ async function loadReviews(companyId) {
     // (ver toggleReviewForm) — a avaliação exige conta no backend.
     if (toggle) toggle.style.display = 'block';
   } catch(e) {
-    list.innerHTML = '<div style="color:var(--muted);font-size:13px;text-align:center;padding:12px">Não foi possível carregar as avaliações.</div>';
+    list.innerHTML = '<div style="color:var(--muted);font-size:14px;text-align:center;padding:12px">Não foi possível carregar as avaliações.</div>';
   }
 }
 
@@ -17561,7 +17250,7 @@ async function refreshAdminPendingBadge() {
         if (!b) {
           b = document.createElement('span');
           b.className = 'admin-pending-badge';
-          b.style.cssText = 'margin-left:auto;background:#ef4444;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px';
+          b.style.cssText = 'margin-left:auto;background:#ef4444;color:#fff;font-size:14px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px';
           el.appendChild(b);
         }
         b.textContent = n;
@@ -17780,11 +17469,11 @@ async function adminLoadReports(status) {
     list.innerHTML = rows.map(r => `
       <div class="admin-company-row" id="reportRow${r.id}" style="flex-direction:column;align-items:stretch;gap:8px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <div style="font-weight:800;font-size:14px">${escHtml(r.company_name)} <span style="font-size:11px;color:var(--muted);font-weight:400">#${r.company_id}</span></div>
+          <div style="font-weight:700;font-size:14px">${escHtml(r.company_name)} <span style="font-size:14px;color:var(--muted);font-weight:400">#${r.company_id}</span></div>
           <span class="admin-status-badge ${r.status==='pending'?'pending':r.status==='reviewed'?'approved':'rejected'}">${r.status}</span>
         </div>
-        <div style="font-size:13px"><strong>${escHtml(reasonLabel[r.reason]||r.reason)}</strong>${r.details?` — ${escHtml(r.details)}`:''}</div>
-        <div style="font-size:11px;color:var(--muted)">
+        <div style="font-size:14px"><strong>${escHtml(reasonLabel[r.reason]||r.reason)}</strong>${r.details?` — ${escHtml(r.details)}`:''}</div>
+        <div style="font-size:14px;color:var(--muted)">
           ${t('admReportedBy')} ${escHtml(r.reporter_name||t('admAnonymous'))} (${escHtml(r.reporter_email||'')}) · ${new Date(r.created_at).toLocaleString('pt-PT')}
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -17836,10 +17525,10 @@ function _adminFunilHtml(rows) {
     '<td style="padding:6px 8px;text-align:right">' + v(k).s + '</td>' +
     '<td style="padding:6px 8px;text-align:right;font-weight:600">' + v(k).m + '</td></tr>').join('');
   const sess = v('visita').m, fichas = v('ficha').m, pedidos = v('pedido').m + v('orcamento_pedido').m;
-  return '<div style="font-size:13px;font-weight:700;color:var(--text);margin:20px 0 4px">Funil de utilização (sem cookies)</div>' +
-    '<div style="font-size:12px;color:var(--muted);margin:0 0 10px">30 dias: ' + pct(fichas, sess) + ' das sessões abrem uma ficha · ' +
+  return '<div style="font-size:14px;font-weight:700;color:var(--text);margin:20px 0 4px">Funil de utilização (sem cookies)</div>' +
+    '<div style="font-size:14px;color:var(--muted);margin:0 0 10px">30 dias: ' + pct(fichas, sess) + ' das sessões abrem uma ficha · ' +
     pct(pedidos, fichas) + ' das fichas abertas acabam num pedido</div>' +
-    '<table style="width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--border);border-radius:8px">' +
+    '<table style="width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--border);border-radius:8px">' +
     '<thead><tr style="background:var(--bg);color:var(--text-secondary)"><th style="padding:6px 8px;text-align:left;font-weight:600">Evento</th>' +
     '<th style="padding:6px 8px;text-align:right;font-weight:600">Hoje</th><th style="padding:6px 8px;text-align:right;font-weight:600">7 dias</th>' +
     '<th style="padding:6px 8px;text-align:right;font-weight:600">30 dias</th></tr></thead><tbody>' + linhas + '</tbody></table>';
@@ -17856,17 +17545,17 @@ async function adminLoadStats() {
     ]);
     // Show the pending count on the "Pendentes" tab so it's visible at a glance.
     const pendTab = document.querySelector('.admin-tab[onclick*="pending"]');
-    if (pendTab) pendTab.innerHTML = t('adminTabPending') + (s.pending > 0 ? ` <span style="background:#ef4444;color:#fff;font-size:10px;font-weight:800;border-radius:9px;padding:1px 6px;margin-left:4px">${s.pending}</span>` : '');
+    if (pendTab) pendTab.innerHTML = t('adminTabPending') + (s.pending > 0 ? ` <span style="background:#ef4444;color:#fff;font-size:14px;font-weight:700;border-radius:9px;padding:1px 6px;margin-left:4px">${s.pending}</span>` : '');
     if (_adminCurrentTab !== 'stats') return;   // entretanto abriu-se outro separador
     const visitsHtml = v ? `
-      <div style="font-size:13px;font-weight:800;color:var(--text);margin:0 0 10px">Visitas ao site</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin:0 0 10px">Visitas ao site</div>
       <div class="admin-stat-grid avg-5">
         <div class="admin-stat-card"><div class="admin-stat-value" style="color:var(--text)">${v.today}</div><div class="admin-stat-label">Hoje</div></div>
         <div class="admin-stat-card"><div class="admin-stat-value">${v.last7}</div><div class="admin-stat-label">Últimos 7 dias</div></div>
         <div class="admin-stat-card"><div class="admin-stat-value">${v.last30}</div><div class="admin-stat-label">Últimos 30 dias</div></div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;margin:10px 0 6px">
-        <span style="font-size:11px;font-weight:700;color:var(--muted);margin-right:auto">Visitas ao longo do tempo</span>
+        <span style="font-size:14px;font-weight:700;color:var(--muted);margin-right:auto">Visitas ao longo do tempo</span>
         <button id="admvbday" onclick="adminLoadVisitsChart('day')">Dia</button>
         <button id="admvbweek" onclick="adminLoadVisitsChart('week')">Semana</button>
         <button id="admvbmonth" onclick="adminLoadVisitsChart('month')">Mês</button>
@@ -17875,7 +17564,7 @@ async function adminLoadStats() {
     body.innerHTML = `
       ${visitsHtml}
       ${_adminFunilHtml(fun)}
-      <div style="font-size:13px;font-weight:700;color:var(--text);margin:20px 0 10px">Empresas &amp; utilizadores</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin:20px 0 10px">Empresas &amp; utilizadores</div>
       <div class="admin-stat-grid">
         <div class="admin-stat-card"><div class="admin-stat-value" style="color:var(--green)">${s.approved}</div><div class="admin-stat-label">${t('admStatApproved')}</div></div>
         <div class="admin-stat-card"><div class="admin-stat-value" style="color:#f59e0b">${s.pending}</div><div class="admin-stat-label">${t('admPendingPlain')}</div></div>
@@ -17887,7 +17576,7 @@ async function adminLoadStats() {
         <div class="admin-stat-card"><div class="admin-stat-value">${s.total_companies}</div><div class="admin-stat-label">${t('admStatTotal')}</div></div>
       </div>
       <div style="text-align:center;margin-top:8px">
-        <button onclick="adminSwitchTab('pending')" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">
+        <button onclick="adminSwitchTab('pending')" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">
           ${t('admViewPendingA')} ${s.pending} ${t('admViewPendingB')}
         </button>
       </div>`;
@@ -17904,7 +17593,7 @@ function _setVisitsPeriodBtns(period) {
     const b = document.getElementById('admvb' + p);
     if (!b) return;
     const on = p === period;
-    b.style.cssText = 'padding:4px 12px;font-size:12px;font-weight:700;border-radius:8px;cursor:pointer;font-family:inherit;border:1px solid ' +
+    b.style.cssText = 'padding:4px 12px;font-size:14px;font-weight:700;border-radius:8px;cursor:pointer;font-family:inherit;border:1px solid ' +
       (on ? 'var(--primary)' : 'var(--border)') + ';background:' + (on ? 'var(--primary)' : 'var(--bg)') + ';color:' + (on ? '#fff' : 'var(--text)');
   });
 }
@@ -17913,12 +17602,12 @@ function _setVisitsPeriodBtns(period) {
 async function adminLoadVisitsChart(period) {
   _setVisitsPeriodBtns(period);
   const box = document.getElementById('adminVisitsChartBox');
-  if (box) box.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted);font-size:12px">A carregar…</div>';
+  if (box) box.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted);font-size:14px">A carregar…</div>';
   try {
     const v = await apiFetch('/admin/visits?period=' + period);
     if (box) box.innerHTML = adminVisitsLineChart(v.series, period);
   } catch (e) {
-    if (box) box.innerHTML = '<div style="color:var(--red);padding:16px;font-size:12px">Erro ao carregar o gráfico.</div>';
+    if (box) box.innerHTML = '<div style="color:var(--red);padding:16px;font-size:14px">Erro ao carregar o gráfico.</div>';
   }
 }
 window.adminLoadVisitsChart = adminLoadVisitsChart;
@@ -17932,7 +17621,7 @@ function _visitLabelFmt(lbl, period) {
 
 // SVG line chart of site visits over time for the admin Stats tab.
 function adminVisitsLineChart(series, period) {
-  if (!series || !series.length) return '<div style="font-size:11px;color:var(--muted);padding:14px 0">Ainda sem dados de visitas — vão aparecer assim que houver tráfego.</div>';
+  if (!series || !series.length) return '<div style="font-size:14px;color:var(--muted);padding:14px 0">Ainda sem dados de visitas — vão aparecer assim que houver tráfego.</div>';
   const W = 620, H = 150, P = { l: 30, r: 14, t: 14, b: 26 };
   const n = series.length;
   const maxV = Math.max(1, ...series.map(d => d.visits));
@@ -18022,7 +17711,7 @@ function renderAdminRows(rows) {
       <div style="flex:1;min-width:0">
         <div class="admin-company-name">${escHtml(r.name)} ${r.featured?'⭐':''}${r.verified?'✅':''}</div>
         <div class="admin-company-sub">${escHtml(r.email||'')} · ${escHtml(r.city||'')} · ${escHtml(r.sector||'')}</div>
-        <div style="font-size:10px;color:var(--muted);margin-top:1px">
+        <div style="font-size:14px;color:var(--muted);margin-top:1px">
           ${r.created_at ? new Date(r.created_at).toLocaleDateString('pt-PT') : ''} · ${escHtml(r.owner_name||t('admNoAccount'))}
         </div>
       </div>
@@ -18159,25 +17848,25 @@ async function checkRegistrationStatus() {
   if (!email) { showToast(t('toastEnterEmail2')); return; }
   const result = document.getElementById('statusResult');
   result.style.display = 'flex';
-  result.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:8px">A verificar...</div>';
+  result.innerHTML = '<div style="color:var(--muted);font-size:14px;padding:8px">A verificar...</div>';
   try {
     const rows = await api.getCompanyStatus(email);
     if (rows.length === 0) {
-      result.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:8px">Nenhum registo encontrado para este email.</div>';
+      result.innerHTML = '<div style="color:var(--muted);font-size:14px;padding:8px">Nenhum registo encontrado para este email.</div>';
       return;
     }
     result.innerHTML = rows.map(r => {
-      const statusMap = { approved: { label: '✅ Aprovada', cls: 'approved' }, pending: { label: '⏳ A aguardar aprovação', cls: 'pending' }, rejected: { label: '❌ Rejeitada', cls: 'rejected' } };
+      const statusMap = { approved: { label: t('estAprov'), cls: 'approved' }, pending: { label: t('estPend'), cls: 'pending' }, rejected: { label: t('estRej'), cls: 'rejected' } };
       const s = statusMap[r.status] || { label: r.status, cls: 'pending' };
       const date = new Date(r.created_at).toLocaleDateString('pt-PT');
       return `<div class="status-card ${s.cls}">
-        <div style="font-weight:800;font-size:14px;margin-bottom:4px">${escHtml(r.name)}</div>
-        <div style="font-size:13px;font-weight:700">${s.label}</div>
-        <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">Submetido em ${date}</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:4px">${escHtml(r.name)}</div>
+        <div style="font-size:14px;font-weight:700">${s.label}</div>
+        <div style="font-size:14px;color:var(--text-secondary);margin-top:4px">Submetido em ${date}</div>
       </div>`;
     }).join('');
   } catch(e) {
-    result.innerHTML = '<div style="color:var(--red);font-size:13px;padding:8px">' + (e.message||'Erro ao verificar') + '</div>';
+    result.innerHTML = '<div style="color:var(--red);font-size:14px;padding:8px">' + (e.message||'Erro ao verificar') + '</div>';
   }
 }
 
@@ -18187,7 +17876,7 @@ async function checkRegistrationStatus() {
 // FEATURE: Analytics view in profile panel
 // ═══════════════════════════════════════════════════════════════════════════════
 async function openCompanyAnalytics(companyId) {
-  const c = companies.find(x => x.id === companyId);
+  const c = companies.find(x => Number(x.id) === Number(companyId));
   if (!c) return;
 
   // Show in a toast-style overlay or inject into profile panel
@@ -18198,53 +17887,25 @@ async function openCompanyAnalytics(companyId) {
     const d7    = (k) => (stats[k]?.last_7d || 0);
 
     const panel = document.getElementById('profilePanelBody');
+    document.getElementById('pfAnalise')?.remove();
     const analyticsHtml = `
-      <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px">
-        <div class="profile-section-title" style="display:flex;align-items:center;justify-content:space-between">
-          <span>📊 Estatísticas — ${escHtml(c.name)}</span>
-          <button onclick="openProfilePanel()" style="background:none;border:none;font-size:12px;color:var(--muted);cursor:pointer;font-family:inherit">← Voltar</button>
-        </div>
+      <section id="pfAnalise">
+        <div class="pf-cab"><h3>${escHtml(t('pfStats'))}: ${escHtml(c.name)}</h3></div>
         <div class="analytics-grid">
           <div class="analytics-stat"><div class="analytics-stat-val">${total('view')}</div><div class="analytics-stat-label">Visualizações</div></div>
           <div class="analytics-stat"><div class="analytics-stat-val">${d7('view')}</div><div class="analytics-stat-label">Vis. (7 dias)</div></div>
           <div class="analytics-stat"><div class="analytics-stat-val">${total('contact')}</div><div class="analytics-stat-label">Contactos</div></div>
           <div class="analytics-stat"><div class="analytics-stat-val">${total('whatsapp')}</div><div class="analytics-stat-label">WhatsApp</div></div>
           <div class="analytics-stat"><div class="analytics-stat-val">${total('website_click')}</div><div class="analytics-stat-label">Cliques Site</div></div>
-          <div class="analytics-stat"><div class="analytics-stat-val" style="color:var(--gold)">${c.rating||0}</div><div class="analytics-stat-label">Classificação</div></div>
+          <div class="analytics-stat"><div class="analytics-stat-val">${c.rating||0}</div><div class="analytics-stat-label">Classificação</div></div>
         </div>
-      </div>`;
-    panel.insertAdjacentHTML('beforeend', analyticsHtml);
-    // Scroll to analytics
-    panel.scrollTo({ top: panel.scrollHeight, behavior: 'smooth' });
+      </section>`;
+    panel.querySelector('.pf-conta').insertAdjacentHTML('beforebegin', analyticsHtml);
+    document.getElementById('pfAnalise').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   } catch(e) {
     showToast(t('toastStatsError'));
   }
 }
-
-// Add analytics button to each company card in profile panel
-const _origOpenProfilePanel = openProfilePanel;
-openProfilePanel = function() {
-  _origOpenProfilePanel();
-  // Inject analytics button after profile renders
-  setTimeout(() => {
-    document.querySelectorAll('.profile-company-card').forEach(card => {
-      const editBtn = card.querySelector('button[onclick*="profileEditCompany"]');
-      if (editBtn && !card.querySelector('.analytics-btn')) {
-        const match = editBtn.getAttribute('onclick').match(/\d+/);
-        if (match) {
-          const companyId = parseInt(match[0]);
-          const analyticsBtn = document.createElement('button');
-          analyticsBtn.className = 'analytics-btn';
-          analyticsBtn.title = 'Estatísticas';
-          analyticsBtn.style.cssText = 'background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--text-secondary);cursor:pointer;white-space:nowrap;font-family:inherit;flex-shrink:0;margin-left:4px';
-          analyticsBtn.textContent = '📊';
-          analyticsBtn.onclick = () => openCompanyAnalytics(companyId);
-          editBtn.after(analyticsBtn);
-        }
-      }
-    });
-  }, 100);
-};
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // FEATURE: Sector landing pages — add to footer + home hero categories
@@ -18317,9 +17978,9 @@ document.querySelectorAll('[data-sector-link]').forEach(el => {
     setTimeout(() => {
       if (alreadyInstalled() || dismissed() || !deferredPrompt) return;
       buildBanner(
-        '<div style="font-size:24px;flex-shrink:0">📲</div>' +
-        '<div style="flex:1;min-width:0"><div style="color:#fff;font-size:13px;font-weight:800;line-height:1.3">Instalar Hivex no telemóvel</div><div style="color:#94a3b8;font-size:11px;line-height:1.4;margin-top:2px">Acesso rápido como uma app nativa</div></div>' +
-        '<button data-action style="background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;border:0;border-radius:8px;padding:13px 22px;font-size:16px;font-weight:800;cursor:pointer;flex-shrink:0">Instalar</button>' +
+        '<div class="pwa-ico">' + _ic('tlm') + '</div>' +
+        '<div style="flex:1;min-width:0"><div style="color:#fff;font-size:14px;font-weight:700;line-height:1.3">Instalar Hivex no telemóvel</div><div style="color:#94a3b8;font-size:14px;line-height:1.4;margin-top:2px">Acesso rápido como uma app nativa</div></div>' +
+        '<button data-action style="background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;border:0;border-radius:8px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;flex-shrink:0">Instalar</button>' +
         '<button data-close aria-label="Fechar" style="background:none;border:0;color:#94a3b8;font-size:22px;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0">×</button>',
         async () => {
           const banner = document.getElementById('pwaInstallBanner');
@@ -18341,8 +18002,8 @@ document.querySelectorAll('[data-sector-link]').forEach(el => {
     setTimeout(() => {
       if (alreadyInstalled() || dismissed()) return;
       buildBanner(
-        '<div style="font-size:24px;flex-shrink:0">📲</div>' +
-        '<div style="flex:1;min-width:0"><div style="color:#fff;font-size:13px;font-weight:800;line-height:1.3">Adicionar Hivex ao ecrã inicial</div><div style="color:#94a3b8;font-size:11px;line-height:1.4;margin-top:2px">Toque em <span style="display:inline-flex;width:14px;height:14px;background:#0f172a;border:1px solid #94a3b8;border-radius:3px;vertical-align:middle;justify-content:center;align-items:center;font-size:10px;color:#94a3b8">↑</span> e depois "Adicionar ao ecrã inicial"</div></div>' +
+        '<div class="pwa-ico">' + _ic('tlm') + '</div>' +
+        '<div style="flex:1;min-width:0"><div style="color:#fff;font-size:14px;font-weight:700;line-height:1.3">Adicionar Hivex ao ecrã inicial</div><div style="color:#94a3b8;font-size:14px;line-height:1.4;margin-top:2px">Toque em <span style="display:inline-flex;width:14px;height:14px;background:#0f172a;border:1px solid #94a3b8;border-radius:3px;vertical-align:middle;justify-content:center;align-items:center;font-size:14px;color:#94a3b8">↑</span> e depois "Adicionar ao ecrã inicial"</div></div>' +
         '<button data-close aria-label="Fechar" style="background:none;border:0;color:#94a3b8;font-size:22px;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0">×</button>',
         () => {}
       );
@@ -18511,7 +18172,7 @@ try { renderLpFeatured(); } catch (_) {}
       if (!pulled || busy) { py = null; return; }
       pulled = false; busy = true; py = null;
       try {
-        showToast('🔄 ' + t('refreshing'));
+        showToast(t('refreshing'));
         await loadCompaniesFromDB({ refresh: true });
       } catch (_) {} finally { busy = false; }
     });
@@ -18697,10 +18358,10 @@ async function _sugerir(box, val, q, vez) {
   }
   if (!combos.length && !cities.length && !sectors.length && !comps.length) { box.style.display = 'none'; return; }
   box.innerHTML =
-    combos.map(o => '<div class="ss-item" data-v="' + escHtml(o.v) + '" onmousedown="suggestPickTexto(this.dataset.v)"><span class="ss-ico">🛠️</span>' + escHtml(o.label) + '<span class="ss-n">' + o.n + '</span></div>').join('') +
-    cities.map(c => '<div class="ss-item" data-l="' + escHtml(c.label) + '" onmousedown="suggestPickCity(this.dataset.l,' + Number(c.lat) + ',' + Number(c.lng) + ')"><span class="ss-ico">📍</span>' + escHtml(c.label) + '<span class="ss-n">' + c.n + '</span></div>').join('') +
-    sectors.map(s => '<div class="ss-item" onmousedown="suggestPickSector(\'' + s.k + '\')"><span class="ss-ico">🛠️</span>' + escHtml(s.label) + '</div>').join('') +
-    comps.map(c => '<div class="ss-item" data-n="' + escHtml(c.name) + '" onmousedown="suggestPickCompany(' + Number(c.id) + ',this.dataset.n)"><span class="ss-ico">🏢</span>' + escHtml(c.name) + '<span class="ss-n">' + escHtml(c.city || '') + '</span></div>').join('');
+    combos.map(o => '<div class="ss-item" data-v="' + escHtml(o.v) + '" onmousedown="suggestPickTexto(this.dataset.v)"><span class="ss-ico">' + _ic('obra') + '</span>' + escHtml(o.label) + '<span class="ss-n">' + o.n + '</span></div>').join('') +
+    cities.map(c => '<div class="ss-item" data-l="' + escHtml(c.label) + '" onmousedown="suggestPickCity(this.dataset.l,' + Number(c.lat) + ',' + Number(c.lng) + ')"><span class="ss-ico">' + _ic('pin') + '</span>' + escHtml(c.label) + '<span class="ss-n">' + c.n + '</span></div>').join('') +
+    sectors.map(s => '<div class="ss-item" onmousedown="suggestPickSector(\'' + s.k + '\')"><span class="ss-ico">' + _ic('obra') + '</span>' + escHtml(s.label) + '</div>').join('') +
+    comps.map(c => '<div class="ss-item" data-n="' + escHtml(c.name) + '" onmousedown="suggestPickCompany(' + Number(c.id) + ',this.dataset.n)"><span class="ss-ico">' + _ic('emp') + '</span>' + escHtml(c.name) + '<span class="ss-n">' + escHtml(c.city || '') + '</span></div>').join('');
   box.style.display = 'block';
 }
 function _hideSuggest() {
@@ -18739,22 +18400,10 @@ window._renderSearchSuggest = _renderSearchSuggest;
 var _nearbySort = 'dist';   // var: a pesquisa do arranque lê-o antes de esta linha correr
 function setNearbySort(k) {
   _nearbySort = k;
-  document.querySelectorAll('.nearby-sort button').forEach(b => { b.classList.toggle('active', b.dataset.ns === k); b.setAttribute('aria-pressed', b.dataset.ns === k ? 'true' : 'false'); });
   try { _ccChipsSync(); } catch (_) {}   // o chip "Melhor avaliados" é o mesmo estado
   try { applyFilters.now(); } catch (_) { applyFilters(); }
 }
 window.setNearbySort = setNearbySort;
-// Os chips de filtros ativos tapavam a lista quando havia muitos setores
-// selecionados (parede de chips) — removidos; os setores ativos continuam
-// visíveis no dropdown de áreas e o painel mostra sempre a lista de empresas.
-function renderNearbyChips() {
-  const box = document.getElementById('nearbyChips');
-  if (!box) return;
-  box.innerHTML = '';
-  box.style.display = 'none';
-}
-window.renderNearbyChips = renderNearbyChips;
-
 
 /* ══ LOTE UX v242: vista do mapa persistida + badge não-lidas + teclado ══ */
 function _savedMapView() {
@@ -18822,12 +18471,6 @@ updateNavAuth = function () {
 setTimeout(() => { try { _refreshMsgBadge(); } catch (_) {} }, 2500);
 setInterval(() => { try { if (!document.hidden && localStorage.getItem('hive_user')) _refreshMsgBadge(); } catch (_) {} }, 120000);
 
-// Enter/Espaço abrem o cartão de proximidade focado (tab navega entre eles)
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter' && e.key !== ' ') return;
-  const card = e.target && e.target.closest ? e.target.closest('.nearby-card[tabindex]') : null;
-  if (card) { e.preventDefault(); card.click(); }
-});
 
 
 /* ══ CHAT v244: atualização ao vivo + painel mobile + imagens + composer ══ */
@@ -18928,12 +18571,12 @@ function _chatAppendLocal(text) {
   if (box.querySelector('.chat-loading')) box.innerHTML = '';
   const row = document.createElement('div');
   row.className = 'chat-row mine';
-  const files = _chatFiles.map(f => '<span class="chat-file">📄 ' + escHtml(f.name) + '</span>').join('');
+  const files = _chatFiles.map(f => '<span class="chat-file">' + _ic('doc') + ' ' + escHtml(f.name) + '</span>').join('');
   row.innerHTML = '<div class="chat-bubble">' +
     (text ? '<div class="chat-text">' + escHtml(text) + '</div>' : '') +
     (files ? '<div class="chat-file-list">' + files + '</div>' : '') +
     '<div class="chat-meta">' + new Date().toLocaleTimeString(_chatLocale(), { hour: '2-digit', minute: '2-digit' }) +
-    '<span class="chat-ticks" title="A enviar…">🕓</span></div></div>';
+    '<span class="chat-ticks" title="A enviar…">…</span></div></div>';
   box.appendChild(row);
   box.scrollTop = box.scrollHeight;
   return row;
@@ -18978,7 +18621,7 @@ async function _loadMyCompanyStats(list) {
     try {
       const st = await apiFetch('/companies/' + c.id + '/analytics');
       const n = k => (st && st[k] && st[k].last_30d) || 0;
-      el.textContent = '👁 ' + n('view') + ' · 🌐 ' + n('website_click') + ' · ✉️ ' + n('contact') + ' · 📱 ' + n('whatsapp') + '  (30 d)';
+      el.textContent = _tnFmt(t('pfVer30'), { v: n('view'), s: n('website_click'), c: n('contact') + n('whatsapp') });
     } catch (_) { /* sem stats — deixa vazio */ }
   }
 }
@@ -18990,15 +18633,15 @@ async function adminLoadErrors() {
   try {
     const rows = await apiFetch('/admin/client-errors');
     const list = document.getElementById('adminErrList');
-    if (!rows.length) { list.innerHTML = '<div style="text-align:center;padding:32px;color:var(--muted)">Sem erros registados 🎉</div>'; return; }
+    if (!rows.length) { list.innerHTML = '<div style="text-align:center;padding:32px;color:var(--muted)">Sem erros registados</div>'; return; }
     list.innerHTML = rows.map(r => `
       <div style="border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start">
-        <span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:${r.source === 'api' ? '#7c2d12' : '#1e3a8a'};color:#fff;flex-shrink:0">${escHtml(r.source)}</span>
+        <span style="font-size:14px;font-weight:700;padding:2px 8px;border-radius:999px;background:${r.source === 'api' ? '#7c2d12' : '#1e3a8a'};color:#fff;flex-shrink:0">${escHtml(r.source)}</span>
         <div style="flex:1;min-width:0">
-          <div style="font-weight:700;font-size:13px;word-break:break-word">${escHtml(r.message || '')}</div>
-          <div style="font-size:11.5px;color:var(--text-secondary);margin-top:2px">${escHtml(r.url || '')} · ${r.count}× · ${new Date(r.last_at).toLocaleString('pt-PT')}</div>
+          <div style="font-weight:700;font-size:14px;word-break:break-word">${escHtml(r.message || '')}</div>
+          <div style="font-size:14px;color:var(--text-secondary);margin-top:2px">${escHtml(r.url || '')} · ${r.count}× · ${new Date(r.last_at).toLocaleString('pt-PT')}</div>
         </div>
-        <button onclick="adminDismissError(${r.id}, this)" style="background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;color:var(--text-secondary);font-family:inherit;flex-shrink:0">Limpar</button>
+        <button onclick="adminDismissError(${r.id}, this)" style="background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:5px 10px;font-size:14px;cursor:pointer;color:var(--text-secondary);font-family:inherit;flex-shrink:0">Limpar</button>
       </div>`).join('');
   } catch (e) {
     document.getElementById('adminErrList').innerHTML = '<div style="color:#ef4444;text-align:center;padding:24px">' + escHtml(e.message || 'Erro') + '</div>';
@@ -19111,8 +18754,8 @@ function _renderPushHint() {
     if (!head) return;
     const div = document.createElement('div');
     div.id = 'chatPushHint';
-    div.style.cssText = 'margin:6px 0 2px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--text-secondary)';
-    div.innerHTML = '🔔 <button onclick="enablePush()" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">' + escHtml(t('pushBtn')) + '</button>';
+    div.style.cssText = 'margin:6px 0 2px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-secondary)';
+    div.innerHTML = '<button onclick="enablePush()" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">' + escHtml(t('pushBtn')) + '</button>';
     head.after(div);
   } catch (_) {}
 }
@@ -19156,12 +18799,9 @@ async function _renderMyAlerts() {
     return escHtml([areas, raio, r.label].filter(Boolean).join(' · '));
   };
   body.insertAdjacentHTML('beforeend',
-    '<div id="myAlertsBox" style="margin-top:18px"><div class="profile-section-title">🔔 ' + escHtml(t('alertsTitle')) + '</div>' +
-    rows.map(r =>
-      '<div style="display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid var(--border);font-size:13px">' +
-      '<span style="flex:1">' + texto(r) + '</span>' +
-      '<button onclick="deleteSearchAlert(' + r.id + ', this)" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;font-size:15px" aria-label="Remover alerta">✕</button></div>').join('') +
-    '</div>');
+    '<section id="myAlertsBox"><h3>' + escHtml(t('alertsTitle')) + '</h3>' +
+    rows.map(r => '<div class="pf-alerta"><span>' + texto(r) + '</span><button type="button" class="bt-ico" onclick="deleteSearchAlert(' + Number(r.id) + ', this)" aria-label="' + escHtml(t('pqRetirar')) + '">' + _ic('x') + '</button></div>').join('') +
+    '</section>');
 }
 async function deleteSearchAlert(id, btn) {
   try {
@@ -19180,7 +18820,7 @@ window.deleteSearchAlert = deleteSearchAlert;
     const f = new URLSearchParams(location.search).get('feature');
     if (!f) return;
     setTimeout(() => {
-      try { showToast(f === 'success' ? '✅ Pagamento confirmado — o destaque fica ativo em instantes!' : 'Pagamento cancelado.'); } catch (_) {}
+      try { showToast(f === 'success' ? 'Pagamento confirmado — o destaque fica ativo em instantes!' : 'Pagamento cancelado.'); } catch (_) {}
     }, 1200);
     const url = new URL(location.href); url.searchParams.delete('feature');
     history.replaceState({}, '', url.toString());
@@ -19273,7 +18913,7 @@ function openHow() {
     const passo = p => '<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px">' +
       '<span class="how-ico"><i data-lucide="' + p[0] + '"></i></span>' +
       '<div><div style="font-weight:600;font-size:15px">' + p[1] + '</div>' +
-      '<div style="font-size:13px;color:var(--text-secondary);line-height:1.5">' + p[2] + '</div></div></div>';
+      '<div style="font-size:14px;color:var(--text-secondary);line-height:1.5">' + p[2] + '</div></div></div>';
     ov = document.createElement('div');
     ov.id = 'howOverlay';
     ov.className = 'overlay';
@@ -19302,18 +18942,15 @@ window.openHow = openHow;
 /* ══ PERFIL: lista de empresas paginada (corrige crash com milhares) ══ */
 function _profCardHtml(c) {
   const estado = c.status || 'approved';   // a lista pública só traz aprovadas e não diz o estado
+  const id = Number(c.id), txt = { approved: 'statusApproved', pending: 'statusPending', removed: 'statusRemoved' }[estado] || 'statusRejected';
+  const b = (ic, k, acao, extra) => `<button type="button"${extra || ''} onclick="${acao}">${_ic(ic)}<span>${escHtml(t(k))}</span></button>`;
   return `
-        <div class="profile-company-card">
-          <div class="profile-company-emoji logo-mono" style="cursor:pointer" onclick="closeProfilePanel();showTab('search');setTimeout(()=>openDetail(${c.id}),300)">${companyMonogram(c)}</div>
-          <div class="profile-company-info" style="cursor:pointer;flex:1" onclick="closeProfilePanel();showTab('search');setTimeout(()=>openDetail(${c.id}),300)">
-            <div class="profile-company-name">${escHtml(c.name)}</div>
-            <div class="profile-company-city">${escHtml(c.city||'Portugal')} · <span style="color:${estado==='approved'?'var(--green)':estado==='pending'?'#f59e0b':estado==='removed'?'var(--muted)':'var(--red)'};font-weight:700;font-size:11px">${estado==='approved'?t('statusApproved'):estado==='pending'?t('statusPending'):estado==='removed'?t('statusRemoved'):t('statusRejected')}</span></div>
-            <div class="profile-company-stats" data-cid="${c.id}" style="font-size:11px;color:var(--text-secondary);margin-top:3px"></div>
-          </div>
-          <button onclick="profileEditCompany(${c.id})" style="background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--text-secondary);cursor:pointer;white-space:nowrap;font-family:inherit;flex-shrink:0" title="${t('profileEditTitle')}">✏️</button>
-          <button onclick="openInbox(${c.id})" style="background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--text-secondary);cursor:pointer;white-space:nowrap;font-family:inherit;flex-shrink:0" title="${t('inboxBtn')}">📨</button>
-          ${!c.featured ? `<button onclick="requestFeature(${c.id},this)" style="background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--text-secondary);cursor:pointer;white-space:nowrap;font-family:inherit;flex-shrink:0" title="${t('featureBtn')}">⭐</button>` : ''}
-        </div>`;
+    <div class="profile-company-card">
+      <button type="button" class="pf-abrir" onclick="closeProfilePanel();showTab('search');setTimeout(()=>openDetail(${id}),300)">${_hexHtml(c)}
+        <span><strong class="profile-company-name">${escHtml(c.name)}</strong><small>${escHtml(c.city || 'Portugal')} · <span class="pf-est pf-${estado === 'approved' ? 'ok' : estado === 'pending' ? 'esp' : 'nao'}">${t(txt)}</span></small></span></button>
+      <p class="dp-nota profile-company-stats" data-cid="${id}"></p>
+      <div class="dp-atalhos">${b('lapis', 'dpEdit', `profileEditCompany(${id})`)}${b('msg', 'pfMsgs', `openInbox(${id})`)}${b('graf', 'pfStats', `openCompanyAnalytics(${id})`)}${!c.featured ? b('estrela', 'pfDest', `requestFeature(${id},this)`) : ''}</div>
+    </div>`;
 }
 function _renderProfCoList() {
   const box = document.getElementById('profCoList');
@@ -19325,12 +18962,11 @@ function _renderProfCoList() {
     : all;
   const slice = filtradas.slice(0, window._profCoShown || 15);
   box.innerHTML = slice.map(_profCardHtml).join('') ||
-    '<div style="text-align:center;padding:18px;color:var(--muted);font-size:13px">—</div>';
+    '<p class="dp-nota">' + escHtml(t('ccVazia')) + '</p>';
   const more = document.getElementById('profCoMore');
   if (more) {
     more.innerHTML = filtradas.length > slice.length
-      ? `<div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">${t('profShowing')} ${slice.length} / ${filtradas.length}</div>
-         <button onclick="profCoShowMore()" style="background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:10px 22px;font-size:13px;font-weight:700;color:var(--text);cursor:pointer;font-family:inherit">${t('profShowMore')} ↓</button>`
+      ? `<p class="dp-nota">${t('profShowing')} ${slice.length} / ${filtradas.length}</p><button type="button" class="bt bt-sec pf-largo" onclick="profCoShowMore()">${t('profShowMore')}</button>`
       : '';
   }
   // estatísticas só para os cartões renderizados (cap 8 por página)
@@ -19376,6 +19012,11 @@ function toggleDpMoreMenu(e) {
   if (m) m.classList.toggle('open');
 }
 window.toggleDpMoreMenu = toggleDpMoreMenu;
+// Esc com o menu aberto fecha só o menu, não a ficha
+document.addEventListener('keydown', (e) => {
+  const m = document.getElementById('dpMoreMenu');
+  if (e.key === 'Escape' && m && m.classList.contains('open')) { e.stopImmediatePropagation(); m.classList.remove('open'); }
+}, true);
 document.addEventListener('click', (e) => {
   const m = document.getElementById('dpMoreMenu');
   if (m && m.classList.contains('open') && !e.target.closest('.dp-more-wrap')) m.classList.remove('open');
@@ -19475,17 +19116,16 @@ function _recsRenderChips(filtro) {
     const nSel = subs.filter(([k]) => _recsSel.has(k)).length;
     const nEmp = cont ? subs.reduce((s, [k]) => s + (cont[k] || 0), 0) : null;
     html += '<div class="recs-group' + (aberto ? ' open' : '') + '">' +
-      '<button type="button" class="recs-group-h" onclick="_recsToggleGroup(' + gi + ')">' +
-      '<span class="recs-group-chev">' + (aberto ? '▾' : '▸') + '</span>' +
+      '<button type="button" class="recs-group-h" aria-expanded="' + aberto + '" onclick="_recsToggleGroup(' + gi + ')">' +
       '<span class="recs-group-t">' + _recsEsc(g.label) + '</span>' +
-      (nSel ? '<span class="recs-group-sel">' + nSel + ' ✓</span>' : '') +
-      (nEmp !== null ? '<span class="recs-group-n">' + nEmp + '</span>' : '') +
+      (nSel ? '<span class="recs-group-sel">' + nSel + '</span>' : '') +
+      (nEmp !== null ? '<span class="recs-group-n">' + nEmp + '</span>' : '') + _ic('seta') +
       '</button>';
     if (aberto) {
       html += '<div class="recs-group-c">';
       for (const [k, lbl] of subs) {
         const n = cont ? (cont[k] || 0) : null;
-        html += '<button type="button" class="recs-chip' + (_recsSel.has(k) ? ' on' : '') + (n === 0 ? ' zero' : '') + '" onclick="recsToggleSector(\'' + k + '\', this)">' +
+        html += '<button type="button" class="recs-chip' + (_recsSel.has(k) ? ' on' : '') + (n === 0 ? ' zero' : '') + '" aria-pressed="' + _recsSel.has(k) + '" onclick="recsToggleSector(\'' + k + '\', this)">' +
           _recsEsc(lbl) + (n !== null ? ' <span class="recs-chip-n">' + n + '</span>' : '') + '</button>';
       }
       html += '</div>';
@@ -19535,7 +19175,7 @@ function _recsPaintLoc() {
   // o rótulo por baixo só aparece para cidade escrita/centro do mapa — sem duplicar
   const ehGps = !!(_recsLoc && _recsLoc.label === t('recsMyLocation'));
   if (btn) btn.classList.toggle('on', ehGps);
-  if (el) el.textContent = !_recsLoc ? t('recsNoLoc') : (ehGps ? '' : '📍 ' + _recsLoc.label);
+  if (el) el.textContent = !_recsLoc ? t('recsNoLoc') : (ehGps ? '' : _recsLoc.label);
 }
 function _recsFicha(c) {
   let p = 0;
@@ -19566,56 +19206,29 @@ function recsRun() {
   Promise.all(pedidos).then(partes => {
     const areas = partes.flat();
     if (vez !== _recsVez) return;
-    let html = '';
-    for (const { area: k, total: quantas, itens } of areas) {
-      html += '<div class="recs-area"><div class="recs-area-t">' + _recsEsc(_recsLabel(k)) +
-        ' <span class="recs-area-n">' + quantas + ' ' + _recsEsc(t('recsInRadius')) + ' ' + raio + ' km</span></div>';
-      const juntas = _juntar(itens);
-      const top = itens.map(row => ({ c: juntas.find(c => c.id === Number(row.id)), d: row.km, prox: row.r_prox, ficha: row.r_ficha, aval: row.r_aval,
-        total: Math.round(100 * (0.4 * row.r_prox + 0.3 * row.r_ficha + 0.3 * row.r_aval)) })).filter(x => x.c);
-      if (top.length) {
-        html += '<div class="recs-cards">' + top.map(_recsCard).join('') + '</div>';
-        if (top.length >= 2) html += '<button type="button" class="recs-cmp" onclick="recsCompareTop(\'' + top.map(x => x.c.id).join(',') + '\')">⚖ ' + _recsEsc(t('recsCompare')) + '</button>';
-      } else {
-        html += '<div class="recs-none">' + _recsEsc(t('recsNoResults')) +
-          (raio < 200 ? ' <button type="button" class="recs-widen" onclick="recsWiden()">' + _recsEsc(t('recsWiden')) + ' (' + Math.min(200, raio * 2) + ' km)</button>' : '') + '</div>';
-      }
-      html += '</div>';
-    }
     if (out) {
-      out.innerHTML = html;
+      out.innerHTML = '';
+      for (const { area: k, total: quantas, itens } of areas) {
+        const bloco = document.createElement('section'), juntas = _juntar(itens);
+        bloco.className = 'recs-area';
+        const top = itens.map(row => ({ c: juntas.find(c => c.id === Number(row.id)), d: row.km })).filter(x => x.c);
+        bloco.innerHTML = '<h3>' + _recsEsc(_recsLabel(k)) + '</h3><p class="dp-nota">' + quantas + ' ' + _recsEsc(t('recsInRadius')) + ' ' + raio + ' km. ' +
+          _recsEsc(top.length ? t('recsOrdem') : t('recsNoResults')) + '</p>';
+        // os mesmos cartões da pesquisa: abrir a ficha ou pedir orçamento fecha esta janela
+        top.forEach(x => {
+          const el = _cartaoEl(x.c, { km: _ccKm(x.d), abrir: id => { closeRecs(); openDetail(id); } });
+          el.addEventListener('click', e => { if (e.target.closest('.bt-suave,.bt-forte')) closeRecs(); }, true);
+          bloco.appendChild(el);
+        });
+        if (top.length >= 2) bloco.insertAdjacentHTML('beforeend', '<button type="button" class="bt bt-sec" onclick="recsCompareTop(\'' + top.map(x => x.c.id).join(',') + '\')">' + _ICO_CMP + '<span>' + _recsEsc(t('recsCmpN')) + '</span></button>');
+        else if (!top.length && raio < 200) bloco.insertAdjacentHTML('beforeend', '<button type="button" class="bt bt-sec" onclick="recsWiden()">' + _recsEsc(t('recsWiden')) + ' (' + Math.min(200, raio * 2) + ' km)</button>');
+        out.appendChild(bloco);
+      }
       try { out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
     }
   }).catch(() => showToast(t('errCarga')));
 }
 let _recsVez = 0;
-function _recsCard(x, i) {
-  const c = x.c;
-  const medalha = ['🥇', '🥈', '🥉'][i] || '';
-  const logo = c.logo
-    ? '<img class="recs-logo" src="' + _recsEsc(_logoUrl(c.logo, 128)) + '" alt="" loading="lazy"/>'
-    : '<span class="recs-logo recs-logo-emoji">' + (c.emoji || '🏗️') + '</span>';
-  const nAval = +c.reviews || 0;
-  const estrelas = nAval
-    ? '★ ' + (+c.rating || 0).toFixed(1) + ' <span class="recs-dim">(' + nAval + ')</span>'
-    : '';
-  const chips = [];
-  if (c.website) chips.push('🌐 Site');
-  if (c.alvara) chips.push('📜 ' + _recsEsc(c.alvara));
-  if (c.phone || c.email) chips.push('📞');
-  if (c.verified) chips.push('✔');
-  const barra = (lbl, v) =>
-    '<div class="recs-bar-row"><span>' + _recsEsc(lbl) + '</span><div class="recs-bar"><i style="width:' + Math.round(v * 100) + '%"></i></div></div>';
-  return '<div class="recs-card" onclick="closeRecs();openDetail(' + Number(c.id) + ')">' +
-    '<div class="recs-card-top"><span class="recs-medal">' + medalha + '</span>' + logo +
-    '<div class="recs-card-nome"><b>' + _recsEsc(c.name) + '</b>' +
-    '<div class="recs-dim">' + _recsEsc(c.city || '') + ' · ' + x.d.toFixed(1) + ' km' + (estrelas ? ' · ' + estrelas : '') + '</div></div>' +
-    '<div class="recs-donut" style="background:conic-gradient(var(--primary) ' + (x.total * 3.6) + 'deg, var(--border, #e2e8f0) 0)"><b>' + x.total + '</b></div></div>' +
-    barra(t('recsProximity'), x.prox) + barra(t('recsProfileScore'), x.ficha) + barra(t('recsReviewsScore'), x.aval) +
-    '<div class="recs-chips-mini">' + chips.map(ch => '<span>' + ch + '</span>').join('') + '</div>' +
-    '<button type="button" class="recs-ver" onclick="event.stopPropagation();closeRecs();openDetail(' + Number(c.id) + ')">' + _recsEsc(t('recsSeeProfile')) + ' →</button>' +
-    '</div>';
-}
 const _RECS_LS = 'hive_recs_state';
 const _recsOpenGroups = new Set();
 let _recsRadiusTimer = null;
@@ -19647,8 +19260,8 @@ function _recsRefreshUi() {
   if (!_recsSel.size) falta.push(t('recsPickOne'));
   if (s) {
     s.innerHTML = falta.length
-      ? '<span class="recs-sum-falta">⚠ ' + _recsEsc(falta.join(' · ')) + '</span>'
-      : '📍 ' + _recsEsc(_recsLoc.label) + ' · ' + _recsRaio() + ' km · ' + _recsSel.size + ' ' + _recsEsc(t('recsAreasWord'));
+      ? _recsEsc(falta.join(' · '))
+      : _recsEsc(_recsLoc.label) + ' · ' + _recsRaio() + ' km · ' + _recsSel.size + ' ' + _recsEsc(t('recsAreasWord'));
   }
   if (go) { go.disabled = !!falta.length; go.classList.toggle('off', !!falta.length); }
 }
@@ -19719,12 +19332,12 @@ function _ssUseRecent(i) {
   else if (r.t === 'texto') suggestPickTexto(r.label);
 }
 function _renderSuggestZero(box) {
-  let html = '<div class="ss-item ss-zero" onmousedown="detectUserLocation(false)">📍 ' + escHtml(t('heroNearMe')) + '</div>';
+  let html = '<div class="ss-item ss-zero" onmousedown="detectUserLocation(false)"><span class="ss-ico">' + _ic('pin') + '</span>' + escHtml(t('heroNearMe')) + '</div>';
   let rec = [];
   try { rec = JSON.parse(localStorage.getItem('hivex_recent_picks') || '[]'); } catch (_) {}
   if (rec.length) {
     html += '<div class="ss-group">' + escHtml(t('ssRecent')) + '</div>';
-    html += rec.slice(0, 3).map((r, i) => '<div class="ss-item" onmousedown="_ssUseRecent(' + i + ')">🕘 ' + escHtml(r.label) + '</div>').join('');
+    html += rec.slice(0, 3).map((r, i) => '<div class="ss-item" onmousedown="_ssUseRecent(' + i + ')"><span class="ss-ico">' + _ic('hora') + '</span>' + escHtml(r.label) + '</div>').join('');
   }
   const cont = {};
   Object.assign(cont, (_facetas && _facetas.principais) || {});
@@ -19732,7 +19345,7 @@ function _renderSuggestZero(box) {
   const top = Object.entries(cont).sort((a, b) => b[1] - a[1]).slice(0, 4);
   if (top.length) {
     html += '<div class="ss-group">' + escHtml(t('ssPopular')) + '</div>';
-    html += top.map(([k, n]) => '<div class="ss-item" onmousedown="suggestPickSector(\'' + k + '\')">🔧 ' + escHtml((trz.sectors && trz.sectors[k]) || k) + ' <span class="ss-n">' + n + '</span></div>').join('');
+    html += top.map(([k, n]) => '<div class="ss-item" onmousedown="suggestPickSector(\'' + k + '\')"><span class="ss-ico">' + _ic('obra') + '</span>' + escHtml((trz.sectors && trz.sectors[k]) || k) + ' <span class="ss-n">' + n + '</span></div>').join('');
   }
   box.innerHTML = html;
   box.style.display = 'block';
@@ -19791,7 +19404,7 @@ function _offlineBanner(mostrar) {
     b = document.createElement('div');
     b.id = 'offlineBanner';
     b.className = 'offline-banner';
-    b.textContent = '📡 ' + t('offlineBanner');
+    b.textContent = t('offlineBanner');
     document.body.appendChild(b);
   }
   if (b) b.style.display = mostrar ? '' : 'none';
@@ -19806,7 +19419,7 @@ window.addEventListener('offline', () => { if (!companies.length) _offlineBanner
 try {
   const _su = document.getElementById('searchUnified');
   if (_su) _su.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); _su.blur(); submitUnifiedSearch(_su.value); }
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); _su.blur(); _pesqDaBarra(_su.value); }
   });
 } catch (_) {}
 
@@ -21363,24 +20976,8 @@ function _smPreencherLista() {
 function _smAcrescentar(box, antesDe) {
   const L = _smRes, ini = _smMostradas, fim = L.itens.length;
   const frag = document.createDocumentFragment();
-  _appendListCards(frag, L.itens, ini, fim);
   const [rl, rg] = currentMapCenter;
-  [...frag.children].forEach((card, i) => {
-    const c = L.itens[ini + i];
-    const d = calculateDistance(rl, rg, parseFloat(c.lat), parseFloat(c.lng)), km = Number.isFinite(d) ? d : Infinity;
-    const meta = card.querySelector('.slc-meta');
-    const txt = _smKm(km);
-    if (meta && txt) {
-      const s = document.createElement('span');
-      s.className = 'sm-km';
-      s.textContent = txt;
-      meta.prepend(s);
-    }
-    if (c.featured) {
-      const nm = card.querySelector('.slc-name');
-      if (nm) nm.insertAdjacentHTML('afterend', '<span class="sm-dest">★ ' + escHtml(t('smDestacada')) + '</span>');
-    }
-  });
+  _appendListCards(frag, L.itens, ini, fim, (c) => _smKm(calculateDistance(rl, rg, parseFloat(c.lat), parseFloat(c.lng))) || '');
   _smMostradas = fim;
   if (antesDe) box.insertBefore(frag, antesDe);
   else {
@@ -21437,7 +21034,7 @@ function _smRenderFiltros() {
     '<section class="sm-bloco"><h2 class="sm-h2"><i data-lucide="target"></i>' + escHtml(t('smDist')) + '</h2><div id="smRaios">' + _smHtmlRaios() + '</div></section>' +
     '<section class="sm-bloco" id="smMais">' + _smHtmlMais() + '</section>' +
     // o assistente "Top 3" vivia nos chips e no painel do mapa
-    '<button type="button" class="sm-recs" onclick="openRecs()"><i data-lucide="sparkles"></i><span><strong>' + escHtml(t('recsBtn')) + '</strong><small>' + escHtml(t('recsBtnSub')) + '</small></span><span aria-hidden="true">→</span></button>' +
+    '<button type="button" class="sm-recs" onclick="openRecs()"><i data-lucide="help-circle"></i><span><strong>' + escHtml(t('recsBtn')) + '</strong><small>' + escHtml(t('recsBtnSub')) + '</small></span><span aria-hidden="true">→</span></button>' +
     // Marketplace: publicar um trabalho / ver os publicados
     '<button type="button" class="sm-recs mk-sm-entrada" onclick="openMarketplace()"><i data-lucide="briefcase"></i><span><strong>' + escHtml(t('mkNav')) + '</strong><small>' + escHtml(t('mkSmSub')) + '</small></span><span aria-hidden="true">→</span></button>' +
     '<p class="sm-dono">' + escHtml(t('authOwnerHint')) + ' <button type="button" class="auth-link" onclick="startCompanyFlow()">' + escHtml(t('smDonoCta')) + '</button></p>' +
@@ -21865,7 +21462,7 @@ async function adminLoadSaude(dias) {
   } catch (e) {
     if (pedido !== _sdPedido || _adminCurrentTab !== 'saude') return;
     body.innerHTML = '<div style="color:var(--red);text-align:center;padding:32px">' + escHtml(t('sdErro')) +
-      (e && e.message ? '<div style="font-size:12px;color:var(--muted);margin-top:6px">' + escHtml(e.message) + '</div>' : '') +
+      (e && e.message ? '<div style="font-size:14px;color:var(--muted);margin-top:6px">' + escHtml(e.message) + '</div>' : '') +
       '<div style="margin-top:14px"><button type="button" class="admin-action-btn" onclick="adminLoadSaude()">' + escHtml(t('retryBtn')) + '</button></div></div>';
   }
 }
@@ -22116,7 +21713,6 @@ function openMarketplace(op) {
   op = op || {};
   window._mkAbriu = true;
   if (op.aba) _mkAba = op.aba;
-  try { const w = document.getElementById('welcomeOverlay'); if (w) w.style.display = 'none'; } catch (_) {}
   try { closeMobileNavPanel(); } catch (_) {}
   try { closeAvatarMenu(); } catch (_) {}
   if (!op.semHistorico && location.pathname !== '/marketplace') { history.pushState({ mk: 1 }, '', '/marketplace'); window._mkEmpurrou = true; }
@@ -22175,10 +21771,10 @@ function _mkRender() {
   const abas = [['lista', 'mkTabLista', 'layout-grid']];
   if (logado) abas.push(['meus', 'mkTabMeus', 'megaphone']);
   if (dono) abas.push(['propostas', 'mkTabPropostas', 'file-text']);
-  el.innerHTML = '<div class="mk-wrap">' +
+  el.innerHTML = '<div class="mk-topo"><div class="mk-largura">' +
     '<button type="button" class="mk-voltar" onclick="closeMarketplace()"><i data-lucide="arrow-left"></i><span>' + _mkEsc(t('mkVoltar')) + '</span></button>' +
     '<header class="mk-cab"><div class="mk-cab-txt"><h1 class="mk-titulo">' + _mkEsc(t('mkTitulo')) + '</h1><p class="mk-sub">' + _mkEsc(t('mkSub')) + '</p></div>' +
-    '<button type="button" class="mk-btn mk-btn-pri mk-publicar" onclick="openMkPublish()"><i data-lucide="plus"></i><span>' + _mkEsc(t('mkPublicar')) + '</span></button></header>' +
+    '<button type="button" class="mk-btn mk-btn-pri mk-publicar" onclick="openMkPublish()"><i data-lucide="plus"></i><span>' + _mkEsc(t('mkPublicar')) + '</span></button></header></div></div><div class="mk-largura mk-corpo">' +
     (abas.length > 1 ? '<div class="mk-abas" role="tablist">' + abas.map(([k, n, ic]) =>
       '<button type="button" role="tab" aria-selected="' + (_mkAba === k) + '" class="' + (_mkAba === k ? 'on' : '') + '" onclick="_mkVerAba(\'' + k + '\')"><i data-lucide="' + ic + '"></i><span>' + _mkEsc(t(n)) + '</span></button>').join('') + '</div>' : '') +
     '<div id="mkCorpo">' + _mkHtmlCorpo() + '</div></div>';
@@ -22209,7 +21805,7 @@ function _mkHtmlFiltros() {
       '<button type="button" class="sm-chip' + (_mkF.activity === k ? ' on' : '') + '" aria-pressed="' + (_mkF.activity === k) + '" onclick="_mkFiltroAtividade(\'' + k + '\')">' + _mkEsc(_smNomeSub(k, sc)) + '</button>').join('') + '</div>';
   }
   h += '<div class="mk-barra">' +
-    '<label class="mk-campo mk-busca"><i data-lucide="search"></i><input type="search" id="mkQ" value="' + _mkEsc(_mkF.q) + '" placeholder="' + _mkEsc(t('mkPesquisaPh')) + '" autocomplete="off" enterkeyhint="search" oninput="_mkFiltroQ(this.value)"/></label>' +
+    '<label class="mk-campo mk-busca"><i data-lucide="search"></i><input type="search" id="mkQ" value="' + _mkEsc(_mkF.q) + '" placeholder="' + _mkEsc(t('mkPesquisaPh')) + '" aria-label="' + _mkEsc(t('mkPesquisaPh')) + '" autocomplete="off" enterkeyhint="search" oninput="_mkFiltroQ(this.value)"/></label>' +
     '<label class="mk-campo"><span class="mk-rot">' + _mkEsc(t('mkDistrito')) + '</span><select id="mkDistrito" onchange="_mkFiltro(\'distrito\',this.value)">' +
       '<option value="">' + _mkEsc(t('mkDistritoTodos')) + '</option>' + _MK_DISTRITOS.map(d => '<option' + (_mkF.distrito === d ? ' selected' : '') + '>' + _mkEsc(d) + '</option>').join('') + '</select></label>' +
     '<label class="mk-campo"><span class="mk-rot">' + _mkEsc(t('mkOrdem')) + '</span><select id="mkOrdem" onchange="_mkOrdenar(this.value)">' +
@@ -22226,6 +21822,11 @@ function _mkRenderFiltros() {
   el.innerHTML = _mkHtmlFiltros();
   refreshLucide();
   if (foco) { const n = document.getElementById('mkQ'); if (n) { n.focus(); try { n.setSelectionRange(n.value.length, n.value.length); } catch (_) {} } }
+}
+function _mkLimparFiltros() {
+  Object.assign(_mkF, { area: '', activity: '', distrito: '', q: '', minha: false });
+  _mkRenderFiltros();
+  _mkCarregar(true);
 }
 function _mkFiltroArea(g) {
   _mkF.area = _mkF.area === g ? '' : g;
@@ -22313,8 +21914,14 @@ function _mkHtmlResultados() {
   }
   const L = _mkLista;
   if (!L.posts.length && !_mkCarregando) {
-    return '<div class="mk-vazio"><i data-lucide="clipboard-list"></i><p>' + _mkEsc(t('mkNenhum')) + '</p><p class="mk-vazio-sub">' + _mkEsc(t('mkNenhumDica')) + '</p>' +
-      '<button type="button" class="mk-btn mk-btn-pri" onclick="openMkPublish()"><i data-lucide="plus"></i><span>' + _mkEsc(t('mkPublicar')) + '</span></button></div>';
+    // com filtros: limpar. Sem nenhum anúncio no site: como funciona e por onde começar
+    // (os filtros saem por CSS: não há nada para filtrar)
+    if (_mkF.area || _mkF.activity || _mkF.distrito || _mkF.q || _mkSoMinha()) return '<div class="mk-vazio"><p>' + _mkEsc(t('mkNenhum')) + '</p>' +
+      '<button type="button" class="mk-btn" onclick="_mkLimparFiltros()">' + _mkEsc(t('mkLimpar')) + '</button></div>';
+    return '<div class="mk-comeco"><h2>' + _mkEsc(t('mkVazioTit')) + '</h2><ol class="mk-passos">' +
+      [1, 2, 3].map(i => '<li><strong>' + _mkEsc(t('mkP' + i)) + '</strong><span>' + _mkEsc(t('mkP' + i + 'd')) + '</span></li>').join('') + '</ol>' +
+      '<h3>' + _mkEsc(t('mkQueTipo')) + '</h3><div class="sm-areas mk-areas">' +
+      Object.keys(SECTOR_HIERARCHY).map(g => '<button type="button" class="sm-area" onclick="openMkPublish(\'' + g + '\')"><i data-lucide="' + (_mspIcones[g] || 'box') + '"></i><span>' + _mkEsc(_mkAreaNome(g)) + '</span></button>').join('') + '</div></div>';
   }
   const n = L.total;
   let h = '<p class="mk-total">' + _mkEsc(n === 1 ? t('mkTotal1') : _tnFmt(t('mkTotal'), { n })) + '</p>' +
@@ -22361,10 +21968,9 @@ function _mkCartao(p) {
       (p.foto ? '<img src="' + _mkEsc(_mkUrl(p.foto)) + '" alt="" loading="lazy" decoding="async"/>' : '<i data-lucide="' + ic + '"></i>') +
       (Number(p.fotos) > 1 ? '<em><i data-lucide="image"></i>' + Number(p.fotos) + '</em>' : '') + '</span>' +
     '<span class="mk-card-corpo"><strong class="mk-card-tit">' + _mkEsc(p.title) + '</strong>' +
-      '<span class="mk-card-local"><i data-lucide="map-pin"></i><span>' + _mkEsc(_mkLocal(p)) + (km ? ' · ' + _mkEsc(km) : '') + '</span></span>' +
-      (acts.length ? '<span class="mk-chips">' + acts.slice(0, 3).map(k => '<span class="mk-chip">' + _mkEsc(_tnSetorNome(k)) + '</span>').join('') + (acts.length > 3 ? '<span class="mk-chip">+' + (acts.length - 3) + '</span>' : '') + '</span>' : '') +
+      '<span class="mk-card-local">' + _mkEsc([_mkLocal(p), km, acts.slice(0, 2).map(_tnSetorNome).join(', ') + (acts.length > 2 ? ' +' + (acts.length - 2) : '')].filter(Boolean).join(' · ')) + '</span>' +
       (p.budget ? '<span class="mk-card-orc">' + _mkEsc(t('mkOrcamento')) + ': <b>' + _mkEsc(p.budget) + '</b></span>' : '') +
-      '<span class="mk-card-pe">' + _mkPrazoTxt(p) + '<span class="mk-nprop"><i data-lucide="file-text"></i>' + _mkEsc(_mkNProp(p.propostas)) + '</span></span>' +
+      '<span class="mk-card-pe">' + _mkPrazoTxt(p) + '<span class="mk-nprop">' + _mkEsc(_mkNProp(p.propostas)) + '</span></span>' +
     '</span></button>';
 }
 
@@ -22511,6 +22117,8 @@ function _mkRenderPost() {
   }
   const acts = (d.activities || []).map(k => _tnSetorNome(k)).join(', ');
   const fim = d.expires_at ? new Date(d.expires_at) : null;
+  const dele = dono ? _mkHtmlDono(d, lista) : null;
+  if (dele) h += dele.propostas;
   h += '<dl class="tn-facts mk-facts">' +
     (acts ? '<div><dt>' + _mkEsc(t('mkAtividades')) + '</dt><dd>' + _mkEsc(acts) + '</dd></div>' : '') +
     (d.start_wish ? '<div><dt>' + _mkEsc(t('mkInicio')) + '</dt><dd>' + _mkEsc(t(_MK_INI_KEY[d.start_wish] || 'mkIniFlexivel')) + '</dd></div>' : '') +
@@ -22519,7 +22127,7 @@ function _mkRenderPost() {
     '<div><dt>' + _mkEsc(t('mkPropostas')) + '</dt><dd>' + _mkEsc(_mkNProp(nProp)) + '</dd></div>' +
     '</dl>' +
     '<h3 class="mk-h3">' + _mkEsc(t('mkDescricao')) + '</h3><p class="tn-desc mk-desc">' + _mkEsc(d.description || '') + '</p>';
-  if (dono) h += _mkHtmlDono(d, lista);
+  if (dele) h += dele.gestao;
   else h += _mkHtmlPrivado(d) + _mkHtmlProposta(d);
   el.innerHTML = h;
   _mkReporProposta(keep);
@@ -22936,9 +22544,9 @@ function _mkHtmlDono(d, lista) {
   } else if (docs.length) {
     h += '<h4 class="mk-h4">' + _mkEsc(t('mkDocs')) + '</h4>' + _mkListaDocs(docs, false);
   }
-  h += '</section>';
+  const gestao = h + '</section>';
   // propostas recebidas, da mais barata para a mais cara
-  h += '<section class="mk-bloco"><h3 class="mk-h3"><i data-lucide="inbox"></i>' + _mkEsc(t('mkDonoTitulo')) + (vivos.length ? ' (' + vivos.length + ')' : '') + '</h3>';
+  h = '<section class="mk-bloco mk-recebidas"><h3 class="mk-h3"><i data-lucide="inbox"></i>' + _mkEsc(t('mkDonoTitulo')) + (vivos.length ? ' (' + vivos.length + ')' : '') + '</h3>';
   if (!vivos.length) h += '<p class="mk-motivo">' + _mkEsc(t(est === 'open' ? 'mkSemPropostas' : 'mkSemPropostasFim')) + '</p>';
   else {
     const { ord, minimo } = _ordenaPropostas(vivos);
@@ -22968,8 +22576,7 @@ function _mkHtmlDono(d, lista) {
         '</footer></article>';
     }).join('') + '</div>';
   }
-  h += '</section>';
-  return h;
+  return { propostas: h + '</section>', gestao };
 }
 function _mkLerEdicao() {
   if (!document.getElementById('mkEDesc')) return null;
@@ -23109,7 +22716,7 @@ function _mkRascunhoGuardar() {
     else localStorage.setItem(_MK_RASCUNHO, JSON.stringify({ passo: P.passo, area: P.area, activities: P.activities, title: P.title, description: P.description, budget: P.budget, start_wish: P.start_wish, concelho: P.concelho, address: P.address, phone: P.phone, days: P.days }));
   } catch (_) {}
 }
-async function openMkPublish() {
+async function openMkPublish(area) {
   try { closeMobileNavPanel(); } catch (_) {}
   try { closeAvatarMenu(); } catch (_) {}
   if (!_mkPub) {
@@ -23119,7 +22726,8 @@ async function openMkPublish() {
   }
   const ov = document.getElementById('mkPubOverlay');
   if (ov) ov.classList.add('open');
-  _mkPubRender();
+  if (area && SECTOR_HIERARCHY[area] && _mkPub.passo === 1 && _mkPub.area !== area) _mkPubArea(area);
+  else _mkPubRender();
   await _mkConfig();
   if (_mkPub && ov && ov.classList.contains('open')) _mkPubRender();
 }

@@ -205,7 +205,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v391.css"/>
+  <link rel="stylesheet" href="app.v392.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -303,7 +303,7 @@
     <p style="max-width:480px;line-height:1.5;font-size:15px;margin:0 0 16px">
       A Hivex requer JavaScript para funcionar. Por favor, ative o JavaScript no seu navegador e recarregue a página.
     </p>
-    <p style="max-width:480px;font-size:13px;color:#94a3b8;line-height:1.5">
+    <p style="max-width:480px;font-size:15px;color:#94a3b8;line-height:1.5">
       Hivex requires JavaScript. Please enable it and reload the page.
     </p>
   </div>
@@ -451,7 +451,7 @@
     <!-- 3 & 4. PT + AJUDA side by side -->
     <div class="nav-right-bottom">
       <div class="lang-switcher" id="langSwitcher">
-        <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()" aria-label="Idioma / Language" aria-haspopup="true">
+        <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()" aria-haspopup="true">
           <img id="langFlag" class="lang-flag" src="https://flagcdn.com/pt.svg" alt="PT"/>
           <span id="langCode">PT</span>
           <span class="arrow">▾</span>
@@ -482,7 +482,7 @@
   </div>
 </nav>
 <!-- Marketplace nos telemóveis: barra discreta por baixo do cabeçalho (o botão ao lado do logótipo não cabe) -->
-<button type="button" class="mk-mob-bar" onclick="openMarketplace()" aria-label="Marketplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span data-i18n="pxMkMob">Marketplace: publique a sua obra</span><svg class="mk-mob-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<button type="button" class="mk-mob-bar" onclick="openMarketplace()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span data-i18n="pxMkMob">Marketplace: publique a sua obra</span><svg class="mk-mob-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 <script>/* O botão de idioma do cabeçalho (telemóvel deitado, tablet, computador) já com a língua certa no 1.º paint; o bundle só a acerta quando chega. Bandeiras = cc do setLanguage. */(function(){try{var l=localStorage.getItem('hive_lang'),f={en:'gb',fr:'fr',es:'es',de:'de'}[l];if(f){document.getElementById('langFlag').src='https://flagcdn.com/'+f+'.svg';document.getElementById('langCode').textContent=l.toUpperCase();}}catch(e){}})();</script>
 
 <!-- MOBILE NAV DRAWER -->
@@ -523,11 +523,13 @@
       <span data-i18n="navPrivacy">Privacidade</span>
     </button>
     <div class="mobile-nav-divider"></div>
-    <button class="mobile-nav-link" onclick="setLanguage('pt');closeMobileNavPanel()"><img class="lang-flag" src="https://flagcdn.com/pt.svg" alt="" loading="lazy" decoding="async"/> <span>Português</span></button>
-    <button class="mobile-nav-link" onclick="setLanguage('en');closeMobileNavPanel()"><img class="lang-flag" src="https://flagcdn.com/gb.svg" alt="" loading="lazy" decoding="async"/> <span>English</span></button>
-    <button class="mobile-nav-link" onclick="setLanguage('fr');closeMobileNavPanel()"><img class="lang-flag" src="https://flagcdn.com/fr.svg" alt="" loading="lazy" decoding="async"/> <span>Français</span></button>
-    <button class="mobile-nav-link" onclick="setLanguage('es');closeMobileNavPanel()"><img class="lang-flag" src="https://flagcdn.com/es.svg" alt="" loading="lazy" decoding="async"/> <span>Español</span></button>
-    <button class="mobile-nav-link" onclick="setLanguage('de');closeMobileNavPanel()"><img class="lang-flag" src="https://flagcdn.com/de.svg" alt="" loading="lazy" decoding="async"/> <span>Deutsch</span></button>
+    <div class="mn-linguas">
+      <button type="button" lang="pt" data-lg="pt" aria-label="PT, Português" onclick="setLanguage('pt');closeMobileNavPanel()">PT</button>
+      <button type="button" lang="en" data-lg="en" aria-label="EN, English" onclick="setLanguage('en');closeMobileNavPanel()">EN</button>
+      <button type="button" lang="fr" data-lg="fr" aria-label="FR, Français" onclick="setLanguage('fr');closeMobileNavPanel()">FR</button>
+      <button type="button" lang="es" data-lg="es" aria-label="ES, Español" onclick="setLanguage('es');closeMobileNavPanel()">ES</button>
+      <button type="button" lang="de" data-lg="de" aria-label="DE, Deutsch" onclick="setLanguage('de');closeMobileNavPanel()">DE</button>
+    </div>
     <div class="mobile-nav-divider"></div>
     <button class="mobile-nav-link" id="mobileThemeToggle" onclick="toggleTheme()"><span id="mobileThemeIco" class="hx-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span> <span id="mobileThemeTxt">Modo escuro</span></button>
   </div>
@@ -555,11 +557,8 @@
 <div class="profile-panel-overlay" id="profilePanelOverlay" onclick="closeProfilePanel(event)">
   <div class="profile-panel" onclick="event.stopPropagation()">
     <div class="profile-panel-header">
-      <div class="profile-panel-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span data-i18n="profileTitle">O Meu Perfil</span>
-      </div>
-      <button class="profile-panel-close" onclick="document.getElementById('profilePanelOverlay').classList.remove('open')" aria-label="Fechar perfil">✕</button>
+      <h2 class="profile-panel-title" data-i18n="profileTitle">O Meu Perfil</h2>
+      <button type="button" class="modal-close" onclick="document.getElementById('profilePanelOverlay').classList.remove('open')" aria-label="Fechar perfil">×</button>
     </div>
     <div class="profile-panel-body" id="profilePanelBody"></div>
   </div>
@@ -581,34 +580,34 @@
   <div class="modal" style="width:480px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
       <div>
-        <div id="contactModalTitle" style="font-size:24px;font-weight:800;color:var(--text)" data-i18n="contactTitle">Enviar Mensagem</div>
+        <div id="contactModalTitle" class="legal-title" data-i18n="contactTitle">Enviar Mensagem</div>
         <div style="font-size:16px;color:var(--muted);margin-top:3px" id="contactModalSub">A sua mensagem será entregue directamente à empresa</div>
       </div>
-      <button onclick="closeContactModal()" style="background:var(--bg);border:1.5px solid var(--border);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">✕</button>
+      <button type="button" class="modal-close" onclick="closeContactModal()" aria-label="Fechar">×</button>
     </div>
     <!-- Guest sender details — shown only when not logged in -->
     <div id="contactGuestFields" style="display:none">
       <div class="contact-form-group">
-        <label data-i18n="contactYourName">O seu nome</label>
+        <label for="contactGuestName" data-i18n="contactYourName">O seu nome</label>
         <input type="text" id="contactGuestName" class="contact-input" autocomplete="name" maxlength="120"/>
       </div>
       <div class="contact-form-group">
-        <label data-i18n="contactYourEmail">O seu email (para a empresa responder)</label>
+        <label for="contactGuestEmail" data-i18n="contactYourEmail">O seu email (para a empresa responder)</label>
         <input type="email" id="contactGuestEmail" class="contact-input" autocomplete="email" maxlength="254"/>
       </div>
       <!-- Honeypot: humans never see it, bots autofill it. Off-screen, not display:none. -->
       <input type="text" id="contactWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;border:0;padding:0"/>
     </div>
     <div class="contact-form-group">
-      <label data-i18n="contactMsgLabel">Mensagem</label>
+      <label for="contactMessage" data-i18n="contactMsgLabel">Mensagem</label>
       <textarea id="contactMessage" data-i18n-ph="contactMsgPh" placeholder="Olá! Gostaria de solicitar informações sobre os vossos serviços..."></textarea>
     </div>
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;font-size:15px;color:var(--muted)">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       <span data-i18n="contactPrivacy">A Hivex entrega a mensagem à empresa, que responde para o seu email.</span>
     </div>
-    <div style="margin:-10px 0 18px;font-size:13px;color:var(--muted);line-height:1.45" data-i18n="contactReviewNote">Cerca de uma semana depois, poderemos enviar-lhe um único email a pedir que avalie esta empresa.</div>
-    <button id="contactSubmit" onclick="submitContactForm()" style="width:100%;background:var(--primary);color:#fff;border:none;border-radius:10px;padding:16px;font-size:20px;font-weight:700;cursor:pointer;font-family:inherit" data-i18n="contactTitle">
+    <div style="margin:-10px 0 18px;font-size:15px;color:var(--muted);line-height:1.45" data-i18n="contactReviewNote">Cerca de uma semana depois, poderemos enviar-lhe um único email a pedir que avalie esta empresa.</div>
+    <button type="button" class="btn-submit jan-largo" id="contactSubmit" onclick="submitContactForm()" data-i18n="contactTitle">
       Enviar Mensagem
     </button>
   </div>
@@ -641,20 +640,20 @@
 <div class="overlay" id="statusModal" onclick="if(event.target===this)closeStatusModal()" role="dialog" aria-modal="true" aria-label="Estado do registo">
   <div class="modal" style="width:440px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
-      <div style="font-size:17px;font-weight:800;color:var(--text)" data-i18n="statusTitle">Estado do Registo</div>
+      <div style="font-size:17px;font-weight:700;color:var(--text)" data-i18n="statusTitle">Estado do Registo</div>
       <button onclick="closeStatusModal()" style="background:var(--bg);border:1.5px solid var(--border);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">✕</button>
     </div>
-    <div style="font-size:13px;color:var(--text-secondary);margin-bottom:16px" data-i18n="statusPrompt">Introduza o email com que registou a sua empresa para verificar o estado.</div>
+    <div style="font-size:15px;color:var(--text-secondary);margin-bottom:16px" data-i18n="statusPrompt">Introduza o email com que registou a sua empresa para verificar o estado.</div>
     <div style="display:flex;gap:8px;margin-bottom:16px">
-      <input type="email" id="statusEmail" placeholder="email@empresa.com" style="flex:1;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;font-family:inherit;color:var(--text);background:var(--bg)" onkeydown="if(event.key==='Enter')checkRegistrationStatus()"/>
-      <button onclick="checkRegistrationStatus()" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap" data-i18n="statusVerify">Verificar</button>
+      <input type="email" id="statusEmail" placeholder="email@empresa.com" style="flex:1;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:15px;font-family:inherit;color:var(--text);background:var(--bg)" onkeydown="if(event.key==='Enter')checkRegistrationStatus()"/>
+      <button onclick="checkRegistrationStatus()" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap" data-i18n="statusVerify">Verificar</button>
     </div>
     <div id="statusResult" class="status-result" style="display:none"></div>
   </div>
 </div>
 
 <!-- HOME TAB -->
-<!-- (Início antigo removido: fundido no mapa como cartão de boas-vindas #welcomeOverlay — ver showWelcome/closeWelcome. Commit da fusão: 92ee5e4.) -->
+<!-- O início vive na página de pesquisa: #colInicio (computador) e #smApp (telemóvel e tablet) -->
 
 <!-- MARKETPLACE (anúncios de trabalhos): página própria em /marketplace, desenhada pelo bundle (_mkRender) -->
 <div id="tab-marketplace" class="mk-pagina"><div id="mkApp"></div></div>
@@ -706,6 +705,13 @@
   <div class="ub-divider"></div>
   <div class="ub-sectors-label" id="ubSectorsLabel">Áreas de Atividade</div>
   <div class="ub-sectors-wrap">
+    <!-- computador, depois de pesquisar: uma linha com o que foi pedido no lugar
+         dos mosaicos (_pqSync); "Mudar de serviço" volta a mostrá-los -->
+    <div class="pq-faixa" id="pqFaixa">
+      <div class="pq-escolhas" id="pqEscolhas"></div>
+      <button type="button" class="pq-mudar" id="pqMudar" aria-expanded="false" aria-controls="sectorFilters" onclick="pqMudar(event)"><span data-i18n="pqMudar">Mudar de serviço</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button type="button" class="pq-limpar" onclick="clearAllFilters()" data-i18n="compareClear">Limpar</button>
+    </div>
     <div class="ub-sectors" id="sectorFilters"></div>
     <div class="ub-sectors-fade" id="sectorFade"></div>
     <!-- Botão "Empresas Destacadas" removido a pedido: as destacadas passam
@@ -784,17 +790,28 @@
     </div>
 
 
-    <!-- Entrada do assistente de recomendações — agarrada ao topo do painel -->
-    <button type="button" class="filter-recs-cta" onclick="openRecs()">
-      <span class="frc-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
-      </span>
-      <span class="frc-txt">
-        <span class="frc-title" data-i18n="recsBtn">Encontramos as melhores empresas por si</span>
-        <span class="frc-sub" data-i18n="recsBtnCurto">Responda a 3 perguntas</span>
-      </span>
-      <span class="frc-arrow" aria-hidden="true">→</span>
-    </button>
+    <!-- INÍCIO (computador): o que se vê antes de pesquisar; some com a pesquisa
+         (html.hx-pesq). No telemóvel é o #smFiltros. -->
+    <section class="ini" id="colInicio">
+      <h1 data-i18n="smTitulo">Encontre profissionais perto de si</h1>
+      <!-- sem números fixos: aparece quando o servidor disser quantas empresas há -->
+      <p class="ini-prova" id="wProof" hidden><span><b id="wProofCompanies"></b> <span data-i18n="trustCompanies">empresas</span></span><i aria-hidden="true"> · </i><span><b id="wProofCountries"></b> <span data-i18n="proofCountries">países</span></span><i aria-hidden="true"> · </i><span data-i18n="welcomeTrustMod">Alvará ou licença à vista na ficha</span></p>
+      <button type="button" class="bt bt-forte" onclick="detectUserLocation(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="ccMinhaLoc">Usar a minha localização</span></button>
+      <h2 data-i18n="iniCasa">Serviços para a casa</h2>
+      <div class="ini-servicos" id="iniServicos"></div>
+      <div class="ini-mais">
+        <button type="button" onclick="openRecs()"><span data-i18n="iniAjuda">Não sabe quem escolher? Responda a 3 perguntas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button type="button" onclick="openMkPublish()"><span data-i18n="iniObra">Tem uma obra? Publique o trabalho e receba propostas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button type="button" onclick="startCompanyFlow()"><span data-i18n="iniEmpresa">Tem uma empresa? Registe ou reclame a sua ficha</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+    </section>
+
+    <!-- O que se está a ver: serviço, lugar e quantas empresas (_colTitulo) -->
+    <div class="col-cab" id="colCab">
+      <div class="col-cab-txt"><h2 id="colTitulo" data-i18n="colEmpresas">Empresas</h2><p id="colSub"></p></div>
+      <button type="button" class="col-loc" id="colLoc" onclick="detectUserLocation(false)" hidden data-i18n="ccMinhaLoc">Usar a minha localização</button>
+      <button type="button" class="bt bt-sec" id="colVarias" onclick="openRfqModal([...activeSectors][0]||'')" hidden data-i18n="colVarias" data-i18n-title="colVariasTip">Pedir a várias</button>
+    </div>
 
     <!-- Barra de filtros compacta (computador, vista Mapa; pedido do dono,
          19/12/2026): uma linha de chips no lugar do bloco do raio e do
@@ -843,7 +860,7 @@
       </div>
       <!-- Por defeito mostra o país inteiro; o utilizador estreita se quiser
            (com ~120 empresas, começar a 50 km escondia a maioria). -->
-      <input type="range" class="radius-slider" min="0" max="100" value="100" id="radiusSlider"/>
+      <input type="range" class="radius-slider" min="0" max="100" value="100" id="radiusSlider" data-i18n-aria="searchRadius" aria-label="Raio de Pesquisa"/>
       <div class="radius-marks">
         <span style="left:0%">5</span>
         <span style="left:35%">25</span>
@@ -868,11 +885,11 @@
       </div>
       <div class="sort-opt">
         <input type="radio" name="sort" id="sortRating" value="rating" onchange="applyFilters()">
-        <label for="sortRating" data-i18n="sortRating">Melhor Avaliação <small style="color:#94a3b8;font-size:10px">(≥4★)</small></label>
+        <label for="sortRating" data-i18n="sortRating">Melhor Avaliação <small style="color:#94a3b8;font-size:15px">(≥4★)</small></label>
       </div>
       <div class="sort-opt">
         <input type="radio" name="sort" id="sortReviews" value="reviews" onchange="applyFilters()">
-        <label for="sortReviews" data-i18n="sortReviews">Mais Avaliados <small style="color:#94a3b8;font-size:10px">(≥100 av.)</small></label>
+        <label for="sortReviews" data-i18n="sortReviews">Mais Avaliados <small style="color:#94a3b8;font-size:15px">(≥100 av.)</small></label>
       </div>
       <div class="sort-opt">
         <input type="radio" name="sort" id="sortName" value="name" onchange="applyFilters()">
@@ -925,43 +942,29 @@
          depois por proximidade à zona visível do mapa (renderFeaturedPanel).
          Só no computador com mapa (≥1025px). -->
     <aside class="feat-panel" id="featPanel" aria-labelledby="featPanelTitle">
-      <div class="feat-panel-header">
-        <span class="feat-panel-title" id="featPanelTitle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span data-i18n="ubFeaturedBtn">Empresas Destacadas</span>
-        </span>
-        <span class="feat-count" id="featCount">0</span>
-      </div>
+      <h3 class="col-h3" id="featPanelTitle" data-i18n="ubFeaturedBtn">Empresas Destacadas</h3>
       <div class="feat-panel-body" id="featList"></div>
-      <button type="button" class="feat-cta" onclick="featCta()"><span data-i18n="featCta">Quer aparecer aqui primeiro? Destaque a sua empresa</span> →</button>
     </aside>
 
     <!-- nenhuma empresa cumpre os filtros (coluna do mapa, computador) -->
-    <div class="col-vazia" id="colVazia" hidden>
-      <p data-i18n="ccVazia">Nenhuma empresa com estes filtros.</p>
-      <button type="button" onclick="clearAllFilters()" data-i18n="clearFiltersBtn">Limpar filtros</button>
-    </div>
+    <div class="col-vazia" id="colVazia" hidden></div>
 
     <!-- EMPRESAS PRÓXIMAS — na coluna esquerda, por baixo das Destacadas.
          Lista as empresas na zona visível do mapa, sem repetir as destacadas
          que já estão por cima. Só no computador. -->
     <div class="nearby-panel" id="nearbyPanel">
-      <div class="nearby-panel-header">
-        <span class="nearby-panel-title"><i data-lucide="map-pin"></i><span data-i18n="nearbyTitle">Empresas Próximas</span></span>
-        <span class="nearby-count" id="nearbyCount">0</span>
-      </div>
-      <!-- Ordenação + filtros ativos -->
-      <div class="nearby-tools">
-        <div class="nearby-sort">
-          <!-- na coluna do mapa (computador) lê-se "Mais perto · Melhor avaliados"; na vista Lista fica como antes -->
-          <button data-ns="dist" class="active" onclick="setNearbySort('dist')"><span class="cc-ns-lista" data-i18n="sortDist">Distância</span><span class="cc-ns-mapa" data-i18n="ccMaisPerto">Mais perto</span></button>
-          <button class="hx-rating-ui" data-ns="rating" onclick="setNearbySort('rating')"><span class="cc-ns-lista" data-i18n="sortRating2">Avaliação</span><span class="cc-ns-mapa" data-i18n="ccMelhorAval">Melhor avaliados</span></button>
-        </div>
-        <div class="nearby-chips" id="nearbyChips" style="display:none"></div>
-        <div class="nearby-ref" id="nearbyRef" hidden style="font-size:var(--fs-xs);color:var(--muted);margin-top:6px"></div>
-      </div>
       <div class="nearby-panel-body" id="nearbyList"></div>
     </div>
+
+    <!-- Fim da coluna: convite a destacar, a intro 3D e as páginas legais -->
+    <footer class="col-pe">
+      <button type="button" class="col-pe-dest" onclick="featCta()" data-i18n="featCta">Quer aparecer aqui primeiro? Destaque a sua empresa</button>
+      <div class="col-pe-lig"><a href="/?intro=1" onclick="openIntro();return false" data-i18n="introRever">Ver a casa a ser construída</a>
+      <a href="#legal/terms" onclick="openLegal('terms');return false" data-i18n="footerTerms">Termos de Serviço</a>
+      <a href="#legal/privacy" onclick="openLegal('privacy');return false" data-i18n="footerPrivacy">Política de Privacidade</a>
+      <a href="#legal/cookies" onclick="openLegal('cookies');return false" data-i18n="footerCookies">Cookies</a>
+      <a href="#legal/rgpd" onclick="openLegal('rgpd');return false" data-i18n="footerRgpd">RGPD</a></div>
+    </footer>
 
   </div>
 
@@ -1049,202 +1052,87 @@
 </div><!-- /tab-search -->
 
 <!-- DETAIL PANEL -->
+<!-- FICHA DA EMPRESA: 1) pedir orçamento ou ligar, 2) factos (alvará, morada,
+     atividades, site), 3) o que faz, trabalhos feitos e avaliações -->
 <div class="detail-panel" id="detailPanel">
-  <div class="dp-drag-handle" onclick="closeDetail()" data-i18n-title="dpCloseTitle" title="Fechar">
-    <div class="dp-drag-handle-bar"></div>
-    <span class="dp-drag-handle-label" data-i18n="dpDragClose">puxe para fechar</span>
-  </div>
   <div class="dp-header">
+    <div class="dp-drag-handle" onclick="closeDetail()" aria-hidden="true"></div>
     <div class="dp-logo" id="dpLogo"></div>
     <div class="dp-info">
-      <div class="dp-name" id="dpName"></div>
+      <h2 class="dp-name" id="dpName"></h2>
       <div class="dp-sub" id="dpSub"></div>
     </div>
-    <button class="dp-close dp-fav-btn" id="dpFavBtn" onclick="dpToggleFav()" data-i18n-title="dpFavTitle" data-i18n-aria="dpFavTitle" title="Guardar nos favoritos" aria-label="Guardar nos favoritos">☆</button>
-    <button class="dp-close" id="dpEditBtn" style="display:none" onclick="openEditCompany()" data-i18n-title="dpEditTitle" data-i18n-aria="dpEditAria" title="Editar" aria-label="Editar empresa">✎</button>
-    <button class="dp-close" onclick="closeDetail()" data-i18n-aria="dpCloseAria" aria-label="Fechar detalhes">✕</button>
+    <button type="button" class="dp-close" onclick="closeDetail()" data-i18n-aria="dpCloseAria" aria-label="Fechar detalhes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
-  <!-- ACTION BAR — guests see Mensagem/Como chegar/Partilhar; Ligar e Reportar só com sessão -->
+  <!-- Ações principais. No telemóvel ficam presas ao fundo do ecrã -->
   <div class="dp-quote-bar" id="dpQuoteBar">
-    <button class="btn-dp-contact" id="btnRequestQuote" onclick="openContactModal()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      <span data-i18n="contactTitle">Enviar Mensagem</span>
-    </button>
-    <button class="btn-dp-directions" onclick="routeToCompany()">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-      <span data-i18n="dpDirectionsTitle">Como chegar</span>
-    </button>
-    <button class="btn-quote-secondary qs-call" onclick="callCompany()" data-i18n-title="dpCallTitle" title="Ligar">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      <span data-i18n="dpCallTitle">Ligar</span>
-    </button>
-    <!-- Street View em destaque: ver a fachada/entrada da empresa (antes estava
-         enterrado no menu "⋯" e ninguém o descobria) -->
-    <button class="btn-quote-secondary qs-sv" onclick="openStreetView()" data-i18n-title="dpStreetTitle" title="Vista de Rua">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-      <span data-i18n="dpStreetTitle">Vista de Rua</span>
-    </button>
-    <button class="btn-quote-secondary qs-wa" id="dpWaBtn" style="display:none" onclick="openWhatsAppContact()" title="WhatsApp">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
-      <span>WhatsApp</span>
-    </button>
-    <div class="dp-more-wrap">
-      <button class="btn-quote-secondary qs-more" onclick="toggleDpMoreMenu(event)" aria-haspopup="true" aria-label="Mais ações" title="Mais ações">⋯</button>
-      <div class="dp-more-menu" id="dpMoreMenu">
-        <button class="dp-more-item" onclick="toggleDpMoreMenu();shareCompany()"><i data-lucide="share-2"></i><span data-i18n="dpShareTitle">Partilhar</span></button>
-        <button class="dp-more-item" onclick="toggleDpMoreMenu();toggleCompare(selectedId)"><i data-lucide="columns-2"></i><span data-i18n="dpCompare">Comparar</span></button>
-        <button class="dp-more-item qs-report" onclick="toggleDpMoreMenu();openReportModal()"><i data-lucide="flag"></i><span data-i18n="dpReportTitle">Reportar listagem</span></button>
-      </div>
-    </div>
+    <button type="button" class="bt bt-forte" id="btnRequestQuote" onclick="openContactModal(true)"><span data-i18n="ccPedirOrc">Pedir orçamento</span></button>
+    <button type="button" class="bt bt-sec qs-call" onclick="callCompany()" aria-controls="dpTel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i18n="dpCallTitle">Ligar</span></button>
   </div>
-
   <!-- número de telefone, aberto pelo botão Ligar (computador) -->
   <div class="cc-tel dp-tel" id="dpTel" hidden></div>
 
-  <!-- LOGIN GATE — shown to guests instead of contact details -->
-  <div id="dpLoginGate" style="display:none;padding:20px 20px">
-    <div style="background:linear-gradient(135deg,rgba(37,99,235,.08),rgba(37,99,235,.04));border:1.5px solid rgba(37,99,235,.25);border-radius:16px;padding:34px 26px;text-align:center">
-      <div style="margin-bottom:14px"><i data-lucide="lock" style="width:44px;height:44px;color:var(--primary)"></i></div>
-      <div style="font-weight:800;font-size:21px;color:var(--text);margin-bottom:10px" data-i18n="loginGateTitle">Inicie sessão para ver os contactos</div>
-      <div style="font-size:16px;color:var(--muted);margin-bottom:24px;line-height:1.55" data-i18n="loginGateDesc">Crie uma conta gratuita para aceder aos contactos, morada, avaliações e pedir orçamentos.</div>
-      <button onclick="openLogin()" style="background:var(--primary);color:#fff;border:none;border-radius:12px;padding:17px 28px;font-size:18px;font-weight:800;cursor:pointer;width:100%" data-i18n="loginGateBtn">Entrar / Criar Conta Grátis</button>
-    </div>
-  </div>
-
-  <!-- CLAIM ROW — visibilidade gerida em _renderDetailPanel (escondido para o dono), que o
-       passa para o fim de .dp-body: linha discreta, nunca acima de "Sobre" -->
-  <div id="dpClaimRow" style="display:none">
-    <button type="button" onclick="openClaimModal()" style="background:none;border:0;padding:0;color:var(--primary);cursor:pointer;font-family:inherit;text-align:left;line-height:1.45" data-i18n="claimLink">É a sua empresa? Reclame esta ficha</button>
-  </div>
-
   <div class="dp-body">
+    <div class="dp-atalhos" id="dpAtalhos">
+      <button type="button" id="dpMsgBtn" onclick="openContactModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6c0-1.100-.9-2-2-2H4c-1.100 0-2 .9-2 2v12c0 1.100.9 2 2 2h16c1.100 0 2-.9 2-2z"/><path d="m22 7-10 6L2 7"/></svg><span data-i18n="dpMsg">Mensagem</span></button>
+      <button type="button" id="dpWaBtn" style="display:none" onclick="openWhatsAppContact()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.600 4.700 8.38 8.38 0 0 1-3.800-.9L3 21l1.900-5.700a8.38 8.38 0 0 1-.9-3.800 8.5 8.5 0 0 1 4.700-7.600 8.38 8.38 0 0 1 3.800-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg><span>WhatsApp</span></button>
+      <button type="button" id="dpFavBtn" aria-pressed="false" onclick="dpToggleFav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"/></svg><span data-i18n="favGuardar">Guardar</span></button>
+      <button type="button" onclick="shareCompany()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg><span data-i18n="dpShareTitle">Partilhar</span></button>
+      <div class="dp-more-wrap">
+        <button type="button" onclick="toggleDpMoreMenu(event)" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span data-i18n="dpMoreAcoes">Mais</span></button>
+        <div class="dp-more-menu" id="dpMoreMenu">
+          <button type="button" class="dp-more-item" id="dpEditBtn" style="display:none" onclick="toggleDpMoreMenu();openEditCompany()" data-i18n="dpEdit">Editar</button>
+          <button type="button" class="dp-more-item" onclick="toggleDpMoreMenu();toggleCompare(selectedId)" data-i18n="dpCompare">Comparar</button>
+          <button type="button" class="dp-more-item qs-report" onclick="toggleDpMoreMenu();openReportModal()" data-i18n="dpReportTitle">Reportar listagem</button>
+        </div>
+      </div>
+    </div>
+    <p class="dp-nota" id="dpNoEmailHint" data-i18n="dpNoEmail" hidden></p>
+
+    <div class="dp-factos">
+      <div class="dp-f" id="dpFAlvara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><div><strong id="dpAlvaraT"></strong><small id="dpAlvara"></small></div></div>
+      <div class="dp-f" id="dpFMorada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><div><span id="dpAddress"></span><span class="dp-ligs"><button type="button" onclick="routeToCompany()" data-i18n="dpDirectionsTitle">Como chegar</button><button type="button" onclick="openStreetView()" data-i18n="dpRua">Vista de rua</button></span></div></div>
+      <div class="dp-f" id="dpFAtiv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-8.500 8.500a2.120 2.120 0 1 1-3-3L12 9"/><path d="M17.640 15 22 10.640"/><path d="m20.910 11.700-1.250-1.250c-.6-.6-.93-1.400-.93-2.250v-.86L16.010 4.600a5.560 5.560 0 0 0-3.940-1.640H9l.92.82A6.180 6.180 0 0 1 12 8.400v1.560l2 2h2.470l2.260 1.910"/></svg><div><span id="dpActivities"></span></div></div>
+      <div class="dp-f" id="dpSocial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.300 15.300 0 0 1 4 10 15.300 15.300 0 0 1-4 10 15.300 15.300 0 0 1-4-10 15.300 15.300 0 0 1 4-10z"/></svg><div><span class="dp-ligs" id="dpSites"></span></div></div>
+      <div class="dp-f" id="dpFacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><span id="dpFactsTxt"></span></div></div>
+      <div class="dp-f" id="dpNifBlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><div><span>NIF <span id="dpNif"></span></span><small class="dp-cred-doc" id="dpFCert"><span data-i18n="detailCertidao">Certidão Permanente</span>: <span id="dpCertidao"></span></small></div></div>
+    </div>
 
     <!-- SOBRE — descrição real da empresa, ou resumo factual automático (_renderAbout) -->
-    <div id="dpAboutWrap" style="display:none">
-      <div class="dp-section-title"><span data-i18n="aboutTitle">Sobre</span></div>
-      <p id="dpAboutTxt" class="dp-about-txt"></p>
-      <div id="dpAboutAuto" class="dp-about-auto" data-i18n="aboutAutoNote" style="display:none">Resumo automático, com base nos dados públicos da empresa.</div>
-    </div>
-
-    <!-- ADDITIONAL INFO — collapsed by default. Key contact info (location +
-         contact channels) shows first; this holds specialties / credentials
-         (NIF, Certidão, Alvará) / portfolio. Ordered last via CSS (.dp-more). -->
-    <div id="dpMoreSection" class="dp-more">
-      <button class="dp-more-toggle" id="dpMoreToggle" onclick="toggleDpMore()" aria-expanded="false">
-        <span data-i18n="dpMoreInfo">Mais informação</span><span class="dp-more-arrow">▾</span>
-      </button>
-      <div id="dpMoreInfo" class="dp-more-body" hidden>
-
-    <!-- Missão & Visão — extraídas do site oficial; ocultas quando não existem -->
-    <div id="dpMissionWrap" style="display:none">
-      <div class="dp-section-title"><i data-lucide="target"></i><span data-i18n="dpMission">Missão</span></div>
-      <p id="dpMissionTxt" style="font-size:13.5px;line-height:1.6;color:var(--text-secondary);margin:0 0 14px"></p>
-    </div>
-    <div id="dpVisionWrap" style="display:none">
-      <div class="dp-section-title"><i data-lucide="telescope"></i><span data-i18n="dpVision">Visão</span></div>
-      <p id="dpVisionTxt" style="font-size:13.5px;line-height:1.6;color:var(--text-secondary);margin:0 0 14px"></p>
-    </div>
-
-    <!-- Quick-fact pills (founded year, business hours) — hidden if no data -->
-    <div class="dp-facts" id="dpFacts" style="display:none"></div>
-
-    <!-- Specialties — hidden when the company has no tags -->
-    <div id="dpSpecialtiesSection">
-      <div class="dp-section-title"><i data-lucide="tag"></i><span data-i18n="detailSpecialties">Especialidades</span></div>
+    <section id="dpAboutWrap" style="display:none">
+      <h3 class="dp-h3" data-i18n="aboutTitle">Sobre</h3>
+      <p id="dpAboutTxt" class="dp-txt"></p>
+      <p id="dpAboutAuto" class="dp-nota" data-i18n="aboutAutoNote" style="display:none">Resumo automático, com base nos dados públicos da empresa.</p>
       <div class="card-tags" id="dpTags"></div>
-    </div>
+    </section>
+    <!-- Missão e visão do site oficial; ocultas quando não existem -->
+    <section id="dpMissionWrap" style="display:none"><h3 class="dp-h3" data-i18n="dpMission">Missão</h3><p id="dpMissionTxt" class="dp-txt"></p></section>
+    <section id="dpVisionWrap" style="display:none"><h3 class="dp-h3" data-i18n="dpVision">Visão</h3><p id="dpVisionTxt" class="dp-txt"></p></section>
 
-    <!-- Credenciais & Áreas de Atividade -->
-    <div class="dp-section-title"><i data-lucide="shield-check"></i><span data-i18n="detailCredentials">Credenciais & Áreas de Atividade</span></div>
-    <div class="dp-credentials" id="dpCredentials">
-      <div class="dp-cred-block">
-        <div class="dp-cred-label"><i data-lucide="briefcase"></i><span data-i18n="detailActivities">Áreas de Atividade</span></div>
-        <div class="dp-cred-activities" id="dpActivities"></div>
-      </div>
-      <div class="dp-cred-block" id="dpNifBlock">
-        <div class="dp-cred-label"><i data-lucide="hash"></i><span>NIF</span></div>
-        <div class="dp-cred-doc-value" id="dpNif"></div>
-      </div>
-      <div class="dp-cred-block">
-        <div class="dp-cred-row">
-          <div class="dp-cred-doc">
-            <div class="dp-cred-doc-head">
-              <i data-lucide="file-check"></i>
-              <span class="dp-cred-doc-name" data-i18n="detailCertidao">Certidão Permanente</span>
-            </div>
-            <div class="dp-cred-doc-value" id="dpCertidao"></div>
-          </div>
-          <div class="dp-cred-doc">
-            <div class="dp-cred-doc-head">
-              <i data-lucide="award"></i>
-              <span class="dp-cred-doc-name" data-i18n="detailAlvara">Alvará</span>
-            </div>
-            <div class="dp-cred-doc-value" id="dpAlvara"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Portfolio gallery — hidden if no images -->
-    <div id="dpPortfolioWrap" style="display:none">
-      <div class="dp-section-title"><i data-lucide="image"></i><span data-i18n="detailPortfolio">Galeria de trabalhos</span></div>
+    <section id="dpPortfolioWrap" style="display:none">
+      <h3 class="dp-h3" data-i18n="dpFotos">Trabalhos feitos</h3>
       <div class="dp-portfolio" id="dpPortfolio"></div>
-    </div>
+    </section>
 
-      </div><!-- /dpMoreInfo -->
-    </div><!-- /dpMoreSection -->
+    <section id="dpReviewsSection">
+      <h3 class="dp-h3" data-i18n="reviewsHeading">Avaliações</h3>
+      <div id="dpReviewsList" class="reviews-list"></div>
+      <div id="dpReviewForm" class="review-form" style="display:none">
+        <div class="review-form-title" data-i18n="reviewFormTitle">A sua avaliação</div>
+        <div class="review-criteria" id="reviewCriteria">
+            <div class="rc-row"><span class="rc-label" data-i18n="critQuality">Qualidade do trabalho</span><div class="star-picker rc-stars" data-crit="quality" role="group" aria-label="Qualidade do trabalho"><button type="button" onclick="setReviewStar('quality',1)" aria-label="1 de 5">★</button><button type="button" onclick="setReviewStar('quality',2)" aria-label="2 de 5">★</button><button type="button" onclick="setReviewStar('quality',3)" aria-label="3 de 5">★</button><button type="button" onclick="setReviewStar('quality',4)" aria-label="4 de 5">★</button><button type="button" onclick="setReviewStar('quality',5)" aria-label="5 de 5">★</button></div></div>
+            <div class="rc-row"><span class="rc-label" data-i18n="critSpeed">Cumprimento de prazos</span><div class="star-picker rc-stars" data-crit="speed" role="group" aria-label="Cumprimento de prazos"><button type="button" onclick="setReviewStar('speed',1)" aria-label="1 de 5">★</button><button type="button" onclick="setReviewStar('speed',2)" aria-label="2 de 5">★</button><button type="button" onclick="setReviewStar('speed',3)" aria-label="3 de 5">★</button><button type="button" onclick="setReviewStar('speed',4)" aria-label="4 de 5">★</button><button type="button" onclick="setReviewStar('speed',5)" aria-label="5 de 5">★</button></div></div>
+            <div class="rc-row"><span class="rc-label" data-i18n="critCommunication">Comunicação</span><div class="star-picker rc-stars" data-crit="communication" role="group" aria-label="Comunicação"><button type="button" onclick="setReviewStar('communication',1)" aria-label="1 de 5">★</button><button type="button" onclick="setReviewStar('communication',2)" aria-label="2 de 5">★</button><button type="button" onclick="setReviewStar('communication',3)" aria-label="3 de 5">★</button><button type="button" onclick="setReviewStar('communication',4)" aria-label="4 de 5">★</button><button type="button" onclick="setReviewStar('communication',5)" aria-label="5 de 5">★</button></div></div>
+            <div class="rc-row"><span class="rc-label" data-i18n="critValue">Relação qualidade/preço</span><div class="star-picker rc-stars" data-crit="value" role="group" aria-label="Relação qualidade/preço"><button type="button" onclick="setReviewStar('value',1)" aria-label="1 de 5">★</button><button type="button" onclick="setReviewStar('value',2)" aria-label="2 de 5">★</button><button type="button" onclick="setReviewStar('value',3)" aria-label="3 de 5">★</button><button type="button" onclick="setReviewStar('value',4)" aria-label="4 de 5">★</button><button type="button" onclick="setReviewStar('value',5)" aria-label="5 de 5">★</button></div></div>
+        </div>
+        <textarea id="reviewComment" data-i18n-ph="reviewPh" data-i18n-aria="reviewPh" aria-label="Partilhe a sua experiência com esta empresa" placeholder="Partilhe a sua experiência com esta empresa..."></textarea>
+        <button type="button" class="bt bt-forte review-submit-btn" onclick="submitReview()" data-i18n="reviewSubmit">Publicar Avaliação</button>
+      </div>
+      <div id="dpReviewFormToggle" style="display:none"><button type="button" class="bt bt-sec" onclick="toggleReviewForm()" data-i18n="dpEscAval">Escrever avaliação</button></div>
+    </section>
 
-    <!-- Gated sections — hidden from guests -->
-    <div id="dpGatedSections">
-      <div>
-        <div class="dp-section-title"><i data-lucide="map-pin"></i><span data-i18n="detailLocation">Localização</span></div>
-        <div class="dp-address" id="dpAddress"></div>
-      </div>
-      <div>
-        <!-- Website + social links (populated in openDetail; hidden when none) -->
-        <div class="dp-social" id="dpSocial" style="display:none"></div>
-      </div>
-      <div id="dpReviewsSection">
-        <div class="dp-section-title"><i data-lucide="star"></i><span data-i18n="reviewsHeading">Avaliações</span></div>
-        <div id="dpReviewsList" class="reviews-list"></div>
-        <div id="dpReviewForm" class="review-form" style="display:none">
-          <div class="review-form-title" data-i18n="reviewFormTitle">A sua avaliação</div>
-          <div class="review-criteria" id="reviewCriteria">
-            <div class="rc-row">
-              <span class="rc-label" data-i18n="critQuality">Qualidade do trabalho</span>
-              <div class="star-picker rc-stars" data-crit="quality">
-                <span onclick="setReviewStar('quality',1)">★</span><span onclick="setReviewStar('quality',2)">★</span><span onclick="setReviewStar('quality',3)">★</span><span onclick="setReviewStar('quality',4)">★</span><span onclick="setReviewStar('quality',5)">★</span>
-              </div>
-            </div>
-            <div class="rc-row">
-              <span class="rc-label" data-i18n="critSpeed">Cumprimento de prazos</span>
-              <div class="star-picker rc-stars" data-crit="speed">
-                <span onclick="setReviewStar('speed',1)">★</span><span onclick="setReviewStar('speed',2)">★</span><span onclick="setReviewStar('speed',3)">★</span><span onclick="setReviewStar('speed',4)">★</span><span onclick="setReviewStar('speed',5)">★</span>
-              </div>
-            </div>
-            <div class="rc-row">
-              <span class="rc-label" data-i18n="critCommunication">Comunicação</span>
-              <div class="star-picker rc-stars" data-crit="communication">
-                <span onclick="setReviewStar('communication',1)">★</span><span onclick="setReviewStar('communication',2)">★</span><span onclick="setReviewStar('communication',3)">★</span><span onclick="setReviewStar('communication',4)">★</span><span onclick="setReviewStar('communication',5)">★</span>
-              </div>
-            </div>
-            <div class="rc-row">
-              <span class="rc-label" data-i18n="critValue">Relação qualidade/preço</span>
-              <div class="star-picker rc-stars" data-crit="value">
-                <span onclick="setReviewStar('value',1)">★</span><span onclick="setReviewStar('value',2)">★</span><span onclick="setReviewStar('value',3)">★</span><span onclick="setReviewStar('value',4)">★</span><span onclick="setReviewStar('value',5)">★</span>
-              </div>
-            </div>
-          </div>
-          <textarea id="reviewComment" data-i18n-ph="reviewPh" placeholder="Partilhe a sua experiência com esta empresa..."></textarea>
-          <button class="review-submit-btn" onclick="submitReview()" data-i18n="reviewSubmit">Publicar Avaliação</button>
-        </div>
-        <div id="dpReviewFormToggle" style="display:none;margin-top:8px">
-          <button onclick="toggleReviewForm()" style="width:100%;background:var(--bg);border:1.5px dashed var(--border);border-radius:8px;padding:10px;font-size:13px;font-weight:700;color:var(--text-secondary);cursor:pointer;font-family:inherit;transition:all .2s" data-i18n="reviewWrite">
-            + Escrever Avaliação
-          </button>
-        </div>
-      </div>
-    </div><!-- /dpGatedSections -->
+    <!-- convite, ou o estado do pedido desta pessoa (_gfLinhaDaFicha) -->
+    <div id="dpClaimRow" style="display:none"><button type="button" onclick="openClaimModal()" data-i18n="claimLink">É a sua empresa? Reclame esta ficha</button></div>
   </div>
 </div>
 
@@ -1253,8 +1141,8 @@
   <div class="modal" style="width:440px">
     <button class="modal-close" onclick="closeLogin()" aria-label="Fechar">×</button>
     <div style="text-align:center;margin-bottom:18px">
-      <div style="font-size:22px;font-weight:800;color:var(--text)"><span data-i18n="authWelcome">Bem-vindo à Hivex</span></div>
-      <div style="font-size:13px;color:var(--muted);margin-top:4px" data-i18n="authOneDoorSub">Entre ou crie conta em segundos — sem palavras-passe.</div>
+      <div style="font-size:22px;font-weight:700;color:var(--text)"><span data-i18n="authWelcome">Bem-vindo à Hivex</span></div>
+      <div style="font-size:15px;color:var(--muted);margin-top:4px" data-i18n="authOneDoorSub">Entre ou crie conta em segundos — sem palavras-passe.</div>
     </div>
     <!-- UMA SÓ PORTA: entrar e criar conta são o mesmo passo. Google ou um
          código por email (cria a conta se não existir) — sem palavra-passe. -->
@@ -1319,8 +1207,8 @@
           <div class="caps-hint" id="loginCapsHint" hidden data-i18n="capsLockOn">Caps Lock está ativado</div>
           <div class="field-error" id="loginPassErr" hidden></div>
         </div>
-        <div style="text-align:right;margin-bottom:14px"><a href="#" onclick="openForgotPassword();return false" style="display:inline-block;font-size:13px;font-weight:700;color:var(--text);text-decoration:underline;text-underline-offset:3px;padding:6px 2px" data-i18n="forgotPwd">Esqueceu a palavra-passe?</a></div>
-        <button type="submit" class="btn-submit" id="loginSubmitBtn" style="width:100%;padding:11px;font-size:14px" data-i18n="authLoginSubmit">Entrar</button>
+        <div style="text-align:right;margin-bottom:14px"><a href="#" onclick="openForgotPassword();return false" style="display:inline-block;font-size:15px;font-weight:700;color:var(--text);text-decoration:underline;text-underline-offset:3px;padding:6px 2px" data-i18n="forgotPwd">Esqueceu a palavra-passe?</a></div>
+        <button type="submit" class="btn-submit" id="loginSubmitBtn" style="width:100%;padding:11px;font-size:16px" data-i18n="authLoginSubmit">Entrar</button>
       </form>
       <div class="auth-alt"><button type="button" class="auth-link" onclick="switchLoginTab('login')" data-i18n="authUseCode">Entrar com código por email</button></div>
     </div>
@@ -1334,7 +1222,7 @@
 <div class="overlay" id="reportOverlay" onclick="if(event.target===this)closeReportModal()" role="dialog" aria-modal="true" data-i18n-aria="reportAria">
   <div class="modal" style="max-width:440px">
     <div class="modal-title" style="justify-content:center;text-align:center"><span data-i18n="reportTitle">Reportar listagem</span></div>
-    <div style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:14px" data-i18n="reportSubtitle">Os reportes são revistos pela nossa equipa de moderação.</div>
+    <div style="font-size:15px;color:var(--muted);text-align:center;margin-bottom:14px" data-i18n="reportSubtitle">Os reportes são revistos pela nossa equipa de moderação.</div>
     <form onsubmit="event.preventDefault();submitReport()">
       <div class="form-row">
         <label for="reportReason"><span data-i18n="reportReasonLabel">Motivo</span> <span class="req">*</span></label>
@@ -1365,24 +1253,24 @@
 <div class="overlay" id="postRegisterOverlay" onclick="if(event.target===this)closePostRegister()" role="dialog" aria-modal="true" data-i18n-aria="postRegAria">
   <div class="modal" style="max-width:440px">
     <div class="modal-title" style="justify-content:center;text-align:center"><span id="postRegisterWelcome" data-i18n="postRegWelcome">Bem-vindo à Hivex!</span></div>
-    <div style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:18px" data-i18n="postRegPrompt">O que pretende fazer?</div>
+    <div style="font-size:15px;color:var(--muted);text-align:center;margin-bottom:18px" data-i18n="postRegPrompt">O que pretende fazer?</div>
     <div style="display:flex;flex-direction:column;gap:10px">
       <button type="button" onclick="postRegisterAdvertise()" style="display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border-radius:12px;cursor:pointer;background:var(--bg);border:2px solid var(--border);font-family:inherit;transition:border-color .15s,background .15s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
         <div style="flex-shrink:0"><i data-lucide="building-2" style="width:32px;height:32px;color:var(--primary)"></i></div>
         <div>
-          <div style="font-weight:800;color:var(--text);font-size:14px" data-i18n="postRegAdvertiseTitle">Anunciar a minha empresa</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:3px" data-i18n="postRegAdvertiseDesc">Registar a minha empresa e aparecer no marketplace</div>
+          <div style="font-weight:700;color:var(--text);font-size:16px" data-i18n="postRegAdvertiseTitle">Anunciar a minha empresa</div>
+          <div style="font-size:15px;color:var(--muted);margin-top:3px" data-i18n="postRegAdvertiseDesc">Registar a minha empresa e aparecer no marketplace</div>
         </div>
       </button>
       <button type="button" onclick="postRegisterBrowse()" style="display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border-radius:12px;cursor:pointer;background:var(--bg);border:2px solid var(--border);font-family:inherit;transition:border-color .15s,background .15s" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
         <div style="flex-shrink:0;color:var(--primary)"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
         <div>
-          <div style="font-weight:800;color:var(--text);font-size:14px" data-i18n="postRegBrowseTitle">Apenas pesquisar empresas</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:3px" data-i18n="postRegBrowseDesc">Explorar o marketplace para encontrar profissionais</div>
+          <div style="font-weight:700;color:var(--text);font-size:16px" data-i18n="postRegBrowseTitle">Apenas pesquisar empresas</div>
+          <div style="font-size:15px;color:var(--muted);margin-top:3px" data-i18n="postRegBrowseDesc">Explorar o marketplace para encontrar profissionais</div>
         </div>
       </button>
     </div>
-    <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--muted)" data-i18n="postRegFooterHint">Pode anunciar a sua empresa mais tarde a partir do menu da conta.</div>
+    <div style="text-align:center;margin-top:14px;font-size:15px;color:var(--muted)" data-i18n="postRegFooterHint">Pode anunciar a sua empresa mais tarde a partir do menu da conta.</div>
   </div>
 </div>
 
@@ -1500,23 +1388,23 @@
         <div class="form-hint" id="regNifHint" data-i18n="regNifHint">9 dígitos. Validamos o formato e o dígito de controlo.</div>
       </div>
       <div class="form-row">
-        <label data-i18n="regCae">Código CAE</label>
+        <label for="regCae" data-i18n="regCae">Código CAE</label>
         <input type="text" id="regCae" data-i18n-ph="regCaePh"/>
       </div>
       <div class="form-row">
-        <label><span data-i18n="regAlvara">Alvará</span> <span style="font-size:11px;color:var(--muted);font-weight:400" data-i18n="optionalTag">(opcional)</span></label>
+        <label for="regAlvara"><span data-i18n="regAlvara">Alvará</span> <span style="font-size:15px;color:var(--muted);font-weight:400" data-i18n="optionalTag">(opcional)</span></label>
         <input type="text" id="regAlvara" data-i18n-ph="regAlvaraPh" placeholder="Ex: 123/2024"/>
         <div class="form-hint" data-i18n="regAlvaraHint">Número de alvará de construção, se aplicável.</div>
       </div>
       <div class="form-row">
-        <label><span data-i18n="regCertidao">Código da Certidão Permanente</span> <span class="req">*</span></label>
+        <label for="regCertidao"><span data-i18n="regCertidao">Código da Certidão Permanente</span> <span class="req">*</span></label>
         <input type="text" id="regCertidao" data-i18n-ph="regCertidaoPh" placeholder="Ex: 1234-5678-9012" maxlength="32" autocomplete="off"/>
         <div class="form-hint" data-i18n="regCertidaoHint">Código de acesso à certidão permanente do registo comercial (12 dígitos, formato XXXX-XXXX-XXXX).</div>
       </div>
 
 
       <div class="form-row">
-        <label><span data-i18n="regLogo">Logótipo da empresa</span> <span style="font-size:11px;color:var(--muted);font-weight:400" data-i18n="optionalTag">(opcional)</span></label>
+        <label><span data-i18n="regLogo">Logótipo da empresa</span> <span style="font-size:15px;color:var(--muted);font-weight:400" data-i18n="optionalTag">(opcional)</span></label>
         <div class="reg-logo-row">
           <div class="reg-logo-preview" id="regLogoPreview"><span data-i18n="regLogoEmpty">Sem imagem</span></div>
           <input type="file" id="regLogoInput" accept="image/*" onchange="handleRegLogo(this)" style="display:none"/>
@@ -1528,14 +1416,14 @@
 
       <!-- PORTFÓLIO DE TRABALHOS — até 6 fotos de obras/projetos -->
       <div class="form-field">
-        <label><span data-i18n="regPortfolio">Portfólio de trabalhos</span> <span style="font-size:11px;color:var(--muted);font-weight:400" data-i18n="optionalTag">(opcional)</span></label>
+        <label><span data-i18n="regPortfolio">Portfólio de trabalhos</span> <span style="font-size:15px;color:var(--muted);font-weight:400" data-i18n="optionalTag">(opcional)</span></label>
         <div class="reg-portfolio-grid" id="regPortfolioGrid"></div>
         <input type="file" id="regPortfolioInput" accept="image/*" multiple onchange="handleRegPortfolio(this)" style="display:none"/>
         <button type="button" class="reg-logo-btn" onclick="document.getElementById('regPortfolioInput').click()" data-i18n="regPortfolioPick">Adicionar fotos…</button>
         <div class="form-hint" data-i18n="regPortfolioHint">Até 6 fotos de obras concluídas. São comprimidas automaticamente e aparecem na ficha da empresa.</div>
       </div>
       <div class="form-row">
-        <label><span data-i18n="regSocial">Redes sociais</span> <span style="font-size:11px;color:var(--muted);font-weight:400" data-i18n="optionalTag">(opcional)</span></label>
+        <label for="regFacebook"><span data-i18n="regSocial">Redes sociais</span> <span style="font-size:15px;color:var(--muted);font-weight:400" data-i18n="optionalTag">(opcional)</span></label>
         <input type="url" id="regFacebook"  placeholder="https://facebook.com/a-sua-empresa"        autocomplete="url" inputmode="url" style="margin-bottom:8px"/>
         <input type="url" id="regInstagram" placeholder="https://instagram.com/a-sua-empresa"       autocomplete="url" inputmode="url" style="margin-bottom:8px"/>
         <input type="url" id="regLinkedin"  placeholder="https://linkedin.com/company/a-sua-empresa" autocomplete="url" inputmode="url"/>
@@ -1553,11 +1441,11 @@
       </div>
       <div class="form-grid2">
         <div class="form-row">
-          <label for="regFoundedYear"><span data-i18n="regFoundedYear">Ano de fundação</span> <span style="font-size:11px;color:var(--muted);font-weight:400" data-i18n="optionalTag">(opcional)</span></label>
+          <label for="regFoundedYear"><span data-i18n="regFoundedYear">Ano de fundação</span> <span style="font-size:15px;color:var(--muted);font-weight:400" data-i18n="optionalTag">(opcional)</span></label>
           <input type="number" id="regFoundedYear" data-i18n-ph="regFoundedPh" placeholder="Ex: 2010" min="1800" max="2026" inputmode="numeric"/>
         </div>
         <div class="form-row">
-          <label for="regBusinessHours"><span data-i18n="regBusinessHours">Horário</span> <span style="font-size:11px;color:var(--muted);font-weight:400" data-i18n="optionalTag">(opcional)</span></label>
+          <label for="regBusinessHours"><span data-i18n="regBusinessHours">Horário</span> <span style="font-size:15px;color:var(--muted);font-weight:400" data-i18n="optionalTag">(opcional)</span></label>
           <input type="text" id="regBusinessHours" data-i18n-ph="regHoursPh" placeholder="Ex: Seg-Sex 09h-18h, Sáb 09h-13h"/>
         </div>
       </div>
@@ -1576,41 +1464,41 @@
   <div class="modal" style="max-width:440px;padding:0;overflow:hidden">
     <div style="background:linear-gradient(135deg,#2563eb,#1d4ed8);padding:24px 24px 20px;text-align:center">
       <div style="margin-bottom:8px;color:var(--primary)"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
-      <h2 style="color:#fff;font-size:18px;font-weight:800;margin:0 0 6px" data-i18n="geoTitle">Localização Bloqueada</h2>
-      <p style="color:rgba(255,255,255,.85);font-size:13px;margin:0;line-height:1.4" data-i18n="geoIntro">O browser bloqueou o acesso à localização. Siga os passos abaixo para ativar.</p>
+      <h2 style="color:#fff;font-size:18px;font-weight:700;margin:0 0 6px" data-i18n="geoTitle">Localização Bloqueada</h2>
+      <p style="color:rgba(255,255,255,.85);font-size:15px;margin:0;line-height:1.4" data-i18n="geoIntro">O browser bloqueou o acesso à localização. Siga os passos abaixo para ativar.</p>
     </div>
     <div style="padding:20px 24px 8px">
       <!-- iOS instructions -->
       <div id="geoHelpIOS" style="display:none">
-        <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px" data-i18n="geoIOSLabel">iPhone / iPad (Safari)</p>
-        <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--text);line-height:1.5">
+        <p style="font-size:15px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px" data-i18n="geoIOSLabel">iPhone / iPad (Safari)</p>
+        <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;color:var(--text);line-height:1.5">
           <li data-i18n-html="geoIOS1">Abra as <strong>Definições</strong> do iPhone</li>
           <li data-i18n-html="geoIOS2">Toque em <strong>Privacidade e Segurança</strong></li>
           <li data-i18n-html="geoIOS3">Toque em <strong>Serviços de Localização</strong> e certifique-se que está <strong>ativado</strong></li>
           <li data-i18n-html="geoIOS4">Encontre <strong>Safari</strong> na lista e selecione <strong>Ao Usar a App</strong></li>
           <li data-i18n-html="geoIOS5">Volte ao browser e toque no botão de localização</li>
         </ol>
-        <div style="margin-top:14px;padding:10px 12px;background:rgba(37,99,235,.08);border-radius:8px;border-left:3px solid #2563eb;font-size:12px;color:var(--muted);line-height:1.5" data-i18n-html="geoIOSAlt">
+        <div style="margin-top:14px;padding:10px 12px;background:rgba(37,99,235,.08);border-radius:8px;border-left:3px solid #2563eb;font-size:15px;color:var(--muted);line-height:1.5" data-i18n-html="geoIOSAlt">
           Em alternativa: toque no botão <strong>aA</strong> na barra de endereço do Safari → <strong>Definições do Site</strong> → <strong>Localização → Permitir</strong>
         </div>
       </div>
       <!-- Android instructions -->
       <div id="geoHelpAndroid" style="display:none">
-        <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px" data-i18n="geoAndroidLabel">Android (Chrome)</p>
-        <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--text);line-height:1.5">
+        <p style="font-size:15px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px" data-i18n="geoAndroidLabel">Android (Chrome)</p>
+        <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;color:var(--text);line-height:1.5">
           <li data-i18n-html="geoAndroid1">Toque no <strong>cadeado 🔒</strong> na barra de endereço</li>
           <li data-i18n-html="geoAndroid2">Toque em <strong>Permissões</strong></li>
           <li data-i18n-html="geoAndroid3">Em <strong>Localização</strong>, selecione <strong>Permitir</strong></li>
           <li data-i18n-html="geoAndroid4">Recarregue a página e toque no botão de localização</li>
         </ol>
-        <div style="margin-top:14px;padding:10px 12px;background:rgba(37,99,235,.08);border-radius:8px;border-left:3px solid #2563eb;font-size:12px;color:var(--muted);line-height:1.5" data-i18n-html="geoAndroidAlt">
+        <div style="margin-top:14px;padding:10px 12px;background:rgba(37,99,235,.08);border-radius:8px;border-left:3px solid #2563eb;font-size:15px;color:var(--muted);line-height:1.5" data-i18n-html="geoAndroidAlt">
           Se não aparecer o cadeado: Definições do Chrome → Definições do Site → Localização → permitir este site.
         </div>
       </div>
       <!-- Generic / desktop instructions -->
       <div id="geoHelpGeneric" style="display:none">
-        <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px" data-i18n="geoBrowserLabel">Browser</p>
-        <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--text);line-height:1.5">
+        <p style="font-size:15px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px" data-i18n="geoBrowserLabel">Browser</p>
+        <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;color:var(--text);line-height:1.5">
           <li data-i18n-html="geoGeneric1">Clique no <strong>cadeado 🔒</strong> na barra de endereço</li>
           <li data-i18n-html="geoGeneric2">Encontre <strong>Localização</strong> e defina como <strong>Permitir</strong></li>
           <li data-i18n-html="geoGeneric3">Recarregue a página</li>
@@ -1618,10 +1506,10 @@
       </div>
     </div>
     <div style="padding:12px 24px 24px;display:flex;flex-direction:column;gap:8px">
-      <button onclick="closeGeoHelp();detectUserLocation(false)" style="background:var(--primary);color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;transition:background .2s" onmouseover="this.style.background='#1d4ed8'" onmouseout="this.style.background='var(--primary)'" data-i18n="geoRetry">
+      <button onclick="closeGeoHelp();detectUserLocation(false)" style="background:var(--primary);color:#fff;border:none;border-radius:10px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;transition:background .2s" onmouseover="this.style.background='#1d4ed8'" onmouseout="this.style.background='var(--primary)'" data-i18n="geoRetry">
         Tentar novamente
       </button>
-      <button onclick="closeGeoHelp()" style="background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:11px;font-size:13px;cursor:pointer;font-family:inherit;width:100%" data-i18n="geoSkip">
+      <button onclick="closeGeoHelp()" style="background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:11px;font-size:15px;cursor:pointer;font-family:inherit;width:100%" data-i18n="geoSkip">
         Continuar sem localização
       </button>
     </div>
@@ -1634,15 +1522,15 @@
     <div class="modal-title"><i data-lucide="mail"></i><span data-i18n="emailTitle">Pedido de Orçamento</span></div>
     <div class="modal-sub" data-i18n="emailSub">Enviado para o email da empresa.</div>
     <div class="form-row">
-      <label data-i18n="emailSubject">Assunto</label>
+      <label for="emailSubjectInput" data-i18n="emailSubject">Assunto</label>
       <input type="text" id="emailSubjectInput" data-i18n-val="emailSubjectVal"/>
     </div>
     <div class="form-row">
-      <label data-i18n="emailType">Tipo de Pedido</label>
+      <label for="emailTypeSelect" data-i18n="emailType">Tipo de Pedido</label>
       <select id="emailTypeSelect"></select>
     </div>
     <div class="form-row">
-      <label data-i18n="emailMessage">Mensagem</label>
+      <label for="emailMsgArea" data-i18n="emailMessage">Mensagem</label>
       <textarea id="emailMsgArea" data-i18n-val="emailMessageVal"></textarea>
     </div>
     <div class="form-row">
@@ -1673,7 +1561,7 @@
       <h2 data-i18n="helpTitle">Centro de Ajuda</h2>
       <p data-i18n="helpSubtitle">Suporte Hivex — estamos aqui para ajudar</p>
     </div>
-    <button class="help-close" onclick="closeHelp()">
+    <button type="button" class="help-close" data-i18n-aria="fecharAria" aria-label="Fechar" onclick="closeHelp()">
       <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
   </div>
@@ -1715,21 +1603,21 @@
            (see populateHelpStats) — no hardcoded/inflated figures. Hidden until set. -->
       <div id="helpStatsGrid" style="display:none;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
         <div style="background:var(--orange-light);border:1.5px solid var(--orange-border);border-radius:10px;padding:18px;text-align:center">
-          <div id="helpStatNum1" style="font-size:32px;font-weight:900;color:var(--text)">—</div>
+          <div id="helpStatNum1" style="font-size:32px;font-weight:700;color:var(--text)">—</div>
           <p style="margin:4px 0 0 0;font-size:15px;color:var(--text);font-weight:600" data-i18n="helpStatPros">Empresas Verificadas</p>
         </div>
         <div style="background:var(--orange-light);border:1.5px solid var(--orange-border);border-radius:10px;padding:18px;text-align:center">
-          <div id="helpStatNum2" style="font-size:32px;font-weight:900;color:var(--text)">—</div>
+          <div id="helpStatNum2" style="font-size:32px;font-weight:700;color:var(--text)">—</div>
           <p style="margin:4px 0 0 0;font-size:15px;color:var(--text);font-weight:600" data-i18n="helpStatCompanies">Empresas Registadas</p>
         </div>
       </div>
     </div>
     <div style="background:linear-gradient(135deg,rgba(37,99,235,.07),rgba(30,58,138,.07));border:1.5px solid var(--border);border-radius:12px;padding:20px;margin-bottom:12px">
-      <h4 style="margin:0 0 8px 0;font-size:20px;font-weight:800;color:var(--text)" data-i18n="helpMissionTitle">Missão</h4>
+      <h4 style="margin:0 0 8px 0;font-size:20px;font-weight:700;color:var(--text)" data-i18n="helpMissionTitle">Missão</h4>
       <p style="margin:0;font-size:18px;font-weight:600;color:var(--text);line-height:1.6" data-i18n="helpMissionDesc">Simplificar e democratizar o acesso a serviços profissionais de qualidade, criando um ecossistema transparente onde empresas e profissionais podem crescer juntos, sem intermediários desnecessários.</p>
     </div>
     <div style="background:linear-gradient(135deg,rgba(37,99,235,.07),rgba(30,58,138,.07));border:1.5px solid var(--border);border-radius:12px;padding:20px">
-      <h4 style="margin:0 0 8px 0;font-size:20px;font-weight:800;color:var(--text)" data-i18n="helpVisionTitle">Visão</h4>
+      <h4 style="margin:0 0 8px 0;font-size:20px;font-weight:700;color:var(--text)" data-i18n="helpVisionTitle">Visão</h4>
       <p style="margin:0;font-size:18px;font-weight:600;color:var(--text);line-height:1.6" data-i18n="helpVisionDesc">Ser a plataforma de referência em Portugal para ligar empresas e profissionais, promovendo crescimento económico e criando oportunidades para todos.</p>
     </div>
   </div>
@@ -1767,8 +1655,7 @@
   <div class="modal compare-modal">
     <button class="modal-close" onclick="closeCompareModal()" aria-label="Fechar">×</button>
     <h2 id="compareTitle" class="legal-title" data-i18n="compareTitle">Comparar empresas</h2>
-    <div id="compareBody" class="compare-body"></div>
-    <div style="text-align:right;margin-top:18px"><button class="btn-submit" onclick="closeCompareModal()" data-i18n="closeBtn">Fechar</button></div>
+    <div id="compareBody" class="compare-body" tabindex="0" role="region" aria-labelledby="compareTitle"></div>
   </div>
 </div>
 
@@ -1779,12 +1666,12 @@
     <h2 id="verifyTitle" class="legal-title" style="font-size:24px">Confirme o seu email</h2>
     <p id="verifyDesc" style="font-size:15px;color:var(--muted);margin:8px 0 16px;line-height:1.55"></p>
     <input id="verifyCodeInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="______"
-           style="width:100%;font-size:26px;letter-spacing:10px;text-align:center;padding:13px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-weight:800"/>
-    <div id="verifyError" style="color:var(--red);font-size:13px;margin-top:8px;display:none"></div>
+           style="width:100%;font-size:26px;letter-spacing:10px;text-align:center;padding:13px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-weight:700"/>
+    <div id="verifyError" style="color:var(--red);font-size:15px;margin-top:8px;display:none"></div>
     <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
       <button class="btn-submit" id="verifyConfirmBtn" style="flex:1;font-size:16px;padding:13px;min-width:150px" onclick="verifySubmit()">Confirmar</button>
       <button id="verifyResendBtn" onclick="verifyResend()"
-              style="background:transparent;border:1.5px solid var(--border);border-radius:8px;padding:13px 16px;color:var(--text);cursor:pointer;font-family:inherit;font-size:14px;font-weight:600">Reenviar código</button>
+              style="background:transparent;border:1.5px solid var(--border);border-radius:8px;padding:13px 16px;color:var(--text);cursor:pointer;font-family:inherit;font-size:16px;font-weight:600">Reenviar código</button>
     </div>
   </div>
 </div>
@@ -1793,61 +1680,6 @@
      cima do mapa vivo; pesquisar, escolher uma área ou fechar recolhe para o
      mapa e fica memorizado. Conteúdo SEO real (h1 + texto) no HTML; o script
      inline a seguir esconde-o pré-paint para visitas repetidas/deep links. -->
-<div id="welcomeOverlay" class="welcome-overlay" role="dialog" aria-label="Bem-vindo à Hivex" onclick="if(event.target===this)closeWelcome()">
-  <div class="welcome-card">
-    <button class="welcome-close" onclick="closeWelcome()" aria-label="Explorar o mapa">×</button>
-    <h1 class="welcome-title" data-i18n-html="lpHeroTitle">Encontre os melhores<br><span class="hero-accent">profissionais</span> de construção</h1>
-    <p class="welcome-sub" data-i18n="lpHeroSub">Peça orçamentos grátis a várias empresas, em minutos.</p>
-    <!-- sem números fixos: aparece quando o servidor disser quantas empresas há -->
-    <div class="welcome-proof" id="wProof" hidden>
-      <span><b id="wProofCompanies"></b> <span data-i18n="trustCompanies">empresas</span></span><span class="wp-dot">·</span>
-      <span><b id="wProofCountries"></b> <span data-i18n="proofCountries">países</span></span><span class="wp-dot">·</span>
-      <span><b>16</b> <span data-i18n="proofSpecialties">especialidades</span></span>
-    </div>
-    <form class="welcome-search" onsubmit="welcomeSearch();return false">
-      <input id="welcomeQuery" type="text" placeholder="Cidade, empresa ou atividade…" autocomplete="off"/>
-      <button type="submit" data-i18n="btnSearch">Pesquisar</button>
-    </form>
-    <div class="welcome-cats">
-      <button onclick="welcomeCat('estrutura_fundacao')"><i data-lucide="building-2" class="wc-ico" aria-hidden="true"></i><span data-i18n="legendEstrutura">Estrutura</span></button>
-      <button onclick="welcomeCat('instalacoes')"><i data-lucide="zap" class="wc-ico" aria-hidden="true"></i><span data-i18n="legendInstalacoes">Instalações</span></button>
-      <button onclick="welcomeCat('acabamentos')"><i data-lucide="paintbrush" class="wc-ico" aria-hidden="true"></i><span data-i18n="legendAcabamentos">Acabamentos</span></button>
-      <button onclick="welcomeCat('carpintaria')"><i data-lucide="hammer" class="wc-ico" aria-hidden="true"></i><span data-i18n="legendCarpintaria">Carpintaria</span></button>
-      <button onclick="welcomeCat('serralharia_metal')"><i data-lucide="wrench" class="wc-ico" aria-hidden="true"></i><span data-i18n="legendSerralharia">Serralharia</span></button>
-      <button onclick="welcomeCat('exterior_jardim')"><i data-lucide="leaf" class="wc-ico" aria-hidden="true"></i><span data-i18n="legendExterior">Exterior</span></button>
-      <button onclick="welcomeCat('projeto_gestao')"><i data-lucide="ruler" class="wc-ico" aria-hidden="true"></i><span data-i18n="legendProjeto">Projeto</span></button>
-      <button onclick="welcomeCat('chave_na_mao')"><i data-lucide="key-round" class="wc-ico" aria-hidden="true"></i><span data-i18n="legendChaveNaMao">Chave na Mão</span></button>
-    </div>
-    <div class="welcome-actions">
-      <button class="welcome-explore" onclick="closeWelcome()"><span data-i18n="welcomeExplore">Explorar o mapa</span> →</button>
-      <button class="welcome-register" onclick="welcomeRegister()" data-i18n="lpHeroRegisterCta">Criar conta grátis</button>
-    </div>
-    <div class="welcome-mk"><button type="button" class="auth-link" onclick="closeWelcome();openMkPublish()" data-i18n="mkWelcomeCta">Tem uma obra? Publique o trabalho e receba propostas →</button></div>
-    <div class="welcome-owner"><span data-i18n="authOwnerHint">Tem uma empresa?</span> <button type="button" class="auth-link" onclick="closeWelcome();startCompanyFlow()" data-i18n="welcomeOwnerCta">Apareça no mapa — registe ou reclame a sua ficha →</button></div>
-    <div class="welcome-trust"><span><i data-lucide="shield-check" class="wc-ico" aria-hidden="true"></i><span data-i18n="welcomeTrustMod">Alvará ou licença à vista na ficha</span></span><span><i data-lucide="lock" class="wc-ico" aria-hidden="true"></i>SSL</span><span><i data-lucide="send" class="wc-ico" aria-hidden="true"></i><span data-i18n="welcomeTrustEu">Pedir orçamentos é grátis</span></span></div>
-    <div class="welcome-links">
-      <a href="/?intro=1" onclick="openIntro();return false" data-i18n="introRever">Ver a casa a ser construída</a> ·
-      <a href="#legal/terms" onclick="openLegal('terms');return false" data-i18n="footerTerms">Termos de Serviço</a> ·
-      <a href="#legal/privacy" onclick="openLegal('privacy');return false" data-i18n="footerPrivacy">Política de Privacidade</a> ·
-      <a href="#legal/cookies" onclick="openLegal('cookies');return false" data-i18n="footerCookies">Cookies</a> ·
-      <a href="#legal/rgpd" onclick="openLegal('rgpd');return false" data-i18n="footerRgpd">RGPD</a>
-    </div>
-  </div>
-</div>
-<script>
-/* Pré-paint: visitas repetidas e deep links de empresa não veem o cartão de
-   boas-vindas (sem flash). Crawlers (sem localStorage) veem-no sempre. */
-(function () {
-  try {
-    var dl = /[?&](company|concurso|concursos|pedidos)=/.test(location.search) || /^\/c\//.test(location.pathname) || location.pathname === '/marketplace' || !!window.__hxConcurso;
-    if (dl || localStorage.getItem('hivex_bemvindo_visto')) {
-      var w = document.getElementById('welcomeOverlay');
-      if (w) w.style.display = 'none';
-    }
-  } catch (e) {}
-})();
-</script>
-
 <!-- ── STREET VIEW — Google panorama embedded in-site (keyless legacy embed) ── -->
 <div class="overlay" id="streetViewOverlay" onclick="if(event.target===this)closeStreetView()" role="dialog" aria-modal="true" aria-label="Vista de Rua">
   <div class="modal sv-modal">
@@ -1897,7 +1729,7 @@
     <div id="claimStep2" style="display:none">
       <p style="font-size:16px;color:var(--text-secondary)"><span data-i18n="claimSentTo">Código enviado para</span> <strong id="claimSentEmail"></strong></p>
       <div class="form-row" style="margin:14px 0">
-        <input type="text" id="claimCode" class="contact-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="______" style="text-align:center;font-size:30px;letter-spacing:12px;font-weight:800"/>
+        <input type="text" id="claimCode" class="contact-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="______" style="text-align:center;font-size:30px;letter-spacing:12px;font-weight:700"/>
       </div>
       <button class="btn-submit gf-btn" onclick="claimVerify(this)" data-i18n="claimVerifyBtn">Confirmar código</button>
     </div>
@@ -1929,20 +1761,20 @@
     <h2 id="rfqTitle" class="legal-title" data-i18n="rfqTitle">Pedir orçamentos</h2>
     <p style="font-size:16px;color:var(--text-secondary);line-height:1.55;margin-top:0" data-i18n="rfqIntro">Descreva o trabalho. Enviamos o pedido a um máximo de 10 empresas perto da obra, que respondem para o seu email.</p>
     <div class="form-row">
-      <label data-i18n="rfqSector">Área de atividade <span class="req">*</span></label>
+      <label for="rfqSector" data-i18n="rfqSector">Área de atividade <span class="req">*</span></label>
       <select id="rfqSector" class="contact-input"></select>
     </div>
     <div class="form-row">
-      <label data-i18n="rfqDesc">Descrição do trabalho <span class="req">*</span></label>
+      <label for="rfqDesc" data-i18n="rfqDesc">Descrição do trabalho <span class="req">*</span></label>
       <textarea id="rfqDesc" class="contact-input" rows="4" maxlength="2000" data-i18n-ph="rfqDescPh" placeholder="Ex.: Remodelação completa de casa de banho (~4 m²): substituição de loiças, azulejos e canalização."></textarea>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
       <div class="form-row">
-        <label data-i18n="rfqCity">Localidade <span class="req">*</span></label>
+        <label for="rfqCity" data-i18n="rfqCity">Localidade <span class="req">*</span></label>
         <input type="text" id="rfqCity" class="contact-input" placeholder="Ex.: Braga"/>
       </div>
       <div class="form-row">
-        <label data-i18n="rfqTimeline">Prazo desejado</label>
+        <label for="rfqTimeline" data-i18n="rfqTimeline">Prazo desejado</label>
         <select id="rfqTimeline" class="contact-input">
           <option value="Flexível" data-i18n="tlFlex">Flexível</option>
           <option value="Urgente" data-i18n="tlUrgent">Urgente</option>
@@ -1953,7 +1785,7 @@
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
       <div class="form-row">
-        <label data-i18n="rfqBudget">Orçamento indicativo</label>
+        <label for="rfqBudget" data-i18n="rfqBudget">Orçamento indicativo</label>
         <select id="rfqBudget" class="contact-input">
           <option value="" data-i18n="budNS">Ainda não sei</option>
           <option value="Até 1.000 €">Até 1.000 €</option>
@@ -1963,17 +1795,17 @@
         </select>
       </div>
       <div class="form-row">
-        <label data-i18n="rfqPhone">Telefone (opcional)</label>
+        <label for="rfqPhone" data-i18n="rfqPhone">Telefone (opcional)</label>
         <input type="tel" id="rfqPhone" class="contact-input" placeholder="9xx xxx xxx"/>
       </div>
     </div>
     <div id="rfqGuestFields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
       <div class="form-row">
-        <label data-i18n="contactYourName">O seu nome <span class="req">*</span></label>
+        <label for="rfqName" data-i18n="contactYourName">O seu nome <span class="req">*</span></label>
         <input type="text" id="rfqName" class="contact-input" autocomplete="name"/>
       </div>
       <div class="form-row">
-        <label data-i18n="rfqEmail">O seu email <span class="req">*</span></label>
+        <label for="rfqEmail" data-i18n="rfqEmail">O seu email <span class="req">*</span></label>
         <input type="email" id="rfqEmail" class="contact-input" autocomplete="email"/>
       </div>
     </div>
@@ -2037,17 +1869,17 @@
 <div class="overlay" id="forgotOverlay" onclick="if(event.target===this)closeForgotPassword()" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
   <div class="modal" style="width:420px">
     <button class="modal-close" onclick="closeForgotPassword()" aria-label="Fechar" style="position:absolute;top:14px;right:14px;background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer">×</button>
-    <h2 id="forgotTitle" style="font-size:20px;font-weight:800;margin:0 0 6px;color:var(--text)" data-i18n="forgotTitle">Recuperar palavra-passe</h2>
-    <p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.5" data-i18n="forgotBody">Indique o seu email e enviaremos um link para definir uma nova palavra-passe.</p>
+    <h2 id="forgotTitle" style="font-size:20px;font-weight:700;margin:0 0 6px;color:var(--text)" data-i18n="forgotTitle">Recuperar palavra-passe</h2>
+    <p style="font-size:15px;color:var(--muted);margin:0 0 16px;line-height:1.5" data-i18n="forgotBody">Indique o seu email e enviaremos um link para definir uma nova palavra-passe.</p>
     <form id="forgotForm" onsubmit="event.preventDefault();submitForgotPassword()" novalidate>
       <div class="form-row">
         <label for="forgotEmail">Email</label>
         <input type="email" id="forgotEmail" name="email" placeholder="email@exemplo.com" autocomplete="email" inputmode="email" required aria-required="true"/>
       </div>
-      <button type="submit" class="btn-submit" id="forgotSubmitBtn" style="width:100%;padding:11px;font-size:14px" data-i18n="forgotSend">Enviar link</button>
+      <button type="submit" class="btn-submit" id="forgotSubmitBtn" style="width:100%;padding:11px;font-size:16px" data-i18n="forgotSend">Enviar link</button>
     </form>
-    <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--muted)">
-      <button type="button" onclick="closeForgotPassword();openLogin()" style="background:none;border:0;color:var(--text);font-weight:700;cursor:pointer;font-family:inherit;font-size:12px" data-i18n="forgotBackLogin">Voltar a iniciar sessão</button>
+    <div style="text-align:center;margin-top:14px;font-size:15px;color:var(--muted)">
+      <button type="button" onclick="closeForgotPassword();openLogin()" style="background:none;border:0;color:var(--text);font-weight:700;cursor:pointer;font-family:inherit;font-size:15px" data-i18n="forgotBackLogin">Voltar a iniciar sessão</button>
     </div>
   </div>
 </div>
@@ -2055,8 +1887,8 @@
 <!-- Reset-password modal (opened via deep link #reset-password/<token>) -->
 <div class="overlay" id="resetOverlay" onclick="if(event.target===this)closeResetPassword()" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
   <div class="modal" style="width:420px">
-    <h2 id="resetTitle" style="font-size:20px;font-weight:800;margin:0 0 6px;color:var(--text)" data-i18n="resetTitle">Definir nova palavra-passe</h2>
-    <p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.5" data-i18n="resetBody">Escolha uma nova palavra-passe (mínimo 8 caracteres).</p>
+    <h2 id="resetTitle" style="font-size:20px;font-weight:700;margin:0 0 6px;color:var(--text)" data-i18n="resetTitle">Definir nova palavra-passe</h2>
+    <p style="font-size:15px;color:var(--muted);margin:0 0 16px;line-height:1.5" data-i18n="resetBody">Escolha uma nova palavra-passe (mínimo 8 caracteres).</p>
     <form id="resetForm" onsubmit="event.preventDefault();submitResetPassword()" novalidate>
       <input type="hidden" id="resetToken"/>
       <div class="form-row">
@@ -2069,7 +1901,7 @@
         </div>
         <div class="form-hint" data-i18n="min8Chars">Mínimo 8 caracteres.</div>
       </div>
-      <button type="submit" class="btn-submit" id="resetSubmitBtn" style="width:100%;padding:11px;font-size:14px" data-i18n="resetSubmit">Definir palavra-passe</button>
+      <button type="submit" class="btn-submit" id="resetSubmitBtn" style="width:100%;padding:11px;font-size:16px" data-i18n="resetSubmit">Definir palavra-passe</button>
     </form>
   </div>
 </div>
@@ -2078,8 +1910,8 @@
 <div class="overlay" id="changePasswordOverlay" onclick="if(event.target===this)closeChangePassword()" role="dialog" aria-modal="true" aria-labelledby="changePwdTitle">
   <div class="modal" style="width:420px">
     <button class="modal-close" onclick="closeChangePassword()" aria-label="Fechar" style="position:absolute;top:14px;right:14px;background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer">×</button>
-    <h2 id="changePwdTitle" style="font-size:20px;font-weight:800;margin:0 0 6px;color:var(--text)" data-i18n="changePwdTitle">Alterar palavra-passe</h2>
-    <p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.5" data-i18n="changePwdBody">Introduza a sua palavra-passe atual e depois a nova (mínimo 8 caracteres).</p>
+    <h2 id="changePwdTitle" style="font-size:20px;font-weight:700;margin:0 0 6px;color:var(--text)" data-i18n="changePwdTitle">Alterar palavra-passe</h2>
+    <p style="font-size:15px;color:var(--muted);margin:0 0 16px;line-height:1.5" data-i18n="changePwdBody">Introduza a sua palavra-passe atual e depois a nova (mínimo 8 caracteres).</p>
     <form id="changePwdForm" onsubmit="event.preventDefault();submitChangePassword()" novalidate>
       <div class="form-row">
         <label for="cpCurrent" data-i18n="changePwdCurrent">Palavra-passe atual</label>
@@ -2090,7 +1922,7 @@
         <input type="password" id="cpNew" autocomplete="new-password" minlength="8" required aria-required="true"/>
         <div class="form-hint" data-i18n="min8Chars">Mínimo 8 caracteres.</div>
       </div>
-      <button type="submit" class="btn-submit" id="cpSubmitBtn" style="width:100%;padding:11px;font-size:14px" data-i18n="changePwdSubmit">Alterar palavra-passe</button>
+      <button type="submit" class="btn-submit" id="cpSubmitBtn" style="width:100%;padding:11px;font-size:16px" data-i18n="changePwdSubmit">Alterar palavra-passe</button>
     </form>
   </div>
 </div>
@@ -2099,9 +1931,9 @@
 <div class="overlay" id="deleteAccountOverlay" onclick="if(event.target===this)closeDeleteAccount()" role="dialog" aria-modal="true" aria-labelledby="delAccTitle">
   <div class="modal" style="width:440px">
     <button class="modal-close" onclick="closeDeleteAccount()" aria-label="Fechar" style="position:absolute;top:14px;right:14px;background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer">×</button>
-    <h2 id="delAccTitle" style="font-size:20px;font-weight:800;margin:0 0 6px;color:#b91c1c" data-i18n="delAccTitle">Eliminar conta</h2>
+    <h2 id="delAccTitle" style="font-size:20px;font-weight:700;margin:0 0 6px;color:#b91c1c" data-i18n="delAccTitle">Eliminar conta</h2>
     <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px 14px;margin-bottom:14px">
-      <p style="font-size:13px;color:#7f1d1d;margin:0;line-height:1.5" data-i18n-html="delAccWarn">
+      <p style="font-size:15px;color:#7f1d1d;margin:0;line-height:1.5" data-i18n-html="delAccWarn">
         Esta ação é <strong>permanente</strong>. As suas avaliações e favoritos serão removidos. As empresas que registou permanecem na plataforma, mas sem dono associado.
       </p>
     </div>
@@ -2111,8 +1943,8 @@
         <input type="password" id="delAccPwd" autocomplete="current-password" aria-required="true"/>
       </div>
       <div style="display:flex;gap:8px">
-        <button type="button" class="btn-cancel" onclick="closeDeleteAccount()" style="flex:1;padding:11px;font-size:14px" data-i18n="btnCancel">Cancelar</button>
-        <button type="submit" class="btn-submit" id="delAccSubmitBtn" style="flex:1;padding:11px;font-size:14px;background:#dc2626" data-i18n="delAccSubmit">Eliminar definitivamente</button>
+        <button type="button" class="btn-cancel" onclick="closeDeleteAccount()" style="flex:1;padding:11px;font-size:16px" data-i18n="btnCancel">Cancelar</button>
+        <button type="submit" class="btn-submit" id="delAccSubmitBtn" style="flex:1;padding:11px;font-size:16px;background:#dc2626" data-i18n="delAccSubmit">Eliminar definitivamente</button>
       </div>
     </form>
   </div>
@@ -2122,37 +1954,28 @@
 <!-- ── RECOMENDAÇÕES: TOP 3 POR ÁREA ──────────────────────────────────── -->
 <div class="overlay" id="recsOverlay" onclick="if(event.target===this)closeRecs()" role="dialog" aria-modal="true" aria-labelledby="recsTitle">
   <div class="modal recs-modal">
-    <button class="modal-close" onclick="closeRecs()" aria-label="Fechar" style="position:absolute;top:14px;right:14px;background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer">×</button>
-    <h2 id="recsTitle" class="recs-h2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;color:var(--primary)"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg> <span data-i18n="recsTitle">Precisa de ajuda para encontrar as empresas certas?</span></h2>
-    <p class="recs-intro" data-i18n="recsIntro">Preencha o formulário e obtenha, em menos de 1 minuto, as empresas que melhor se adequam ao que procura.</p>
-    <div class="recs-sec-head"><span class="recs-step">1</span> <span data-i18n="recsLocationT">Localização</span></div>
+    <button type="button" class="modal-close" onclick="closeRecs()" aria-label="Fechar">×</button>
+    <h2 id="recsTitle" class="legal-title" data-i18n="recsTitle">Precisa de ajuda para encontrar as empresas certas?</h2>
+    <h3 data-i18n="recsLocationT">Localização</h3>
     <div class="recs-loc-row">
-      <button type="button" class="recs-btn-sec" onclick="recsUseGps()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg> <span data-i18n="recsUseGps">Usar a minha localização</span></button>
-      <input id="recsCity" class="recs-city" data-i18n-ph="recsCityPh" placeholder="ou escreve uma cidade…" onkeydown="if(event.key==='Enter'){event.preventDefault();recsGeocodeCity()}"/>
-      <button type="button" class="recs-btn-sec" onclick="recsGeocodeCity()" aria-label="Procurar cidade"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <button type="button" class="bt bt-sec recs-btn-sec" onclick="recsUseGps()" data-i18n="recsUseGps">Usar a minha localização</button>
+      <input id="recsCity" class="contact-input" data-i18n-ph="recsCityPh" placeholder="ou escreva uma cidade…" data-i18n-aria="recsLocationT" aria-label="Localização" onkeydown="if(event.key==='Enter'){event.preventDefault();recsGeocodeCity()}" onchange="recsGeocodeCity()"/>
     </div>
-    <div id="recsLocLabel" class="recs-loc-label"></div>
-    <div class="recs-radius-wrap">
-      <div class="recs-radius-top" data-i18n="recsRadius">Raio de procura</div>
-      <input type="range" id="recsRadius" min="5" max="200" step="5" value="50" oninput="document.getElementById('recsRadiusVal').textContent=this.value+' km';_recsOnRadius()"/>
-      <div class="recs-radius-under">
-        <span class="recs-r-end">5 km</span>
-        <b id="recsRadiusVal">50 km</b>
-        <span class="recs-r-end">200 km</span>
-      </div>
-    </div>
-    <div class="recs-sec-head"><span class="recs-step">2</span> <span data-i18n="recsAreas">Áreas de atividade</span> <span id="recsSelCount" class="recs-count"></span></div>
+    <div id="recsLocLabel" class="dp-nota"></div>
+    <label class="recs-radius" for="recsRadius"><span data-i18n="recsRadius">Raio</span><b id="recsRadiusVal">50 km</b></label>
+    <input type="range" id="recsRadius" min="5" max="200" step="5" value="50" oninput="document.getElementById('recsRadiusVal').textContent=this.value+' km';_recsOnRadius()"/>
+    <h3><span data-i18n="recsAreas">Áreas de atividade</span> <span id="recsSelCount"></span></h3>
     <div id="recsChips" class="recs-chips"></div>
-    <div id="recsSummary" class="recs-summary"></div>
-    <button class="btn-submit recs-go" onclick="recsRun()"><span data-i18n="recsGo">Recomendar empresas</span></button>
     <div id="recsResults" class="recs-results" aria-live="polite"></div>
+    <div class="jan-pe"><div id="recsSummary" class="dp-nota" role="status"></div>
+      <button type="button" class="bt bt-forte recs-go" onclick="recsRun()" data-i18n="recsGo">Recomendar empresas</button></div>
   </div>
 </div>
 
 <div class="overlay" id="favOverlay" onclick="if(event.target===this)closeMyFavourites()" role="dialog" aria-modal="true" aria-labelledby="favTitle">
   <div class="modal" style="width:620px;max-width:92vw">
     <button class="modal-close" onclick="closeMyFavourites()" aria-label="Fechar" style="position:absolute;top:14px;right:14px;background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer">×</button>
-    <h2 id="favTitle" style="font-size:20px;font-weight:800;margin:0 0 14px;color:var(--text)" data-i18n="favTitle">★ Empresas favoritas</h2>
+    <h2 id="favTitle" style="font-size:20px;font-weight:700;margin:0 0 14px;color:var(--text)" data-i18n="favTitle">★ Empresas favoritas</h2>
     <div id="favBody" class="mini-list"></div>
   </div>
 </div>
@@ -2184,7 +2007,7 @@
   <div class="cookie-banner-inner">
     <div class="cookie-banner-text">
       <strong class="cookie-title"><i data-lucide="cookie" aria-hidden="true"></i><span data-i18n="cookieTitle">Privacidade e cookies</span></strong>
-      <span data-i18n="cookieBody">Usamos cookies estritamente necessários para o funcionamento da plataforma (autenticação e preferência de idioma). Cookies analíticos só são ativados se aceitar.</span>
+      <span data-i18n="cookieBody">Cookies necessários para iniciar sessão e idioma. Cookies de publicidade (Google) só com a sua autorização. Sem cookies de analítica — apenas contadores anónimos.</span>
       <a href="#legal/cookies" onclick="openLegal('cookies');return false" data-i18n="cookieMore">Saber mais</a>
     </div>
     <div class="cookie-banner-actions">
@@ -2199,7 +2022,7 @@
      vetoriais OpenFreeMap sem chave, clustering nativo e 3D) entra nesta fila
      pelo <head>, e só nos computadores (ver hx-sem-mapa). -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v391.js"></script>
+<script defer src="app.v392.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->
