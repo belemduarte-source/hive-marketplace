@@ -137,8 +137,12 @@ async function resultados(q, COLS) {
   const f = await montarOnde(q);
   const n = Math.round(num(q.n, 0, 100) ?? 10), de = Math.round(num(q.de, 0, 100000) ?? 0);
   const onde = f.onde.join(' AND ');
+  const conta = pool.query(`SELECT COUNT(*)::int AS n FROM companies WHERE ${onde}`, f.params);
+  // Um texto que não existe em lado nenhum: contar é rápido, mas ordenar por
+  // distância percorria o catálogo todo à procura. Conta-se primeiro.
+  if (q.q && n && !(await conta).rows[0].n) return { total: 0, rows: [] };
   const [t, r] = await Promise.all([
-    pool.query(`SELECT COUNT(*)::int AS n FROM companies WHERE ${onde}`, f.params),
+    conta,
     n ? pool.query(
       `SELECT ${COLS}${f.dist ? `, round((${f.dist})::numeric, 2)::float8 AS km` : ''}
          FROM companies WHERE ${onde} ORDER BY ${ordenar(q, f.dist)} LIMIT ${n} OFFSET ${de}`, f.params)

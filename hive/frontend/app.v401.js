@@ -7,7 +7,7 @@ const translations = {
     pfVer30:"Últimos 30 dias: {v} visitas à ficha, {s} cliques no site, {c} contactos", pfMsgs:"Mensagens", pfStats:"Estatísticas", pfDest:"Destacar", recsOrdem:"Por ordem de distância, ficha completa e avaliações", recsCmpN:"Comparar estas empresas", cmpAval:"Avaliações", cmpResp:"Tempo de resposta", cmpDist:"Distância", cmpLocal:"Localidade", cmpAlv:"Alvará ou licença", cmpVerif:"Empresa verificada", cmpSim:"Sim", cmpAtiv:"Atividade", cmpCont:"Contactos", cmpEsp:"Especialidades", cmpMelhor:"Melhor", cmpEmpate:"Estas empresas estão empatadas nos critérios principais. Veja as fichas para os detalhes.", favVazio:"Ainda não guardou nenhuma empresa", favVazioSub:"Toque no coração de uma empresa para a guardar aqui.", estAprov:"Aprovada", estPend:"A aguardar aprovação", estRej:"Rejeitada",
     dpMoreAcoes:"Mais",
     dpMsg:"Mensagem", dpMais:"Mais ações", dpRua:"Vista de rua", dpEdit:"Editar", dpSemAval:"Ainda sem avaliações", dpEscAval:"Escrever avaliação", dpFotos:"Trabalhos feitos", dpEstrelas:"{n} de 5",
-    iniSub:"Escolha uma área ou pesquise entre {n} empresas.", ordenar:"Ordenar", ordPerto:"Mais perto", ordFicha:"Mais completas", ccComTel:"Com telefone", ccComSite:"Com site", ccVerTel:"Ver telefone", ccMostrar:"Mostrar", ccTodos:"Todos", ccQualquer:"Qualquer", colNoMapa:"{n} empresas no mapa", rfqFrase:"Descreva o trabalho uma vez e peça orçamento a várias empresas.", rfqVarias:"Pedir a várias",
+    iniSub:"Escolha uma área ou pesquise entre {n} empresas.", ordenar:"Ordenar", ordPerto:"Mais perto", ordFicha:"Mais completas", ccComTel:"Com telefone", ccComSite:"Com site", ccAlvara:"Alvará", ccTel:"Telefone", ccSite:"Site", colTodas:"Todas nesta zona", ccVerTel:"Ver telefone", ccMostrar:"Mostrar", ccQualquer:"Qualquer", colNoMapa:"{n} empresas no mapa", rfqFrase:"Descreva o trabalho uma vez e peça orçamento a várias empresas.", rfqVarias:"Pedir a várias",
     pqOque:"O que precisa?", pqOquePh:"Serviço ou empresa", pqOndePh:"Cidade ou vila", pqPaises:"Países", arEscolha:"Ou escolha uma área", arTudo:"Tudo em {x}", ccServ:"Serviço", ccServN:"{n} serviços", smMudar:"Mudar a pesquisa",
     pqRetirar:"Retirar {x}", pqMais:"{x} e mais {n}", pqTodos:"Todos os serviços", colEmpresas:"Empresas", colPerto:"{s} perto de {x}", colPertoSi:"{s} perto de si", colZona:"{n} empresas nesta zona do mapa", colZona1:"1 empresa nesta zona do mapa", colLonge:"Nenhuma nesta zona do mapa. Estas são as mais próximas", iniAjuda:"Não sabe quem escolher? Responda a 3 perguntas", favGuardar:"Guardar",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
@@ -641,7 +641,7 @@ const translations = {
     tnVatIncl:'IVA incluído',
     tnVatPlus:'Acresce IVA',
     // ── UI coverage additions (view toggle, modals, detail, register, account) ──
-    viewMap:"Mapa", viewList:"Lista", resultCompany:"empresa", resultCompanies:"empresas",
+    viewMap:"Mapa", viewList:"Lista", mapaMais:"Aproximar", mapaMenos:"Afastar", miniMais:"e mais {n}", miniAproxima:"Clique para aproximar", resultCompany:"empresa", resultCompanies:"empresas",
     profileTitle:"O Meu Perfil",
     contactTitle:"Enviar Mensagem", contactSub:"A sua mensagem será entregue directamente à empresa",
     contactMsgLabel:"Mensagem", contactMsgPh:"Olá! Gostaria de solicitar informações sobre os vossos serviços...",
@@ -1057,7 +1057,7 @@ const translations = {
     pfVer30:"Last 30 days: {v} page views, {s} website clicks, {c} contacts", pfMsgs:"Messages", pfStats:"Statistics", pfDest:"Feature", recsOrdem:"Ranked by distance, complete listing and reviews", recsCmpN:"Compare these companies", cmpAval:"Reviews", cmpResp:"Response time", cmpDist:"Distance", cmpLocal:"Town", cmpAlv:"Licence", cmpVerif:"Verified company", cmpSim:"Yes", cmpAtiv:"Trade", cmpCont:"Contact", cmpEsp:"Specialties", cmpMelhor:"Best", cmpEmpate:"These companies are level on the main criteria. Open each listing for the details.", favVazio:"You have not saved any companies yet", favVazioSub:"Tap the heart on a company to save it here.", estAprov:"Approved", estPend:"Awaiting approval", estRej:"Rejected",
     dpMoreAcoes:"More",
     dpMsg:"Message", dpMais:"More actions", dpRua:"Street View", dpEdit:"Edit", dpSemAval:"No reviews yet", dpEscAval:"Write a review", dpFotos:"Past work", dpEstrelas:"{n} of 5",
-    iniSub:"Pick a category or search {n} companies.", ordenar:"Sort", ordPerto:"Nearest", ordFicha:"Most complete", ccComTel:"With phone", ccComSite:"With website", ccVerTel:"Show phone", ccMostrar:"Show", ccTodos:"All", ccQualquer:"Any", colNoMapa:"{n} companies on the map", rfqFrase:"Describe the job once and ask several companies for a quote.", rfqVarias:"Ask several",
+    iniSub:"Pick a category or search {n} companies.", ordenar:"Sort", ordPerto:"Nearest", ordFicha:"Most complete", ccComTel:"With phone", ccComSite:"With website", ccAlvara:"Licence", ccTel:"Phone", ccSite:"Website", colTodas:"All in this area", ccVerTel:"Show phone", ccMostrar:"Show", ccQualquer:"Any", colNoMapa:"{n} companies on the map", rfqFrase:"Describe the job once and ask several companies for a quote.", rfqVarias:"Ask several",
     pqOque:"What do you need?", pqOquePh:"Service or company", pqOndePh:"Town or city", pqPaises:"Countries", arEscolha:"Or pick a category", arTudo:"Everything in {x}", ccServ:"Service", ccServN:"{n} services", smMudar:"Change search",
     pqRetirar:"Remove {x}", pqMais:"{x} and {n} more", pqTodos:"All services", colEmpresas:"Companies", colPerto:"{s} near {x}", colPertoSi:"{s} near you", colZona:"{n} companies in this map area", colZona1:"1 company in this map area", colLonge:"None in this map area. These are the closest", iniAjuda:"Not sure who to choose? Answer 3 questions", favGuardar:"Save",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
@@ -1691,7 +1691,7 @@ const translations = {
     tnVatIncl:'VAT included',
     tnVatPlus:'Plus VAT',
     // ── UI coverage additions ──
-    viewMap:"Map", viewList:"List", resultCompany:"company", resultCompanies:"companies",
+    viewMap:"Map", viewList:"List", mapaMais:"Zoom in", mapaMenos:"Zoom out", miniMais:"and {n} more", miniAproxima:"Click to zoom in", resultCompany:"company", resultCompanies:"companies",
     profileTitle:"My Profile",
     contactTitle:"Send Message", contactSub:"Your message will be delivered directly to the company",
     contactMsgLabel:"Message", contactMsgPh:"Hello! I'd like to request information about your services...",
@@ -2098,7 +2098,7 @@ const translations = {
     pfVer30:"30 derniers jours : {v} vues, {s} clics vers le site, {c} contacts", pfMsgs:"Messages", pfStats:"Statistiques", pfDest:"Mettre en avant", recsOrdem:"Classées par distance, fiche complète et avis", recsCmpN:"Comparer ces entreprises", cmpAval:"Avis", cmpResp:"Temps de réponse", cmpDist:"Distance", cmpLocal:"Localité", cmpAlv:"Licence", cmpVerif:"Entreprise vérifiée", cmpSim:"Oui", cmpAtiv:"Activité", cmpCont:"Contact", cmpEsp:"Spécialités", cmpMelhor:"Meilleur", cmpEmpate:"Ces entreprises sont à égalité sur les critères principaux. Consultez les fiches pour plus de détails.", favVazio:"Vous n’avez encore enregistré aucune entreprise", favVazioSub:"Touchez le cœur d’une entreprise pour l’enregistrer ici.", estAprov:"Approuvée", estPend:"En attente d’approbation", estRej:"Refusée",
     dpMoreAcoes:"Plus",
     dpMsg:"Message", dpMais:"Plus d’actions", dpRua:"Vue de la rue", dpEdit:"Modifier", dpSemAval:"Pas encore d’avis", dpEscAval:"Écrire un avis", dpFotos:"Réalisations", dpEstrelas:"{n} sur 5",
-    iniSub:"Choisissez un domaine ou cherchez parmi {n} entreprises.", ordenar:"Trier", ordPerto:"Plus proches", ordFicha:"Plus complètes", ccComTel:"Avec téléphone", ccComSite:"Avec site", ccVerTel:"Voir le numéro", ccMostrar:"Afficher", ccTodos:"Tous", ccQualquer:"Toutes", colNoMapa:"{n} entreprises sur la carte", rfqFrase:"Décrivez les travaux une seule fois et demandez un devis à plusieurs entreprises.", rfqVarias:"Demander à plusieurs",
+    iniSub:"Choisissez un domaine ou cherchez parmi {n} entreprises.", ordenar:"Trier", ordPerto:"Plus proches", ordFicha:"Plus complètes", ccComTel:"Avec téléphone", ccComSite:"Avec site", ccAlvara:"Licence", ccTel:"Téléphone", ccSite:"Site web", colTodas:"Toutes dans cette zone", ccVerTel:"Voir le numéro", ccMostrar:"Afficher", ccQualquer:"Toutes", colNoMapa:"{n} entreprises sur la carte", rfqFrase:"Décrivez les travaux une seule fois et demandez un devis à plusieurs entreprises.", rfqVarias:"Demander à plusieurs",
     pqOque:"De quoi avez-vous besoin ?", pqOquePh:"Service ou entreprise", pqOndePh:"Ville ou village", pqPaises:"Pays", arEscolha:"Ou choisissez un domaine", arTudo:"Tout dans {x}", ccServ:"Service", ccServN:"{n} services", smMudar:"Modifier la recherche",
     pqRetirar:"Retirer {x}", pqMais:"{x} et {n} autres", pqTodos:"Tous les services", colEmpresas:"Entreprises", colPerto:"{s} près de {x}", colPertoSi:"{s} près de vous", colZona:"{n} entreprises dans cette zone de la carte", colZona1:"1 entreprise dans cette zone de la carte", colLonge:"Aucune dans cette zone. Voici les plus proches", iniAjuda:"Vous hésitez ? Répondez à 3 questions", favGuardar:"Enregistrer",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
@@ -2732,7 +2732,7 @@ const translations = {
     tnVatIncl:'TVA incluse',
     tnVatPlus:'TVA en sus',
     // ── UI coverage additions ──
-    viewMap:"Carte", viewList:"Liste", resultCompany:"entreprise", resultCompanies:"entreprises",
+    viewMap:"Carte", viewList:"Liste", mapaMais:"Zoom avant", mapaMenos:"Zoom arrière", miniMais:"et {n} de plus", miniAproxima:"Cliquez pour zoomer", resultCompany:"entreprise", resultCompanies:"entreprises",
     profileTitle:"Mon profil",
     contactTitle:"Envoyer un message", contactSub:"Votre message sera transmis directement à l'entreprise",
     contactMsgLabel:"Message", contactMsgPh:"Bonjour ! Je souhaiterais obtenir des informations sur vos services...",
@@ -3143,7 +3143,7 @@ const translations = {
     pfVer30:"Últimos 30 días: {v} visitas a la ficha, {s} clics en la web, {c} contactos", pfMsgs:"Mensajes", pfStats:"Estadísticas", pfDest:"Destacar", recsOrdem:"Por orden de distancia, ficha completa y valoraciones", recsCmpN:"Comparar estas empresas", cmpAval:"Valoraciones", cmpResp:"Tiempo de respuesta", cmpDist:"Distancia", cmpLocal:"Localidad", cmpAlv:"Licencia", cmpVerif:"Empresa verificada", cmpSim:"Sí", cmpAtiv:"Actividad", cmpCont:"Contacto", cmpEsp:"Especialidades", cmpMelhor:"Mejor", cmpEmpate:"Estas empresas están empatadas en los criterios principales. Consulte las fichas para más detalles.", favVazio:"Aún no ha guardado ninguna empresa", favVazioSub:"Toque el corazón de una empresa para guardarla aquí.", estAprov:"Aprobada", estPend:"Pendiente de aprobación", estRej:"Rechazada",
     dpMoreAcoes:"Más",
     dpMsg:"Mensaje", dpMais:"Más acciones", dpRua:"Vista de calle", dpEdit:"Editar", dpSemAval:"Aún sin valoraciones", dpEscAval:"Escribir valoración", dpFotos:"Trabajos realizados", dpEstrelas:"{n} de 5",
-    iniSub:"Elija un área o busque entre {n} empresas.", ordenar:"Ordenar", ordPerto:"Más cercanas", ordFicha:"Más completas", ccComTel:"Con teléfono", ccComSite:"Con web", ccVerTel:"Ver teléfono", ccMostrar:"Mostrar", ccTodos:"Todos", ccQualquer:"Cualquiera", colNoMapa:"{n} empresas en el mapa", rfqFrase:"Describa el trabajo una vez y pida presupuesto a varias empresas.", rfqVarias:"Pedir a varias",
+    iniSub:"Elija un área o busque entre {n} empresas.", ordenar:"Ordenar", ordPerto:"Más cercanas", ordFicha:"Más completas", ccComTel:"Con teléfono", ccComSite:"Con web", ccAlvara:"Licencia", ccTel:"Teléfono", ccSite:"Web", colTodas:"Todas en esta zona", ccVerTel:"Ver teléfono", ccMostrar:"Mostrar", ccQualquer:"Cualquiera", colNoMapa:"{n} empresas en el mapa", rfqFrase:"Describa el trabajo una vez y pida presupuesto a varias empresas.", rfqVarias:"Pedir a varias",
     pqOque:"¿Qué necesita?", pqOquePh:"Servicio o empresa", pqOndePh:"Ciudad o pueblo", pqPaises:"Países", arEscolha:"O elija un área", arTudo:"Todo en {x}", ccServ:"Servicio", ccServN:"{n} servicios", smMudar:"Cambiar la búsqueda",
     pqRetirar:"Quitar {x}", pqMais:"{x} y {n} más", pqTodos:"Todos los servicios", colEmpresas:"Empresas", colPerto:"{s} cerca de {x}", colPertoSi:"{s} cerca de usted", colZona:"{n} empresas en esta zona del mapa", colZona1:"1 empresa en esta zona del mapa", colLonge:"Ninguna en esta zona. Estas son las más cercanas", iniAjuda:"¿No sabe a quién elegir? Responda a 3 preguntas", favGuardar:"Guardar",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
@@ -3777,7 +3777,7 @@ const translations = {
     tnVatIncl:'IVA incluido',
     tnVatPlus:'Más IVA',
     // ── UI coverage additions ──
-    viewMap:"Mapa", viewList:"Lista", resultCompany:"empresa", resultCompanies:"empresas",
+    viewMap:"Mapa", viewList:"Lista", mapaMais:"Acercar", mapaMenos:"Alejar", miniMais:"y {n} más", miniAproxima:"Haga clic para acercar", resultCompany:"empresa", resultCompanies:"empresas",
     profileTitle:"Mi perfil",
     contactTitle:"Enviar mensaje", contactSub:"Tu mensaje se entregará directamente a la empresa",
     contactMsgLabel:"Mensaje", contactMsgPh:"¡Hola! Me gustaría solicitar información sobre vuestros servicios...",
@@ -4180,7 +4180,7 @@ const translations = {
     pfVer30:"Letzte 30 Tage: {v} Aufrufe, {s} Website-Klicks, {c} Kontakte", pfMsgs:"Nachrichten", pfStats:"Statistik", pfDest:"Hervorheben", recsOrdem:"Nach Entfernung, vollständigem Eintrag und Bewertungen", recsCmpN:"Diese Unternehmen vergleichen", cmpAval:"Bewertungen", cmpResp:"Antwortzeit", cmpDist:"Entfernung", cmpLocal:"Ort", cmpAlv:"Lizenz", cmpVerif:"Geprüftes Unternehmen", cmpSim:"Ja", cmpAtiv:"Gewerk", cmpCont:"Kontakt", cmpEsp:"Fachgebiete", cmpMelhor:"Beste", cmpEmpate:"Diese Unternehmen liegen in den Hauptkriterien gleichauf. Details finden Sie in den Einträgen.", favVazio:"Sie haben noch keine Unternehmen gespeichert", favVazioSub:"Tippen Sie auf das Herz eines Unternehmens, um es hier zu speichern.", estAprov:"Freigegeben", estPend:"Wartet auf Freigabe", estRej:"Abgelehnt",
     dpMoreAcoes:"Mehr",
     dpMsg:"Nachricht", dpMais:"Weitere Aktionen", dpRua:"Straßenansicht", dpEdit:"Bearbeiten", dpSemAval:"Noch keine Bewertungen", dpEscAval:"Bewertung schreiben", dpFotos:"Referenzen", dpEstrelas:"{n} von 5",
-    iniSub:"Wählen Sie einen Bereich oder suchen Sie in {n} Unternehmen.", ordenar:"Sortieren", ordPerto:"Am nächsten", ordFicha:"Vollständigste", ccComTel:"Mit Telefon", ccComSite:"Mit Website", ccVerTel:"Telefon", ccMostrar:"Anzeigen", ccTodos:"Alle", ccQualquer:"Beliebig", colNoMapa:"{n} Unternehmen auf der Karte", rfqFrase:"Beschreiben Sie die Arbeit einmal und fragen Sie mehrere Unternehmen an.", rfqVarias:"Mehrere anfragen",
+    iniSub:"Wählen Sie einen Bereich oder suchen Sie in {n} Unternehmen.", ordenar:"Sortieren", ordPerto:"Am nächsten", ordFicha:"Vollständigste", ccComTel:"Mit Telefon", ccComSite:"Mit Website", ccAlvara:"Lizenz", ccTel:"Telefon", ccSite:"Website", colTodas:"Alle in diesem Gebiet", ccVerTel:"Telefon", ccMostrar:"Anzeigen", ccQualquer:"Beliebig", colNoMapa:"{n} Unternehmen auf der Karte", rfqFrase:"Beschreiben Sie die Arbeit einmal und fragen Sie mehrere Unternehmen an.", rfqVarias:"Mehrere anfragen",
     pqOque:"Was brauchen Sie?", pqOquePh:"Dienst oder Firma", pqOndePh:"Stadt oder Ort", pqPaises:"Länder", arEscolha:"Oder Bereich wählen", arTudo:"Alles in {x}", ccServ:"Leistung", ccServN:"{n} Leistungen", smMudar:"Suche ändern",
     pqRetirar:"{x} entfernen", pqMais:"{x} und {n} weitere", pqTodos:"Alle Leistungen", colEmpresas:"Unternehmen", colPerto:"{s} in der Nähe von {x}", colPertoSi:"{s} in Ihrer Nähe", colZona:"{n} Unternehmen in diesem Kartenausschnitt", colZona1:"1 Unternehmen in diesem Kartenausschnitt", colLonge:"Keine in diesem Ausschnitt. Das sind die nächsten", iniAjuda:"Unsicher? Beantworten Sie 3 Fragen", favGuardar:"Merken",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
@@ -4814,7 +4814,7 @@ const translations = {
     tnVatIncl:'inkl. MwSt.',
     tnVatPlus:'zzgl. MwSt.',
     // ── UI coverage additions ──
-    viewMap:"Karte", viewList:"Liste", resultCompany:"Unternehmen", resultCompanies:"Unternehmen",
+    viewMap:"Karte", viewList:"Liste", mapaMais:"Vergrößern", mapaMenos:"Verkleinern", miniMais:"und {n} weitere", miniAproxima:"Zum Vergrößern klicken", resultCompany:"Unternehmen", resultCompanies:"Unternehmen",
     profileTitle:"Mein Profil",
     contactTitle:"Nachricht senden", contactSub:"Ihre Nachricht wird direkt an das Unternehmen übermittelt",
     contactMsgLabel:"Nachricht", contactMsgPh:"Hallo! Ich hätte gerne Informationen zu Ihren Leistungen...",
@@ -6315,6 +6315,8 @@ function setLanguage(lang) {
   if (mobileCode) mobileCode.textContent = codes[lang];
   const navLangCode = document.getElementById('navLangCode');
   if (navLangCode) navLangCode.textContent = codes[lang];
+
+  try { _hxPinta(); } catch (_) {}   // as terras do mapa também mudam de língua
 
   // Highlight active option
   document.querySelectorAll('.lang-opt').forEach(opt => {
@@ -7892,8 +7894,15 @@ let radiusCircle = null;
 // -1 nível. O adaptador expõe SEMPRE o zoom Leaflet — vistas guardadas em
 // localStorage, deep links e todas as constantes do ficheiro continuam válidas.
 const _Z_OFF = 1;
-const HX_STYLE_LIGHT = 'https://tiles.openfreemap.org/styles/liberty';
-const HX_STYLE_DARK  = 'https://tiles.openfreemap.org/styles/dark';
+// Um fundo calmo, sem lojas nem paragens, com as cores da Hivex (_hxPinta): no
+// mapa só as empresas têm cor.
+const HX_STYLE = 'https://tiles.openfreemap.org/styles/positron';
+const HX_CORES = {
+  claro: { terra: '#f1f4f8', casas: '#e9edf3', verde: '#dcebdc', mata: '#d6e7d6', agua: '#b9d3ec', rio: '#a5c5e4', predio: '#e0e5ec', predioL: '#cfd6e0',
+    rua: '#ffffff', ruaB: '#cdd6e1', auto: '#ffffff', autoB: '#aebbcb', linha: '#c5cdd8', frente: '#8494a8', letra: '#1f2d40', fraca: '#5b6b80', agualetra: '#41688f', halo: '#ffffff', nome: '#1e3a8a' },
+  escuro: { terra: '#172033', casas: '#1b263b', verde: '#1a3034', mata: '#193033', agua: '#0c1526', rio: '#0c1526', predio: '#222e45', predioL: '#2c3a55',
+    rua: '#33425c', ruaB: '#0f1828', auto: '#47597a', autoB: '#0f1828', linha: '#2b3850', frente: '#64748b', letra: '#dbe4f0', fraca: '#9fb0c6', agualetra: '#7f9cc4', halo: '#111a2b', nome: '#dbe7ff' },
+};
 const _hxDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
 // Call sites passam [lat,lng] (arrays) e esperam {lat,lng} dos getters.
 const _toLL = (p) => Array.isArray(p) ? { lat: +p[0], lng: +p[1] } : { lat: +p.lat, lng: +p.lng };
@@ -7947,7 +7956,7 @@ class HxMap {
       if (ll.lat < s) s = ll.lat; if (ll.lat > n) n = ll.lat;
       if (ll.lng < w) w = ll.lng; if (ll.lng > e) e = ll.lng; });
     if (s > n) return this;
-    const pad = (opts && opts.padding) ? (Array.isArray(opts.padding) ? opts.padding[0] : opts.padding) : 40;
+    const pad = (opts && opts.padding) ? (Array.isArray(opts.padding) ? opts.padding[0] : opts.padding) : 40;   // número ou { top, right, bottom, left }
     this._ml.fitBounds([[w, s], [e, n]], { padding: pad,
       maxZoom: (opts && opts.maxZoom != null) ? this._z(opts.maxZoom) : undefined, duration: 800 });
     return this;
@@ -8003,8 +8012,14 @@ class HxMarker {
     });
     // pin ↔ cartão da coluna do mapa (_ccPinSobre): só ao entrar/sair do pin
     if (this._cid != null) {
-      el.addEventListener('mouseenter', () => { try { _ccPinSobre(this._cid, true); } catch (_) {} });
-      el.addEventListener('mouseleave', () => { try { _ccPinSobre(this._cid, false); } catch (_) {} });
+      const abre = () => {
+        try { _ccPinSobre(this._cid, true); } catch (_) {}
+        const c = companies.find(x => Number(x.id) === Number(this._cid)), off = this._offset;
+        if (c && this._cid !== window._hxPinSel) _miniAbre(map._ml.unproject(map._ml.project(this._ll).add({ x: off[0], y: off[1] })), c.id, () => _miniEmpresa(c), 46 * (parseFloat(map.getContainer().style.getPropertyValue('--pinScale')) || 1));
+      };
+      el.addEventListener('mouseenter', abre);
+      el.addEventListener('mouseleave', () => { _miniFecha(); try { _ccPinSobre(this._cid, false); } catch (_) {} });
+      el.addEventListener('click', _miniFecha, true);
     }
     return el;
   }
@@ -8044,7 +8059,7 @@ class HxCircle {
     const ll = _toLL(latlng);
     this._c = [ll.lng, ll.lat];
     this._r = (opts && opts.radius) || 50000;
-    this._fillOp = 0.08; this._lineOp = 1;
+    this._fillOp = 0.05; this._lineOp = 1;
   }
   addTo() { return this; }
   _poly() {
@@ -8100,15 +8115,23 @@ if (_semMapa()) {
   // (o LCP no PSI) e o LCP recomeçava já depois do bundle.
   const _ml = new maplibregl.Map({
     container: 'map',
-    style: _hxDark() ? HX_STYLE_DARK : HX_STYLE_LIGHT,
+    style: HX_STYLE,
     center: [PORTUGAL_CENTER[1], PORTUGAL_CENTER[0]],
     zoom: 7 - _Z_OFF,
     minZoom: 2 - _Z_OFF,          // vista mundial; não deixa afastar mais que isso
     maxZoom: 19 - _Z_OFF,
     maxPitch: 60,
-    attributionControl: { compact: true },
+    attributionControl: false,
   });
-  _ml.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+  _ml.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
+  _ml.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+  // a minha localização, + e −: um só grupo, no mesmo canto
+  try {
+    const g = _ml.getContainer().querySelector('.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group'), eu = document.getElementById('btnMyLocation');
+    if (eu) g.prepend(eu);
+    [['.maplibregl-ctrl-zoom-in', 'mapaMais'], ['.maplibregl-ctrl-zoom-out', 'mapaMenos']].forEach(([q, k]) => { const b = g.querySelector(q); b.dataset.i18nTitle = b.dataset.i18nAria = k; b.title = t(k); b.setAttribute('aria-label', t(k)); });
+    _i18nCache.dirty = true;
+  } catch (_) {}
   // Nunca deixar um tile/glyph falhado rebentar como erro não tratado na consola.
   _ml.on('error', (ev) => { try { console.warn('map:', ev && ev.error && ev.error.message); } catch (_) {} });
   map = new HxMap(_ml);
@@ -8130,6 +8153,7 @@ if (_semMapa()) {
   // Gesto do utilizador (arrastar, roda, pinça, botões +/−, teclado, balão de
   // cluster) com a ficha aberta: ao fechá-la a câmara fica onde ele a deixou.
   _ml.on('movestart', (e) => {
+    _miniFecha();
     if (!e || !e.originalEvent) return;
     _geoMexeu = true;   // quem já anda a ver o mapa não é levado para a sua localização
     if (window._vistaAntesFicha) window._vistaAntesFicha.mexeu = true;
@@ -8266,10 +8290,10 @@ function createMarkerIcon(c) {
   // acts as the location "tip"). Border is simulated by a slightly larger hex
   // behind the coloured one; drop-shadow respects the clip-path.
   const hex = 'polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)';
-  const borderColor = featured ? '#f59e0b' : '#ffffff';
+  const borderColor = featured ? '#f59e0b' : c.logo ? '#1e3a8a' : '#ffffff';
   // HTML do pin (hexágono com logo/monograma). O adaptador MapLibre cria o
   // elemento DOM a partir disto apenas quando o pin fica visível no viewport.
-  icon = `<div class="hx-pin" style="width:40px;height:42px;position:relative;cursor:pointer;filter:drop-shadow(0 3px 5px ${glow})${featured ? ' drop-shadow(0 0 2px rgba(245,158,11,.9))' : ''}">${featuredBadge}<div style="position:absolute;inset:0;background:${borderColor};clip-path:${hex}"></div><div style="position:absolute;inset:3px;background:${bg};clip-path:${hex};display:flex;align-items:center;justify-content:center;overflow:hidden">${c.logo ? `<img src="${_logoUrl(c.logo, 96)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"/>` : `<span style="font-size:12px;font-weight:700;color:#fff;letter-spacing:.3px;display:block;line-height:1;font-family:inherit">${mono}</span>`}</div></div>`;
+  icon = `<div class="hx-pin${c.logo ? ' hx-logo' : ''}" style="width:40px;height:42px;position:relative;cursor:pointer;filter:drop-shadow(0 3px 5px ${glow})${featured ? ' drop-shadow(0 0 2px rgba(245,158,11,.9))' : ''}">${featuredBadge}<div style="position:absolute;inset:0;background:${borderColor};clip-path:${hex}"></div><div style="position:absolute;inset:3px;background:${c.logo ? '#fff' : bg};clip-path:${hex};display:flex;align-items:center;justify-content:center;overflow:hidden">${c.logo ? `<img src="${_logoUrl(c.logo, 96)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"/>` : `<span style="font-size:12px;font-weight:700;color:#fff;letter-spacing:.3px;display:block;line-height:1;font-family:inherit">${mono}</span>`}</div></div>`;
   _markerIconCache.set(key, icon);
   return icon;
 }
@@ -8321,13 +8345,46 @@ function _hxApplyClusterData() {
 
 // Fontes/camadas custom: entram no arranque e RE-entram a cada troca de estilo
 // (claro/escuro), porque setStyle limpa tudo o que não é do estilo base.
+// As cores do fundo e os nomes das terras na língua do site ("Lisboa", não "Lisbon")
+function _hxPinta() {
+  if (!map) return;
+  const ml = map._ml, k = HX_CORES[_hxDark() ? 'escuro' : 'claro'];
+  let camadas = [];
+  try { camadas = ml.getStyle().layers || []; } catch (_) { return; }
+  const p = (id, prop, v) => { try { ml.setPaintProperty(id, prop, v); } catch (_) {} };
+  // "Freguesia de Aldoar" lê-se "Aldoar"
+  const inteiro = ['coalesce', ['get', 'name:' + currentLang], ['get', 'name:latin'], ['get', 'name'], ''];
+  const nome = ['let', 'n', inteiro, ['case', ['==', ['slice', ['var', 'n'], 0, 11], 'Freguesia d'],
+    ['slice', ['var', 'n'], ['case', ['==', ['slice', ['var', 'n'], 12, 13], ' '], 13, 14]], ['var', 'n']]];
+  const fundos = { background: k.terra, park: k.verde, water: k.agua, landuse_residential: k.casas, landcover_wood: k.mata, road_area_pier: k.terra, 'aeroway-area': k.casas };
+  for (const { id, type } of camadas) {
+    if (/^hx-/.test(id)) continue;
+    if (id === 'background') p(id, 'background-color', k.terra);
+    else if (id === 'building-3d') p(id, 'fill-extrusion-color', k.predio);
+    else if (id === 'building') { p(id, 'fill-color', k.predio); p(id, 'fill-outline-color', k.predioL); }
+    else if (type === 'fill' && fundos[id]) p(id, 'fill-color', fundos[id]);
+    else if (type === 'line') p(id, 'line-color', /^waterway/.test(id) ? k.rio : /^boundary/.test(id) ? k.frente
+      : /motorway.*casing/.test(id) ? k.autoB : /motorway/.test(id) ? k.auto : /casing/.test(id) ? k.ruaB
+      : /^(railway|aeroway)/.test(id) ? k.linha : /subtle/.test(id) ? k.ruaB : k.rua);
+    else if (type === 'symbol') {
+      if (/shield/.test(id)) { p(id, 'icon-opacity', _hxDark() ? .55 : .8); p(id, 'text-opacity', .8); continue; }
+      p(id, 'text-color', /^water/.test(id) ? k.agualetra : /^(label_(city|town|country)|label_city_capital)/.test(id) ? k.letra : k.fraca);
+      p(id, 'text-halo-color', k.halo);
+      try { ml.setLayoutProperty(id, 'text-field', nome); } catch (_) {}
+    }
+  }
+  p('hx-nomes', 'text-color', k.nome);
+  p('hx-nomes', 'text-halo-color', k.halo);
+}
+window._hxPinta = _hxPinta;
+
 function _hxEnsureSources() {
   if (!map) return;
   const ml = map._ml;
   try {
     if (!ml.getSource('hx-companies')) {
       ml.addSource('hx-companies', { type: 'geojson', data: _hxCurrentFC,
-        cluster: true, clusterRadius: 48, clusterMaxZoom: 13, buffer: 16,
+        cluster: true, clusterRadius: 64, clusterMaxZoom: 13, buffer: 16,
         clusterProperties: { soma: ['+', ['coalesce', ['get', 'n'], 1]], grupos: ['+', ['case', ['has', 'grupo'], 1, 0]] } });
     }
     // Uma fonte sem camada não carrega tiles — esta camada invisível ancora a
@@ -8336,16 +8393,31 @@ function _hxEnsureSources() {
       ml.addLayer({ id: 'hx-anchor', type: 'circle', source: 'hx-companies',
         paint: { 'circle-radius': 0, 'circle-opacity': 0 } });
     }
-  } catch (_) {}
+    // O nome por baixo de cada pin, onde couber. Os pins são HTML e o mapa não sabe
+    // onde estão: uma imagem transparente do tamanho deles guarda-lhes o lugar.
+    if (!ml.hasImage('hx-vazio')) ml.addImage('hx-vazio', { width: 1, height: 1, data: new Uint8Array(4) });
+    const so = ['all', ['!', ['has', 'point_count']], ['!', ['has', 'grupo']]];
+    if (!ml.getLayer('hx-nomes')) {
+      ml.addLayer({ id: 'hx-nomes', type: 'symbol', source: 'hx-companies', filter: so,
+        layout: { 'text-field': ['get', 'nome'], 'text-font': ['Noto Sans Bold'], 'text-size': 13, 'text-max-width': 9, 'text-line-height': 1.15,
+          'text-anchor': 'top', 'text-offset': [0, 0.35], 'text-padding': 4 },
+        paint: { 'text-halo-width': 1.8 } });
+    }
+    if (!ml.getLayer('hx-lugar')) {
+      ml.addLayer({ id: 'hx-lugar', type: 'symbol', source: 'hx-companies',
+        layout: { 'icon-image': 'hx-vazio', 'icon-size': 38, 'icon-anchor': ['case', ['any', ['has', 'point_count'], ['has', 'grupo']], 'center', 'bottom'],
+          'icon-allow-overlap': true, 'icon-padding': 0 } });
+    }
+  } catch (e) { console.warn('mapa:', e.message); }
   try { if (radiusCircle) radiusCircle._readd(); } catch (_) {}
   try { _hxReaddRoute(); } catch (_) {}
   try { _hxEnsure3D(); } catch (_) {}
+  _hxPinta();
   _hxScheduleSync();
 }
 
-// Edifícios 3D: o estilo liberty (claro) já traz a camada fill-extrusion
-// "building-3d" (render_height/render_min_height do esquema OpenMapTiles);
-// o estilo escuro não — injeta-se uma equivalente com cor adequada ao tema.
+// Edifícios 3D: o fundo não os traz — junta-se a camada "building-3d"
+// (render_height/render_min_height do esquema OpenMapTiles).
 function _hxEnsure3D() {
   const ml = map._ml;
   try {
@@ -8361,7 +8433,7 @@ function _hxEnsure3D() {
         // despejarem avisos "expected number, found null" na consola
         'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
         'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 0],
-        'fill-extrusion-color': _hxDark() ? 'hsl(221,15%,26%)' : 'hsl(35,8%,85%)',
+        'fill-extrusion-color': HX_CORES[_hxDark() ? 'escuro' : 'claro'].predio,
         'fill-extrusion-opacity': 0.8,
       },
     }, before);
@@ -8458,15 +8530,56 @@ function _hxSync() {
   }
 }
 
+// ── Cartão pequeno ao passar o rato: quem é esta empresa, quem está neste grupo.
+// Não se clica nele (o clique é no pin); em ecrãs de toque não aparece.
+let _miniPop = null, _miniT = 0, _miniVez = 0;
+function _miniFecha() {
+  clearTimeout(_miniT); _miniVez++;
+  if (_miniPop) { try { _miniPop.remove(); } catch (_) {} _miniPop = null; }
+}
+function _miniAbre(ponto, chave, html, sobe) {
+  _miniFecha();
+  if (!map || !window.matchMedia('(hover:hover)').matches) return;
+  const vez = ++_miniVez;
+  _miniT = setTimeout(async () => {
+    let h = '';
+    try { h = await html(); } catch (_) {}
+    if (!h || vez !== _miniVez) return;
+    _miniPop = new maplibregl.Popup({ closeButton: false, closeOnClick: false, focusAfterOpen: false, maxWidth: '320px', className: 'hx-mini',
+      offset: { top: [0, 12], 'top-left': [0, 12], 'top-right': [0, 12], bottom: [0, -sobe], 'bottom-left': [0, -sobe], 'bottom-right': [0, -sobe], left: [24, -sobe / 2], right: [-24, -sobe / 2] } })
+      .setLngLat(ponto).setHTML(h).addTo(map._ml);
+  }, 90);
+}
+function _miniEmpresa(c) {
+  const sc = (translations[currentLang] || translations.pt).sectors || {}, s = _ccOficioEscolhido(c) || c.sector || (c.sectors || [])[0] || '';
+  const lic = _ccLicenca(c), onde = [_ccSabeOnde() ? _ccDist(c) : '', _ccLocal(c)].filter(Boolean).join(' · ');
+  return '<div class="hx-mini-e">' + _lgHtml(c) + '<div><strong>' + escHtml(_nomeLegivel(c.name, c.country)) + '</strong>' +
+    (s ? '<span>' + escHtml(sc[s] || s) + '</span>' : '') + (onde ? '<span>' + escHtml(onde) + '</span>' : '') +
+    (lic ? '<span class="hxc-lic">' + _CC_ESCUDO + escHtml(lic.lbl) + '</span>' : '') + '</div></div>';
+}
+function _miniGrupo(cs, n) {
+  return '<strong>' + escHtml(_ccNum(n, 0) + ' ' + t('resultCompanies')) + '</strong>' +
+    (cs.length ? '<ul>' + cs.map(c => '<li>' + escHtml(_hxNomeCurto(c)) + '</li>').join('') + (n > cs.length ? '<li class="mais">' + escHtml(_tnFmt(t('miniMais'), { n: n - cs.length })) + '</li>' : '') + '</ul>' : '') +
+    '<small>' + escHtml(t('miniAproxima')) + '</small>';
+}
+
 function _hxMakeClusterMarker(f) {
   const p = f.properties, n = p.grupo ? p.n : (p.soma || p.point_count);
   const el = document.createElement('div');
-  el.className = 'hx-cluster ' + (n >= 1000 ? 'hx-cluster-lg' : n >= 100 ? 'hx-cluster-md' : 'hx-cluster-sm');
+  el.className = 'hx-cluster ' + (n >= 1000 ? 'hx-c4' : n >= 100 ? 'hx-c3' : n >= 10 ? 'hx-c2' : 'hx-c1');
   el.innerHTML = '<span>' + (n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : n) + '</span>';
   el.setAttribute('aria-label', el.textContent + ' ' + t('mapaEmpresas'));
   const cid = p.cluster_id, co = f.geometry.coordinates.slice();
+  el.addEventListener('mouseenter', () => _miniAbre(co, n, async () => {
+    // os grupos feitos no servidor só trazem o número
+    if (p.grupo || p.grupos) return _miniGrupo([], n);
+    const fs = await map._ml.getSource('hx-companies').getClusterLeaves(cid, 4, 0);
+    return _miniGrupo(fs.map(x => companies.find(c => c.id === x.properties.id)).filter(Boolean), n);
+  }, n >= 1000 ? 32 : n >= 100 ? 28 : 22));
+  el.addEventListener('mouseleave', _miniFecha);
   el.addEventListener('click', (e) => {
     e.stopPropagation();
+    _miniFecha();
     try {
       // grupo do servidor: aproxima, e o servidor responde com grupos mais pequenos
       if (p.grupo || p.grupos) {
@@ -8514,13 +8627,22 @@ function _drawRoute(latlngs) {
   };
 }
 
-// Troca de estilo base com o tema (chamado por toggleTheme). O style.load que
-// se segue re-injeta fontes/camadas custom via _hxEnsureSources.
-function _setMapTheme(dark) {
+// Tema claro ou escuro (chamado por toggleTheme): o mesmo fundo, outras cores
+function _setMapTheme() {
   if (!map) return;
-  try { map._ml.setStyle(dark ? HX_STYLE_DARK : HX_STYLE_LIGHT); } catch (_) {}
+  _hxPinta();
 }
 window._setMapTheme = _setMapTheme;
+
+// O nome que cabe por baixo do pin: sem "Lda", sem o que vem depois do travessão
+function _hxNomeCurto(c) {
+  const tudo = _nomeLegivel(c.name, c.country).trim();
+  let n = tudo.replace(/[,\s]+(unipessoal|sociedade unipessoal|lda|limitada|s\.?\s?a|s\.?\s?l|gmbh|ltd|sarl|sas)\.?(?=[,\s]|$)/gi, '').trim() || tudo;
+  const p = n.split(/\s+[-–—|]\s+/)[0];
+  if (p.length >= 4) n = p;
+  n = n.replace(/[\s,;:.\-–—|]+$/, '');
+  return n.length > 30 ? n.slice(0, 29).replace(/\s+\S*$/, '').replace(/(\s+(e|&|de|da|do|das|dos|em|para|,))+$/i, '') + '…' : n;
+}
 
 function addCompanyMarker(c) {
   if (!map || typeof maplibregl === 'undefined') return;
@@ -8529,7 +8651,7 @@ function addCompanyMarker(c) {
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
   const m = new HxMarker([lat, lng], { htmlFn: () => createMarkerIcon(c), anchor: 'bottom' });
   m._cid = c.id;
-  m._feature = { type: 'Feature', geometry: { type: 'Point', coordinates: [lng, lat] }, properties: { id: c.id } };
+  m._feature = { type: 'Feature', geometry: { type: 'Point', coordinates: [lng, lat] }, properties: { id: c.id, nome: _hxNomeCurto(c) } };
   // Sem popup: o clique abre a ficha lateral, que já mostra tudo — o popup
   // repetia a mesma informação e ficava cortado por baixo do painel. O pin
   // da empresa aberta fica destacado (ver _hxMarcarPin).
@@ -10045,7 +10167,7 @@ async function _runApplyFilters() {
     _colVoltar = true;
     document.getElementById('searchPane').classList.add('a-pesquisar');
     const pergunta = JSON.stringify(_srvParams());
-    if (pergunta !== _colPergunta) { _colPergunta = pergunta; _colTrocar(true); }
+    if (pergunta !== _colPergunta) { _colPergunta = pergunta; _vistaNova = _pesqAtiva(); _colTrocar(true); }
     try { _colTitulo(); } catch (_) {}
     if (_colEspera) _colAoTopo();
     // 1.ª pesquisa deste browser: agora sim, pede a localização (se não disse onde)
@@ -10119,6 +10241,28 @@ function _bboxVista(bb, passo) {
 }
 
 let _vistaVez = 0;
+// Pesquisa nova com poucas empresas no ecrã e mais ali ao lado: afasta o mapa o
+// bastante para se verem as 12 mais perto, em vez de mostrar "3 empresas" e calar
+// as outras. Uma vez por pesquisa, e só se o mapa estiver onde se pesquisou.
+var _vistaNova = false;
+const _VISTA_POUCAS = 8;
+async function _vistaAbre(base, bb) {
+  _vistaNova = false;
+  if (!_ccSabeOnde() || document.body.classList.contains('dp-aberto')) return false;
+  const [lat, lng] = _ccRef();
+  if (!_naVista(bb, { lat, lng })) return false;
+  const r = await _srv('pesquisa', { ...base, por: 'perto', semdest: undefined, destprimeiro: 0, n: 12 });
+  // até 60 km; se aí não há nenhuma, só até à mais próxima
+  const kms = r.itens.map(x => x.km).filter(k => k != null), ao = kms.filter(k => k <= 60);
+  const longe = ao.length ? Math.max(...ao) : Math.min(...kms, Infinity);
+  if (longe > 150) return false;
+  // zoom em que um círculo com esse raio cabe na parte mais curta do mapa
+  const t = map.getSize(), meio = Math.min(t.x, t.y) / 2 - 40;
+  const z = Math.log2(156543.03 * Math.cos(lat * Math.PI / 180) * meio / (Math.max(longe, 1) * 1000));
+  if (z > map.getZoom() - .4) return false;
+  map.flyTo([lat, lng], z, { duration: .9 });
+  return true;   // o fim do voo volta a pedir a vista
+}
 // Os pins e grupos da zona, as "Próximas" e as destacadas (computador)
 async function _atualizarVista() {
   const vez = ++_vistaVez;
@@ -10146,13 +10290,14 @@ async function _atualizarVista() {
     // há destacadas à vista: só contam as que passam em todos os filtros
     if (acima) acima = (await _srv('pesquisa', { ...filtros, dest: 1, destprimeiro: 0, n: 0, bbox: _bboxVista(bb, 0.001) })).total;
     let L = await _srvLista(bb ? { ...base, bbox: _bboxVista(bb, 0.001) } : base, _NEARBY_PAGE), naVista = !!bb;
+    if (_vistaNova && bb && vez === _vistaVez) { if (L.total + acima < _VISTA_POUCAS && await _vistaAbre(base, bb)) return null; _vistaNova = false; }
     // sem nenhuma à vista, mostra as mais próximas de todas
     if (bb && !L.total && !acima) { L = await _srvLista(base, _NEARBY_PAGE); naVista = false; }
     return { L, naVista, acima: naVista ? acima : 0 };
   })();
 
   const [destacadas, m, perto] = await Promise.all([destP, mapaP, pertoP]);
-  if (vez !== _vistaVez) return;
+  if (vez !== _vistaVez || !perto) return;
   if (m) {
     let pins = _juntar(m.itens);
     // a empresa da ficha aberta fica sempre com o seu pin
@@ -10779,6 +10924,9 @@ function renderNearbyPanel() {
     return;
   }
   panel.style.display = '';   // restore the CSS default (flex) when populated
+  // com destacadas por cima, diz-se onde começam as outras (e a ordem pedida)
+  const tit = document.getElementById('nearbyTitulo'), feat = document.getElementById('featPanel');
+  if (tit) { tit.hidden = !feat || feat.classList.contains('feat-sem') || !L.total; tit.textContent = t('colTodas'); }
   _ccNearbyN = todas;
   _nearbyData = L.itens.map(c => ({ c, v: naVista }));
   listEl.innerHTML = '';
@@ -11286,19 +11434,21 @@ function _ccChipsSync() {
   const bar = document.getElementById('ccChips');
   if (!bar) return;
   const side = _ccSide();
+  // desligado lê-se o nome do filtro; ligado, a escolha (o <small> fica para quem ouve a página)
   const cel = (id, txt, on, aberto) => {
     const b = document.getElementById(id);
     if (!b) return;
+    if (!on && id !== 'ccChipOrdem') txt = b.querySelector('small').textContent;
     b.querySelector('span').textContent = txt;
     b.classList.toggle('cc-on', !!on);
     b.setAttribute('aria-expanded', !!aberto);
   };
   const sl = document.getElementById('radiusSlider'), todo = !sl || parseInt(sl.value, 10) >= 100;
-  cel('ccChipRaio', todo ? t('ccQualquer') : sliderToKm(sl.value) + ' km', !todo, _ccMenuDe === 'raio');
+  cel('ccChipRaio', sliderToKm(sl ? sl.value : 50) + ' km', !todo, _ccMenuDe === 'raio');
   // sem saber de onde, a distância não quer dizer nada
   document.getElementById('ccChipRaio').hidden = todo && !_ccSabeOnde();
   const q = activeSectors.size;
-  cel('ccChipServ', q > 1 ? _tnFmt(t('ccServN'), { n: q }) : q ? _pesqServicoTxt() : t('ccTodos'), q, !!side && _servAberto());
+  cel('ccChipServ', q > 1 ? _tnFmt(t('ccServN'), { n: q })  : _pesqServicoTxt(), q, !!side && _servAberto());
   // o desenho da área escolhida (só uma); senão, a chave
   const areas = Object.keys(SECTOR_HIERARCHY).filter(g => _smSubsDe(g).some(k => activeSectors.has(k))), ico = document.querySelector('#ccChipServ > i'), qual = areas.length === 1 ? SECTOR_HIERARCHY[areas[0]].icon : '';
   if (ico && (ico.dataset.de || '') !== qual) { ico.dataset.de = qual; ico.innerHTML = qual ? '<i data-lucide="' + qual + '"></i>' : _CC_ICO(_CC_ICOS.serv); if (qual) refreshLucide(); }
@@ -11927,6 +12077,12 @@ function toggleRouteSteps() {
   if (!rs) return;
   rs.hidden = !rs.hidden;
   if (tg) tg.setAttribute('aria-expanded', String(!rs.hidden));
+  _rotaPassosTopo();
+}
+// Os passos abrem logo por baixo da caixa do percurso, que muda de altura com a ficha aberta
+function _rotaPassosTopo() {
+  const rs = document.getElementById('routeSteps'), ri = document.getElementById('routeInfo');
+  if (rs && ri && !rs.hidden) rs.style.top = ri.offsetTop + ri.offsetHeight + 8 + 'px';
 }
 window.toggleRouteSteps = toggleRouteSteps;
 
@@ -11953,11 +12109,15 @@ function _startGpsFollow() {
     try { if (userLocationMarker) userLocationMarker.setLatLng([la, lo]); } catch (_) {}
     try {
       if (!_routeDest) return;
+      // ainda no ponto de partida: ficam os km da estrada e o percurso inteiro à vista
+      if (_routeTotal && calculateDistance(la, lo, _routeTotal.de[0], _routeTotal.de[1]) < 0.15) return;
       const rem = calculateDistance(la, lo, _routeDest.lat, _routeDest.lng);
-      const de = document.getElementById('routeInfoDist');
-      if (de) de.textContent = (rem < 10 ? rem.toFixed(1).replace('.', ',') : Math.round(rem)) + ' km';
       if (_routeTotal && _routeTotal.km > 0) {
-        const mins = Math.max(1, Math.round(_routeTotal.mins * Math.min(1, rem / _routeTotal.km)));
+        // em linha reta é sempre menos do que pela estrada: conta-se a parte que falta
+        const falta = Math.min(1, rem / (calculateDistance(_routeTotal.de[0], _routeTotal.de[1], _routeDest.lat, _routeDest.lng) || rem || 1));
+        const de = document.getElementById('routeInfoDist');
+        if (de) de.textContent = _ccKm(_routeTotal.km * falta);
+        const mins = Math.max(1, Math.round(_routeTotal.mins * falta));
         const te = document.getElementById('routeInfoTime');
         if (te) te.textContent = mins >= 60 ? Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min' : mins + ' min';
       }
@@ -12038,10 +12198,9 @@ async function routeToCompany(id) {
 
     if (_routeLayer) { _routeLayer.remove(); _routeLayer = null; }
     _routeLayer = _drawRoute(latlngs);   // casing escura + linha azul (estilo navegação)
-    try { map.fitBounds(latlngs, { padding: [60, 60], maxZoom: 15 }); } catch (_) {}
 
     const km = route.distance / 1000;
-    const kmStr = (km < 10 ? km.toFixed(1) : Math.round(km)) + ' km';
+    const kmStr = _ccKm(km);
     const mins = Math.max(1, Math.round(route.duration / 60));
     const timeStr = mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60} min` : `${mins} min`;
 
@@ -12055,10 +12214,18 @@ async function routeToCompany(id) {
       if (time) time.textContent = timeStr;
       ri.hidden = false;
     }
+    // o percurso inteiro na parte do mapa que se vê: por baixo da caixa e ao lado da
+    // ficha (o que a ficha tapa pode já estar reservado no mapa, de quando se abriu)
+    try {
+      const alto = ri ? ri.getBoundingClientRect().bottom - map.getContainer().getBoundingClientRect().top : 0;
+      const reservado = (map._ml.getPadding() || {}).right || 0;
+      const ficha = document.body.classList.contains('dp-aberto') ? _dpTapaMapa() : 0;
+      map.fitBounds(latlngs, { padding: { top: Math.max(60, alto + 60), bottom: 60, left: 60, right: 60 + Math.max(0, ficha - reservado) }, maxZoom: 15 });
+    } catch (_) {}
     // modo GPS: guarda o destino (para "Iniciar GPS") e as indicações, e
     // liga o seguimento em tempo real da posição do utilizador
     _routeDest = { lat: c.lat, lng: c.lng, name: c.name };
-    _routeTotal = { km, mins };
+    _routeTotal = { km, mins, de: origin };
     try { _renderRouteSteps(route); } catch (_) {}
     try { _startGpsFollow(); } catch (_) {}
   } catch (e) { showToast(t('routeError')); }
@@ -12127,8 +12294,7 @@ async function openDetail(id) {
         window._vistaPendente = [_dpLat, _dpLng];
         if (sz.x > 0 && sz.y > 0) map.setView([_dpLat, _dpLng], 15, { animate: false });
       } else if (sz.x > 0 && sz.y > 0) {
-        map.flyTo([_dpLat, _dpLng], 15, { animate: true, duration: 1.2,
-          padding: { top: 0, bottom: 0, left: 0, right: _dpTapaMapa() } });
+        _dpEnquadra(c.id, _dpLat, _dpLng);
       } else {
         map.setView([_dpLat, _dpLng], 15, { animate: false });
       }
@@ -12181,6 +12347,17 @@ window._sizeDetailPanel = _sizeDetailPanel;
 // do openDetail põe o pin na parte do mapa que se vê. A ficha mede-se como em
 // _sizeDetailPanel (zoom do body); o #map tem contra-zoom (1/--z), por
 // isso os px do MapLibre já são px visuais e a sobreposição não se divide.
+// O pin já se vê sozinho: o mapa fica como está (e desliza só se a ficha o tapar),
+// para não se perder a zona nem as vizinhas. Dentro de um grupo ou fora da vista,
+// aproxima-se até o pin aparecer.
+function _dpEnquadra(id, lat, lng) {
+  const ml = map._ml, tapa = _dpTapaMapa(), pad = { top: 0, bottom: 0, left: 0, right: tapa };
+  const q = ml.project([lng, lat]), t = map.getSize();
+  const so = _hxShown.has('p' + id), dentro = q.x > 50 && q.x < t.x - tapa - 50 && q.y > 90 && q.y < t.y - 50;
+  if (so && dentro) return;
+  if (so && q.x > 0 && q.x < t.x && q.y > 0 && q.y < t.y) ml.easeTo({ center: [lng, lat], padding: pad, duration: 600 });
+  else map.flyTo([lat, lng], Math.max(15, map.getZoom()), { duration: 1.2, padding: pad });
+}
 function _dpTapaMapa() {
   try {
     const dp = document.getElementById('detailPanel');
@@ -12204,38 +12381,14 @@ function _dpMarcaTapa() {
   try {
     const mp = document.querySelector('#searchPane > .map-panel');
     if (!mp) return;
-    const props = ['--dp-tapa', '--vt-x', '--vt-top', '--vt-max', '--loc-top'];
     const tapa = document.body.classList.contains('dp-aberto') ? _dpTapaMapa() : 0;
-    if (!tapa) { props.forEach(p => mp.style.removeProperty(p)); return; }
+    requestAnimationFrame(_rotaPassosTopo);
+    if (!tapa) { mp.style.removeProperty('--dp-tapa'); return; }
     const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
-    const tapaCss = Math.round((tapa - 24) / z);
-    mp.style.setProperty('--dp-tapa', tapaCss + 'px');
-    const vt = document.getElementById('viewToggleBar');
-    const loc = document.getElementById('btnMyLocation');
-    const ctl = mp.querySelector('.maplibregl-ctrl-top-left');
-    if (!vt || !vt.offsetWidth) return;
-    const mr = mp.getBoundingClientRect();
-    // medidas em px de CSS do .map-panel (o #map e os controlos têm contra-zoom)
-    const vis = mp.clientWidth - tapaCss;
-    const cr = ctl ? ctl.getBoundingClientRect() : null;
-    const ctlDir = cr && cr.width ? (cr.right - mr.left) / z : 0;
-    const ctlFundo = cr && cr.height ? (cr.bottom - mr.top) / z : 0;
-    const T = vt.offsetWidth;
-    let x = Math.max(vis / 2, ctlDir + 8 + T / 2), top = 12;
-    mp.style.removeProperty('--vt-max');
-    if (x + T / 2 > vis - 8) {
-      top = Math.round(ctlFundo + 8);
-      // nem por baixo do + / − cabe inteiro (portátil estreito): encolhe e a
-      // contagem leva reticências, em vez de ficar por baixo da ficha
-      const max = Math.floor(vis - 18);
-      if (T > max) mp.style.setProperty('--vt-max', max + 'px');
-      x = 10 + Math.min(T, max) / 2;
-    }
-    mp.style.setProperty('--vt-x', Math.round(x) + 'px');
-    mp.style.setProperty('--vt-top', top + 'px');
-    const L = loc ? loc.offsetWidth : 0;
-    if (top === 12 && x + T / 2 + 8 > vis - 12 - L) mp.style.setProperty('--loc-top', Math.round(12 + vt.offsetHeight + 8) + 'px');
-    else mp.style.removeProperty('--loc-top');
+    mp.style.setProperty('--dp-tapa', Math.round((tapa - 24) / z) + 'px');
+    // a atribuição recolhe-se no (i): por extenso ficava meio tapada pela ficha
+    const at = mp.querySelector('.maplibregl-ctrl-attrib');
+    if (at) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); }
   } catch (_) {}
 }
 window.addEventListener('resize', () => { try { _sizeDetailPanel(); _dpMarcaTapa(); } catch (_) {} }, { passive: true });

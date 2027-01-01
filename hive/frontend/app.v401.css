@@ -396,19 +396,8 @@
        the hint when there are no actions). */
     .map-empty-hint button{pointer-events:auto;cursor:pointer}
     .map-empty-hint.hidden{display:none}
-    .btn-my-location{position:absolute;top:12px;right:12px;z-index:1001;background:#fff;border:none;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);cursor:pointer;transition:all .2s;color:#1e3a8a}
-    .btn-my-location:hover{background:#2563eb;color:#fff;box-shadow:var(--shadow-md);transform:scale(1.08)}
-    .btn-my-location.locating{background:#eff6ff;color:#1e293b;animation:locationPing .8s ease-in-out infinite alternate}
-    /* Geolocation active: the crosshair flashes orange in and out to signal a
-       live location fix. Ring glow pulses in sync for extra visibility. */
-    .btn-my-location.geo-active{color:#2563eb;animation:geoActiveRing 1.2s ease-in-out infinite}
-    .btn-my-location.geo-active svg{animation:geoActiveGlow 1.2s ease-in-out infinite}
-    @keyframes geoActiveGlow{0%,100%{color:#2563eb;opacity:1}50%{color:#93c5fd;opacity:.35}}
-    @keyframes geoActiveRing{0%,100%{box-shadow:0 2px 10px rgba(37,99,235,.25)}50%{box-shadow:0 5px 22px rgba(37,99,235,.75)}}
-    .btn-my-location svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     /* Map zoom (+/-) buttons compactos */
     .maplibregl-ctrl-group button{width:26px !important;height:26px !important}
-    @keyframes locationPing{from{box-shadow:0 2px 10px rgba(37,99,235,.2)}to{box-shadow:0 4px 20px rgba(37,99,235,.6)}}
     .live-dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
     @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
     .logo-tagline{font-size:14px;color:#ffffff;font-weight:700;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;margin-top:-2px;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -700,11 +689,6 @@
        markercluster (dezenas / centenas / milhares). */
     /* Sem transition/transform aqui: o MapLibre posiciona o marker por
        transform inline a cada frame — uma transition fá-los-ia "flutuar". */
-    .hx-cluster{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:inherit;cursor:pointer;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:linear-gradient(180deg,#f59e0b,#d97706);text-shadow:0 1px 2px rgba(120,53,15,.45)}
-    .hx-cluster:hover{filter:brightness(1.12)}
-    .hx-cluster-sm{width:34px;height:36px;font-size:14px}
-    .hx-cluster-md{width:43px;height:46px;font-size:14px}
-    .hx-cluster-lg{width:52px;height:56px;font-size:14px}
 
     /* ── LUCIDE ICONS ── */
     [data-lucide]{display:inline-block;vertical-align:middle;flex-shrink:0;stroke-width:2}
@@ -4063,13 +4047,25 @@ a.tn-file-name:hover{text-decoration:underline}
   #searchPane > .filter-sidebar{flex:1 1 0 !important;width:auto !important;min-width:0 !important;max-width:none !important;overflow-x:hidden !important;overflow-y:auto !important;overscroll-behavior:contain}
   #searchPane > .map-panel{flex:0 0 60%;min-width:0}
   /* ficha aberta: o que flutua no mapa arruma-se na parte que se vê (--dp-tapa,
-     --vt-x, --vt-top e --loc-top: _dpMarcaTapa) — o Mapa | Lista e a rota ao
-     centro dela, sem tapar o + / −, o localizar e o aviso de sem área
-     encostados à ficha */
-  body.dp-aberto #searchPane .route-info,body.dp-aberto #searchPane .route-steps{left:calc((100% - var(--dp-tapa,0px)) / 2)}
-  body.dp-aberto #searchPane .view-toggle-bar{left:var(--vt-x,calc((100% - var(--dp-tapa,0px)) / 2));top:var(--vt-top,12px);max-width:var(--vt-max,none)}
-  body.dp-aberto #searchPane .view-result-count{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  body.dp-aberto #searchPane .btn-my-location{right:calc(12px + var(--dp-tapa,0px));top:var(--loc-top,12px)}
+     _dpMarcaTapa) — a rota por baixo do Mapa | Lista, ele próprio, os comandos e o
+     aviso de sem área encostados à ficha */
+  /* o percurso: à esquerda do Mapa | Lista; com a ficha aberta, por baixo dele */
+  #searchPane .route-info,#searchPane .route-steps{left:20px;transform:none}
+  #searchPane .route-info{top:10px;max-width:calc(100% - 270px);padding:10px 10px 10px 16px;gap:12px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,.14)}
+  #searchPane .route-info-ico{display:none}
+  #searchPane .route-info-text{flex:1 1 auto}
+  #searchPane .route-info-stats,#searchPane .route-info-stats strong{font-size:20px}
+  #searchPane .route-info-stats strong{color:var(--text)}
+  #searchPane .route-info-gps,#searchPane .route-info-steps-toggle{flex:none;min-height:40px;border-radius:8px;font-size:16px;white-space:nowrap}
+  #searchPane .route-info-close{min-width:40px;min-height:40px}
+  #searchPane .route-steps{width:min(460px,calc(100% - 40px))}
+  body.dp-aberto #searchPane .route-info{top:66px;right:calc(20px + var(--dp-tapa,0px));max-width:520px;flex-wrap:wrap;row-gap:8px}
+  body.dp-aberto #searchPane .route-info-text{flex:1 1 calc(100% - 60px)}
+  body.dp-aberto #searchPane .route-info-dest{max-width:100%}
+  body.dp-aberto #searchPane .route-info-close{order:1}
+  body.dp-aberto #searchPane :is(.route-info-gps,.route-info-steps-toggle){order:2;flex:1 1 0;justify-content:center}
+  body.dp-aberto #searchPane .route-steps{width:auto;max-width:520px;right:calc(20px + var(--dp-tapa,0px))}
+  body.dp-aberto #searchPane:not(.vista-lista) .view-toggle-bar{right:calc(20px + var(--dp-tapa,0px))}
   body.dp-aberto #searchPane .map-empty-hint{right:calc(16px + var(--dp-tapa,0px));max-width:min(520px,calc(100% - 32px - var(--dp-tapa,0px)))}
   /* atribuição do mapa (licença OSM): dentro do #map os px são visuais
      (contra-zoom 1/--z) e o --dp-tapa vem em px de CSS do .map-panel — daí o × --z */
@@ -4094,7 +4090,7 @@ a.tn-file-name:hover{text-decoration:underline}
 .hx-mk.hx-hl{z-index:4}
 .hx-mk.hx-hl .hx-pin{transform:scale(calc(var(--pinScale,1) * 1.3));animation:ccPinSalto .5s ease-out;filter:drop-shadow(0 0 2px #2563eb) drop-shadow(0 0 5px rgba(37,99,235,.85)) !important}
 .hx-mk.hx-hl::after{content:"";position:absolute;left:50%;bottom:-6px;width:28px;height:11px;margin-left:-14px;border-radius:50%;background:rgba(37,99,235,.4);box-shadow:0 0 0 2px rgba(37,99,235,.35);animation:ccSombra 1.3s ease-out infinite;pointer-events:none}
-.hx-cluster.hx-hl{width:52px !important;height:56px !important;font-size:15px !important;background:linear-gradient(180deg,#3b82f6,#1d4ed8) !important;text-shadow:0 1px 2px rgba(15,23,42,.5);z-index:5}
+.hx-cluster.hx-hl{--hb:#1d4ed8 !important;--hf:#2563eb !important;--hl:#fff !important}
 .hx-hl-ring{width:44px;height:44px;pointer-events:none;z-index:6}
 .hx-hl-ring span{display:block;width:100%;height:100%;border-radius:50%;border:4px solid #2563eb;background:rgba(37,99,235,.18);box-shadow:0 0 0 3px rgba(255,255,255,.8),0 2px 8px rgba(15,23,42,.35);animation:ccAnel 1.3s ease-out infinite}
 @keyframes ccPinSalto{0%{transform:scale(var(--pinScale,1))}45%{transform:scale(calc(var(--pinScale,1) * 1.3)) translateY(-8px)}100%{transform:scale(calc(var(--pinScale,1) * 1.3))}}
@@ -4349,7 +4345,7 @@ nav.nav-map-grid .btn-login:hover{background:rgba(255,255,255,.1) !important;bor
 #mapEmptyHint{display:none !important}
 /* Pinos a uma só cor (o laranja fica para os grupos e as destacadas) */
 .hx-pin{filter:drop-shadow(0 3px 5px rgba(15,23,42,.35)) !important}
-.hx-pin > div:last-child{background:#1e3a8a !important}
+.hx-pin:not(.hx-logo) > div:last-child{background:#1e3a8a !important}
 /* Telemóveis e tablets: Marketplace numa barra discreta (escura, como o cabeçalho) */
 @media (max-width:1024px){
 body .mk-mob-bar{background:#1e293b !important;background-image:none !important;color:#fff !important;border-bottom:1px solid rgba(255,255,255,.08) !important;font-size:16px !important;font-weight:700 !important;text-shadow:none !important;height:50px !important;justify-content:flex-start !important}
@@ -4600,45 +4596,41 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   .col-cab p{margin:2px 0 0;font-size:17px;line-height:1.35;color:var(--text-secondary);font-variant-numeric:tabular-nums}
   .col-cab p:empty{display:none}
   #searchPane:not(.vista-lista) .col-topo{container-type:inline-size}
-  .col-l1{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 16px}
+  .col-l1{display:flex;align-items:center;justify-content:space-between;gap:10px 16px}
   .col-cab{min-width:0}
   /* ecrã baixo: ao rolar fica só a linha dos filtros (--l1 é a altura da linha do título) */
   @media (max-height:900px){#searchPane:not(.vista-lista) .col-topo{top:calc(-1 * var(--l1,0px))}}
   /* campos: desenho na cor do filtro, o nome em cima, a escolha em baixo; ligado, pinta-se todo */
   .cc-barra{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .cc-cel{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:12px;min-width:0;height:62px;padding:0 36px 0 10px;border:1.5px solid #cbd5e1;border-radius:12px;background:var(--surface);color:var(--text);font-family:inherit;text-align:left;cursor:pointer;transition:background-color .15s,border-color .15s}
-  .cc-barra .cc-cel{flex:1 1 200px}
+  .cc-cel,.cc-tipo{display:flex;align-items:center;min-width:0;height:48px;border:1.5px solid #cbd5e1;border-radius:12px;background:var(--surface);color:var(--text);font:600 17px/1.2 Inter,system-ui,sans-serif;text-align:left;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+  .cc-cel{position:relative;gap:9px;padding:0 34px 0 7px}
+  .cc-barra .cc-cel{flex:1 1 auto}
   .cc-cel[hidden]{display:none}
-  .cc-cel > i{grid-row:1/3;align-self:center;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;background:var(--fs);color:var(--fi);transition:background-color .15s,color .15s}
-  .cc-cel > i :is(svg,i){width:24px;height:24px}
-  .cc-cel::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--text-secondary);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+  .cc-cel > i{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--fs);color:var(--fi);transition:background-color .15s,color .15s}
+  .cc-cel > i :is(svg,i){width:20px;height:20px}
+  .cc-cel::after{content:"";position:absolute;right:14px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--text-secondary);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
   .cc-cel[aria-expanded="true"]::after{margin-top:-2px;transform:rotate(225deg)}
-  .cc-cel small{align-self:end;font-size:15px;font-weight:500;line-height:1.3;color:var(--text-secondary);white-space:nowrap}
-  .cc-cel span{font-size:18px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cc-cel small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cc-cel span{min-width:0;overflow:hidden;text-overflow:ellipsis}
   .cc-cel:hover{border-color:var(--fc)}
   .cc-cel[aria-expanded="true"]{border-color:var(--fc);box-shadow:0 0 0 1px var(--fc)}
   .cc-cel.cc-on{border-color:var(--fl);background:var(--fb)}
   .cc-cel.cc-on > i{background:var(--fd,var(--fc));color:#fff}
   .cc-cel.cc-on span{color:var(--ft)}
-  #ccChipOrdem{flex:none;height:54px;padding:0 34px 0 6px;column-gap:10px;border-color:transparent}
+  #ccChipOrdem{flex:none;height:44px;padding-left:8px;border-color:transparent}
+  #ccChipOrdem > i{width:26px;background:none}
   #ccChipOrdem:is(:hover,[aria-expanded="true"]){border-color:var(--fl);box-shadow:none}
   /* botões que se ligam e desligam */
   .cc-tipos{display:flex;flex:1 1 auto;gap:8px;min-width:0}
-  .cc-tipo{display:flex;flex:1 1 auto;align-items:center;justify-content:center;gap:9px;min-width:0;height:48px;padding:0 12px;border:1.5px solid #cbd5e1;border-radius:12px;background:var(--surface);color:var(--text);font:600 17px/1.15 Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
-  .cc-tipo svg{flex:none;width:22px;height:22px;color:var(--fi)}
+  .cc-tipo{flex:1 1 auto;justify-content:center;gap:8px;padding:0 12px}
+  .cc-tipo svg{flex:none;width:20px;height:20px;color:var(--fi)}
   .cc-tipo:hover{border-color:var(--fc);background:var(--fb)}
   .cc-tipo[aria-pressed="true"]{border-color:var(--fc);background:var(--fc);color:#fff}
   .cc-tipo[aria-pressed="true"] svg{color:#fff}
   :is(.cc-cel,.cc-tipo):focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-  @container (max-width:600px){
-    #ccChipOrdem{grid-template-columns:minmax(0,1fr);padding-left:10px}
-    #ccChipOrdem > i{display:none}
-    .cc-cel{column-gap:10px}
-    .cc-barra .cc-cel{flex-basis:160px}
-    .cc-tipos{gap:6px}
-    .cc-tipo{gap:7px;padding:0 6px}
-  }
-  @container (max-width:460px){.cc-tipo{font-size:16px}.cc-tipo svg{width:19px;height:19px}}
+  /* coluna estreita: com serviço e distância escolhidos, os três botões passam à fila de baixo */
+  @container (max-width:600px){html.hx-pesq .cc-tipos{flex-basis:100%}}
+  @container (max-width:520px){.cc-barra{gap:6px}.cc-tipos{gap:6px}.cc-tipo{gap:6px;padding:0 8px}.cc-tipo svg{width:18px;height:18px}}
   /* lista do Ordenar e círculos da Distância */
   .cc-menu{position:absolute;z-index:45;width:max-content;max-width:calc(100% - 32px);padding:6px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:0 12px 32px rgba(15,23,42,.18)}
   .cc-menu[hidden]{display:none}
@@ -4704,7 +4696,6 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   #searchPane.vista-lista .cc-barra{align-items:center;margin:0}
   #searchPane.vista-lista .cc-barra .cc-cel{flex:0 1 auto}
   #searchPane.vista-lista .cc-tipos{flex:none}
-  #searchPane.vista-lista .cc-barra :is(.cc-cel,.cc-tipo){height:56px}
   #searchPane.vista-lista .cc-menu{max-width:560px}
   #searchPane.vista-lista > .map-panel{position:static;flex:1 1 0;min-height:0;display:flex;flex-direction:column}
   #searchPane.vista-lista .view-toggle-bar{left:auto;right:20px;top:10px;transform:none;box-shadow:none;border:1px solid var(--border)}
@@ -5363,3 +5354,56 @@ html[lang^="pt"] .mn-linguas [data-lg="pt"],html[lang^="en"] .mn-linguas [data-l
 /* tablet: o botão só com a lupa dá espaço para se ler o que se escreve */
 @media (max-width:430px){.sm-area{padding:8px 1px;font-size:14px;letter-spacing:-.005em}}
 @media (max-width:1024px){.compare-bar-inner{gap:12px;padding:12px 16px}.compare-bar-label{font-size:16px}.compare-bar-chip{min-width:0;max-width:100%}.compare-bar-chip span{min-width:0}.compare-bar-clear,.compare-bar-go{flex:none}}
+
+/* ══ O mapa (computador) ══════════════════════════════════════════════════
+   O fundo é calmo (_hxPinta) e só as empresas têm cor. Hexágono azul = uma
+   empresa (nome por baixo, cartão pequeno ao passar o rato); hexágono com
+   número = várias, tanto mais cheio de laranja quantas mais forem. */
+.hx-cluster{--w:36px;--hb:#ea580c;--hf:#fff;--hl:#7c2d12;display:flex;align-items:center;justify-content:center;width:var(--w);height:calc(var(--w) * 1.08);color:var(--hl);font:700 15px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;filter:drop-shadow(0 1px 2px rgba(15,23,42,.28));transition:width .15s,height .15s}
+.hx-cluster::before,.hx-cluster::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:var(--hb)}
+.hx-cluster::after{inset:2.5px;background:var(--hf)}
+.hx-c2{--w:43px;--hf:#ffe4cc;font-size:16px}
+.hx-c3{--w:52px;--hf:#c2410c;--hb:#fff;--hl:#fff;font-size:17px}
+.hx-c4{--w:62px;--hf:#9a3412;--hb:#fff;--hl:#fff;font-size:18px}
+/* cresce pela largura: um scale também multiplicava a posição que o MapLibre dá ao pin */
+.hx-cluster:is(:hover,.hx-hl){width:calc(var(--w) * 1.15);height:calc(var(--w) * 1.24);z-index:5}
+.hx-mk:hover{z-index:5}
+.hx-mk:hover .hx-pin{transform:scale(calc(var(--pinScale,1) * 1.12))}
+[data-theme="dark"] .hx-cluster{--hl:#fff;--hf:#7c2d12;--hb:#fb923c}
+[data-theme="dark"] .hx-c2{--hf:#9a3412}
+[data-theme="dark"] .hx-c3{--hf:#c2410c;--hb:#fed7aa}
+[data-theme="dark"] .hx-c4{--hf:#ea580c;--hb:#fff}
+/* cartão pequeno */
+.hx-mini{pointer-events:none;z-index:650}
+.hx-mini .maplibregl-popup-content{padding:12px 14px !important;border-radius:12px !important;font-size:16px !important;line-height:1.4 !important;color:var(--text);background:var(--surface);pointer-events:none}
+.hx-mini strong{display:block;font-size:17px;font-weight:600;line-height:1.3;text-wrap:balance}
+.hx-mini small{display:block;margin-top:6px;font-size:15px;color:var(--text-secondary)}
+.hx-mini ul{margin:4px 0 0;padding:0;list-style:none}
+.hx-mini li.mais{color:var(--text-secondary)}
+.hx-mini-e{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.hx-mini-e > div:last-child > span:not(.hxc-lic){display:block;color:var(--text-secondary)}
+.hx-mini-e .hxc-lic{margin-top:2px}
+.hx-mini-e .hxc-lic svg{width:17px;height:17px}
+[data-theme="dark"] .hx-mini .maplibregl-popup-content{background:#1e293b}
+/* o × do balão "A sua localização" não fica por cima do texto */
+.maplibregl-popup-content:has(> .maplibregl-popup-close-button){padding-right:46px !important}
+/* Mapa | Lista no mesmo sítio nas duas vistas; localização, + e − juntos em baixo */
+@media (min-width:1025px){
+  #searchPane:not(.vista-lista) .view-toggle-bar{left:auto;right:20px;top:10px;transform:none;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,.14)}
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{margin:0 20px 20px 0;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,.14)}
+  .maplibregl-ctrl-group button{width:46px !important;height:46px !important}
+  .btn-my-location{display:flex;align-items:center;justify-content:center;color:var(--text)}
+  .btn-my-location svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .btn-my-location.geo-active{color:#2563eb}
+  [data-theme="dark"] .btn-my-location.geo-active{color:#60a5fa}
+  [data-theme="dark"] .maplibregl-ctrl-attrib{color:#94a3b8}
+  .btn-my-location.locating svg{animation:spin 1s linear infinite}
+  .maplibregl-ctrl-attrib{font-size:12px !important}
+}
+@media (prefers-reduced-motion:reduce){.hx-cluster,.hx-mk .hx-pin{transition:none}}
+@media (min-width:1025px){
+  .col-grupo{margin:0;padding:16px 16px 0;font-size:17px;font-weight:600;line-height:1.3;color:var(--text-secondary)}
+  .col-grupo[hidden]{display:none}
+  #featPanel #featList,#nearbyPanel .col-grupo:not([hidden]) + #nearbyList{padding-top:8px}
+}
+@media (max-width:1024px){.col-grupo{display:none}}

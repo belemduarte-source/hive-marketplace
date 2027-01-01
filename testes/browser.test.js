@@ -154,6 +154,44 @@ test('3f. no computador: enquanto uma pesquisa nova não chega, não ficam à vi
   await p.locator('#erroCarga').waitFor({ state: 'hidden' });
 }, { largura: 1440 }));
 
+// O mapa não existe nos testes (sem internet): um de faz de conta regista para onde o levam
+test('3g. no computador: filtros numa fila, nomes curtos nos pins e o mapa abre quando há poucas à vista', () => visita(async p => {
+  await p.goto(a.web);
+  await p.locator('#sectorFilters .ar-area').first().waitFor();
+  const filtros = () => p.evaluate(() => [...document.querySelectorAll('#ccChips .cc-cel, #ccChips .cc-tipo')].filter(e => e.offsetWidth).map(e => [e.querySelector('span').textContent, Math.round(e.offsetTop)]));
+  const inicio = await filtros();
+  assert.deepEqual(inicio.map(x => x[0]), ['Alvará', 'Telefone', 'Site']);
+  assert.equal(new Set(inicio.map(x => x[1])).size, 1);
+  await p.fill('#searchUnified', 'pintor'); await p.fill('#searchOnde', 'Porto'); await p.press('#searchOnde', 'Enter');
+  await p.waitForFunction(() => document.querySelector('#ccChipServ span').textContent === 'Pintores');
+  assert.equal(await p.textContent('#ccChipRaio span'), 'Distância');   // desligado, lê-se o nome do filtro
+  assert.deepEqual(await p.evaluate(() => ['Sanipintos Comércio e Montagem de Instalações Sanitárias LDA', 'Farcimar - Soluções em Pré-Fabricados de Betão, S.A.', 'Hexagen, SA', 'Scaledrop - Unipessoal, Lda.'].map(name => _hxNomeCurto({ name, country: 'pt' }))),
+    ['Sanipintos Comércio…', 'Farcimar', 'Hexagen', 'Scaledrop']);
+  const voos = await p.evaluate(async () => {
+    const v = [], real = map; let zoom = 13;
+    map = { getSize: () => ({ x: 860, y: 640 }), getZoom: () => zoom, flyTo: (c, z) => v.push(Math.round(z)) };
+    _ccDefLugar('Braga', 41.5454, -8.4265);
+    const perto = { w: -8.5, e: -8.3, s: 41.5, n: 41.6 };
+    const base = { areas: 'picheleiros', clat: 41.545, clng: -8.427 };
+    const abriu = [await _vistaAbre(base, perto)];          // a mais perto está no Porto
+    zoom = 8; abriu.push(await _vistaAbre(base, perto));    // já se vê tudo
+    zoom = 13; abriu.push(await _vistaAbre(base, { w: -8, e: -7.9, s: 37, n: 37.1 }));   // o mapa está noutro sítio
+    map = real; return { v, abriu };
+  });
+  assert.deepEqual(voos.abriu, [true, false, false]);
+  assert.ok(voos.v.length === 1 && voos.v[0] >= 8 && voos.v[0] <= 11, JSON.stringify(voos));
+  // "Como chegar": no ponto de partida ficam os km da estrada, não os da linha reta; a meio, metade
+  assert.deepEqual(await p.evaluate(() => {
+    let anda; navigator.geolocation.watchPosition = f => { anda = (latitude, longitude) => f({ coords: { latitude, longitude } }); return 1; };
+    _routeDest = { lat: 41.35, lng: -8.6 }; _routeTotal = { km: 30, mins: 20, de: [41.15, -8.6] };
+    routeInfoDist.textContent = '30 km'; routeInfoTime.textContent = '20 min';
+    _startGpsFollow();
+    const le = () => routeInfoDist.textContent + ' ' + routeInfoTime.textContent, v = [];
+    anda(41.15, -8.6); v.push(le()); anda(41.25, -8.6); v.push(le());
+    clearRoute(); return v;
+  }), ['30 km 20 min', '15 km 10 min']);
+}, { largura: 1440 }));
+
 test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telemóvel não se descarrega', async () => {
   await visita(async p => {
     await p.goto(a.web);

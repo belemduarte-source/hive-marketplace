@@ -205,7 +205,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v400.css"/>
+  <link rel="stylesheet" href="app.v401.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -753,9 +753,9 @@
         <button type="button" class="cc-cel f-serv" id="ccChipServ" aria-controls="sectorFilters" aria-expanded="false" onclick="ccChipServ(event)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></i><small data-i18n="ccServ">Serviço</small><span></span></button>
         <button type="button" class="cc-cel f-raio" id="ccChipRaio" aria-haspopup="menu" aria-expanded="false" onclick="ccMenu('raio')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><small data-i18n="ccDistancia">Distância</small><span></span></button>
         <div class="cc-tipos" role="group" aria-label="Mostrar" data-i18n-aria="ccMostrar">
-          <button type="button" class="cc-tipo f-alv" data-f="alvara" aria-pressed="false" onclick="ccFiltra('alvara')" title="" data-i18n-title="ccComAlvaraTip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span data-i18n="ccComAlvara">Com alvará</span></button>
-          <button type="button" class="cc-tipo f-cont" data-f="tel" aria-pressed="false" onclick="ccFiltra('tel')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i18n="ccComTel">Com telefone</span></button>
-          <button type="button" class="cc-tipo f-cont" data-f="site" aria-pressed="false" onclick="ccFiltra('site')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span data-i18n="ccComSite">Com site</span></button>
+          <button type="button" class="cc-tipo f-alv" data-f="alvara" data-i18n-aria="ccComAlvara" aria-pressed="false" onclick="ccFiltra('alvara')" title="" data-i18n-title="ccComAlvaraTip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span data-i18n="ccAlvara">Alvará</span></button>
+          <button type="button" class="cc-tipo f-cont" data-f="tel" data-i18n-aria="ccComTel" aria-pressed="false" onclick="ccFiltra('tel')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i18n="ccTel">Telefone</span></button>
+          <button type="button" class="cc-tipo f-cont" data-f="site" data-i18n-aria="ccComSite" aria-pressed="false" onclick="ccFiltra('site')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span data-i18n="ccSite">Site</span></button>
         </div>
       </div>
       <div class="cc-menu" id="ccMenu" role="menu" hidden></div>
@@ -866,7 +866,7 @@
          depois por proximidade à zona visível do mapa (renderFeaturedPanel).
          Só no computador com mapa (≥1025px). -->
     <aside class="feat-panel" id="featPanel" aria-labelledby="featPanelTitle">
-      <h3 class="so-leitor" id="featPanelTitle" data-i18n="ubFeaturedBtn">Empresas Destacadas</h3>
+      <h3 class="col-grupo" id="featPanelTitle" data-i18n="featuredOverline">Empresas em destaque</h3>
       <div class="feat-panel-body" id="featList"></div>
     </aside>
 
@@ -877,6 +877,7 @@
          Lista as empresas na zona visível do mapa, sem repetir as destacadas
          que já estão por cima. Só no computador. -->
     <div class="nearby-panel" id="nearbyPanel">
+      <h3 class="col-grupo" id="nearbyTitulo"></h3>
       <div class="nearby-panel-body" id="nearbyList"></div>
     </div>
 
@@ -966,7 +967,7 @@
       <span data-i18n="filterTitle">Filtros</span>
     </button>
 
-    <button class="btn-my-location" id="btnMyLocation" onclick="goToMyLocation()" title="A minha localização">
+    <button class="btn-my-location" id="btnMyLocation" onclick="goToMyLocation()" title="Usar a minha localização" aria-label="Usar a minha localização" data-i18n-title="ccMinhaLoc" data-i18n-aria="ccMinhaLoc">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8" stroke-dasharray="none" opacity=".3"/></svg>
     </button>
   </div>
@@ -1946,7 +1947,7 @@
      vetoriais OpenFreeMap sem chave, clustering nativo e 3D) entra nesta fila
      pelo <head>, e só nos computadores (ver hx-sem-mapa). -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v400.js"></script>
+<script defer src="app.v401.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->
