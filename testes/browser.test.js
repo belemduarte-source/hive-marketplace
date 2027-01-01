@@ -260,8 +260,9 @@ test('8. a intro 3D aparece sempre que se abre a página inicial, e salta-se', (
   assert.equal(await p.evaluate(naIntro), true, 'a exceção só vale uma vez');
 }, { pessoa: true }));
 
-for (const largura of [360, 1440]) test(`12. na intro 3D escolhe-se a língua, e o site fica nela (${largura} px)`, { timeout: 60000 }, () => visita(async p => {
+for (const largura of [360, 1440]) test(`12. na intro 3D escolhe-se a língua, e o site fica nela (${largura} px)`, { timeout: 90000 }, () => visita(async p => {
   await abreIntro(p);
+  p.setDefaultTimeout(30000);   // sem placa gráfica (no CI), desenhar a cena prende a página vários segundos
   await p.evaluate(() => hxIntro.agora.ver(8));
   for (const l of ['de', 'en']) {
     await p.selectOption('#introLingua', l);
