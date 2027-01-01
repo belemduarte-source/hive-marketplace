@@ -455,11 +455,13 @@ test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telem
     await p.locator('#bannerCasa video').waitFor({ state: 'attached' });
     assert.deepEqual(await p.evaluate(() => { const v = document.querySelector('#bannerCasa video'); return [v.loop, v.muted, v.playbackRate, v.defaultPlaybackRate]; }), [true, true, 1, 1]);
     // em qualquer largura o vídeo cabe no banner em altura (a casa nunca é cortada) e enche-o pelo menos a meio;
-    // o logótipo e o menu ficam na mesma linha e a frase não fica por baixo dos botões da conta
+    // no cabeçalho nada se tapa nem sai da altura dele, mesmo com uma letra mais larga do que a Inter (aqui não
+    // há Inter: vem de fora), em que o menu passa para baixo do logótipo
     for (const width of [1280, 1440, 1600, 1920, 2560]) {
       await p.setViewportSize({ width, height: 900 });
-      const [marca, menu, frase, conta] = await p.evaluate(() => ['.hx-brand', '.px-menu', '#bnTxt strong', '.nav-right'].map(q => document.querySelector(q).getBoundingClientRect().toJSON()));
-      assert.ok(menu.left >= marca.right && menu.top < marca.bottom && frase.right <= conta.left, width + ' px: cabeçalho');
+      await p.waitForFunction(() => +getComputedStyle(document.documentElement).getPropertyValue('--z') === __zoomFor(innerWidth, devicePixelRatio));   // o zoom da página acerta-se um instante depois
+      const [nav, marca, menu, pesq, frase, conta] = await p.evaluate(() => ['nav.nav-map-grid', '.hx-brand', '.px-menu', '#pqBarra', '#bnTxt strong', '.nav-right'].map(q => document.querySelector(q).getBoundingClientRect().toJSON()));
+      assert.ok((menu.left >= marca.right || menu.top >= marca.bottom) && menu.bottom <= pesq.top && marca.top >= nav.top && pesq.bottom <= nav.bottom && pesq.right < frase.left && frase.right <= conta.left, width + ' px: ' + JSON.stringify({ nav, marca, menu, pesq, frase, conta }));
       const [cabe, parte] = await p.evaluate(() => { const v = document.querySelector('#bannerCasa video').getBoundingClientRect(), q = document.getElementById('bannerCasa').getBoundingClientRect(); return [v.top >= q.top - 1 && v.bottom <= q.bottom + 1, v.height / q.height]; });
       assert.ok(cabe && parte > 0.6, width + ' px: ' + parte);
     }
