@@ -56,6 +56,10 @@ const app = express();
 // is the safe default behind Vercel.
 app.set('trust proxy', 1);
 
+// No Vercel, a regra `/api/:path*` (vercel.json) junta `?path=…` a cada pedido. Não é
+// um parâmetro de quem pede: as rotas que recusam parâmetros desconhecidos davam 400.
+app.use('/api', (req, res, next) => { delete req.query.path; next(); });
+
 // ── Security headers ──────────────────────────────────────────────────────────
 app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },

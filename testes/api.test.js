@@ -288,6 +288,10 @@ test('16. pesquisa no servidor: filtros, texto sem acentos, mapa, contagens e te
   // parâmetros desconhecidos não chegam à base; texto com aspas não parte nada
   assert.equal((await a.pede(null, 'GET', '/companies/pesquisa?inventado=1')).status, 400);
   assert.equal((await pede("pesquisa?q=" + encodeURIComponent("'; DROP TABLE companies; --"))).total, 0);
+  // no Vercel cada pedido chega com o `path` da regra de publicação junto
+  for (const rota of ['pesquisa?n=5', 'facetas?pais=pt', 'mapa?bbox=-9.6,36.9,-6.1,42.2&z=7', 'terras?p=brag', '?compact=1&country=pt']) {
+    await pede(rota + '&path=companies');
+  }
 });
 
 test('17. pesquisa no servidor: com muitas empresas o mapa devolve grupos', async () => {
