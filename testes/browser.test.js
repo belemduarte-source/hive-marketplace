@@ -116,18 +116,20 @@ test('3e. no computador: ordenar e filtrar chegam ao servidor, e o telefone abre
   await p.click('#ccMenu [data-v="nome"]');
   assert.equal(await p.evaluate(() => document.activeElement.id), 'ccChipOrdem', 'o foco volta ao campo');
   await ate(async () => ultimo.por === 'nome', 'a ordem chegar ao servidor');
-  await p.click('#ccChipFiltros');
-  await p.click('#ccMenu [data-v="tel"]');
+  await p.click('#ccChips [data-f="tel"]');
   await ate(async () => ultimo.tel === '1' && ultimo.por === 'nome' && ultimo.areas === 'pintores', 'o filtro juntar-se ao que já estava pedido');
-  assert.equal(await p.getAttribute('#ccMenu [data-v="tel"]', 'aria-checked'), 'true');   // a lista fica aberta, para juntar outro
-  assert.equal(await p.textContent('#ccChipFiltros span'), 'Com telefone');
-  await p.keyboard.press('Escape');
-  assert.deepEqual(await p.evaluate(() => [document.getElementById('ccMenu').hidden, document.activeElement.id]), [true, 'ccChipFiltros']);
+  assert.equal(await p.getAttribute('#ccChips [data-f="tel"]', 'aria-pressed'), 'true');
   await p.locator('#searchPane.vista-lista .hxc .cc-ligar').first().click();
   assert.match(await p.locator('.cc-tel:not([hidden]) .cc-tel-num').first().textContent(), /\d{3}/);
-  await p.click('#ccChipFiltros');
-  await p.click('#ccMenu .cc-limpa');
-  await ate(async () => await p.evaluate(() => !searchPane.classList.contains('a-trocar') && !_ccFiltros.tel && document.querySelector('#ccChipFiltros span').textContent === 'Todas'), 'tirar o filtro');   // sem pedido novo: a resposta já cá estava
+  await p.click('#ccChips [data-f="tel"]');
+  await ate(async () => await p.evaluate(() => !searchPane.classList.contains('a-trocar') && !_ccFiltros.tel && document.querySelector('#ccChips [data-f="tel"]').getAttribute('aria-pressed') === 'false'), 'tirar o filtro');   // sem pedido novo: a resposta já cá estava
+  // a distância: aparece quando se diz de onde, escolhe-se num círculo, e o teclado chega lá
+  await p.fill('#searchOnde', 'Lisboa'); await p.press('#searchOnde', 'Enter');
+  await p.locator('#ccChipRaio').waitFor();
+  await p.click('#ccChipRaio');
+  await p.keyboard.press('End'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('Enter');
+  await ate(async () => ultimo.km === '100', 'a distância chegar ao servidor');
+  assert.deepEqual(await p.evaluate(() => [document.querySelector('#ccChipRaio span').textContent, document.getElementById('ccMenu').hidden, document.activeElement.id]), ['100 km', true, 'ccChipRaio']);
 }, { largura: 1440 }));
 
 test('3f. no computador: enquanto uma pesquisa nova não chega, não ficam à vista os números da anterior', () => visita(async (p, c) => {
@@ -143,7 +145,7 @@ test('3f. no computador: enquanto uma pesquisa nova não chega, não ficam à vi
   // se falhar, há aviso com botão, e tentar de novo resolve
   await c.unroute('**/api/companies/pesquisa**');
   await c.route('**/api/companies/pesquisa**', falhaApi);
-  await p.evaluate(() => ccFiltra('tel'));
+  await p.click('#ccChips [data-f="tel"]');
   await p.locator('#erroCarga button').waitFor();
   assert.equal((await estado())[0], true);
   await c.unroute('**/api/companies/pesquisa**');
