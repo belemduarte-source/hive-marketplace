@@ -58,7 +58,7 @@
   <meta name="google-adsense-account" content="ca-pub-8615909245762152"/>
   <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <script>/* Telemóveis e tablets (até 1024px no arranque): sem mapa — pesquisa por filtros e lista por distância (pedido do dono, 2026-10-30). Decidido antes de pintar para o mapa nunca aparecer. */try{if(window.innerWidth<=1024)document.documentElement.classList.add('hx-sem-mapa')}catch(e){}</script>
+  <script>/* Telemóveis e tablets (até 1024px no arranque): sem mapa — pesquisa por filtros e lista por distância (pedido do dono, 2026-10-30). Decidido antes de pintar para o mapa nunca aparecer. */try{if(window.innerWidth<=1024)document.documentElement.classList.add('hx-sem-mapa');else if(!localStorage.getItem('hivex_sm_onde'))document.documentElement.classList.add('hx-sem-onde')}catch(e){}</script>
   <script>/* Intro 3D (a casa a ser construída): decide-se antes de pintar, para o site não piscar por baixo. Sempre que uma pessoa abre a página inicial, mesmo que já cá tenha estado (pedido do dono, 2027-01-01): nunca em links diretos (qualquer parâmetro que não seja de campanha), a robôs e testes, com as animações reduzidas, em poupança de dados ou rede lenta. ?intro=1 mostra-a mesmo nesses casos. 'hivex_sem_intro' é posto pela app quando o site se recarrega sozinho (versão nova), para não a repetir. _introPedir descarrega os dois ficheiros (só aqui se escrevem os nomes); _introSair fecha e avisa a app com 'hx-intro-fim' (detail = atividade escolhida). */(function(){
     var d=document.documentElement,pedido=null;
     window._introPedir=function(){return pedido||(pedido=Promise.all(['three-intro.v2.js','intro-casa.v10.js'].map(function(f){return new Promise(function(r,x){var s=document.createElement('script');s.src='/'+f;s.async=false;s.onload=r;s.onerror=x;document.head.appendChild(s)})})).catch(function(e){pedido=null;throw e}))};
@@ -199,7 +199,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v408.css"/>
+  <link rel="stylesheet" href="app.v409.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -643,7 +643,7 @@
       <button type="button" class="pq-x" id="pqXoque" onclick="pqTira('oque')" data-i18n-aria="compareClear" aria-label="Limpar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="pq-campo pq-onde">
-      <label for="searchOnde" data-i18n="smOnde">Onde?</label>
+      <label for="searchOnde"><span data-i18n="smOnde">Onde?</span><em class="obrig" id="pqObrig" data-i18n="ondeObrig" hidden>obrigatório</em></label>
       <input id="searchOnde" type="text" data-i18n-ph="pqOndePh" placeholder="Cidade ou vila" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" oninput="pqEscreve(this)" onfocus="_ondeSugerir(this.value)"/>
       <button type="button" class="pq-x" id="pqXonde" onclick="pqTira('onde')" data-i18n-aria="compareClear" aria-label="Limpar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       <button type="button" class="pq-loc" id="btnLocate" onclick="pqPerto()" data-i18n-aria="ccMinhaLoc" data-i18n-title="ccMinhaLoc" title="Usar a minha localização" aria-label="Usar a minha localização"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
@@ -727,7 +727,17 @@
       <p class="ini-prova" id="wProof"></p>
     </section>
 
-    <!-- As 8 áreas e, por baixo, os serviços da que se escolheu (renderSectorFilters).
+    <!-- Sem saber onde é o trabalho não se mostram empresas (pedido do dono): _ondeSync -->
+    <section class="onde f-raio" id="colOnde">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i>
+      <div class="onde-txt"><h2 data-i18n="ondeTit">Onde é o trabalho?</h2><p id="ondeMsg" data-i18n="ondeSub" aria-live="polite">Precisamos do local para mostrar as empresas mais perto.</p></div>
+      <div class="onde-acoes">
+        <button type="button" class="bt bt-forte" id="ondeGps" onclick="pqPerto()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="ccMinhaLoc">Usar a minha localização</span></button>
+        <button type="button" class="bt bt-sec" onclick="ondeEscreve()"><span data-i18n="ondeEscrever">Escrever a cidade ou vila</span></button>
+      </div>
+    </section>
+
+    <!-- As 8 áreas e, por baixo, as atividades da que se escolheu (renderSectorFilters).
          No início faz parte da página; depois de pesquisar abre no filtro "Serviço". -->
     <div class="areas f-serv" id="sectorFilters"></div>
 
@@ -1450,8 +1460,8 @@
       <button onclick="closeGeoHelp();detectUserLocation(false)" style="background:var(--primary);color:#fff;border:none;border-radius:10px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;transition:background .2s" onmouseover="this.style.background='#1d4ed8'" onmouseout="this.style.background='var(--primary)'" data-i18n="geoRetry">
         Tentar novamente
       </button>
-      <button onclick="closeGeoHelp()" style="background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:11px;font-size:15px;cursor:pointer;font-family:inherit;width:100%" data-i18n="geoSkip">
-        Continuar sem localização
+      <button onclick="geoEscreve()" style="background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px;font-size:15px;cursor:pointer;font-family:inherit;width:100%" data-i18n="ondeEscrever">
+        Escrever a cidade ou vila
       </button>
     </div>
   </div>
@@ -1961,7 +1971,7 @@
 <!-- defer preserva a ordem (lucide → app) mas deixa o HTML pintar sem esperar
      pela execução dos scripts. -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v408.js"></script>
+<script defer src="app.v409.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->
