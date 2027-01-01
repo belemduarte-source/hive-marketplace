@@ -4550,8 +4550,9 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   .hxc-bts{flex:1 1 100%}
   .hxc-bts .bt{flex:1 1 auto;padding:0 10px;font-size:17px}
 }
-/* entre o telemóvel e o cartão médio: os botões passam para baixo do logótipo e cabem numa linha */
-@container (min-width:441px) and (max-width:560px){
+/* entre o telemóvel e o cartão médio: os botões passam para baixo do logótipo e cabem numa
+   linha com o Comparar (numa segunda linha, e sem o rato em cima, ficava um vazio) */
+@container (min-width:441px) and (max-width:680px){
   .hxc-g > .lg{grid-row:1/4}
   .hxc-g > :is(.hxc-acoes,.cc-tel){grid-column:1/-1}
 }
@@ -4596,7 +4597,7 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   .ini-prova{min-height:25px;margin:4px 0 0;font-size:17px;line-height:1.45;color:var(--text-secondary);text-wrap:pretty}
   /* cabeçalho dos resultados: preso ao topo enquanto se rola */
   .col-topo{display:block;position:sticky;top:0;z-index:30;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--surface)}
-  html:not(.hx-pesq) #searchPane:not(.vista-lista) .col-topo{margin-top:8px;border-top:1px solid var(--border)}
+  html:not(.hx-pesq) .col-topo{margin-top:8px;border-top:1px solid var(--border)}
   .col-cab h2{margin:0;font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.015em;color:var(--text);text-wrap:balance;font-variant-numeric:tabular-nums}
   .col-cab p{margin:2px 0 0;font-size:17px;line-height:1.35;color:var(--text-secondary);font-variant-numeric:tabular-nums}
   .col-cab p:empty{display:none}
@@ -4679,11 +4680,12 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   #nearbyList,#featList{display:grid;gap:12px;padding:14px 16px 0;overflow:visible;transition:opacity .15s}
   #nearbyList{padding-bottom:16px}
   .a-pesquisar :is(#nearbyList,#featList,#searchListView){opacity:.5}
-  #searchPane.a-trocar:not(.vista-lista) :is(#nearbyList,#featList,#colVazia){display:none}
-  #searchPane.a-trocar:not(.vista-lista) .col-esq{display:grid;gap:12px;padding:14px 16px 16px}
+  #searchPane.a-trocar :is(#nearbyPanel,#featPanel,#colVazia){display:none !important}
+  #searchPane.a-trocar .col-esq{display:grid;gap:12px;padding:14px 16px 16px}
   /* um só pedido para várias empresas: fixo no fundo da coluna */
   .col-varias{flex:none;position:sticky;bottom:0;z-index:25;padding:9px 16px;border-top:1px solid var(--border);background:var(--surface);box-shadow:0 -6px 18px rgba(15,23,42,.08)}
-  .col-varias[hidden],body:has(#compareBar:not([hidden])) .col-varias,#searchPane:not(.vista-lista):has(#ccChipServ[aria-expanded="true"]) .col-varias{display:none}
+  .col-varias[hidden],body:has(#compareBar:not([hidden])) .col-varias,#searchPane:has(#ccChipServ[aria-expanded="true"]) .col-varias{display:none}
+  .col-varias p{display:none}
   .col-varias .bt{width:100%;min-height:50px;font-size:18px}
   .col-varias .bt svg{width:21px;height:21px}
   #searchPane > .filter-sidebar:has(> .col-varias:not([hidden])){scroll-padding-bottom:84px}
@@ -4704,30 +4706,44 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   [data-theme="dark"] .col-mais{color:#93c5fd}
   /* com a barra do Comparar no fundo do ecrã, o último cartão e o painel Serviço ficam acima dela */
   body:has(#compareBar:not([hidden])){--cmp-h:84px}
-  body:has(#compareBar:not([hidden])) #searchPane:not(.vista-lista) > .filter-sidebar{padding-bottom:110px}
+  body:has(#compareBar:not([hidden])) #searchPane > .filter-sidebar{padding-bottom:110px}
 
-  /* vista Lista: a coluna passa a uma linha (título e filtros) por cima dos cartões */
+  /* Lista (a vista de partida): a mesma coluna, a toda a largura. Áreas numa fila, cartões
+     em duas ou mais colunas; Lista | Mapa fica por cima, à direita */
   #searchPane{position:relative}
-  #searchPane.vista-lista{flex-direction:column}
-  #searchPane.vista-lista > .filter-sidebar{flex:0 0 auto !important;flex-direction:row;align-items:center;overflow:visible !important;border-right:0 !important;border-bottom:1px solid var(--border);padding-right:290px;z-index:20}
-  #searchPane.vista-lista > .filter-sidebar > :is(.ini,#featPanel,.nearby-panel,.col-vazia,.col-pe,.filter-result,#mobileSectorsSection){display:none !important}
-  #searchPane.vista-lista > .filter-sidebar{background:var(--surface)}
-  #searchPane.vista-lista .col-varias{position:static;align-self:flex-end;margin:0 0 10px 16px;padding:0;border:0;background:none;box-shadow:none}
-  #searchPane.vista-lista .col-varias .bt{width:auto;min-height:48px;font-size:17px;white-space:nowrap}
-  /* o botão fica por baixo de Mapa | Lista, que é mais estreito do que ele em todas as línguas */
-  #searchPane.vista-lista > .filter-sidebar:has(> .col-varias:not([hidden])){padding-right:20px}
-  body:has(#compareBar:not([hidden])) #searchPane.vista-lista > .filter-sidebar{padding-right:290px}
-  #searchPane.vista-lista .col-topo{position:relative;top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px 8px 10px 20px;border:0}
-  #searchPane.vista-lista #colCima{display:contents}
-  #searchPane.vista-lista .col-l0{order:3;margin:0}
-  #searchPane.vista-lista .col-l0:has(> .col-limpa[hidden]),#searchPane.vista-lista .col-volta{display:none}
-  #searchPane.vista-lista .cc-barra{align-items:center;margin:0}
+  #searchPane.vista-lista > .filter-sidebar{flex:1 1 100% !important;border-right:0 !important}
+  #searchPane.vista-lista > .map-panel{display:contents}
+  #searchPane.vista-lista > .map-panel > :not(.view-toggle-bar){display:none !important}
+  .view-toggle-bar{left:auto;right:20px;top:10px;transform:none;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,.14)}
+  #searchPane.vista-lista .view-toggle-bar{right:24px;box-shadow:none}
+  .view-toggle-btn[aria-busy="true"]{opacity:.55;cursor:progress}
+  #searchPane.vista-lista .ini{padding:20px 270px 0 24px}
+  #searchPane.vista-lista > .filter-sidebar:not(.cc-serv-aberto) .areas{padding:14px 24px 0}
+  #searchPane.vista-lista > .filter-sidebar:not(.cc-serv-aberto) .ar-grelha{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+  #searchPane.vista-lista > .filter-sidebar:not(.cc-serv-aberto) .ar-area{height:96px;padding:9px 11px}
+  #searchPane.vista-lista > .filter-sidebar:not(.cc-serv-aberto) .ar-lista{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  #searchPane.vista-lista .ini-ajuda{padding:0 24px}
+  #searchPane.vista-lista .col-topo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 24px}
+  #searchPane.vista-lista :is(#colCima,.col-l1){display:contents}
+  #searchPane.vista-lista .col-l0{flex:1 0 100%;justify-content:flex-start;gap:28px;min-height:40px;margin:-4px 0 -4px;padding-right:250px}
+  #searchPane.vista-lista .col-limpa{margin-left:0}
+  #searchPane.vista-lista .col-cab{order:1}
+  #searchPane.vista-lista .cc-barra{order:2;align-items:center;margin:0}
+  #searchPane.vista-lista #ccChipOrdem{margin-left:8px}
   #searchPane.vista-lista .cc-par{flex:0 1 auto}
   #searchPane.vista-lista .cc-tipos{flex:none}
+  #searchPane.vista-lista .cc-cel span{max-width:200px}   /* o nome inteiro está no título, ao lado */
   #searchPane.vista-lista .cc-menu{max-width:560px}
-  #searchPane.vista-lista > .map-panel{position:static;flex:1 1 0;min-height:0;display:flex;flex-direction:column}
-  #searchPane.vista-lista .view-toggle-bar{left:auto;right:20px;top:10px;transform:none;box-shadow:none;border:1px solid var(--border)}
-  #searchPane.vista-lista #searchListView{position:relative;inset:auto;flex:1 1 0;min-height:0;padding:20px !important;gap:12px !important;grid-template-columns:repeat(auto-fill,minmax(580px,1fr)) !important;align-content:start;background:var(--bg)}
+  #searchPane.vista-lista :is(#nearbyList,#featList){grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));align-items:start;padding:16px 24px 0}
+  #searchPane.vista-lista #nearbyList{padding-bottom:24px}
+  #searchPane.vista-lista .col-grupo{padding-inline:24px}
+  #searchPane.vista-lista.a-trocar .col-esq{grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));padding:16px 24px}
+  #searchPane.vista-lista :is(.list-more-btn,.col-mais,.nearby-so-dest){grid-column:1/-1}
+  #searchPane.vista-lista .col-pe{padding-inline:24px}
+  #searchPane.vista-lista .col-varias{display:flex;align-items:center;justify-content:center;gap:12px 28px;padding:9px 24px}
+  #searchPane.vista-lista .col-varias:is([hidden],body:has(#compareBar:not([hidden])) *,body.dp-aberto *),#searchPane.vista-lista:has(#ccChipServ[aria-expanded="true"]) .col-varias{display:none}
+  #searchPane.vista-lista .col-varias p{display:block;margin:0;font-size:18px;font-weight:500;line-height:1.35;color:var(--text)}
+  #searchPane.vista-lista .col-varias .bt{flex:none;width:auto;padding:0 24px}
   /* o número de empresas está no título da coluna */
   .view-result-count{display:none !important}
 }
@@ -4882,7 +4898,7 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   .areas{display:block;padding:14px 16px 0;background:var(--surface)}
   .ar-sub{margin-top:18px;scroll-margin-bottom:20px}
   #sectorFilters > .ar-tit{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}   /* a frase de cima já o diz */
-  html.hx-pesq .filter-sidebar:not(.cc-serv-aberto) > :is(.areas,.ini-ajuda),#searchPane.vista-lista > .filter-sidebar:not(.cc-serv-aberto) > :is(.areas,.ini-ajuda){display:none}
+  html.hx-pesq .filter-sidebar:not(.cc-serv-aberto) > :is(.areas,.ini-ajuda){display:none}
   /* as mesmas áreas no filtro "Serviço" */
   #searchPane > .filter-sidebar.cc-serv-aberto .areas{display:flex;flex-direction:column;position:absolute;top:var(--cc-pop-top,100px);left:12px;width:calc(100% - 24px);max-width:640px;max-height:min(640px,calc(100vh / var(--z,1) - var(--nav-h) - var(--cc-pop-y,100px) - var(--cmp-h,0px) - 24px));z-index:40;padding:14px 16px 16px;border:1px solid var(--border);border-radius:var(--rad-md);background:var(--surface);box-shadow:var(--shadow-lg)}
   .cc-serv-aberto .ar-grelha{flex:none}
@@ -4893,8 +4909,8 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   .ini-ajuda{width:100%;padding:0 16px;border-radius:0;background:var(--surface)}
   .cc-serv-aberto .ini-ajuda{display:none}
   .ar-ver{flex:none;min-height:46px;margin-top:12px;font-size:17px}
-  html:not(.hx-pesq) #searchPane:not(.vista-lista) .cc-par:has(> #ccChipServ){display:none}
-  #searchPane.vista-lista > .filter-sidebar.cc-serv-aberto .areas{top:calc(100% + 4px);left:auto;right:290px;width:560px}
+  html:not(.hx-pesq) .cc-par:has(> #ccChipServ){display:none}
+  #searchPane.vista-lista > .filter-sidebar.cc-serv-aberto .areas{left:var(--cc-pop-x,12px)}
 }
 
 /* telemóvel e tablet: os mesmos dois campos, num cartão */
@@ -5086,8 +5102,26 @@ select.sm-dist.on{background-color:var(--primary);background-repeat:no-repeat;ba
   body.dp-coluna .dp-volta{display:flex}
   body.dp-coluna .dp-close{display:none}
 }
+/* o site da empresa, no resto do ecrã (_siteAbre) */
+.dp-site{position:fixed;z-index:199;top:var(--nav-h,64px);height:calc(100dvh / var(--z,1) - var(--nav-h,64px));display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--border);animation:dpEntra .18s ease-out}
+.dp-site[hidden]{display:none}
+.ds-barra{flex:none;display:flex;align-items:center;gap:20px;min-height:48px;padding:0 16px;border-bottom:1px solid var(--border)}
+.ds-barra :is(button,a){flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--primary-dark);font-family:inherit;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer}
+.ds-barra :is(button,a):hover span{text-decoration:underline;text-underline-offset:3px}
+.ds-barra :is(button,a):focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px}
+.ds-barra svg{flex:none;width:19px;height:19px}
+.ds-barra strong{flex:1 1 auto;min-width:0;overflow:hidden;color:var(--text-secondary);font-size:17px;font-weight:500;text-align:center;text-overflow:ellipsis;white-space:nowrap}
+body.dp-coluna .ds-volta,body:not(.dp-coluna) .ds-mapa{display:none}
+.ds-corpo{position:relative;flex:1 1 auto;min-height:0;background:var(--bg)}
+.ds-corpo iframe{position:absolute;inset:0;width:calc(100% / var(--ds-k,1));height:calc(100% / var(--ds-k,1));transform:scale(var(--ds-k,1));transform-origin:0 0;border:0;background:#fff;opacity:0;transition:opacity .2s}
+.ds-corpo iframe.pronto{opacity:1}
+.ds-espera{margin:0;padding:72px 24px;color:var(--text-secondary);font-size:18px;text-align:center}
+.ds-nao{display:flex;flex-direction:column;align-items:center;gap:18px;padding:72px 24px;text-align:center}
+.ds-nao p{max-width:30em;margin:0;color:var(--text);font-size:20px;font-weight:500;line-height:1.4;text-wrap:balance}
+.ds-nao .bt{min-height:48px;padding:0 24px;font-size:18px}
+[data-theme="dark"] .ds-barra :is(button,a){color:#93c5fd}
 @keyframes dpEntra{from{opacity:0;transform:translateX(-12px)}}
-@media (prefers-reduced-motion:reduce){body.dp-coluna .detail-panel.open{animation:none}}
+@media (prefers-reduced-motion:reduce){body.dp-coluna .detail-panel.open,.dp-site{animation:none}}
 @media (max-width:768px){
   .detail-panel{left:0;right:0;bottom:0;height:calc(100dvh - 64px);border-radius:14px 14px 0 0;overflow:hidden;visibility:hidden;transform:translateY(100%);transition:transform .25s cubic-bezier(.25,.46,.45,.94),visibility 0s .25s}
   .detail-panel.open{visibility:visible;transform:translateY(var(--dp-drag,0px));transition:transform .25s cubic-bezier(.25,.46,.45,.94),visibility 0s}
@@ -5432,7 +5466,6 @@ html[lang^="pt"] .mn-linguas [data-lg="pt"],html[lang^="en"] .mn-linguas [data-l
 .maplibregl-popup-content:has(> .maplibregl-popup-close-button){padding-right:46px !important}
 /* Mapa | Lista no mesmo sítio nas duas vistas; localização, + e − juntos em baixo */
 @media (min-width:1025px){
-  #searchPane:not(.vista-lista) .view-toggle-bar{left:auto;right:20px;top:10px;transform:none;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,.14)}
   .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{margin:0 20px 20px 0;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,.14)}
   .maplibregl-ctrl-group button{width:46px !important;height:46px !important}
   .btn-my-location{display:flex;align-items:center;justify-content:center;color:var(--text)}

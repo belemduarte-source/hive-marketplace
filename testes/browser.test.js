@@ -25,6 +25,12 @@ async function abreIntro(p) {
   await p.goto(a.web + '/?intro=1', { waitUntil: 'commit' });
   await p.locator('#introCasa.pronta').waitFor({ timeout: 30000 });
 }
+// O mapa não existe nos testes (sem internet): um de faz de conta, sem tamanho, chega para mudar de vista
+const abreMapa = p => p.evaluate(() => {
+  map = new Proxy({ getSize: () => ({ x: 0, y: 0 }), getZoom: () => 13, getCenter: () => ({ lat: 38.72, lng: -9.14 }) }, { get: (o, k) => o[k] || (() => {}) });
+  window._mapEverShown = true; _nearbyViewBounds = () => null;
+  return _vistaMuda(false);
+});
 const falhaApi = r => r.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"Erro interno do servidor"}' });
 
 test('1. procurar por local e abrir uma ficha', () => visita(async p => {
@@ -110,7 +116,6 @@ test('3e. no computador: ordenar e filtrar chegam ao servidor, e o telefone abre
   assert.match(await p.textContent('#wProof'), /^$|\d/);
   await p.fill('#searchUnified', 'pintor'); await p.press('#searchUnified', 'Enter');
   await ate(async () => ultimo && ultimo.areas === 'pintores', 'o serviço chegar ao servidor');
-  await p.click('#btnViewList');
   await p.locator('#searchPane.vista-lista .hxc').first().waitFor();
   await p.click('#ccChipOrdem');
   await p.click('#ccMenu [data-v="nome"]');
@@ -158,9 +163,9 @@ test('3f. no computador: enquanto uma pesquisa nova não chega, não ficam à vi
 test('3g. no computador: filtros numa fila, nomes curtos nos pins e o mapa abre quando há poucas à vista', () => visita(async p => {
   await p.goto(a.web);
   await p.locator('#sectorFilters .ar-area').first().waitFor();
-  const filtros = () => p.evaluate(() => [...document.querySelectorAll('#ccChips .cc-cel, #ccChips .cc-tipo')].filter(e => e.offsetWidth).map(e => [e.querySelector('span').textContent, Math.round(e.offsetTop)]));
+  const filtros = () => p.evaluate(() => [...document.querySelectorAll('#ccChips .cc-cel:not(#ccChipOrdem), #ccChips .cc-tipo')].filter(e => e.offsetWidth).map(e => [e.querySelector('span').textContent, Math.round(e.offsetTop)]));
   const inicio = await filtros();
-  assert.deepEqual(inicio.map(x => x[0]), ['Alvará', 'Telefone', 'Site']);
+  assert.deepEqual(inicio.map(x => x[0]), ['Telefone', 'Site']);
   assert.equal(new Set(inicio.map(x => x[1])).size, 1);
   await p.fill('#searchUnified', 'pintor'); await p.fill('#searchOnde', 'Porto'); await p.press('#searchOnde', 'Enter');
   await p.waitForFunction(() => document.querySelector('#ccChipServ span').textContent === 'Pintores');
@@ -201,6 +206,7 @@ test('3h. no computador: a ficha abre no lugar dos resultados, e volta-se a eles
     const c = document.querySelector('#searchPane > .filter-sidebar'), x = c.getBoundingClientRect(), f = detailPanel.getBoundingClientRect();
     return { aberta: detailPanel.classList.contains('open'), inerte: c.inert, encaixa: Math.abs(x.left - f.left) < 1 && Math.abs(x.right - f.right) < 1, volta: getComputedStyle(document.querySelector('.dp-volta')).display, fecha: getComputedStyle(document.querySelector('.dp-close')).display };
   });
+  assert.equal(await abreMapa(p), true);
   const abre = async () => { await p.evaluate(() => suggestPickRemote(104)); await p.locator('#detailPanel.open').getByText('Canalizações do Norte, Lda').first().waitFor(); };
   await abre();
   await ate(async () => (await estado()).encaixa, 'a ficha ocupar o lugar da coluna');
@@ -248,7 +254,7 @@ test('3i. no computador: Comparar só no cartão em que se está, e os logótipo
 test('3j. no computador: trocar de serviço num clique, um × em cada filtro, e voltar atrás pelo site ou pelo browser', () => visita(async p => {
   await p.goto(a.web);
   await p.locator('#sectorFilters .ar-area').first().waitFor();
-  const estado = () => p.evaluate(() => [[...activeSectors].join(), _ccFiltros.alvara, _areaAberta, _servAberto()]);
+  const estado = () => p.evaluate(() => [[...activeSectors].join(), _ccFiltros.tel, _areaAberta, _servAberto()]);
   const fica = async (e, diz) => { await ate(async () => JSON.stringify(await estado()) === JSON.stringify(e), diz + ': ' + JSON.stringify(e)); await p.evaluate(() => { _pqHistQ = 0; }); };   // o que se pede em menos de 1 s conta como uma só escolha
   const vistos = s => p.evaluate(s => [...document.querySelectorAll(s)].filter(e => e.offsetWidth).length, s);
   // as 8 áreas ficam à vista com os serviços por baixo: muda-se de área sem voltar atrás
@@ -270,11 +276,11 @@ test('3j. no computador: trocar de serviço num clique, um × em cada filtro, e 
   await fica(['eletricistas', false, '', false], 'trocar de serviço');
   assert.equal(await p.evaluate(() => document.activeElement.id), 'ccChipServ');
   assert.equal(await p.isVisible('#colLimpa'), false, 'com um só filtro basta o ×');
-  await p.click('#ccChips [data-f="alvara"]');
-  await fica(['eletricistas', true, '', false], 'ligar o alvará');
+  await p.click('#ccChips [data-f="tel"]');
+  await fica(['eletricistas', true, '', false], 'ligar o telefone');
   assert.equal(await p.isVisible('#colLimpa'), true);
   // o "voltar" do browser desfaz uma escolha de cada vez
-  await p.goBack(); await fica(['eletricistas', false, '', false], 'voltar tira o alvará');
+  await p.goBack(); await fica(['eletricistas', false, '', false], 'voltar tira o telefone');
   await p.goBack(); await fica(['pintores', false, '', false], 'voltar repõe o serviço');
   assert.equal(await p.inputValue('#searchUnified'), 'Pintores');
   await p.goForward(); await fica(['eletricistas', false, '', false], 'avançar');
@@ -289,9 +295,77 @@ test('3j. no computador: trocar de serviço num clique, um × em cada filtro, e 
   await fica(['eletricistas,picheleiros', false, '', false], 'juntar dois');
   await p.click('#ccChipServ + .cc-x');
   await fica(['', false, 'instalacoes', false], 'o × tirar o serviço');
-  await p.click('#sectorFilters [data-k="*"]'); await p.click('#ccChips [data-f="alvara"]'); await p.click('#colLimpa');
+  await p.click('#sectorFilters [data-k="*"]'); await p.click('#ccChips [data-f="tel"]'); await p.click('#colLimpa');
   await fica(['', false, '', false], 'limpar tudo');
 }, { largura: 1440 }));
+
+test('3k. no computador: abre na Lista, e o mapa só se descarrega quando alguém o pede', () => visita(async p => {
+  let mapa = 0;
+  p.on('request', r => { if (/maplibre|openfreemap/.test(r.url())) mapa++; });
+  const estado = () => p.evaluate(() => [_naLista(), btnViewList.getAttribute('aria-pressed'), btnViewMap.getAttribute('aria-pressed')]);
+  await p.goto(a.web);
+  await p.locator('#nearbyList .hxc').first().waitFor();
+  assert.deepEqual(await estado(), [true, 'true', 'false']);
+  assert.equal(mapa, 0, 'o mapa não vem com a página');
+  // estão lá todas, e a contagem é a do servidor
+  assert.match(await p.textContent('#colTopo'), new RegExp('\\b' + await p.evaluate(() => _res.total) + '\\b'));
+  assert.equal(await p.locator('#ccChips [data-f="alvara"]').count(), 0, 'nem todas as empresas têm de ter alvará: não se filtra por ele');
+  // sem ligação ao mapa: diz-se, e fica-se na Lista
+  await p.click('#btnViewMap');
+  await p.waitForFunction(() => document.getElementById('toast').textContent === t('toastMapUnavailable'));
+  assert.ok(mapa > 0); assert.deepEqual(await estado(), [true, 'true', 'false']);
+  assert.equal(await abreMapa(p), true);
+  assert.deepEqual(await estado(), [false, 'false', 'true']);
+  await p.click('#btnViewList');
+  assert.deepEqual(await estado(), [true, 'true', 'false']);
+  assert.ok(await p.locator('#nearbyList .hxc').count() > 1);
+}, { largura: 1440 }));
+
+test('3l. o site da empresa abre ao lado da ficha; se não se deixa mostrar, há um botão', async () => {
+  const SITE = 'https://canalizacoes-norte.example/';
+  await a.sql('UPDATE companies SET website = $1 WHERE id = 104', [SITE]);
+  let resposta = { abre: true, url: SITE }, pedidos = 0;
+  const prepara = async c => {
+    await c.route(SITE + '**', r => r.fulfill({ contentType: 'text/html', body: '<h1>Site do Norte</h1>' }));
+    await c.route('**/api/companies/104/site', r => { pedidos++; return r.fulfill({ contentType: 'application/json', body: JSON.stringify(resposta) }); });
+  };
+  await visita(async (p, c) => {
+    await prepara(c);
+    await p.goto(a.web);
+    const nome = p.locator('#nearbyList .hxc[data-company-id="104"] .cc-nome'), estado = () => p.evaluate(() => [detailPanel.classList.contains('open'), !dpSite.hidden, !!document.querySelector('#dsCorpo iframe'), _ccSide().inert]);
+    await nome.click();
+    await p.frameLocator('#dsCorpo iframe').getByText('Site do Norte').waitFor();
+    assert.deepEqual(await estado(), [true, true, true, true]);
+    await p.waitForFunction(() => dpSite.getBoundingClientRect().left === 0 && Math.abs(dpSite.getBoundingClientRect().right - detailPanel.getBoundingClientRect().left) < 2);   // as duas deslizam ao entrar
+    const d = await p.evaluate(() => { const s = dpSite.getBoundingClientRect(); return { metade: s.width / innerWidth, fecha: document.querySelector('#dsCorpo iframe').getAttribute('sandbox') }; });
+    assert.ok(d.metade > .5 && d.metade < .6, JSON.stringify(d));
+    assert.doesNotMatch(d.fecha, /top-navigation/);   // o site não pode mudar a página da Hivex
+    await p.click('.ds-volta');
+    assert.deepEqual(await estado(), [false, false, false, false]);
+    assert.ok(await nome.evaluate(e => e === document.activeElement), 'o foco volta ao cartão');
+    resposta = { abre: false, motivo: 'recusa' };
+    await nome.click();
+    const fora = p.locator('.ds-nao a');
+    await fora.waitFor();
+    assert.deepEqual([await fora.getAttribute('href'), await fora.getAttribute('target')], [SITE, '_blank']);
+    await p.fill('#searchUnified', 'pintor'); await p.press('#searchUnified', 'Enter');
+    await ate(async () => JSON.stringify(await estado()) === '[false,false,false,false]', 'uma pesquisa nova mostrar os resultados');
+    // no Mapa, o site fica por cima do mapa e fecha-se sem fechar a ficha
+    await abreMapa(p);
+    await p.evaluate(() => suggestPickRemote(104));
+    await p.click('.ds-mapa');
+    assert.deepEqual(await estado(), [true, false, false, true]);
+  }, { largura: 1440 });
+  const antes = pedidos;
+  await visita(async (p, c) => {   // no telemóvel não há meio ecrã: fica a ligação na ficha
+    await prepara(c);
+    await p.goto(a.web);
+    await p.evaluate(() => suggestPickRemote(104));
+    await p.locator('#detailPanel.open').getByText('canalizacoes-norte.example').first().waitFor();
+    assert.equal(await p.isVisible('#dpSite'), false);
+  });
+  assert.equal(pedidos, antes);
+});
 
 test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telemóvel não se descarrega', async () => {
   await visita(async p => {
@@ -337,7 +411,7 @@ test('13. a minha localização: fica a mais certa, no computador e no telemóve
     await p.waitForFunction(([la, lo]) => { const r = currentMapCenter; return Math.abs(r[0] - la) < .001 && Math.abs(r[1] - lo) < .001; }, BRAGA);
     // sem internet não há mapa: um de faz de conta regista o voo; não se leva quem já lhe mexeu
     const voos = await p.evaluate(async () => {
-      const v = [], real = map; map = { flyTo: x => v.push(x.join()) };
+      const v = [], real = map; map = { flyTo: x => v.push(x.join()), setView: x => v.push(x.join()) };   // na Lista o mapa está escondido: põe-se, não voa
       _geoVoou = false; await _askLocationOnMapOpen(); await _askLocationOnMapOpen();
       _geoVoou = false; _geoMexeu = true; await _askLocationOnMapOpen();
       map = real; return v;

@@ -77,14 +77,8 @@
     }catch(e){}
   })()</script>
   <script>/* Só telemóveis e tablets: a Inter do título do 1.º ecrã (~6 KB, ver .sm-cab na CSS) pede-se já, para estar pronta quando ele pinta no 1.º paint. hx-sem-mapa-largo (>768px) diz ao script no início do <nav> que é cabeçalho de uma linha: ler innerWidth lá, com o body já parcialmente lido, forçava um layout antes do 1.º paint. */(function(){var d=document.documentElement;if(!d.classList.contains('hx-sem-mapa'))return;if(window.innerWidth>768)d.classList.add('hx-sem-mapa-largo');var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='/fonts/inter-sm-700.v1.woff2';document.head.appendChild(l)})()</script>
-  <!-- O mapa só se descarrega nos computadores (>1024px no arranque): MapLibre
-       (~280 KB transferidos, JS + CSS) e as ligações aos servidores do mapa
-       (tiles OpenFreeMap, rotas OSRM). Nos telemóveis e tablets o mapa nunca arranca.
-       document.write e não um script criado com createElement: assim a tag é
-       "parser-inserted" e o defer põe-na na fila à frente do lucide e da app
-       (ordem maplibre → lucide → app); um script dinâmico corre quando chega,
-       sem ordem garantida. A CSS continua não-bloqueante (preload → stylesheet). -->
-  <script>if(!document.documentElement.classList.contains('hx-sem-mapa'))document.write('<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin/><link rel="dns-prefetch" href="https://router.project-osrm.org"/><link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous" onload="this.onload=null;this.rel=\'stylesheet\'"/><script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js" integrity="sha384-5+cfbwT0iiub6VsQAdn6yz16nr6sDiQoHx6tm4O8OVYXHYOxcffFmCJBL0dgdvGp" crossorigin="anonymous"><\/script>')</script>
+  <!-- O mapa (MapLibre, ~280 KB) não vem com a página: descarrega-se no computador
+       quando alguém o pede (_mapaLib, no app.js). -->
   <script>/* Marketplace (/marketplace): a página dos anúncios aparece logo no 1.º paint, sem o mapa nem o ecrã de filtros por baixo (ver .hx-mkt na CSS e showTab) */try{if(location.pathname==='/marketplace')document.documentElement.classList.add('hx-mkt')}catch(e){}</script>
   <meta name="format-detection" content="telephone=no"/>
   <title>Hivex – Marketplace B2B & B2C de Construção em Portugal</title>
@@ -205,7 +199,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v406.css"/>
+  <link rel="stylesheet" href="app.v407.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -706,7 +700,7 @@
 <div class="filter-backdrop" id="filterBackdrop" onclick="closeMobileFilter()"></div>
 
 <!-- MAIN -->
-<div class="main a-trocar" id="searchPane">
+<div class="main a-trocar vista-lista" id="searchPane">
   <div class="filter-loading" id="filterLoading"><div class="filter-spinner"></div></div>
 
   <!-- FILTER SIDEBAR -->
@@ -741,8 +735,7 @@
 
     <!-- Cabeçalho dos resultados, à vista ao rolar: o que se está a ver, quantas são
          (_colTitulo), a ordem e os filtros. Cada filtro tem a sua cor (classes f- no CSS):
-         laranja = o quê, azul = onde (como o círculo no mapa), verde = alvará (como nos
-         cartões), roxo = contactos. O país escolhe-se no "Onde?". Só no computador. -->
+         laranja = o quê, azul = onde (como o círculo no mapa), roxo = contactos. O país escolhe-se no "Onde?". Só no computador. -->
     <div class="col-topo" id="colTopo">
       <div id="colCima">
       <div class="col-l0" hidden>
@@ -751,17 +744,16 @@
       </div>
       <div class="col-l1">
         <div class="col-cab" id="colCab"><h2 id="colTitulo" data-i18n="colEmpresas">Empresas</h2><p id="colSub"></p></div>
-        <button type="button" class="cc-cel f-ord" id="ccChipOrdem" aria-haspopup="menu" aria-expanded="false" onclick="ccMenu('ordem')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg></i><small data-i18n="ordenar">Ordenar</small><span>Mais completas</span></button>
       </div>
       </div>
       <div class="cc-barra" id="ccChips" role="group" aria-label="Filtros" data-i18n-aria="filterTitle">
         <div class="cc-par"><button type="button" class="cc-cel f-serv" id="ccChipServ" aria-controls="sectorFilters" aria-expanded="false" onclick="ccChipServ(event)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></i><small data-i18n="ccServ">Serviço</small><span></span></button><button type="button" class="cc-x f-serv" onclick="pesqVolta()" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="cc-par"><button type="button" class="cc-cel f-raio" id="ccChipRaio" aria-haspopup="menu" aria-expanded="false" onclick="ccMenu('raio')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><small data-i18n="ccDistancia">Distância</small><span></span></button><button type="button" class="cc-x f-raio" onclick="ccTiraRaio()" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="cc-tipos" role="group" aria-label="Mostrar" data-i18n-aria="ccMostrar">
-          <button type="button" class="cc-tipo f-alv" data-f="alvara" data-i18n-aria="ccComAlvara" aria-pressed="false" onclick="ccFiltra('alvara')" title="" data-i18n-title="ccComAlvaraTip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span data-i18n="ccAlvara">Alvará</span></button>
           <button type="button" class="cc-tipo f-cont" data-f="tel" data-i18n-aria="ccComTel" aria-pressed="false" onclick="ccFiltra('tel')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i18n="ccTel">Telefone</span></button>
           <button type="button" class="cc-tipo f-cont" data-f="site" data-i18n-aria="ccComSite" aria-pressed="false" onclick="ccFiltra('site')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span data-i18n="ccSite">Site</span></button>
         </div>
+        <button type="button" class="cc-cel f-ord" id="ccChipOrdem" aria-haspopup="menu" aria-expanded="false" onclick="ccMenu('ordem')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg></i><small data-i18n="ordenar">Ordenar</small><span>Mais completas</span></button>
       </div>
       <div class="cc-menu" id="ccMenu" role="menu" hidden></div>
     </div>
@@ -897,8 +889,9 @@
     </footer>
 
     <!-- Um só pedido para várias empresas: fixo no fundo da coluna, com um serviço
-         escolhido (_colTitulo). Na vista Lista fica à direita dos filtros. -->
+         escolhido (_colTitulo). -->
     <div class="col-varias" id="colVarias" hidden>
+      <p data-i18n="rfqFrase">Descreva o trabalho uma vez e peça orçamento a várias empresas.</p>
       <button type="button" class="bt bt-forte" onclick="openRfqModal([...activeSectors][0]||'')" title="" data-i18n-title="rfqFrase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg><span data-i18n="smFimRfq">Pedir orçamentos a várias empresas</span></button>
     </div>
 
@@ -906,15 +899,15 @@
 
   <!-- MAP -->
   <div class="map-panel">
-    <!-- View toggle: Mapa | Lista -->
+    <!-- Lista | Mapa: começa-se na lista; o mapa é a pedido (setSearchView) -->
     <div class="view-toggle-bar" id="viewToggleBar">
-      <button class="view-toggle-btn active" id="btnViewMap" onclick="setSearchView('map')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-        <span data-i18n="viewMap">Mapa</span>
-      </button>
-      <button class="view-toggle-btn" id="btnViewList" onclick="setSearchView('list')">
+      <button class="view-toggle-btn active" id="btnViewList" aria-pressed="true" onclick="setSearchView('list')">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
         <span data-i18n="viewList">Lista</span>
+      </button>
+      <button class="view-toggle-btn" id="btnViewMap" aria-pressed="false" onpointerenter="_semMapa()||_mapaLib()" onclick="setSearchView('map')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        <span data-i18n="viewMap">Mapa</span>
       </button>
       <span class="view-result-count" id="viewResultCount">0 empresas</span>
     </div>
@@ -986,6 +979,17 @@
 </div>
 
 </div><!-- /tab-search -->
+
+<!-- O SITE DA EMPRESA, ao lado da ficha (computador, _siteAbre) -->
+<section class="dp-site" id="dpSite" hidden>
+  <div class="ds-barra">
+    <button type="button" class="ds-volta" onclick="closeDetail()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span data-i18n="dpVoltar">Voltar aos resultados</span></button>
+    <button type="button" class="ds-mapa" onclick="siteFecha()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></svg><span data-i18n="siteVerMapa">Ver o mapa</span></button>
+    <strong id="dsNome"></strong>
+    <a id="dsFora" target="_blank" rel="noopener"><span data-i18n="siteFora">Abrir noutro separador</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+  </div>
+  <div class="ds-corpo" id="dsCorpo"></div>
+</section>
 
 <!-- DETAIL PANEL -->
 <!-- FICHA DA EMPRESA: 1) pedir orçamento ou ligar, 2) factos (alvará, morada,
@@ -1954,12 +1958,10 @@
   </div>
 </div>
 
-<!-- defer preserva a ordem (maplibre → lucide → app) mas deixa o
-     HTML pintar sem esperar pela execução dos scripts. O MapLibre GL (tiles
-     vetoriais OpenFreeMap sem chave, clustering nativo e 3D) entra nesta fila
-     pelo <head>, e só nos computadores (ver hx-sem-mapa). -->
+<!-- defer preserva a ordem (lucide → app) mas deixa o HTML pintar sem esperar
+     pela execução dos scripts. -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v406.js"></script>
+<script defer src="app.v407.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->

@@ -381,3 +381,37 @@ test('18. logótipos: entram reduzidos, e o script dos antigos ensaia, grava e r
   assert.equal(await logo(104), grande);
 });
 
+test('19. o site da empresa ao lado da ficha: só sites públicos que se deixam mostrar', async (t) => {
+  const { verSite, deixa, endereco, ipPublico } = require(path.join(BACK, 'src', 'site-dentro.js'));
+  for (const [cab, sim] of [
+    [{}, true], [{ 'x-frame-options': 'SAMEORIGIN' }, false], [{ 'x-frame-options': 'deny' }, false],
+    [{ 'content-security-policy': "default-src 'self'; frame-ancestors 'self'" }, false],
+    [{ 'content-security-policy': 'frame-ancestors https://www.hivex.pt', 'x-frame-options': 'DENY' }, true],   // com os dois, manda o frame-ancestors
+    [{ 'content-security-policy': "default-src 'self'" }, true],
+  ]) assert.equal(deixa(cab), sim, JSON.stringify(cab));
+  for (const ip of ['127.0.0.1', '10.1.2.3', '172.20.0.1', '192.168.1.1', '169.254.1.1', '100.64.0.1', '0.0.0.0', '::1', 'fd00::1', '::ffff:127.0.0.1', '64:ff9b::7f00:1']) assert.equal(ipPublico(ip), false, ip);
+  for (const ip of ['93.184.216.34', '2606:4700::1111']) assert.equal(ipPublico(ip), true, ip);
+  for (const u of ['http://127.0.0.1/', 'localhost', 'https://www.hivex.pt/', 'https://exemplo.pt:8443/', 'https://a:b@exemplo.pt/', 'ftp://exemplo.pt/', 'https://[::1]/', '']) assert.equal(endereco(u), null, u);
+  assert.equal(endereco('www.exemplo.pt').href, 'https://www.exemplo.pt/');
+  // segue os redirecionamentos, e cada um volta a ser visto
+  const sitio = (m) => verSite('exemplo.pt', { pedir: async u => { const r = m[u.href]; if (!r) throw new Error('sem resposta'); return { estado: r[0], cab: r[1] || {} }; } });
+  assert.deepEqual(await sitio({ 'https://exemplo.pt/': [301, { location: 'https://www.exemplo.pt/pt' }], 'https://www.exemplo.pt/pt': [200] }), { abre: true, url: 'https://www.exemplo.pt/pt' });
+  assert.deepEqual(await sitio({ 'https://exemplo.pt/': [302, { location: 'http://192.168.1.1/' }] }), { abre: false, motivo: 'recusa' });
+  assert.deepEqual(await sitio({ 'https://exemplo.pt/': [302, { location: 'http://exemplo.pt/' }], 'http://exemplo.pt/': [200] }), { abre: false, motivo: 'recusa' });
+  assert.deepEqual(await sitio({ 'http://exemplo.pt/': [200] }), { abre: false, motivo: 'recusa' });   // só existe em http
+  assert.deepEqual(await sitio({}), { abre: false, motivo: 'falha' });
+  // pela API: um endereço desta máquina nunca chega a ser pedido
+  let bateu = 0;
+  const srv = require('http').createServer((q, r) => { bateu++; r.end('ola'); }).listen(0, '127.0.0.1');
+  t.after(() => srv.close());
+  await new Promise(r => srv.once('listening', r));
+  await sql('UPDATE companies SET website = $1 WHERE id = 104', ['http://127.0.0.1:' + srv.address().port + '/']);
+  assert.deepEqual(ok(await p(null, 'GET', '/companies/104/site')), { abre: false, motivo: 'recusa' });
+  assert.equal(bateu, 0);
+  await sql('UPDATE companies SET website = NULL WHERE id = 104');
+  ok(await p(null, 'GET', '/companies/104/site'), 404);
+  ok(await p(null, 'GET', '/companies/999999/site'), 404);
+  // em produção, a página tem de poder mostrar molduras de qualquer site seguro
+  const csp = fs.readFileSync(path.join(HIVE, 'vercel.json'), 'utf8').match(/frame-src ([^;]*);/)[1];
+  assert.deepEqual(csp.split(' ').sort(), ["'self'", 'https:']);
+});

@@ -7,7 +7,7 @@ const translations = {
     pfVer30:"Últimos 30 dias: {v} visitas à ficha, {s} cliques no site, {c} contactos", pfMsgs:"Mensagens", pfStats:"Estatísticas", pfDest:"Destacar", recsOrdem:"Por ordem de distância, ficha completa e avaliações", recsCmpN:"Comparar estas empresas", cmpAval:"Avaliações", cmpResp:"Tempo de resposta", cmpDist:"Distância", cmpLocal:"Localidade", cmpAlv:"Alvará ou licença", cmpVerif:"Empresa verificada", cmpSim:"Sim", cmpAtiv:"Atividade", cmpCont:"Contactos", cmpEsp:"Especialidades", cmpMelhor:"Melhor", cmpEmpate:"Estas empresas estão empatadas nos critérios principais. Veja as fichas para os detalhes.", favVazio:"Ainda não guardou nenhuma empresa", favVazioSub:"Toque no coração de uma empresa para a guardar aqui.", estAprov:"Aprovada", estPend:"A aguardar aprovação", estRej:"Rejeitada",
     dpMoreAcoes:"Mais",
     dpMsg:"Mensagem", dpMais:"Mais ações", dpRua:"Vista de rua", dpEdit:"Editar", dpSemAval:"Ainda sem avaliações", dpEscAval:"Escrever avaliação", dpFotos:"Trabalhos feitos", dpEstrelas:"{n} de 5",
-    iniSub:"Escolha uma área ou pesquise entre {n} empresas.", ordenar:"Ordenar", ordPerto:"Mais perto", ordFicha:"Mais completas", ccComTel:"Com telefone", ccComSite:"Com site", ccAlvara:"Alvará", ccTel:"Telefone", ccSite:"Site", colTodas:"Todas nesta zona", ccVerTel:"Ver telefone", ccMostrar:"Mostrar", ccQualquer:"Qualquer", colNoMapa:"{n} empresas no mapa", rfqFrase:"Descreva o trabalho uma vez e peça orçamento a várias empresas.",
+    iniSub:"Escolha uma área ou pesquise entre {n} empresas.", ordenar:"Ordenar", ordPerto:"Mais perto", ordFicha:"Mais completas", ccComTel:"Com telefone", ccComSite:"Com site", ccTel:"Telefone", ccSite:"Site", colTodas:"Todas nesta zona", colOutras:"Outras empresas", siteVerMapa:"Ver o mapa", siteAAbrir:"A abrir o site…", siteFora:"Abrir noutro separador", siteRecusa:"Este site não se pode mostrar aqui dentro.", siteFalha:"O site desta empresa não respondeu.", siteDe:"Site de {n}", ccVerTel:"Ver telefone", ccMostrar:"Mostrar", ccQualquer:"Qualquer", colNoMapa:"{n} empresas no mapa", rfqFrase:"Descreva o trabalho uma vez e peça orçamento a várias empresas.",
     pqOque:"O que precisa?", pqOquePh:"Serviço ou empresa", pqOndePh:"Cidade ou vila", pqPaises:"Países", arEscolha:"Ou escolha uma área", arTudo:"Tudo em {x}", ccServ:"Serviço", ccServN:"{n} serviços", smMudar:"Mudar a pesquisa",
     pqRetirar:"Retirar {x}", pqMais:"{x} e mais {n}", pqTodos:"Todos os serviços", colEmpresas:"Empresas", colPerto:"{s} perto de {x}", colPertoSi:"{s} perto de si", colZona:"{n} empresas nesta zona do mapa", colZona1:"1 empresa nesta zona do mapa", colLonge:"Nenhuma nesta zona do mapa. Estas são as mais próximas", iniAjuda:"Não sabe quem escolher? Responda a 3 perguntas", favGuardar:"Guardar",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
@@ -702,7 +702,7 @@ const translations = {
     alvaraImpic:'Alvará IMPIC', alvaraImpicTip:'Empresa com alvará de construção registado no IMPIC, a autoridade pública portuguesa da construção.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licença {x} confirmada no registo oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de empreiteiro de obras particulares registado no IMPIC (não é um alvará).', ccFeatSemFiltro:'Nenhuma empresa destacada com estes filtros.',
-    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Nenhuma empresa com estes filtros.", ccMinhaLoc:"Usar a minha localização", ssOficioEm:"{o} em {l}", ccDistDe:"Distâncias a partir de {x}", ctEnviarPedido:"Enviar pedido", ctOrcTexto:"Olá! Gostaria de pedir um orçamento.\n\nServiço: {setor}\nO que preciso: \nLocal da obra: {local}\n\nObrigado.", ctOrcFalta:"Escreva primeiro o que precisa, para a empresa poder responder.", ccDistancia:'Distância', ccAteKm:'Até {x}', recsBtnCurto:'Responda a 3 perguntas', ccComAlvara:'Com alvará', ccComAlvaraTip:"Mostrar só empresas com alvará ou licença de um registo oficial", ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
+    ccAlvaraVerif:'Alvará verificado', ccLicencaVerif:'Licença verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir orçamento', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Nenhuma empresa com estes filtros.", ccMinhaLoc:"Usar a minha localização", ssOficioEm:"{o} em {l}", ccDistDe:"Distâncias a partir de {x}", ctEnviarPedido:"Enviar pedido", ctOrcTexto:"Olá! Gostaria de pedir um orçamento.\n\nServiço: {setor}\nO que preciso: \nLocal da obra: {local}\n\nObrigado.", ctOrcFalta:"Escreva primeiro o que precisa, para a empresa poder responder.", ccDistancia:'Distância', ccAteKm:'Até {x}', recsBtnCurto:'Responda a 3 perguntas', ccMelhorAval:'Melhor avaliados', ccMaisPerto:'Mais perto', ccNaZona:'nesta zona', ccAvalTip:'{n} avaliações',
     detailNoActivities:'Sem áreas de atividade indicadas',
     credRequired:'Obrigatória', credOptional:'Opcional',
     credLoginToView:'Inicie sessão para ver',
@@ -1057,7 +1057,7 @@ const translations = {
     pfVer30:"Last 30 days: {v} page views, {s} website clicks, {c} contacts", pfMsgs:"Messages", pfStats:"Statistics", pfDest:"Feature", recsOrdem:"Ranked by distance, complete listing and reviews", recsCmpN:"Compare these companies", cmpAval:"Reviews", cmpResp:"Response time", cmpDist:"Distance", cmpLocal:"Town", cmpAlv:"Licence", cmpVerif:"Verified company", cmpSim:"Yes", cmpAtiv:"Trade", cmpCont:"Contact", cmpEsp:"Specialties", cmpMelhor:"Best", cmpEmpate:"These companies are level on the main criteria. Open each listing for the details.", favVazio:"You have not saved any companies yet", favVazioSub:"Tap the heart on a company to save it here.", estAprov:"Approved", estPend:"Awaiting approval", estRej:"Rejected",
     dpMoreAcoes:"More",
     dpMsg:"Message", dpMais:"More actions", dpRua:"Street View", dpEdit:"Edit", dpSemAval:"No reviews yet", dpEscAval:"Write a review", dpFotos:"Past work", dpEstrelas:"{n} of 5",
-    iniSub:"Pick a category or search {n} companies.", ordenar:"Sort", ordPerto:"Nearest", ordFicha:"Most complete", ccComTel:"With phone", ccComSite:"With website", ccAlvara:"Licence", ccTel:"Phone", ccSite:"Website", colTodas:"All in this area", ccVerTel:"Show phone", ccMostrar:"Show", ccQualquer:"Any", colNoMapa:"{n} companies on the map", rfqFrase:"Describe the job once and ask several companies for a quote.",
+    iniSub:"Pick a category or search {n} companies.", ordenar:"Sort", ordPerto:"Nearest", ordFicha:"Most complete", ccComTel:"With phone", ccComSite:"With website", ccTel:"Phone", ccSite:"Website", colTodas:"All in this area", colOutras:"Other companies", siteVerMapa:"See the map", siteAAbrir:"Opening the website…", siteFora:"Open in a new tab", siteRecusa:"This website can’t be shown in here.", siteFalha:"This company’s website didn’t respond.", siteDe:"{n} website", ccVerTel:"Show phone", ccMostrar:"Show", ccQualquer:"Any", colNoMapa:"{n} companies on the map", rfqFrase:"Describe the job once and ask several companies for a quote.",
     pqOque:"What do you need?", pqOquePh:"Service or company", pqOndePh:"Town or city", pqPaises:"Countries", arEscolha:"Or pick a category", arTudo:"Everything in {x}", ccServ:"Service", ccServN:"{n} services", smMudar:"Change search",
     pqRetirar:"Remove {x}", pqMais:"{x} and {n} more", pqTodos:"All services", colEmpresas:"Companies", colPerto:"{s} near {x}", colPertoSi:"{s} near you", colZona:"{n} companies in this map area", colZona1:"1 company in this map area", colLonge:"None in this map area. These are the closest", iniAjuda:"Not sure who to choose? Answer 3 questions", favGuardar:"Save",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
@@ -1753,7 +1753,7 @@ const translations = {
     alvaraImpic:'IMPIC Licence', alvaraImpicTip:'Holds a construction licence registered with IMPIC, the Portuguese public construction authority.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licence {x} confirmed in the official register', ccCertImpic:'IMPIC certificate', ccCertImpicTip:'Private-works contractor certificate registered with IMPIC (not a full licence).', ccFeatSemFiltro:'No featured companies match these filters.',
-    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccCopiar:'Copy', ccNumCopiado:'Number copied', ccVazia:"No companies match these filters.", ccMinhaLoc:"Use my location", ssOficioEm:"{o} in {l}", ccDistDe:"Distances from {x}", ctEnviarPedido:"Send request", ctOrcTexto:"Hello! I would like a quote.\n\nService: {setor}\nWhat I need: \nLocation of the work: {local}\n\nThank you.", ctOrcFalta:"Please describe what you need first, so the company can reply.", ccDistancia:'Distance', ccAteKm:'Within {x}', recsBtnCurto:'Answer 3 questions', ccComAlvara:'Licensed', ccComAlvaraTip:"Show only companies with a licence from an official register", ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
+    ccAlvaraVerif:'Verified licence', ccLicencaVerif:'Verified licence', ccEmpresaVerif:'Verified company', ccPedirOrc:'Get a quote', ccCopiar:'Copy', ccNumCopiado:'Number copied', ccVazia:"No companies match these filters.", ccMinhaLoc:"Use my location", ssOficioEm:"{o} in {l}", ccDistDe:"Distances from {x}", ctEnviarPedido:"Send request", ctOrcTexto:"Hello! I would like a quote.\n\nService: {setor}\nWhat I need: \nLocation of the work: {local}\n\nThank you.", ctOrcFalta:"Please describe what you need first, so the company can reply.", ccDistancia:'Distance', ccAteKm:'Within {x}', recsBtnCurto:'Answer 3 questions', ccMelhorAval:'Top rated', ccMaisPerto:'Nearest', ccNaZona:'in this area', ccAvalTip:'{n} reviews',
     detailNoActivities:'No areas of activity listed',
     credRequired:'Required', credOptional:'Optional',
     credLoginToView:'Sign in to view',
@@ -2098,7 +2098,7 @@ const translations = {
     pfVer30:"30 derniers jours : {v} vues, {s} clics vers le site, {c} contacts", pfMsgs:"Messages", pfStats:"Statistiques", pfDest:"Mettre en avant", recsOrdem:"Classées par distance, fiche complète et avis", recsCmpN:"Comparer ces entreprises", cmpAval:"Avis", cmpResp:"Temps de réponse", cmpDist:"Distance", cmpLocal:"Localité", cmpAlv:"Licence", cmpVerif:"Entreprise vérifiée", cmpSim:"Oui", cmpAtiv:"Activité", cmpCont:"Contact", cmpEsp:"Spécialités", cmpMelhor:"Meilleur", cmpEmpate:"Ces entreprises sont à égalité sur les critères principaux. Consultez les fiches pour plus de détails.", favVazio:"Vous n’avez encore enregistré aucune entreprise", favVazioSub:"Touchez le cœur d’une entreprise pour l’enregistrer ici.", estAprov:"Approuvée", estPend:"En attente d’approbation", estRej:"Refusée",
     dpMoreAcoes:"Plus",
     dpMsg:"Message", dpMais:"Plus d’actions", dpRua:"Vue de la rue", dpEdit:"Modifier", dpSemAval:"Pas encore d’avis", dpEscAval:"Écrire un avis", dpFotos:"Réalisations", dpEstrelas:"{n} sur 5",
-    iniSub:"Choisissez un domaine ou cherchez parmi {n} entreprises.", ordenar:"Trier", ordPerto:"Plus proches", ordFicha:"Plus complètes", ccComTel:"Avec téléphone", ccComSite:"Avec site", ccAlvara:"Licence", ccTel:"Téléphone", ccSite:"Site web", colTodas:"Toutes dans cette zone", ccVerTel:"Voir le numéro", ccMostrar:"Afficher", ccQualquer:"Toutes", colNoMapa:"{n} entreprises sur la carte", rfqFrase:"Décrivez les travaux une seule fois et demandez un devis à plusieurs entreprises.",
+    iniSub:"Choisissez un domaine ou cherchez parmi {n} entreprises.", ordenar:"Trier", ordPerto:"Plus proches", ordFicha:"Plus complètes", ccComTel:"Avec téléphone", ccComSite:"Avec site", ccTel:"Téléphone", ccSite:"Site web", colTodas:"Toutes dans cette zone", colOutras:"Autres entreprises", siteVerMapa:"Voir la carte", siteAAbrir:"Ouverture du site…", siteFora:"Ouvrir dans un nouvel onglet", siteRecusa:"Ce site ne peut pas être affiché ici.", siteFalha:"Le site de cette entreprise n’a pas répondu.", siteDe:"Site de {n}", ccVerTel:"Voir le numéro", ccMostrar:"Afficher", ccQualquer:"Toutes", colNoMapa:"{n} entreprises sur la carte", rfqFrase:"Décrivez les travaux une seule fois et demandez un devis à plusieurs entreprises.",
     pqOque:"De quoi avez-vous besoin ?", pqOquePh:"Service ou entreprise", pqOndePh:"Ville ou village", pqPaises:"Pays", arEscolha:"Ou choisissez un domaine", arTudo:"Tout dans {x}", ccServ:"Service", ccServN:"{n} services", smMudar:"Modifier la recherche",
     pqRetirar:"Retirer {x}", pqMais:"{x} et {n} autres", pqTodos:"Tous les services", colEmpresas:"Entreprises", colPerto:"{s} près de {x}", colPertoSi:"{s} près de vous", colZona:"{n} entreprises dans cette zone de la carte", colZona1:"1 entreprise dans cette zone de la carte", colLonge:"Aucune dans cette zone. Voici les plus proches", iniAjuda:"Vous hésitez ? Répondez à 3 questions", favGuardar:"Enregistrer",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
@@ -2794,7 +2794,7 @@ const translations = {
     alvaraImpic:'Licence IMPIC', alvaraImpicTip:'Licence de construction enregistrée auprès de IMPIC, autorité publique portugaise de la construction.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licence {x} confirmée dans le registre officiel', ccCertImpic:'Certificat IMPIC', ccCertImpicTip:'Certificat d\'entrepreneur de travaux privés enregistré auprès de l\'IMPIC (pas une licence complète).', ccFeatSemFiltro:'Aucune entreprise mise en avant avec ces filtres.',
-    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccCopiar:'Copier', ccNumCopiado:'Numéro copié', ccVazia:"Aucune entreprise avec ces filtres.", ccMinhaLoc:"Utiliser ma position", ssOficioEm:"{o} à {l}", ccDistDe:"Distances depuis {x}", ctEnviarPedido:"Envoyer la demande", ctOrcTexto:"Bonjour ! Je souhaite recevoir un devis.\n\nService : {setor}\nCe dont j’ai besoin : \nLieu des travaux : {local}\n\nMerci.", ctOrcFalta:"Décrivez d’abord votre besoin, pour que l’entreprise puisse répondre.", ccDistancia:'Distance', ccAteKm:'Jusqu’à {x}', recsBtnCurto:'Répondez à 3 questions', ccComAlvara:'Avec licence', ccComAlvaraTip:"Afficher seulement les entreprises avec une licence d’un registre officiel", ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
+    ccAlvaraVerif:'Licence vérifiée', ccLicencaVerif:'Licence vérifiée', ccEmpresaVerif:'Entreprise vérifiée', ccPedirOrc:'Demander un devis', ccCopiar:'Copier', ccNumCopiado:'Numéro copié', ccVazia:"Aucune entreprise avec ces filtres.", ccMinhaLoc:"Utiliser ma position", ssOficioEm:"{o} à {l}", ccDistDe:"Distances depuis {x}", ctEnviarPedido:"Envoyer la demande", ctOrcTexto:"Bonjour ! Je souhaite recevoir un devis.\n\nService : {setor}\nCe dont j’ai besoin : \nLieu des travaux : {local}\n\nMerci.", ctOrcFalta:"Décrivez d’abord votre besoin, pour que l’entreprise puisse répondre.", ccDistancia:'Distance', ccAteKm:'Jusqu’à {x}', recsBtnCurto:'Répondez à 3 questions', ccMelhorAval:'Mieux notées', ccMaisPerto:'Plus proches', ccNaZona:'dans cette zone', ccAvalTip:'{n} avis',
     detailNoActivities:'Aucun domaine d\'activité indiqué',
     credRequired:'Obligatoire', credOptional:'Facultatif',
     credLoginToView:'Connectez-vous pour voir',
@@ -3143,7 +3143,7 @@ const translations = {
     pfVer30:"Últimos 30 días: {v} visitas a la ficha, {s} clics en la web, {c} contactos", pfMsgs:"Mensajes", pfStats:"Estadísticas", pfDest:"Destacar", recsOrdem:"Por orden de distancia, ficha completa y valoraciones", recsCmpN:"Comparar estas empresas", cmpAval:"Valoraciones", cmpResp:"Tiempo de respuesta", cmpDist:"Distancia", cmpLocal:"Localidad", cmpAlv:"Licencia", cmpVerif:"Empresa verificada", cmpSim:"Sí", cmpAtiv:"Actividad", cmpCont:"Contacto", cmpEsp:"Especialidades", cmpMelhor:"Mejor", cmpEmpate:"Estas empresas están empatadas en los criterios principales. Consulte las fichas para más detalles.", favVazio:"Aún no ha guardado ninguna empresa", favVazioSub:"Toque el corazón de una empresa para guardarla aquí.", estAprov:"Aprobada", estPend:"Pendiente de aprobación", estRej:"Rechazada",
     dpMoreAcoes:"Más",
     dpMsg:"Mensaje", dpMais:"Más acciones", dpRua:"Vista de calle", dpEdit:"Editar", dpSemAval:"Aún sin valoraciones", dpEscAval:"Escribir valoración", dpFotos:"Trabajos realizados", dpEstrelas:"{n} de 5",
-    iniSub:"Elija un área o busque entre {n} empresas.", ordenar:"Ordenar", ordPerto:"Más cercanas", ordFicha:"Más completas", ccComTel:"Con teléfono", ccComSite:"Con web", ccAlvara:"Licencia", ccTel:"Teléfono", ccSite:"Web", colTodas:"Todas en esta zona", ccVerTel:"Ver teléfono", ccMostrar:"Mostrar", ccQualquer:"Cualquiera", colNoMapa:"{n} empresas en el mapa", rfqFrase:"Describa el trabajo una vez y pida presupuesto a varias empresas.",
+    iniSub:"Elija un área o busque entre {n} empresas.", ordenar:"Ordenar", ordPerto:"Más cercanas", ordFicha:"Más completas", ccComTel:"Con teléfono", ccComSite:"Con web", ccTel:"Teléfono", ccSite:"Web", colTodas:"Todas en esta zona", colOutras:"Otras empresas", siteVerMapa:"Ver el mapa", siteAAbrir:"Abriendo la web…", siteFora:"Abrir en otra pestaña", siteRecusa:"Esta web no se puede mostrar aquí dentro.", siteFalha:"La web de esta empresa no ha respondido.", siteDe:"Web de {n}", ccVerTel:"Ver teléfono", ccMostrar:"Mostrar", ccQualquer:"Cualquiera", colNoMapa:"{n} empresas en el mapa", rfqFrase:"Describa el trabajo una vez y pida presupuesto a varias empresas.",
     pqOque:"¿Qué necesita?", pqOquePh:"Servicio o empresa", pqOndePh:"Ciudad o pueblo", pqPaises:"Países", arEscolha:"O elija un área", arTudo:"Todo en {x}", ccServ:"Servicio", ccServN:"{n} servicios", smMudar:"Cambiar la búsqueda",
     pqRetirar:"Quitar {x}", pqMais:"{x} y {n} más", pqTodos:"Todos los servicios", colEmpresas:"Empresas", colPerto:"{s} cerca de {x}", colPertoSi:"{s} cerca de usted", colZona:"{n} empresas en esta zona del mapa", colZona1:"1 empresa en esta zona del mapa", colLonge:"Ninguna en esta zona. Estas son las más cercanas", iniAjuda:"¿No sabe a quién elegir? Responda a 3 preguntas", favGuardar:"Guardar",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
@@ -3838,7 +3838,7 @@ const translations = {
     alvaraImpic:'Licencia IMPIC', alvaraImpicTip:'Licencia de construcción registrada en el IMPIC, autoridad pública portuguesa de la construcción.',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Licencia {x} confirmada en el registro oficial', ccCertImpic:'Certificado IMPIC', ccCertImpicTip:'Certificado de contratista de obras particulares registrado en el IMPIC (no es una licencia completa).', ccFeatSemFiltro:'Ninguna empresa destacada con estos filtros.',
-    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Ninguna empresa con estos filtros.", ccMinhaLoc:"Usar mi ubicación", ssOficioEm:"{o} en {l}", ccDistDe:"Distancias desde {x}", ctEnviarPedido:"Enviar solicitud", ctOrcTexto:"¡Hola! Quisiera pedir un presupuesto.\n\nServicio: {setor}\nLo que necesito: \nLugar de la obra: {local}\n\nGracias.", ctOrcFalta:"Describa primero lo que necesita, para que la empresa pueda responder.", ccDistancia:'Distancia', ccAteKm:'Hasta {x}', recsBtnCurto:'Responde a 3 preguntas', ccComAlvara:'Con licencia', ccComAlvaraTip:"Mostrar solo empresas con licencia de un registro oficial", ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
+    ccAlvaraVerif:'Licencia verificada', ccLicencaVerif:'Licencia verificada', ccEmpresaVerif:'Empresa verificada', ccPedirOrc:'Pedir presupuesto', ccCopiar:'Copiar', ccNumCopiado:'Número copiado', ccVazia:"Ninguna empresa con estos filtros.", ccMinhaLoc:"Usar mi ubicación", ssOficioEm:"{o} en {l}", ccDistDe:"Distancias desde {x}", ctEnviarPedido:"Enviar solicitud", ctOrcTexto:"¡Hola! Quisiera pedir un presupuesto.\n\nServicio: {setor}\nLo que necesito: \nLugar de la obra: {local}\n\nGracias.", ctOrcFalta:"Describa primero lo que necesita, para que la empresa pueda responder.", ccDistancia:'Distancia', ccAteKm:'Hasta {x}', recsBtnCurto:'Responde a 3 preguntas', ccMelhorAval:'Mejor valoradas', ccMaisPerto:'Más cerca', ccNaZona:'en esta zona', ccAvalTip:'{n} reseñas',
     detailNoActivities:'Sin áreas de actividad indicadas',
     credRequired:'Obligatorio', credOptional:'Opcional',
     credLoginToView:'Inicia sesión para ver',
@@ -4180,7 +4180,7 @@ const translations = {
     pfVer30:"Letzte 30 Tage: {v} Aufrufe, {s} Website-Klicks, {c} Kontakte", pfMsgs:"Nachrichten", pfStats:"Statistik", pfDest:"Hervorheben", recsOrdem:"Nach Entfernung, vollständigem Eintrag und Bewertungen", recsCmpN:"Diese Unternehmen vergleichen", cmpAval:"Bewertungen", cmpResp:"Antwortzeit", cmpDist:"Entfernung", cmpLocal:"Ort", cmpAlv:"Lizenz", cmpVerif:"Geprüftes Unternehmen", cmpSim:"Ja", cmpAtiv:"Gewerk", cmpCont:"Kontakt", cmpEsp:"Fachgebiete", cmpMelhor:"Beste", cmpEmpate:"Diese Unternehmen liegen in den Hauptkriterien gleichauf. Details finden Sie in den Einträgen.", favVazio:"Sie haben noch keine Unternehmen gespeichert", favVazioSub:"Tippen Sie auf das Herz eines Unternehmens, um es hier zu speichern.", estAprov:"Freigegeben", estPend:"Wartet auf Freigabe", estRej:"Abgelehnt",
     dpMoreAcoes:"Mehr",
     dpMsg:"Nachricht", dpMais:"Weitere Aktionen", dpRua:"Straßenansicht", dpEdit:"Bearbeiten", dpSemAval:"Noch keine Bewertungen", dpEscAval:"Bewertung schreiben", dpFotos:"Referenzen", dpEstrelas:"{n} von 5",
-    iniSub:"Wählen Sie einen Bereich oder suchen Sie in {n} Unternehmen.", ordenar:"Sortieren", ordPerto:"Am nächsten", ordFicha:"Vollständigste", ccComTel:"Mit Telefon", ccComSite:"Mit Website", ccAlvara:"Lizenz", ccTel:"Telefon", ccSite:"Website", colTodas:"Alle in diesem Gebiet", ccVerTel:"Telefon", ccMostrar:"Anzeigen", ccQualquer:"Beliebig", colNoMapa:"{n} Unternehmen auf der Karte", rfqFrase:"Beschreiben Sie die Arbeit einmal und fragen Sie mehrere Unternehmen an.",
+    iniSub:"Wählen Sie einen Bereich oder suchen Sie in {n} Unternehmen.", ordenar:"Sortieren", ordPerto:"Am nächsten", ordFicha:"Vollständigste", ccComTel:"Mit Telefon", ccComSite:"Mit Website", ccTel:"Telefon", ccSite:"Website", colTodas:"Alle in diesem Gebiet", colOutras:"Weitere Unternehmen", siteVerMapa:"Karte ansehen", siteAAbrir:"Website wird geöffnet…", siteFora:"In neuem Tab öffnen", siteRecusa:"Diese Website lässt sich hier nicht anzeigen.", siteFalha:"Die Website dieses Unternehmens hat nicht geantwortet.", siteDe:"Website von {n}", ccVerTel:"Telefon", ccMostrar:"Anzeigen", ccQualquer:"Beliebig", colNoMapa:"{n} Unternehmen auf der Karte", rfqFrase:"Beschreiben Sie die Arbeit einmal und fragen Sie mehrere Unternehmen an.",
     pqOque:"Was brauchen Sie?", pqOquePh:"Dienst oder Firma", pqOndePh:"Stadt oder Ort", pqPaises:"Länder", arEscolha:"Oder Bereich wählen", arTudo:"Alles in {x}", ccServ:"Leistung", ccServN:"{n} Leistungen", smMudar:"Suche ändern",
     pqRetirar:"{x} entfernen", pqMais:"{x} und {n} weitere", pqTodos:"Alle Leistungen", colEmpresas:"Unternehmen", colPerto:"{s} in der Nähe von {x}", colPertoSi:"{s} in Ihrer Nähe", colZona:"{n} Unternehmen in diesem Kartenausschnitt", colZona1:"1 Unternehmen in diesem Kartenausschnitt", colLonge:"Keine in diesem Ausschnitt. Das sind die nächsten", iniAjuda:"Unsicher? Beantworten Sie 3 Fragen", favGuardar:"Merken",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
@@ -4875,7 +4875,7 @@ const translations = {
     alvaraImpic:'IMPIC-Lizenz', alvaraImpicTip:'Bei IMPIC registrierte Baugenehmigung (portugiesische Baubehörde).',
     // coluna do mapa (cartões, barra de filtros compacta)
     ccLicencaTip:'Lizenz {x} im amtlichen Register bestätigt', ccCertImpic:'IMPIC-Zertifikat', ccCertImpicTip:'Bei IMPIC registriertes Zertifikat für private Bauarbeiten (keine volle Lizenz).', ccFeatSemFiltro:'Keine hervorgehobenen Unternehmen mit diesen Filtern.',
-    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccCopiar:'Kopieren', ccNumCopiado:'Nummer kopiert', ccVazia:"Keine Unternehmen mit diesen Filtern.", ccMinhaLoc:"Meinen Standort verwenden", ssOficioEm:"{o} in {l}", ccDistDe:"Entfernungen ab {x}", ctEnviarPedido:"Anfrage senden", ctOrcTexto:"Hallo! Ich möchte ein Angebot anfragen.\n\nLeistung: {setor}\nWas ich brauche: \nOrt der Arbeiten: {local}\n\nVielen Dank.", ctOrcFalta:"Bitte beschreiben Sie zuerst, was Sie brauchen, damit das Unternehmen antworten kann.", ccDistancia:'Entfernung', ccAteKm:'Bis {x}', recsBtnCurto:'Beantworten Sie 3 Fragen', ccComAlvara:'Mit Lizenz', ccComAlvaraTip:"Nur Unternehmen mit Lizenz aus einem amtlichen Register anzeigen", ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
+    ccAlvaraVerif:'Geprüfte Lizenz', ccLicencaVerif:'Geprüfte Lizenz', ccEmpresaVerif:'Geprüftes Unternehmen', ccPedirOrc:'Angebot anfragen', ccCopiar:'Kopieren', ccNumCopiado:'Nummer kopiert', ccVazia:"Keine Unternehmen mit diesen Filtern.", ccMinhaLoc:"Meinen Standort verwenden", ssOficioEm:"{o} in {l}", ccDistDe:"Entfernungen ab {x}", ctEnviarPedido:"Anfrage senden", ctOrcTexto:"Hallo! Ich möchte ein Angebot anfragen.\n\nLeistung: {setor}\nWas ich brauche: \nOrt der Arbeiten: {local}\n\nVielen Dank.", ctOrcFalta:"Bitte beschreiben Sie zuerst, was Sie brauchen, damit das Unternehmen antworten kann.", ccDistancia:'Entfernung', ccAteKm:'Bis {x}', recsBtnCurto:'Beantworten Sie 3 Fragen', ccMelhorAval:'Beste Bewertung', ccMaisPerto:'Am nächsten', ccNaZona:'in diesem Gebiet', ccAvalTip:'{n} Bewertungen',
     detailNoActivities:'Keine Tätigkeitsbereiche angegeben',
     credRequired:'Erforderlich', credOptional:'Optional',
     credLoginToView:'Zum Anzeigen anmelden',
@@ -5332,41 +5332,14 @@ function showTab(name) {
       renderMobileSearchPanel();
     }
 
-    // Tell the map to recalculate the container size (canvas resize no MapLibre).
-    // Must run after the browser has painted the newly-visible container.
     requestAnimationFrame(() => {
-      if (map) {
-        map.invalidateSize({ animate: false });
-        if (!window._mapEverShown) {
-          window._mapEverShown = true;
-          // The map always opens zoomed OUT (the whole country); the user chooses
-          // whether to zoom into their location via the locate button. We still
-          // request their position so the "you are here" marker + 50 km radius
-          // circle are shown — but without changing the zoom.
-          const _vp = window._vistaPendente || null;
-          window._vistaPendente = null;
-          const _sv = _vp ? null : ((typeof _savedMapView === 'function') ? _savedMapView() : null);
-          if (_vp) {
-            // Deep link aberto antes de o mapa ter tamanho: a empresa manda
-            map.setView(_vp, 15, { animate: false });
-            _visitorFocusDone = true;
-          } else if (_sv) {
-            // Enquadramento da última visita vence o padrão e o foco por país
-            map.setView([_sv.lat, _sv.lng], _sv.z);
-            currentMapCenter = [_sv.lat, _sv.lng];
-                      try { if (radiusCircle) radiusCircle.setLatLng([_sv.lat, _sv.lng]); } catch (_) {}
-            _visitorFocusDone = true;
-          } else {
-            map.setView(PORTUGAL_CENTER, 7);
-            // Catálogo internacional: se o visitante é de outro país com
-            // empresas suficientes, o mapa abre lá (Portugal é o fallback)
-            try { _maybeFocusVisitorCountry(); } catch (_) {}
-          }
-          // Abrir o mapa É a ação explícita: pede a localização e voa para lá
-          // (pedido do dono), também a quem já a autorizou noutra visita.
-          setTimeout(() => _introDepois(_askLocationOnMapOpen), 300);
-        }
-      }
+      if (map && !_naLista()) map.invalidateSize({ animate: false });
+      if (window._pesqAberta || _semMapa()) return;
+      window._pesqAberta = true;
+      // a localização de quem já a deu noutra visita: a lista começa pelas mais perto
+      setTimeout(() => _introDepois(_askLocationOnMapOpen), 300);
+      // quem estava no mapa e recarregou a página continua no mapa
+      try { if (sessionStorage.getItem('hivex_vista') === 'mapa') setSearchView('map'); } catch (_) {}
     });
   } else if (name === 'about') {
     if (about) about.style.display = 'flex';
@@ -5880,9 +5853,8 @@ window.iniServico = iniServico;
 // "‹ Todas as áreas" e o × do serviço: volta-se ao passo anterior, com a área ainda
 // aberta para se escolher outro serviço. O sítio e os outros filtros ficam.
 function pesqVolta() {
-  const g = _ccAreaDe(), lista = document.getElementById('searchPane').classList.contains('vista-lista');
+  const g = _ccAreaDe();
   pqTira('oque');
-  if (lista) { document.getElementById('ccChipServ').focus({ preventScroll: true }); return; }
   _areaAberta = g;
   renderSectorFilters();
   _ccSide().scrollTop = 0;
@@ -5926,7 +5898,7 @@ window.addEventListener('popstate', (e) => {
   activeSectors.clear();
   f.s.forEach(k => activeSectors.add(k));
   _keywordFilter = f.k; activeTag = f.t; window._countryFilter = f.c; _ccLugar = f.l;
-  Object.assign(_ccFiltros, f.f);
+  for (const k in _ccFiltros) _ccFiltros[k] = !!f.f[k];
   _pesqPoeRaio(f.ra);
   _pesqRaioAntes = f.ra !== f.r ? { antes: f.r, posto: f.ra, lugar: true } : null;
   const v = _pqVistas[_pqChave(f)];
@@ -6111,7 +6083,7 @@ function _colTitulo() {
   const pais = !_ccLugar && window._countryFilter;
   h2.textContent = pais ? String(t('ssOficioEm')).replace('{o}', s).replace('{l}', _paisNome(pais)) : _ccLugar ? String(t('colPerto')).replace('{s}', s).replace('{x}', _ccLugar.nome)
     : _ccTemGps() ? String(t('colPertoSi')).replace('{s}', s) : s;
-  const naLista = document.getElementById('searchPane').classList.contains('vista-lista');
+  const naLista = _naLista();
   let n = null, txt = '';
   if (_colEspera) ;   // ainda são os números da pergunta anterior
   else if (naLista) { n = _res ? _res.total : null; if (n != null) txt = _ccNum(n, 0) + ' ' + t(n === 1 ? 'resultCompany' : 'resultCompanies'); }
@@ -6120,7 +6092,7 @@ function _colTitulo() {
     txt = _vista.total == null && n ? t('colLonge') : n === 1 ? t('colZona1') : String(t('colZona')).replace('{n}', _ccNum(n, 0));
   }
   // sem nada pedido, a contagem diz tudo: fica ela como título
-  const so = !ativa && !pais && !_ccLugar && n && txt;
+  const so = !ativa && !pais && !_ccLugar && n && txt && !(naLista && _ccTemGps());
   if (so) h2.textContent = naLista ? txt : _tnFmt(t(_vista && _vista.total != null ? 'colNoMapa' : 'colZona'), { n: _ccNum(n, 0) });
   sub.textContent = n === 0 || so ? '' : txt || t('smACarregar');
   // um só pedido para várias empresas: com um serviço escolhido e mais do que uma empresa
@@ -6282,7 +6254,7 @@ function lpOpenCompany(companyId) {
       if (t && t.total > 0) {
         window._hxTotals = t;
         try { updateLandingStats(); } catch (_) {}
-        try { if (window._mapEverShown) _maybeFocusVisitorCountry(); } catch (_) {}
+        try { if (!_semMapa()) _maybeFocusVisitorCountry(); } catch (_) {}
       }
     }).catch(() => {});
   } catch (_) {}
@@ -7373,7 +7345,7 @@ async function _carregarBase() {
   try { renderLpFeatured(); } catch (_) {}
   renderTestimonialBanner();
   updateLandingStats();
-  try { if (window._mapEverShown) _maybeFocusVisitorCountry(); } catch (_) {}
+  try { if (!_semMapa()) _maybeFocusVisitorCountry(); } catch (_) {}
 }
 
 // Arranque e atualização: contagens, destacadas e a pesquisa atual.
@@ -8170,20 +8142,34 @@ class HxCircle {
   }
 }
 
-// Telemóveis e tablets (≤1024px no arranque, .hx-sem-mapa): sem mapa — a
-// pesquisa é por filtros e a lista por distância (bloco "SEM MAPA" no fim).
-if (_semMapa()) {
-  // map fica a null; o resto da app já trata esse caso (o mapa pode falhar)
-} else try {
-  if (typeof maplibregl === 'undefined') throw new Error('MapLibre not loaded');
+// Telemóveis e tablets (≤1024px no arranque, .hx-sem-mapa) não têm mapa. No computador
+// começa-se na Lista e o mapa (~280 KB, mais os desenhos) só se descarrega quando
+// alguém o pede: até lá `map` é null, e o resto da app trata esse caso.
+const _MAPA_LIB = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl';
+let _mapaP = null;
+function _mapaLib() {
+  if (typeof maplibregl !== 'undefined') return Promise.resolve(true);
+  const junta = (tag, o) => new Promise((sim, nao) => {
+    const el = Object.assign(document.createElement(tag), { crossOrigin: 'anonymous', onload: sim, onerror: () => { el.remove(); nao(new Error(o.href || o.src)); } }, o);
+    document.head.appendChild(el);
+  });
+  _mapaP = _mapaP || Promise.all([
+    junta('link', { rel: 'stylesheet', href: _MAPA_LIB + '.css', integrity: 'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK' }),
+    junta('script', { src: _MAPA_LIB + '.js', integrity: 'sha384-5+cfbwT0iiub6VsQAdn6yz16nr6sDiQoHx6tm4O8OVYXHYOxcffFmCJBL0dgdvGp' }),
+  ]).then(() => true, (e) => { console.warn('mapa:', e.message); _mapaP = null; return false; });
+  return _mapaP;
+}
+window._mapaLib = _mapaLib;
+// Slate-blue instead of orange: the radius is context, not a call to action —
+// keeps orange reserved for primary CTAs (credibility pass).
+if (!_semMapa()) radiusCircle = new HxCircle(PORTUGAL_CENTER, { radius: 600000 });
+// Com o #map já à vista: assim nasce com o tamanho certo
+function _mapaCria() {
   // Texto árabe/hebraico nos rótulos mundiais precisa de shaping RTL (os tiles
   // raster traziam-no pré-renderizado). Lazy: só carrega se aparecer texto RTL.
   try {
     maplibregl.setRTLTextPlugin('https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-rtl-text@0.2.3/mapbox-gl-rtl-text.min.js', true);
   } catch (_) {}
-  // O #tab-search já está visível (CSS), por isso o mapa nasce com tamanho real.
-  // Não o esconder aqui: um display:none pelo meio refazia a caixa do #mapEmptyHint
-  // (o LCP no PSI) e o LCP recomeçava já depois do bundle.
   const _ml = new maplibregl.Map({
     container: 'map',
     style: HX_STYLE,
@@ -8206,8 +8192,6 @@ if (_semMapa()) {
   // Nunca deixar um tile/glyph falhado rebentar como erro não tratado na consola.
   _ml.on('error', (ev) => { try { console.warn('map:', ev && ev.error && ev.error.message); } catch (_) {} });
   map = new HxMap(_ml);
-  // Arranque com o mapa ainda escondido: começa já a destravar/pré-carregar
-  // tiles para o separador do mapa abrir pintado.
   map._kickUntilReady();
   // Separador em background não recebe frames (rAF parado) — nada pinta lá,
   // por especificação do browser. Ao voltar a ficar visível, destrava já.
@@ -8238,23 +8222,25 @@ if (_semMapa()) {
     if (_hxPitchBusy) { _hxPitchBusy = false; return; }
     _hx3dOn = _ml.getPitch() > 5;   // inclinação manual (2 dedos / botão direito) manda
   });
-  // Slate-blue instead of orange: the radius is context, not a call to action —
-  // keeps orange reserved for primary CTAs (credibility pass).
-  radiusCircle = new HxCircle(PORTUGAL_CENTER, { radius: 600000 });
-} catch(e) {
-  console.error('Map init failed:', e);
-  // Surface a visible message on the map container so users see something is wrong
-  const mapEl = document.getElementById('map');
-  if (mapEl) {
-    mapEl.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:#6b7280;background:#f5f7fa;font-family:Segoe UI,system-ui,sans-serif">'
-      + '<div style="margin-bottom:12px;color:#94a3b8"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></svg></div>'
-      + '<div style="font-size:16px;font-weight:700;color:#374151;margin-bottom:6px">Não foi possível carregar o mapa</div>'
-      + '<div style="font-size:14px;max-width:340px;line-height:1.5">Verifique a sua ligação e recarregue a página. Se o problema persistir, alguma extensão do browser pode estar a bloquear o serviço de mapas.</div>'
-      + '<button onclick="location.reload()" style="margin-top:16px;background:#2563eb;color:#fff;border:0;padding:10px 24px;border-radius:8px;font-weight:700;cursor:pointer">Recarregar</button>'
-      + '</div>';
-  }
-  // Defer toast so showToast is defined by the time we call it
-  setTimeout(() => { try { showToast(t('toastMapUnavailable')); } catch(_) {} }, 500);
+  _ml.on('moveend', _scheduleNearbyRefresh);
+  _ml.on('moveend', _pqGuardaVista);
+  _mapaPinsEVista();
+  if (_ccTemGps()) userLocationMarker._show();   // a localização já se sabia
+}
+// A primeira vista do mapa: a empresa da ficha aberta, o lugar pesquisado, o visitante,
+// o país escolhido, onde se ficou da última vez ou Portugal inteiro
+function _mapaPrimeiraVista() {
+  window._mapEverShown = true;
+  _vistaNova = _pesqAtiva();
+  const sel = selectedId != null && companies.find(x => String(x.id) === String(selectedId)), pais = window._countryFilter && _COUNTRY_VIEWS[window._countryFilter], sv = _savedMapView();
+  if (sel && Number.isFinite(parseFloat(sel.lat))) map.setView([sel.lat, sel.lng], 15);
+  else if (_ccLugar) map.setView([_ccLugar.lat, _ccLugar.lng], 11);
+  else if (_geoPos) { _geoVoou = true; map.setView([_geoPos.lat, _geoPos.lng], _geoZoom()); }
+  else if (pais) map.setView([pais[0], pais[1]], pais[2]);
+  else if (sv) map.setView([sv.lat, sv.lng], sv.z);
+  else map.setView(PORTUGAL_CENTER, 7);
+  // quem abre o mapa quer ver-se nele (pedido do dono)
+  if (!_geoPos) _askLocationOnMapOpen();
 }
 
 // Map drag does NOT move the search/radius center.
@@ -10293,7 +10279,6 @@ async function _runApplyFilters() {
 async function _correrSemMapa(vez) {
   if (!_smPronto) return;
   const p = _srvFiltros();
-  if (_smExtra.alvara) p.comalvara = 1;
   if (_smExtra.tel) p.tel = 1;
   if (_smExtra.gerida) p.gerida = 1;
   const [lat, lng] = currentMapCenter;
@@ -10320,12 +10305,27 @@ async function _correrSemMapa(vez) {
 }
 
 async function _correrComMapa(vez) {
-  const [L] = await Promise.all([_srvLista(_srvParams(), _LIST_PAGE), _atualizarVista()]);
+  // sem saber de onde, o servidor põe as destacadas todas à frente: pedem-se mais algumas
+  const [L] = await Promise.all([_srvLista(_srvParams(), _naLista() && !_ccSabeOnde() ? 20 : _LIST_PAGE), _naLista() ? null : _atualizarVista()]);
   if (vez !== _resVez) return;
   _res = L;
-  // na coluna do mapa quem acaba a espera é o _atualizarVista (o mapa ainda se pode estar a mexer)
-  if (!map || document.getElementById('searchPane').classList.contains('vista-lista')) _colTrocar(false);
+  // no Mapa quem acaba a espera é o _atualizarVista (o mapa ainda se pode estar a mexer)
+  if (_naLista()) _listaPinta();
   _pintarContagens();
+}
+// Computador: a Lista é a vista de partida (pedido do dono, 01/01/2027); o mapa é a pedido
+function _naLista() { return !_semMapa() && document.getElementById('searchPane').classList.contains('vista-lista'); }
+// Na Lista a coluna enche o ecrã e mostra tudo, não só o que se vê no mapa. As destacadas
+// que o servidor pôs à frente (até 25 km) ficam na faixa dourada; as outras, por baixo.
+function _listaPinta() {
+  const L = _res;
+  if (!L) return;
+  let k = 0;
+  while (k < L.itens.length && L.itens[k].featured) k++;
+  _vista = { total: L.total, destacadas: L.itens.slice(0, k), perto: { naVista: true, acima: k, L: { itens: L.itens.slice(k), total: L.total - k, mais: () => L.mais() } } };
+  _colTrocar(false);
+  renderNearbyPanel();
+  _colAoTopo();
 }
 
 // Zona visível arredondada para fora: vistas parecidas pedem o mesmo endereço,
@@ -10376,14 +10376,14 @@ function _destNaZona(bb) {
 // Os pins e grupos da zona, as "Próximas" e as destacadas (computador)
 async function _atualizarVista() {
   const vez = ++_vistaVez;
-  if (_semMapa() || !map) return;
+  if (!map || _naLista()) return;
   const f = _srvParams(), filtros = _soFiltros(f);
   const bb = _nearbyViewBounds();
   const z = Math.round(map.getZoom());
   const fp = document.getElementById('featPanel');
   const coluna = !!fp && getComputedStyle(fp).display !== 'none';
   const chips = {};
-  for (const k of ['pais', 'areas', 'alvara', 'tel', 'site']) if (filtros[k]) chips[k] = filtros[k];
+  for (const k of ['pais', 'areas', 'tel', 'site']) if (filtros[k]) chips[k] = filtros[k];
   const destP = _srv('pesquisa', { ...chips, dest: 1, n: 100 }).then(r => _juntar(r.itens));
   const mapaP = bb ? _srv('mapa', { ...filtros, bbox: _bboxVista(bb, 90 / Math.pow(2, z)), z }) : Promise.resolve(null);
 
@@ -10512,7 +10512,7 @@ function _pintarContagens() {
   const sheetCount = document.getElementById('mapSheetCount');
   if (sheetCount) sheetCount.textContent = total;
   _contarCatalogo();
-  // Keep the visible list fresh
+  // a folha de resultados de uma janela encolhida
   if (document.getElementById('searchListView')?.style.display !== 'none') renderSearchList();
 }
 // Rodapé: quantas empresas há no catálogo (não as que vieram para o ecrã)
@@ -10573,11 +10573,6 @@ function clearAllFilters(semAviso) {
 
 // ── MAP / LIST VIEW TOGGLE ──────────────────────────────────────────────────
 function setSearchView(mode) {
-  const mapEl = document.getElementById('map');
-  const listEl = document.getElementById('searchListView');
-  const btnMap = document.getElementById('btnViewMap');
-  const btnList = document.getElementById('btnViewList');
-  const hints = document.querySelectorAll('.map-empty-hint,.map-info-box,.btn-my-location,.mobile-filter-btn');
   // Mobile: the list is a draggable bottom-sheet over the map (never hide the map).
   // All the legacy callers — list-card taps, "Pedir Orçamento", etc. — funnel
   // through here, so on phones 'map' just collapses the sheet and 'list' opens it.
@@ -10585,43 +10580,45 @@ function setSearchView(mode) {
     if (mode === 'list') openResultsSheet(); else closeResultsSheet();
     return;
   }
-  // Vista "Lista": a coluna passa a uma linha no topo (título e filtros) e os
-  // cartões ocupam toda a largura (as destacadas já vêm primeiro na lista)
-  document.getElementById('searchPane')?.classList.toggle('vista-lista', mode === 'list');
-  if (mode === 'list') {
-    if (mapEl) mapEl.style.display = 'none';
-    if (listEl) listEl.style.display = 'grid';
-    btnMap?.classList.remove('active');
-    btnList?.classList.add('active');
-    hints.forEach(h => h.style.visibility = 'hidden');
-    _ccFechaPops();
-    _ccLimpaPin();
-    renderSearchList();
-    try { _colTitulo(); } catch (_) {}
-    try { _updateViewCount(); } catch (_) {}
-    try { _fichaSai(); } catch (_) {}   // quem pede a lista quer vê-la, não a ficha
-  } else {
-    if (mapEl) mapEl.style.display = 'block';
-    if (listEl) listEl.style.display = 'none';
-    btnMap?.classList.add('active');
-    btnList?.classList.remove('active');
-    hints.forEach(h => h.style.visibility = '');
-    if (typeof map !== 'undefined' && map) setTimeout(() => {
-      map.invalidateSize();
-      // ficha aberta na vista Lista: volta para o lugar da coluna, e o pin à vista
-      if (document.body.classList.contains('dp-aberto')) {
-        try {
-          _sizeDetailPanel();
-          const c = companies.find(x => String(x.id) === String(selectedId));
-          if (c && Number.isFinite(+c.lat)) _dpEnquadra(c.id, +c.lat, +c.lng);
-        } catch (_) {}
-      }
-    }, 100);
-    // a coluna esteve escondida: volta a preenchê-la
-    try { if (_vista) renderNearbyPanel(); } catch (_) {}
-    try { _colTitulo(); } catch (_) {}
-    try { _updateViewCount(); } catch (_) {}
+  _vistaMuda(mode === 'list');
+}
+async function _vistaMuda(lista) {
+  const sp = document.getElementById('searchPane'), bm = document.getElementById('btnViewMap'), bl = document.getElementById('btnViewList');
+  if (!sp || _semMapa()) return false;
+  const falhou = () => { showToast(t('toastMapUnavailable')); return false; };
+  if (!lista && !map) {
+    bm.setAttribute('aria-busy', 'true');
+    const veio = await _mapaLib();
+    bm.removeAttribute('aria-busy');
+    if (!veio) return falhou();
   }
+  const mudou = _naLista() !== lista;
+  if (lista) { try { _fichaSai(); } catch (_) {} }   // quem pede a lista quer vê-la, não a ficha
+  sp.classList.toggle('vista-lista', lista);
+  // Ordenar: na Lista a seguir aos filtros; no Mapa a coluna é estreita e fica ao lado do título
+  document.querySelector(lista ? '#ccChips' : '#colCima .col-l1').appendChild(document.getElementById('ccChipOrdem'));
+  if (!lista && !map) {
+    try { _mapaCria(); } catch (e) { console.error('Map init failed:', e); map = null; _vistaMuda(true); return falhou(); }
+  }
+  [[bl, lista], [bm, !lista]].forEach(([b, on]) => { b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+  try { sessionStorage.setItem('hivex_vista', lista ? 'lista' : 'mapa'); } catch (_) {}
+  if (!mudou) return true;
+  _ccFechaPops();
+  _ccLimpaPin();
+  _colVoltar = true;
+  if (lista) { _listaPinta(); return true; }
+  _colTrocar(true);
+  map.invalidateSize();
+  const aberta = document.body.classList.contains('dp-aberto');
+  if (!window._mapEverShown) _mapaPrimeiraVista();
+  _sizeDetailPanel();
+  // ficha aberta na Lista: passa para o lugar da coluna, e o pin fica à vista
+  if (aberta) {
+    const c = companies.find(x => String(x.id) === String(selectedId));
+    if (c && Number.isFinite(+c.lat)) { _dpEnquadra(c.id, +c.lat, +c.lng); _hxMarcarPin(c.id); }
+  }
+  _atualizarVista().catch(e => { console.warn('vista:', e && e.message); _erroCarga(t('errCarga')); });
+  return true;
 }
 
 // ── Mobile results bottom-sheet ────────────────────────────────────────────────
@@ -10967,13 +10964,13 @@ function _nearbyRefPoint() {
 let _nearbyMoveT = null;
 function _nearbyViewPoint() {
   try {
-    if (map && window._mapEverShown) { const c = map.getCenter(); return [c.lat, c.lng]; }
+    if (map && !_naLista()) { const c = map.getCenter(); return [c.lat, c.lng]; }
   } catch (_) {}
   return _nearbyRefPoint();
 }
 function _nearbyViewBounds() {
   try {
-    if (!map || !window._mapEverShown) return null;
+    if (!map || _naLista()) return null;
     const b = map._ml.getBounds();
     return { w: b.getWest(), e: b.getEast(), s: b.getSouth(), n: b.getNorth() };
   } catch (_) { return null; }
@@ -11024,7 +11021,6 @@ function _updateViewCount() {
   if (n == null) return;
   el.textContent = n.toLocaleString('pt-PT') + ' ' + t(n === 1 ? 'resultCompany' : 'resultCompanies');
 }
-try { if (map) { map.on('moveend', _scheduleNearbyRefresh); map.on('moveend', _pqGuardaVista); } } catch (_) {}
 
 // Outra pesquisa, outro filtro ou outra ordem: a lista começa do princípio, com o
 // cabeçalho dos resultados no topo. Mexer no mapa não conta.
@@ -11047,7 +11043,7 @@ function renderNearbyPanel() {
   const todas = L.total + acima;
   try { _colTitulo(); } catch (_) {}
   const vazia = document.getElementById('colVazia');
-  if (vazia) { vazia.hidden = !!todas || !_ccColunaAtiva(); if (!todas) _colVazia(vazia); }
+  if (vazia) { vazia.hidden = !!todas; if (!todas) _colVazia(vazia); }
   // Skip work when the panel is hidden by layout (mobile/tablet bottom sheet,
   // or the map tab is inactive). Our own empty-state display:none must NOT be
   // treated as "layout-hidden", otherwise a later re-show would be blocked.
@@ -11066,7 +11062,7 @@ function renderNearbyPanel() {
   panel.style.display = '';   // restore the CSS default (flex) when populated
   // com destacadas por cima, diz-se onde começam as outras (e a ordem pedida)
   const tit = document.getElementById('nearbyTitulo'), feat = document.getElementById('featPanel');
-  if (tit) { tit.hidden = !feat || feat.classList.contains('feat-sem') || !L.total; tit.querySelector('span').textContent = t(naVista ? 'colTodas' : 'ordPerto'); }
+  if (tit) { tit.hidden = !feat || feat.classList.contains('feat-sem') || !L.total; tit.querySelector('span').textContent = t(_naLista() ? 'colOutras' : naVista ? 'colTodas' : 'ordPerto'); }
   _ccNearbyN = todas;
   _nearbyData = L.itens.map(c => ({ c, v: naVista }));
   // quem anda com o teclado não perde o sítio quando a lista se refaz
@@ -11138,8 +11134,8 @@ function _colVazia(el) {
 
 /* ── Coluna do mapa: cartões, ligação cartão ↔ pin e barra de filtros ─────────
    (pedido do dono, 19/12/2026). Só a coluna do mapa no computador (#featList e
-   #nearbyList, ≥1025px): telemóveis e tablets não têm mapa nem esta coluna, e a
-   vista Lista tem os seus cartões (_appendListCards), que não mudam. */
+   #nearbyList, ≥1025px): telemóveis e tablets não têm mapa nem esta coluna, e
+   têm a sua lista (_appendListCards). */
 
 // Números na língua da página ("3,6 km" em pt/fr/es/de, "3.6 km" em en)
 function _ccLoc() { return ({ pt: 'pt-PT', en: 'en-GB', fr: 'fr-FR', es: 'es-ES', de: 'de-DE' })[currentLang] || 'pt-PT'; }
@@ -11440,9 +11436,9 @@ window._ccPinSobre = _ccPinSobre;
 
 // ── Cabeçalho dos resultados (computador): ordem e filtros ────────────────────
 // Tudo no servidor: pins, contagens e listas batem certo. "Serviço" abre as áreas,
-// "Distância" e "Ordenar" abrem uma lista (#ccMenu); alvará, telefone e site são
-// botões, que se ligam e desligam num clique. As cores (classes f-) são as do CSS.
-var _ccFiltros = { alvara: false, tel: false, site: false };
+// "Distância" e "Ordenar" abrem uma lista (#ccMenu); telefone e site são botões, que se
+// ligam e desligam num clique. As cores (classes f-) são as do CSS.
+var _ccFiltros = { tel: false, site: false };
 function ccFiltra(k) {
   _ccFiltros[k] = !_ccFiltros[k];
   _ccFechaPops();
@@ -11469,7 +11465,7 @@ const _CC_ICOS = {
   ficha: '<path d="m3 6 1.5 1.5L7.5 4.5M3 13l1.5 1.5 3-3M3 20l1.5 1.5 3-3M12 6h9M12 13h9M12 20h9"/>',
   nota: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/>',
   nome: '<path d="M4 11V6.5a2.5 2.5 0 0 1 5 0V11M4 8.5h5M4 14h5l-5 6h5M16 5v14M12.5 15.5 16 19l3.5-3.5"/>',
-  alvara: '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/>', tel: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  tel: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
   gerida: '<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 11-5.7M15.5 19l2 2 4-4.5"/>',
 };
 var _ccMenuDe = '';   // 'raio' | 'ordem' | ''
@@ -11544,6 +11540,7 @@ function _ccPopTopo() {
   // o cabeçalho fica preso ao topo: mede-se onde está agora (o zoom da página conta)
   const s = side.getBoundingClientRect(), e = s.height / side.offsetHeight || 1;
   const y = Math.round((bar.getBoundingClientRect().bottom - s.top) / e + 4);
+  side.style.setProperty('--cc-pop-x', Math.round((bar.getBoundingClientRect().left - s.left) / e) + 'px');
   side.style.setProperty('--cc-pop-y', y + 'px');                        // no ecrã: a altura que sobra
   side.style.setProperty('--cc-pop-top', y + side.scrollTop + 'px');   // dentro da coluna: onde abre
 }
@@ -12317,8 +12314,9 @@ async function routeToCompany(id) {
   // Sem mapa (telemóveis e tablets): a navegação abre logo no Google Maps
   if (_semMapa()) { _routeDest = { lat: c.lat, lng: c.lng, name: c.name }; openNativeNav(); return; }
 
-  // The route lives on the map, so make sure the map view is showing.
-  try { setSearchView('map'); } catch (_) {}
+  // O percurso desenha-se no mapa: abre-se, e sai o site que estiver por cima
+  siteFecha();
+  if (!await _vistaMuda(false)) return;
 
   // Origin = the user's GPS position. Reuse it if we already have it, else ask.
   let origin = _routeUserLatLng();
@@ -12419,13 +12417,15 @@ async function openDetail(id) {
   // then fetch the authoritative record — full detail fields, any edits, and
   // credentials gated for this viewer — and re-render.
   _renderDetailPanel(c);
+  const _tinhaSite = !!_siteDe(c);
+  _siteAbre(c);
   try { _sizeDetailPanel(); } catch (_) {}
   // Vista do mapa antes da ficha, para o closeDetail lá voltar. Só quando a
   // ficha estava fechada: abrir outra empresa com ela aberta (ou o swipe
   // lateral) não substitui a vista de partida. cmc: uma pesquisa de local, o
   // "localizar" ou um país trocam o currentMapCenter — aí fechar não desfaz.
   try {
-    if (map && window._mapEverShown && !document.getElementById('detailPanel').classList.contains('open')) {
+    if (map && !_naLista() && !document.getElementById('detailPanel').classList.contains('open')) {
       const ml = map._ml, ce = ml.getCenter();
       window._vistaAntesFicha = { center: [ce.lng, ce.lat], zoom: ml.getZoom(), pitch: ml.getPitch(), bearing: ml.getBearing(), cmc: currentMapCenter, mexeu: false };
     }
@@ -12435,19 +12435,11 @@ async function openDetail(id) {
   _dpColuna();
   const _dpLat = parseFloat(c.lat), _dpLng = parseFloat(c.lng);
   if (map && Number.isFinite(_dpLat) && Number.isFinite(_dpLng)) {
-    // Num deep link o painel abre antes de o mapa ter tamanho (contentor ainda
-    // escondido): flyTo divide pela largura 0 e o Leaflet lança "Invalid LatLng
-    // (NaN, NaN)", abortando o resto do openDetail. Sem tamanho → setView.
+    // na Lista o mapa está escondido e não tem tamanho: não se pode voar, só pôr
     try {
       map.invalidateSize(false);
       const sz = map.getSize();
-      if (!window._mapEverShown) {
-        // A 1.ª exibição do mapa (rAF do showTab) ainda vai restaurar a última
-        // vista guardada e interromperia o flyTo — o enquadramento desta
-        // empresa fica pendente e é ela que o aplica (ver _mapEverShown).
-        window._vistaPendente = [_dpLat, _dpLng];
-        if (sz.x > 0 && sz.y > 0) map.setView([_dpLat, _dpLng], 15, { animate: false });
-      } else if (sz.x > 0 && sz.y > 0) {
+      if (sz.x > 0 && sz.y > 0) {
         _dpEnquadra(c.id, _dpLat, _dpLng);
       } else {
         map.setView([_dpLat, _dpLng], 15, { animate: false });
@@ -12465,26 +12457,26 @@ async function openDetail(id) {
       merged.tags    = Array.from(new Set([...(c.tags || []), ...(merged.tags || [])]));
       merged._full = true;
       Object.assign(c, merged);
-      if (selectedId === id) _renderDetailPanel(c);
+      if (selectedId === id) { _renderDetailPanel(c); if (!_tinhaSite) { _siteAbre(c); _sizeDetailPanel(); } }
     }
   } catch (_) { /* keep the cached render */ }
 }
 
 /* Onde a ficha abre no computador. No Mapa: no lugar da coluna dos resultados, com
-   "Voltar aos resultados", e o mapa fica inteiro (pedido do dono, 01/01/2027). Na
-   Lista: à direita, por cima da 2.ª coluna de cartões. No Início: sobre as
-   Empresas Destacadas.
+   "Voltar aos resultados", e o mapa fica inteiro. Na Lista: à direita. O site da
+   empresa enche o resto do ecrã (#dpSite, _siteAbre). No Início: sobre as Empresas
+   Destacadas.
    O body tem zoom fluido (--z), por isso as medidas visuais convertem-se em
    px de CSS dividindo por z. As larguras entram como variáveis CSS. */
 function _sizeDetailPanel() {
   const panel = document.getElementById('detailPanel');
   if (!panel) return;
   const clear = () => { panel.style.removeProperty('--dp-w'); panel.style.removeProperty('--dp-right'); document.body.classList.remove('dp-coluna'); _dpColuna(); };
-  if (window.innerWidth <= 1023) { clear(); return; }
+  if (window.innerWidth <= 1023) { siteFecha(); clear(); return; }
   const homeEl = document.getElementById('tab-home');
   const onHome = homeEl && getComputedStyle(homeEl).display !== 'none';
-  const coluna = !onHome && !_semMapa() && !document.getElementById('searchPane').classList.contains('vista-lista');
-  const ref = onHome ? document.getElementById('lpFeatPanel') : document.querySelector(coluna ? '#searchPane > .filter-sidebar' : '#searchPane > .map-panel');
+  const coluna = !onHome && !_semMapa() && !_naLista();
+  const ref = onHome ? document.getElementById('lpFeatPanel') : _ccSide();
   if (!ref || getComputedStyle(ref).display === 'none') { clear(); return; }
   const r = ref.getBoundingClientRect();
   if (r.width < 80 || r.height < 40) { clear(); return; }
@@ -12493,29 +12485,89 @@ function _sizeDetailPanel() {
   const w = onHome || coluna ? r.width / z : Math.max(440, r.width * 0.45 / z);
   panel.style.setProperty('--dp-w', w.toFixed(2) + 'px');
   panel.style.setProperty('--dp-right', Math.max(0, (window.innerWidth - r.right) / z).toFixed(2) + 'px');
+  const site = document.getElementById('dpSite');
+  site.style.left = (coluna ? r.right / z : 0).toFixed(2) + 'px';
+  const sw = coluna ? (window.innerWidth - r.right) / z : window.innerWidth / z - w;
+  site.style.width = sw.toFixed(2) + 'px';
+  // Um em cada quatro sites não cabe em meio ecrã, e quase todos cabem em 1000px: desenha-se
+  // com essa largura e encolhe-se, no máximo para três quartos do tamanho
+  site.style.setProperty('--ds-k', Math.min(1, sw / Math.min(1000, sw * z / 0.75)).toFixed(4));
   document.body.classList.toggle('dp-coluna', coluna);
   _dpColuna();
 }
-// Com a ficha por cima, a coluna sai do teclado e dos leitores de ecrã; o foco
-// passa para o "Voltar" e, ao fechar, volta ao cartão de onde se veio
+// O que a ficha e o site tapam sai do teclado e dos leitores de ecrã; o foco passa para
+// o "Voltar" e, ao fechar, volta ao cartão de onde se veio
 let _dpFoco = null;
 function _dpColuna() {
-  const col = document.querySelector('#searchPane > .filter-sidebar');
+  const col = _ccSide(), b = document.body.classList, mapa = document.querySelector('#searchPane > .map-panel');
   if (!col) return;
-  const tapa = document.body.classList.contains('dp-aberto') && document.body.classList.contains('dp-coluna');
+  const site = b.contains('dp-site-aberto'), tapa = b.contains('dp-aberto') && (b.contains('dp-coluna') || site);
+  if (mapa) mapa.inert = tapa && site;
   if (tapa === !!col.inert) return;
   const el = document.activeElement;
   if (tapa) _dpFoco = col.contains(el) ? el : null;
   col.inert = tapa;
-  if (tapa && _dpFoco) document.querySelector('.dp-volta').focus({ preventScroll: true });
+  if (tapa && _dpFoco) document.querySelector(b.contains('dp-coluna') ? '.dp-volta' : '.ds-volta').focus({ preventScroll: true });
   if (!tapa && _dpFoco) { if (_dpFoco.isConnected) _dpFoco.focus({ preventScroll: true }); _dpFoco = null; }
 }
-// A ficha está no lugar dos resultados: uma pesquisa nova fecha-a
+// A ficha (ou o site) está no lugar dos resultados: uma pesquisa nova fecha-a
 function _fichaSai() {
-  if (!document.body.classList.contains('dp-aberto') || !document.body.classList.contains('dp-coluna')) return;
+  const b = document.body.classList;
+  if (!b.contains('dp-aberto') || !(b.contains('dp-coluna') || b.contains('dp-site-aberto'))) return;
   window._vistaAntesFicha = null;   // quem pesquisou quer ver o lugar novo, não o de antes
   closeDetail();
 }
+
+// ── O SITE DA EMPRESA, AO LADO DA FICHA (computador) ────────────────────────
+// Pedido do dono, 01/01/2027: ao abrir uma empresa, o site dela abre na outra metade do
+// ecrã, para se ver logo se é o que se procura. Cerca de 3 em cada 4 deixam-se mostrar;
+// quem o diz é o servidor (/companies/:id/site), porque o browser não avisa. Os outros
+// têm um botão para abrir à parte. O site corre fechado na sua moldura: não pode mudar
+// a página da Hivex nem pedir localização, câmara ou avisos.
+var _siteVez = 0;
+function _siteDe(c) {
+  const s = String((c && c.website) || '').trim();
+  try { return s ? new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s) : null; } catch (_) { return null; }
+}
+async function _siteAbre(c) {
+  const box = document.getElementById('dpSite'), u = _siteDe(c);
+  if (!u || _semMapa() || window.innerWidth <= 1024) { siteFecha(); return; }
+  if (!box.hidden && box.dataset.id === String(c.id)) return;
+  const vez = ++_siteVez, corpo = document.getElementById('dsCorpo');
+  box.dataset.id = c.id;
+  box.hidden = false;
+  document.body.classList.add('dp-site-aberto');
+  document.getElementById('dsNome').textContent = u.hostname.replace(/^www\./, '');
+  document.getElementById('dsFora').href = u.href;
+  corpo.innerHTML = '<p class="ds-espera" role="status">' + escHtml(t('siteAAbrir')) + '</p>';
+  const r = await apiFetch('/companies/' + Number(c.id) + '/site').catch(() => null);
+  if (vez !== _siteVez) return;
+  if (r && r.abre && /^https:\/\//i.test(r.url)) {
+    const f = document.createElement('iframe');
+    f.title = _tnFmt(t('siteDe'), { n: c.name });
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    // à vista assim que acaba, ou ao fim de 2,5 s: um site lento vai aparecendo aos poucos
+    f.onload = () => f.classList.add('pronto');
+    setTimeout(f.onload, 2500);
+    f.src = r.url;
+    corpo.appendChild(f);
+    return;
+  }
+  corpo.innerHTML = '<div class="ds-nao"><p>' + escHtml(t(r && r.motivo === 'falha' ? 'siteFalha' : 'siteRecusa')) + '</p>' +
+    '<a class="bt bt-forte" target="_blank" rel="noopener" href="' + escHtml(u.href) + '">' + escHtml(t('siteFora')) + '</a></div>';
+}
+function siteFecha() {
+  const box = document.getElementById('dpSite');
+  if (!box || box.hidden) return;
+  _siteVez++;
+  box.hidden = true;
+  box.dataset.id = '';
+  document.getElementById('dsCorpo').textContent = '';   // acaba também o som e os vídeos
+  document.body.classList.remove('dp-site-aberto');
+  _dpColuna();
+}
+window.siteFecha = siteFecha;
 window._sizeDetailPanel = _sizeDetailPanel;
 // O pin já se vê sozinho: o mapa fica como está, para não se perder a zona nem as
 // vizinhas. Dentro de um grupo ou fora da vista, aproxima-se até o pin aparecer.
@@ -12720,6 +12772,7 @@ function _hxMarcarPin(id) {
 function closeDetail() {
   document.getElementById('detailPanel').classList.remove('open');
   document.body.classList.remove('dp-aberto');
+  siteFecha();
   _dpColuna();
   selectedId = null;
   _hxMarcarPin(null);
@@ -13935,7 +13988,7 @@ const LEGAL_DOCS = {
         <h3>4. Base legal</h3>
         <p>Execução do contrato (Art. 6.º, n.º 1, alínea b)) para conta e perfil; consentimento (alínea a)) para cookies de publicidade (ver ponto 5.1); interesse legítimo (alínea f)) para contadores de utilização anónimos e prevenção de fraude.</p>
         <h3>5. Partilha com terceiros</h3>
-        <p>Não vendemos dados. Partilhamos apenas com sub-processadores estritamente necessários: <strong>Vercel</strong> (hospedagem), <strong>Supabase/Postgres</strong> (base de dados), <strong>Google</strong> (Sign-in opcional e publicidade — ver ponto 5.1), <strong>OpenFreeMap</strong> e <strong>OpenStreetMap</strong> (mapa), <strong>Photon/Nominatim</strong> e <strong>OSRM</strong> (procura de localidades e percursos que pedir), <strong>Cloudflare</strong> (proteção contra robôs) e o fornecedor que entrega os nossos emails. Se usar o assistente, as perguntas são tratadas por um serviço de inteligência artificial. Alguns destes serviços tratam dados fora da União Europeia: o site corre em servidores da Vercel nos Estados Unidos.</p>
+        <p>Não vendemos dados. Partilhamos apenas com sub-processadores estritamente necessários: <strong>Vercel</strong> (hospedagem), <strong>Supabase/Postgres</strong> (base de dados), <strong>Google</strong> (Sign-in opcional e publicidade — ver ponto 5.1), <strong>OpenFreeMap</strong> e <strong>OpenStreetMap</strong> (mapa), <strong>Photon/Nominatim</strong> e <strong>OSRM</strong> (procura de localidades e percursos que pedir), <strong>Cloudflare</strong> (proteção contra robôs) e o fornecedor que entrega os nossos emails. Se usar o assistente, as perguntas são tratadas por um serviço de inteligência artificial. Num computador, ao abrir a ficha de uma empresa com site, esse site abre ao lado e recebe os dados de uma visita normal (como o endereço IP), segundo a política de privacidade dessa empresa. Alguns destes serviços tratam dados fora da União Europeia: o site corre em servidores da Vercel nos Estados Unidos.</p>
         <h3>5.0 Pedido de avaliação</h3>
         <p>Depois de uma interação real com uma empresa através da Hivex, poderemos enviar-lhe <strong>um único email</strong> a convidá-lo a avaliar essa empresa: cerca de uma semana depois de a contactar com sessão iniciada e o email da conta confirmado, cerca de 10 dias depois de a empresa responder pela Hivex ao seu pedido de orçamento, ou cerca de três semanas depois de aceitar a proposta dessa empresa num concurso. Nunca mais do que um pedido por empresa, e nenhum se já a avaliou (interesse legítimo em manter avaliações verificadas). As avaliações de quem tratou com a empresa através da Hivex e confirmou o email da conta mostram a indicação «contacto verificado». Pode recusar estes pedidos através do link incluído no próprio email; a recusa fica registada e é respeitada em todos os contactos futuros.</p>
         <h3>5.1 Publicidade (Google AdSense)</h3>
@@ -14057,7 +14110,7 @@ LEGAL_DOCS.en = {
     <h3>4. Legal basis</h3>
     <p>Performance of the contract (Art. 6(1)(b)) for account and profile; consent ((a)) for advertising cookies (see section 5.1); legitimate interest ((f)) for anonymous usage counters and fraud prevention.</p>
     <h3>5. Sharing with third parties</h3>
-    <p>We do not sell data. We share only with strictly necessary sub-processors: <strong>Vercel</strong> (hosting), <strong>Supabase/Postgres</strong> (database), <strong>Google</strong> (optional Sign-in and advertising — see section 5.1), <strong>OpenFreeMap</strong> and <strong>OpenStreetMap</strong> (map), <strong>Photon/Nominatim</strong> and <strong>OSRM</strong> (place searches and routes you ask for), <strong>Cloudflare</strong> (bot protection) and the provider that delivers our emails. If you use the assistant, your questions are processed by an artificial intelligence service. Some of these services process data outside the European Union: the site runs on Vercel servers in the United States.</p>
+    <p>We do not sell data. We share only with strictly necessary sub-processors: <strong>Vercel</strong> (hosting), <strong>Supabase/Postgres</strong> (database), <strong>Google</strong> (optional Sign-in and advertising — see section 5.1), <strong>OpenFreeMap</strong> and <strong>OpenStreetMap</strong> (map), <strong>Photon/Nominatim</strong> and <strong>OSRM</strong> (place searches and routes you ask for), <strong>Cloudflare</strong> (bot protection) and the provider that delivers our emails. If you use the assistant, your questions are processed by an artificial intelligence service. On a computer, when you open the profile of a company with a website, that website opens alongside it and receives the data of a normal visit (such as your IP address), under that company's privacy policy. Some of these services process data outside the European Union: the site runs on Vercel servers in the United States.</p>
     <h3>5.0 Review requests</h3>
     <p>After a real interaction with a company through Hivex, we may send you <strong>a single email</strong> inviting you to review that company: about a week after you contact it while signed in with a confirmed email, about 10 days after the company answers your quote request on Hivex, or about three weeks after you accept that company’s proposal in a tender. Never more than one request per company, and none if you have already reviewed it (legitimate interest in keeping reviews verified). Reviews by people who dealt with the company through Hivex and confirmed their account email show a “verified contact” label. You can opt out using the link in that email; your choice is recorded and respected for all future contacts.</p>
     <h3>5.1 Advertising (Google AdSense)</h3>
@@ -14160,7 +14213,7 @@ LEGAL_DOCS.fr = {
     <h3>4. Base légale</h3>
     <p>Exécution du contrat (art. 6, §1, b)) pour le compte et le profil ; consentement (a)) pour les cookies publicitaires (voir point 5.1) ; intérêt légitime (f)) pour les compteurs d'usage anonymes et la prévention de la fraude.</p>
     <h3>5. Partage avec des tiers</h3>
-    <p>Nous ne vendons pas de données. Nous les partageons uniquement avec les sous-traitants strictement nécessaires : <strong>Vercel</strong> (hébergement), <strong>Supabase/Postgres</strong> (base de données), <strong>Google</strong> (connexion facultative et publicité — voir point 5.1), <strong>OpenFreeMap</strong> et <strong>OpenStreetMap</strong> (carte), <strong>Photon/Nominatim</strong> et <strong>OSRM</strong> (recherche de lieux et itinéraires demandés), <strong>Cloudflare</strong> (protection contre les robots) et le prestataire qui achemine nos e-mails. Si vous utilisez l'assistant, vos questions sont traitées par un service d'intelligence artificielle. Certains de ces services traitent des données hors de l'Union européenne : le site fonctionne sur des serveurs de Vercel aux États-Unis.</p>
+    <p>Nous ne vendons pas de données. Nous les partageons uniquement avec les sous-traitants strictement nécessaires : <strong>Vercel</strong> (hébergement), <strong>Supabase/Postgres</strong> (base de données), <strong>Google</strong> (connexion facultative et publicité — voir point 5.1), <strong>OpenFreeMap</strong> et <strong>OpenStreetMap</strong> (carte), <strong>Photon/Nominatim</strong> et <strong>OSRM</strong> (recherche de lieux et itinéraires demandés), <strong>Cloudflare</strong> (protection contre les robots) et le prestataire qui achemine nos e-mails. Si vous utilisez l'assistant, vos questions sont traitées par un service d'intelligence artificielle. Sur ordinateur, quand vous ouvrez la fiche d'une entreprise qui a un site, ce site s'ouvre à côté et reçoit les données d'une visite normale (comme votre adresse IP), selon la politique de confidentialité de cette entreprise. Certains de ces services traitent des données hors de l'Union européenne : le site fonctionne sur des serveurs de Vercel aux États-Unis.</p>
     <h3>5.0 Demande d’avis</h3>
     <p>Après une interaction réelle avec une entreprise via Hivex, nous pourrons vous envoyer <strong>un seul e-mail</strong> vous invitant à évaluer cette entreprise : environ une semaine après l’avoir contactée en étant connecté avec un e-mail confirmé, environ 10 jours après que l’entreprise a répondu sur Hivex à votre demande de devis, ou environ trois semaines après que vous avez accepté l’offre de cette entreprise dans un appel d’offres. Jamais plus d’une demande par entreprise, et aucune si vous l’avez déjà évaluée (intérêt légitime à maintenir des avis vérifiés). Les avis des personnes qui ont traité avec l’entreprise via Hivex et confirmé l’e-mail de leur compte portent la mention « contact vérifié ». Vous pouvez refuser via le lien inclus dans cet e-mail ; votre choix est enregistré et respecté pour tous les contacts futurs.</p>
     <h3>5.1 Publicité (Google AdSense)</h3>
@@ -14263,7 +14316,7 @@ LEGAL_DOCS.es = {
     <h3>4. Base legal</h3>
     <p>Ejecución del contrato (art. 6, ap. 1, letra b)) para la cuenta y el perfil; consentimiento (letra a)) para las cookies publicitarias (ver punto 5.1); interés legítimo (letra f)) para los contadores de uso anónimos y la prevención del fraude.</p>
     <h3>5. Compartición con terceros</h3>
-    <p>No vendemos datos. Solo los compartimos con los encargados estrictamente necesarios: <strong>Vercel</strong> (alojamiento), <strong>Supabase/Postgres</strong> (base de datos), <strong>Google</strong> (inicio de sesión opcional y publicidad; ver punto 5.1), <strong>OpenFreeMap</strong> y <strong>OpenStreetMap</strong> (mapa), <strong>Photon/Nominatim</strong> y <strong>OSRM</strong> (búsqueda de lugares y rutas que pida), <strong>Cloudflare</strong> (protección contra robots) y el proveedor que entrega nuestros emails. Si usa el asistente, sus preguntas las trata un servicio de inteligencia artificial. Algunos de estos servicios tratan datos fuera de la Unión Europea: el sitio funciona en servidores de Vercel en Estados Unidos.</p>
+    <p>No vendemos datos. Solo los compartimos con los encargados estrictamente necesarios: <strong>Vercel</strong> (alojamiento), <strong>Supabase/Postgres</strong> (base de datos), <strong>Google</strong> (inicio de sesión opcional y publicidad; ver punto 5.1), <strong>OpenFreeMap</strong> y <strong>OpenStreetMap</strong> (mapa), <strong>Photon/Nominatim</strong> y <strong>OSRM</strong> (búsqueda de lugares y rutas que pida), <strong>Cloudflare</strong> (protección contra robots) y el proveedor que entrega nuestros emails. Si usa el asistente, sus preguntas las trata un servicio de inteligencia artificial. En un ordenador, al abrir la ficha de una empresa con web, esa web se abre al lado y recibe los datos de una visita normal (como la dirección IP), según la política de privacidad de esa empresa. Algunos de estos servicios tratan datos fuera de la Unión Europea: el sitio funciona en servidores de Vercel en Estados Unidos.</p>
     <h3>5.0 Solicitud de valoración</h3>
     <p>Tras una interacción real con una empresa a través de Hivex, podremos enviarle <strong>un único correo</strong> invitándole a valorar esa empresa: aproximadamente una semana después de contactarla con la sesión iniciada y el email confirmado, unos 10 días después de que la empresa responda en Hivex a su solicitud de presupuesto, o unas tres semanas después de aceptar la propuesta de esa empresa en un concurso. Nunca más de una solicitud por empresa, y ninguna si ya la ha valorado (interés legítimo en mantener valoraciones verificadas). Las valoraciones de quienes trataron con la empresa a través de Hivex y confirmaron el email de su cuenta muestran la indicación «contacto verificado». Puede rechazarlo mediante el enlace incluido en ese correo; su elección queda registrada y se respeta en todos los contactos futuros.</p>
     <h3>5.1 Publicidad (Google AdSense)</h3>
@@ -14366,7 +14419,7 @@ LEGAL_DOCS.de = {
     <h3>4. Rechtsgrundlage</h3>
     <p>Vertragserfüllung (Art. 6 Abs. 1 lit. b) für Konto und Profil; Einwilligung (lit. a) für Werbe-Cookies (siehe Abschnitt 5.1); berechtigtes Interesse (lit. f) für anonyme Nutzungszähler und die Betrugsprävention.</p>
     <h3>5. Weitergabe an Dritte</h3>
-    <p>Wir verkaufen keine Daten. Wir geben sie nur an die unbedingt notwendigen Auftragsverarbeiter weiter: <strong>Vercel</strong> (Hosting), <strong>Supabase/Postgres</strong> (Datenbank), <strong>Google</strong> (optionale Anmeldung und Werbung — siehe Abschnitt 5.1), <strong>OpenFreeMap</strong> und <strong>OpenStreetMap</strong> (Karte), <strong>Photon/Nominatim</strong> und <strong>OSRM</strong> (Ortssuche und angefragte Routen), <strong>Cloudflare</strong> (Schutz vor Bots) und der Dienst, der unsere E-Mails zustellt. Wenn Sie den Assistenten nutzen, werden Ihre Fragen von einem KI-Dienst verarbeitet. Einige dieser Dienste verarbeiten Daten außerhalb der Europäischen Union: Die Website läuft auf Servern von Vercel in den USA.</p>
+    <p>Wir verkaufen keine Daten. Wir geben sie nur an die unbedingt notwendigen Auftragsverarbeiter weiter: <strong>Vercel</strong> (Hosting), <strong>Supabase/Postgres</strong> (Datenbank), <strong>Google</strong> (optionale Anmeldung und Werbung — siehe Abschnitt 5.1), <strong>OpenFreeMap</strong> und <strong>OpenStreetMap</strong> (Karte), <strong>Photon/Nominatim</strong> und <strong>OSRM</strong> (Ortssuche und angefragte Routen), <strong>Cloudflare</strong> (Schutz vor Bots) und der Dienst, der unsere E-Mails zustellt. Wenn Sie den Assistenten nutzen, werden Ihre Fragen von einem KI-Dienst verarbeitet. Am Computer öffnet sich beim Aufrufen eines Unternehmensprofils mit Website diese Website daneben und erhält die Daten eines normalen Besuchs (etwa Ihre IP-Adresse), gemäß der Datenschutzerklärung dieses Unternehmens. Einige dieser Dienste verarbeiten Daten außerhalb der Europäischen Union: Die Website läuft auf Servern von Vercel in den USA.</p>
     <h3>5.0 Bewertungsanfrage</h3>
     <p>Nach einer echten Interaktion mit einem Unternehmen über Hivex senden wir Ihnen eventuell <strong>eine einzige E-Mail</strong> mit der Einladung, dieses Unternehmen zu bewerten: etwa eine Woche, nachdem Sie es angemeldet und mit bestätigter E-Mail kontaktiert haben, etwa 10 Tage, nachdem das Unternehmen Ihre Angebotsanfrage über Hivex beantwortet hat, oder etwa drei Wochen, nachdem Sie das Angebot dieses Unternehmens in einer Ausschreibung angenommen haben. Nie mehr als eine Anfrage pro Unternehmen und keine, wenn Sie es bereits bewertet haben (berechtigtes Interesse an verifizierten Bewertungen). Bewertungen von Personen, die über Hivex mit dem Unternehmen zu tun hatten und die E-Mail ihres Kontos bestätigt haben, tragen den Hinweis „verifizierter Kontakt“. Sie können dies über den Link in dieser E-Mail ablehnen; Ihre Entscheidung wird gespeichert und bei allen künftigen Kontakten respektiert.</p>
     <h3>5.1 Werbung (Google AdSense)</h3>
@@ -14544,10 +14597,12 @@ function _localizarUma(recente) {
 // O erro, para se ler: "35 m", "3 km"
 const _geoErroTxt = (m) => m < 1000 ? Math.max(1, Math.round(m)) + ' m' : Math.round(m / 1000) + ' km';
 // Leva o mapa até ao visitante: quanto menos certa a localização, mais de longe
+const _geoZoom = () => _geoPos.erro <= GPS_SERVE ? 13 : _geoPos.erro <= 4000 ? 12 : 11;
 function _geoVoa() {
   if (!map || !_geoPos || _geoMexeu || _ccLugar) return;
   _geoVoou = true;
-  map.flyTo([_geoPos.lat, _geoPos.lng], _geoPos.erro <= GPS_SERVE ? 13 : _geoPos.erro <= 4000 ? 12 : 11, { duration: 1.8 });
+  if (_naLista()) map.setView([_geoPos.lat, _geoPos.lng], _geoZoom());   // escondido, não se voa
+  else map.flyTo([_geoPos.lat, _geoPos.lng], _geoZoom(), { duration: 1.8 });
 }
 
 function _geoCleanup(gen) {
@@ -14612,8 +14667,8 @@ function detectUserLocation(auto = false) {
     // o centro e a caixa de pesquisa continuam nesse lugar.
     const soPonto = !!_ccLugar;
 
-    // O ponto "está aqui" vai sempre para a mais certa
-    if (map) {
+    // O ponto "está aqui" vai sempre para a mais certa (sem mapa, fica à espera dele)
+    if (!_semMapa()) {
       if (antes && userLocationMarker) userLocationMarker.setLatLng([lat, lng]);
       else {
         if (userLocationMarker) userLocationMarker.remove();
@@ -14650,7 +14705,7 @@ function detectUserLocation(auto = false) {
     // O mapa vai até lá no toque e ao abrir o mapa (pedido do dono)
     if (_geoVoar) _geoVoa();
     // as distâncias da coluna passam a contar-se daqui
-    if (map) { try { if (_vista) renderNearbyPanel(); } catch (_) {} }
+    if (!_semMapa()) { try { if (_vista) renderNearbyPanel(); } catch (_) {} }
 
     // O nome da terra, no campo "Onde?": vê-se logo se a localização está certa
     _smNomeDoLugar(lat, lng).then(nome => { if (_geoPos && _geoPos.lat === lat && _geoPos.lng === lng) { _geoPos.nome = nome; _pqSync(); } });
@@ -18092,10 +18147,10 @@ function _countryCounts() {
 }
 function flyToCountry(cc) {
   const v = _COUNTRY_VIEWS[cc];
-  if (!v || typeof map === 'undefined' || !map) return;
+  if (!v || _semMapa()) return;
   window._countryFilter = cc;
   _pesqTiraLugar();
-  map.setView([v[0], v[1]], v[2], { animate: true });
+  if (map) map.setView([v[0], v[1]], v[2], { animate: !_naLista() });
   currentMapCenter = [v[0], v[1]];
   try { if (radiusCircle) radiusCircle.setLatLng([v[0], v[1]]); } catch (_) {}
   setTimeout(() => { try { applyFilters.now(); } catch (_) { applyFilters(); } }, 250);
@@ -18283,8 +18338,7 @@ function _savedMapView() {
   } catch (_) {}
   return null;
 }
-(function () {
-  if (!map) return;
+function _mapaPinsEVista() {
   let _mvT = null;
   // Pins crescem suavemente ao aproximar (40px até z9, ×1.6 ao nível de rua)
   const _ajustaPin = () => {
@@ -18310,7 +18364,7 @@ function _savedMapView() {
       } catch (_) {}
     }, 400);
   });
-})();
+}
 
 // Badge de não-lidas: soma conversas como cliente + inbox das empresas do dono.
 // Alvos: .nav-msgs (bottom nav mobile) e .avatar-wrap (desktop, sessão iniciada).
@@ -20419,7 +20473,7 @@ var _smTela = 'filtros';
 var _smOnde = null;          // { label, lat, lng, fonte: 'gps' | 'local' | 'ip', cc }
 var _smRes = null;           // a resposta do servidor: { total, itens, mais() }
 var _smMostradas = 0;
-var _smExtra = { alvara: false, tel: false, gerida: false };
+var _smExtra = { tel: false, gerida: false };
 var _smSugT = null;
 var _smGpsGen = 0, _smGpsPara = null;
 
@@ -20869,7 +20923,7 @@ function _smRenderResultados() {
     '<div class="sm-res-topo"><button type="button" class="sm-pil" onclick="_smVerFiltros()"><i data-lucide="search"></i><span><span class="sr-only">' + escHtml(t('smMudar')) + ': </span><strong id="smPilS"></strong><small id="smPilL"></small></span></button>' +
     '<button type="button" class="sm-guardar" id="smGuardar" onclick="_smGuardarPesquisa(this)" title="' + escHtml(t('smGuardar')) + '" aria-label="' + escHtml(t('smGuardar')) + '"><i data-lucide="bell"></i><span>' + escHtml(t('smGuardarCurto')) + '</span></button></div>' +
     '<div class="sm-filtros"><span id="smRaios" class="f-raio">' + _smHtmlRaios() + '</span>' +
-    [['alvara', 'ccComAlvara', 'f-alv'], ['tel', 'ccComTel', 'f-cont'], ['gerida', 'tnBadgeClaimed', 'f-alv']].map(([k, r, f]) => '<button type="button" class="sm-chip ' + f + (_smExtra[k] ? ' on' : '') + '" aria-pressed="' + _smExtra[k] + '" onclick="_smExtraMuda(\'' + k + '\',this)">' + _CC_ICO(_CC_ICOS[k]) + escHtml(t(r)) + '</button>').join('') + '</div>' +
+    [['tel', 'ccComTel', 'f-cont'], ['gerida', 'tnBadgeClaimed', 'f-alv']].map(([k, r, f]) => '<button type="button" class="sm-chip ' + f + (_smExtra[k] ? ' on' : '') + '" aria-pressed="' + _smExtra[k] + '" onclick="_smExtraMuda(\'' + k + '\',this)">' + _CC_ICO(_CC_ICOS[k]) + escHtml(t(r)) + '</button>').join('') + '</div>' +
     '<p class="sm-res-n"><strong id="smResN"></strong> <span id="smResOrdem"></span></p>' +
     '<div class="sm-lista" id="smLista"></div>' +
     '<div class="sm-fim" id="smFim" hidden><p>' + escHtml(t('smFimTitulo')) + '</p>' +

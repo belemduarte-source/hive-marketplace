@@ -6,6 +6,7 @@ const { requireAuth, requireAdmin, optionalAuth, ensureAdminFlag } = require('..
 const reviewsRouter = require('./reviews');
 const { OG_COVER, LOGO_DATA_URI, desenhaOgEmpresa } = require('../og-empresa');
 const limpa = require('../limpa');
+const { verSite } = require('../site-dentro');
 // Item de portfólio aceitável: URL http(s) curto OU imagem inline até ~300KB
 const _pfOk = u => limpa.urlHttp(u) || limpa.imagemInline(u, 400000);
 // Portfólio → Vercel Blob quando BLOB_READ_WRITE_TOKEN existe: as fotos saem
@@ -227,6 +228,18 @@ router.get('/:id(\\d+)/og.png', async (req, res, next) => {
     res.set('Content-Type', 'image/png');
     res.set('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, immutable');
     res.send(png);
+  } catch (e) { next(e); }
+});
+
+// GET /api/companies/:id/site — o site da empresa deixa-se mostrar ao lado da ficha?
+// A resposta é a mesma para toda a gente: fica 6 h na CDN (10 min se o site não respondeu).
+router.get('/:id(\\d+)/site', async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(`SELECT website FROM companies WHERE id = $1 AND status = 'approved'`, [req.params.id]);
+    if (!rows[0] || !rows[0].website) return res.status(404).json({ error: 'Sem site' });
+    const r = await verSite(rows[0].website);
+    res.set('Cache-Control', r.motivo === 'falha' ? 'public, max-age=0, s-maxage=600' : 'public, max-age=0, s-maxage=21600, stale-while-revalidate=86400');
+    res.json(r);
   } catch (e) { next(e); }
 });
 

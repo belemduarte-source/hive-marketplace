@@ -161,6 +161,16 @@ const eventLimiter = rateLimit({
   skip: _skipRateLimit,
 });
 
+// O site de uma empresa deixa-se mostrar? Cada pergunta pode sair para a internet.
+const siteLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 40,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Demasiados pedidos.' },
+  skip: _skipRateLimit,
+});
+
 // Contact relay: guests may send messages (no login), so keep a tight per-IP
 // budget — 8/hour is plenty for a human asking for quotes, useless for spam.
 const contactLimiter = rateLimit({
@@ -1173,6 +1183,7 @@ app.use(async (req, res, next) => {
 // ── API routes ────────────────────────────────────────────────────────────────
 app.post('/api/companies', registerLimiter);            // registration spam guard (POST only)
 app.post('/api/companies/:id/event', eventLimiter);     // analytics ping flood guard
+app.get('/api/companies/:id/site', siteLimiter);         // pergunta ao site da empresa
 app.post('/api/companies/:id/contact', contactLimiter); // guest-contact spam guard
 app.post('/api/claims/:companyId', claimLimiter);       // claim-code email guard
 app.post('/api/claims/:companyId/guest', claimLimiter); // claim sem conta — mesmo orçamento
