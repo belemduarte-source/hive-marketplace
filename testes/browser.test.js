@@ -224,6 +224,8 @@ test('3i. no computador: Comparar só no cartão em que se está, e os logótipo
     [104, 105].forEach(i => d.appendChild(_cartaoEl(companies.find(c => Number(c.id) === i), {})));
     document.body.appendChild(d);
   });
+  // letra grande no cartão (pedido do dono)
+  assert.deepEqual(await p.evaluate(() => ['.hxc-nome', '.hxc-serv', '.hxc-meta', '.hxc-bts .bt'].map(s => parseFloat(getComputedStyle(document.querySelector('#prova ' + s)).fontSize) >= (s === '.hxc-nome' ? 22 : 17))), [true, true, true, true]);
   const ve = async () => (await p.evaluate(() => [...document.querySelectorAll('#prova .cc-cmp')].map(e => Number(getComputedStyle(e).opacity)))).join();
   await ate(async () => await ve() === '0,0', 'começar escondido');
   await p.locator('#prova .hxc').first().hover();
@@ -239,6 +241,49 @@ test('3i. no computador: Comparar só no cartão em que se está, e os logótipo
     return r;
   });
   assert.deepEqual(le, ['mau', 'claro', '', 'mau', 'mau', 'mau']);   // em branco, branco sem fundo, verdadeiro, os três de modelo
+}, { largura: 1440 }));
+
+test('3j. no computador: trocar de serviço num clique, um × em cada filtro, e voltar atrás pelo site ou pelo browser', () => visita(async p => {
+  await p.goto(a.web);
+  await p.locator('#sectorFilters .ar-area').first().waitFor();
+  const estado = () => p.evaluate(() => [[...activeSectors].join(), _ccFiltros.alvara, _areaAberta, _servAberto()]);
+  const fica = async (e, diz) => { await ate(async () => JSON.stringify(await estado()) === JSON.stringify(e), diz + ': ' + JSON.stringify(e)); await p.evaluate(() => { _pqHistQ = 0; }); };   // o que se pede em menos de 1 s conta como uma só escolha
+  const vistos = s => p.evaluate(s => [...document.querySelectorAll(s)].filter(e => e.offsetWidth).length, s);
+  // as 8 áreas ficam à vista com os serviços por baixo: muda-se de área sem voltar atrás
+  await p.click('#sectorFilters [data-g="instalacoes"]');
+  assert.equal(await vistos('#sectorFilters .ar-area'), 8);
+  await p.click('#sectorFilters [data-g="acabamentos"]');
+  await p.click('#sectorFilters [data-k="pintores"]');
+  await fica(['pintores', false, '', false], 'um clique no serviço mostra as empresas');
+  // no filtro, outro serviço substitui o primeiro e o painel fecha
+  await p.click('#ccChipServ');
+  await fica(['pintores', false, 'acabamentos', true], 'o painel abrir na área certa');
+  await p.click('#sectorFilters [data-g="instalacoes"]');
+  await p.click('#sectorFilters [data-k="eletricistas"]');
+  await fica(['eletricistas', false, '', false], 'trocar de serviço');
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'ccChipServ');
+  assert.equal(await p.isVisible('#colLimpa'), false, 'com um só filtro basta o ×');
+  await p.click('#ccChips [data-f="alvara"]');
+  await fica(['eletricistas', true, '', false], 'ligar o alvará');
+  assert.equal(await p.isVisible('#colLimpa'), true);
+  // o "voltar" do browser desfaz uma escolha de cada vez
+  await p.goBack(); await fica(['eletricistas', false, '', false], 'voltar tira o alvará');
+  await p.goBack(); await fica(['pintores', false, '', false], 'voltar repõe o serviço');
+  assert.equal(await p.inputValue('#searchUnified'), 'Pintores');
+  await p.goForward(); await fica(['eletricistas', false, '', false], 'avançar');
+  // "Todas as áreas" volta ao passo anterior, com a área ainda aberta
+  await p.click('#colVolta');
+  await fica(['', false, 'instalacoes', false], 'voltar às áreas');
+  assert.equal(await p.evaluate(() => document.activeElement.dataset.g), 'instalacoes');
+  // juntar vários continua a ser possível; o × do filtro tira-os todos
+  await p.click('#sectorFilters [data-k="eletricistas"]');
+  await fica(['eletricistas', false, '', false], 'escolher de novo');
+  await p.click('#ccChipServ'); await p.click('.ar-varios'); await p.click('#sectorFilters [data-k="picheleiros"]'); await p.click('.ar-ver');
+  await fica(['eletricistas,picheleiros', false, '', false], 'juntar dois');
+  await p.click('#ccChipServ + .cc-x');
+  await fica(['', false, 'instalacoes', false], 'o × tirar o serviço');
+  await p.click('#sectorFilters [data-k="*"]'); await p.click('#ccChips [data-f="alvara"]'); await p.click('#colLimpa');
+  await fica(['', false, '', false], 'limpar tudo');
 }, { largura: 1440 }));
 
 test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telemóvel não se descarrega', async () => {

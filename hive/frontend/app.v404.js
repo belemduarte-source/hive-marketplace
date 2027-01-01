@@ -680,7 +680,7 @@ const translations = {
     navHome:'Início', navSearch:'Mapa', navAbout:'Sobre', navRegister:'Registar Empresa',
     recentlyViewed:'Vistas recentemente', recentRemove:'Remover', recentClear:'Limpar',
     searchUpdated:'Pesquisa atualizada!',
-    filterTitle:'Filtros', clearAll:'Limpar Tudo', companiesFound:'empresas encontradas',
+    filterTitle:'Filtros', clearAll:'Limpar tudo', servVarios:'Escolher mais do que um', companiesFound:'empresas encontradas',
     sortBy:'Ordenar Por', sortRating:'Melhor Avaliação', sortReviews:'Mais Avaliados', sortName:'Nome A–Z',
     sectorArea:'Área de Atividade', minRating:'Avaliação',
     ratingAny:'Qualquer avaliação', ratingOrMore:'ou mais',
@@ -1731,7 +1731,7 @@ const translations = {
     recentlyViewed:'Recently viewed', recentRemove:'Remove', recentClear:'Clear',
     navSupplier:'Supplier Panel', navAbout:'About', navRegister:'Register Company',
     searchUpdated:'Search updated!',
-    filterTitle:'Filters', clearAll:'Clear All', companiesFound:'companies found',
+    filterTitle:'Filters', clearAll:'Clear all', servVarios:'Choose more than one', companiesFound:'companies found',
     sortBy:'Sort By', sortRating:'Best Rating', sortReviews:'Most Reviewed', sortName:'Name A–Z',
     sectorArea:'Activity Area', minRating:'Rating',
     ratingAny:'Any rating', ratingOrMore:'or more',
@@ -2772,7 +2772,7 @@ const translations = {
     recentlyViewed:'Vues récemment', recentRemove:'Retirer', recentClear:'Effacer',
     navSupplier:'Espace Fournisseur', navAbout:'À propos', navRegister:'Enregistrer Entreprise',
     searchUpdated:'Recherche mise à jour !',
-    filterTitle:'Filtres', clearAll:'Tout Effacer', companiesFound:'entreprises trouvées',
+    filterTitle:'Filtres', clearAll:'Tout effacer', servVarios:'En choisir plusieurs', companiesFound:'entreprises trouvées',
     sortBy:'Trier Par', sortRating:'Meilleure Évaluation', sortReviews:'Plus Évalués', sortName:'Nom A–Z',
     sectorArea:"Secteur d'Activité", minRating:'Évaluation',
     ratingAny:'Toute évaluation', ratingOrMore:'ou plus',
@@ -3816,7 +3816,7 @@ const translations = {
     navHome:'Inicio', navSearch:'Mapa', navAbout:'Sobre', navRegister:'Registrar Empresa',
     recentlyViewed:'Vistas recientemente', recentRemove:'Quitar', recentClear:'Limpiar',
     searchUpdated:'¡Búsqueda actualizada!',
-    filterTitle:'Filtros', clearAll:'Borrar Todo', companiesFound:'empresas encontradas',
+    filterTitle:'Filtros', clearAll:'Borrar todo', servVarios:'Elegir más de uno', companiesFound:'empresas encontradas',
     sortBy:'Ordenar Por', sortRating:'Mejor Valoradas', sortReviews:'Más Valoradas', sortName:'Nombre A–Z',
     sectorArea:'Área de Actividad', minRating:'Valoración',
     ratingAny:'Cualquier valoración', ratingOrMore:'o más',
@@ -4853,7 +4853,7 @@ const translations = {
     navHome:'Start', navSearch:'Karte', navAbout:'Über uns', navRegister:'Unternehmen registrieren',
     recentlyViewed:'Kürzlich angesehen', recentRemove:'Entfernen', recentClear:'Leeren',
     searchUpdated:'Suche aktualisiert!',
-    filterTitle:'Filter', clearAll:'Alle löschen', companiesFound:'Unternehmen',
+    filterTitle:'Filter', clearAll:'Alle löschen', servVarios:'Mehrere auswählen', companiesFound:'Unternehmen',
     sortBy:'Sortieren nach', sortRating:'Beste Bewertung', sortReviews:'Meiste Bewertungen', sortName:'Name A–Z',
     sectorArea:'Tätigkeitsbereich', minRating:'Bewertung',
     ratingAny:'Beliebige Bewertung', ratingOrMore:'oder mehr',
@@ -5863,11 +5863,11 @@ function showWelcome() {
 window.showWelcome = showWelcome;
 // Há uma pesquisa em curso (serviço, lugar ou nome)
 function _pesqAtiva() { return !!(activeSectors.size || _ccLugar || _keywordFilter || activeTag); }
-// Um serviço, e só esse (áreas da coluna e sugestões)
+// Um serviço (ou uma área inteira), e só esse
 function iniServico(k) {
   _ev('area');
   activeSectors.clear();
-  activeSectors.add(k);
+  [].concat(k).forEach(x => activeSectors.add(x));
   _keywordFilter = '';
   _areaAberta = '';
   _pqSujo = false;
@@ -5877,6 +5877,71 @@ function iniServico(k) {
   if (side) side.scrollTop = 0;
 }
 window.iniServico = iniServico;
+// "‹ Todas as áreas" e o × do serviço: volta-se ao passo anterior, com a área ainda
+// aberta para se escolher outro serviço. O sítio e os outros filtros ficam.
+function pesqVolta() {
+  const g = _ccAreaDe(), lista = document.getElementById('searchPane').classList.contains('vista-lista');
+  pqTira('oque');
+  if (lista) { document.getElementById('ccChipServ').focus({ preventScroll: true }); return; }
+  _areaAberta = g;
+  renderSectorFilters();
+  _ccSide().scrollTop = 0;
+  const b = document.querySelector('#sectorFilters .ar-area' + (g ? '[data-g="' + g + '"]' : ''));
+  if (b) b.focus({ preventScroll: true });
+}
+window.pesqVolta = pesqVolta;
+
+// ── O "voltar" do browser (computador) ───────────────────────────────────────
+// Cada pesquisa ou filtro é uma entrada do histórico: voltar atrás desfaz a última
+// escolha e repõe o mapa onde estava, em vez de sair do site. (No telemóvel são os ecrãs.)
+var _pqHist = null, _pqHistQ = 0, _pqVistas = {}, _pqRepoe = null;   // _pqVistas: onde ficou o mapa em cada pesquisa
+function _pqFoto() {
+  const sl = document.getElementById('radiusSlider'), v = sl ? parseInt(sl.value, 10) : 100, a = _pesqRaioAntes;
+  // r: a distância que a pessoa escolheu; ra: a que está posta (ao pesquisar uma terra, a pesquisa põe-na sozinha)
+  return { s: [...activeSectors], k: _keywordFilter || '', t: activeTag || null, c: window._countryFilter || null, l: _ccLugar, f: { ..._ccFiltros }, r: a && a.posto === v ? a.antes : v, ra: v };
+}
+function _pqChave(f) { return JSON.stringify([f.s, f.k, f.t, f.c, f.l && f.l.nome, f.f, f.r]); }
+function _pqHistoria() {
+  if (location.pathname === '/marketplace') return;
+  const f = _pqFoto(), antes = _pqHist, nova = antes && !_pqRepoe && _pqChave(antes) !== _pqChave(f);
+  // o serviço e a terra da mesma pesquisa chegam um a seguir ao outro: contam como uma
+  const junta = nova && Date.now() - _pqHistQ < 1000;
+  if (nova && !junta) _pqHistQ = Date.now();
+  _pqHist = f;
+  if (!antes || nova) _pqGuardaVista();
+  try { history[nova && !junta ? 'pushState' : 'replaceState'](Object.assign({}, history.state, { pq: f }), ''); } catch (_) {}
+}
+function _pqGuardaVista() {
+  try {
+    const ml = map._ml, c = ml.getCenter();
+    if (!ml.isMoving()) _pqVistas[_pqChave(_pqHist)] = { center: [c.lng, c.lat], zoom: ml.getZoom() };
+  } catch (_) {}   // sem mapa, ou antes da primeira pesquisa
+}
+window.addEventListener('popstate', (e) => {
+  const f = e.state && e.state.pq;
+  if (_semMapa() || !f || !_pqHist || location.pathname === '/marketplace' || _pqChave(f) === _pqChave(_pqHist)) return;
+  _pqVez++; _suqPedido++; _pesqVez++;      // o que ainda vinha a caminho já não conta
+  _hideSuggest(); _ccFechaPops();
+  activeSectors.clear();
+  f.s.forEach(k => activeSectors.add(k));
+  _keywordFilter = f.k; activeTag = f.t; window._countryFilter = f.c; _ccLugar = f.l;
+  Object.assign(_ccFiltros, f.f);
+  _pesqPoeRaio(f.ra);
+  _pesqRaioAntes = f.ra !== f.r ? { antes: f.r, posto: f.ra, lugar: true } : null;
+  const v = _pqVistas[_pqChave(f)];
+  if (_ccSabeOnde()) {
+    currentMapCenter = _ccRef();
+    try { radiusCircle.setLatLng(currentMapCenter); } catch (_) {}
+  }
+  try { if (v) map._ml.jumpTo(v); else if (f.l) map.setView([f.l.lat, f.l.lng], 11, { animate: false }); } catch (_) {}
+  _pqSujo = false; _areaAberta = '';
+  if (document.activeElement && /^search(Unified|Onde)$/.test(document.activeElement.id)) document.activeElement.blur();
+  _pqRepoe = { v };
+  updateSectorActiveStates();
+  _ccSide().scrollTop = 0;
+  applyFilters.now();
+  _pqRepoe = null;
+});
 
 // O serviço pedido, por palavras ("Pintores", "Instalações", "Pintores e mais 2")
 function _pesqServicoTxt() {
@@ -6054,7 +6119,7 @@ function _colTitulo() {
   }
   // sem nada pedido, a contagem diz tudo: fica ela como título
   const so = !ativa && !pais && !_ccLugar && n && txt;
-  if (so) h2.textContent = _tnFmt(t(_vista && !naLista && _vista.total != null ? 'colNoMapa' : 'colZona'), { n: _ccNum(n, 0) });
+  if (so) h2.textContent = naLista ? txt : _tnFmt(t(_vista && _vista.total != null ? 'colNoMapa' : 'colZona'), { n: _ccNum(n, 0) });
   sub.textContent = n === 0 || so ? '' : txt || t('smACarregar');
 }
 window._colTitulo = _colTitulo;
@@ -8902,36 +8967,39 @@ function renderEmailTypeSelect() {
 
 // ── FILTER SIDEBAR ────────────────────────────────────────────────────────────
 // ── Áreas e serviços (computador) ────────────────────────────────────────────
-// Uma grelha com as 8 áreas; ao escolher uma, os serviços dela no mesmo sítio. No
-// início um clique num serviço mostra logo as empresas; no filtro "Serviço" dos
-// resultados (.cc-serv-aberto) cada clique junta ou tira um.
-var _areaAberta = '';
+// As 8 áreas, sempre à vista, e por baixo os serviços da que se escolheu: muda-se de
+// área ou de serviço num clique, sem voltar atrás. É o mesmo no início e no filtro
+// "Serviço" dos resultados (.cc-serv-aberto), onde se pode pedir para juntar vários.
+// No telemóvel e no tablet não há altura para os dois: os serviços ficam no lugar das áreas.
+var _areaAberta = '', _servVarios = false;
 const _SETA_ESQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
 function _servAberto() { const s = _ccSide(); return !!s && s.classList.contains('cc-serv-aberto'); }
 // No telemóvel e no tablet (#smAreas) também se junta mais do que um: quem fecha é o "Ver N empresas"
-function _arVarios() { return _semMapa() || _servAberto(); }
+function _arVarios() { return _semMapa() || (_servAberto() && _servVarios); }
 // Cada área é a mesma casa da intro, na fase certa da obra (hive/scripts/gerar-areas.js)
 const AREAS_IMG = 1;
 function renderSectorFilters() {
   const sm = _semMapa(), box = document.getElementById(sm ? 'smAreas' : 'sectorFilters');
   if (!box) return;
   const tr = translations[currentLang] || translations.pt, sg = tr.sectorGroups || {}, sc = tr.sectors || {};
-  const n = (_facetas && _facetas.setores) || {}, varios = _arVarios();
+  const varios = _arVarios(), g = SECTOR_HIERARCHY[_areaAberta] ? _areaAberta : '';
   const nome = g => escHtml(sg[g] || SECTOR_HIERARCHY[g].label);
-  let h;
-  if (!SECTOR_HIERARCHY[_areaAberta]) {
-    h = '<h2 class="ar-tit">' + escHtml(t(varios && !sm ? 'smTodas' : 'arEscolha')) + '</h2><div class="ar-grelha">' + Object.keys(SECTOR_HIERARCHY).map(g => {
-      const q = varios ? _smSubsDe(g).filter(k => activeSectors.has(k)).length : 0;
-      return '<button type="button" class="ar-area' + (q ? ' on' : '') + '" data-g="' + g + '" onclick="areaAbre(\x27' + g + '\x27)"><img src="/areas/' + g + '.v' + AREAS_IMG + '.webp" alt="" width="400" height="200" decoding="async"/><span>' + nome(g) + '</span>' + (q ? '<em>' + q + '</em>' : '') + '</button>';
+  let h = '';
+  if (!sm || !g) {
+    h = '<h2 class="ar-tit">' + escHtml(t(varios && !sm ? 'smTodas' : 'arEscolha')) + '</h2><div class="ar-grelha">' + Object.keys(SECTOR_HIERARCHY).map(x => {
+      const q = varios ? _smSubsDe(x).filter(k => activeSectors.has(k)).length : 0;
+      return '<button type="button" class="ar-area' + (x === g || (sm && q) ? ' on' : '') + '" data-g="' + x + '"' + (sm ? '' : ' aria-expanded="' + (x === g) + '"') + ' onclick="areaAbre(\x27' + x + '\x27)"><img src="/areas/' + x + '.v' + AREAS_IMG + '.webp" alt="" width="400" height="200" decoding="async"/><span>' + nome(x) + '</span>' + (q ? '<em>' + q + '</em>' : '') + '</button>';
     }).join('') + '</div>';
-  } else {
-    const g = _areaAberta, subs = _smSubsDe(g), todas = subs.every(k => activeSectors.has(k));
-    const linha = (k, txt, on, conta) => '<button type="button" class="ar-serv' + (on && varios ? ' on' : '') + '" data-k="' + k + '"' + (varios ? ' role="checkbox" aria-checked="' + on + '"' : '') + ' onclick="areaServico(\x27' + k + '\x27)"><span>' + escHtml(txt) + '</span>' + (conta ? '<small>' + _ccNum(conta, 0) + '</small>' : '') + '</button>';
-    h = '<div class="ar-cab"><button type="button" class="ar-volta" data-volta onclick="areaAbre(\x27\x27)">' + _SETA_ESQ + '<span>' + escHtml(t('smTodas')) + '</span></button><h2 class="ar-tit">' + nome(g) + '</h2></div>' +
-      '<div class="ar-lista">' + subs.map(k => linha(k, sc[k] || k, activeSectors.has(k), sm ? 0 : n[k])).join('') +
-      (subs.length > 1 ? linha('*', _tnFmt(t('arTudo'), { x: sg[g] || SECTOR_HIERARCHY[g].label }), todas, 0) : '') + '</div>';
   }
-  if (varios && !sm) h += '<button type="button" class="bt bt-forte ar-ver" onclick="ccChipServ(event)">' + escHtml(t('areaVer')) + '</button>';
+  if (g) {
+    const subs = _smSubsDe(g), todas = subs.every(k => activeSectors.has(k)), marca = varios || _servAberto();
+    const linha = (k, txt, on) => '<button type="button" class="ar-serv' + (on && marca ? ' on' : '') + '" data-k="' + k + '"' + (varios ? ' role="checkbox" aria-checked="' + on + '"' : marca ? ' aria-pressed="' + on + '"' : '') + ' onclick="areaServico(\x27' + k + '\x27)"><span>' + escHtml(txt) + '</span></button>';
+    h += '<div class="ar-sub">' + (sm ? '<button type="button" class="ar-volta" data-volta onclick="areaAbre(\x27\x27)">' + _SETA_ESQ + '<span>' + escHtml(t('smTodas')) + '</span></button>' : '') + '<h2 class="ar-tit">' + nome(g) + '</h2>' +
+      '<div class="ar-lista">' + subs.map(k => linha(k, sc[k] || k, activeSectors.has(k) && (varios || !todas || subs.length < 2))).join('') +
+      (subs.length > 1 ? linha('*', _tnFmt(t('arTudo'), { x: sg[g] || SECTOR_HIERARCHY[g].label }), todas) : '') + '</div></div>';
+  }
+  if (_servAberto()) h += varios ? '<button type="button" class="bt bt-forte ar-ver" onclick="ccChipServ(event)">' + escHtml(t('areaVer')) + '</button>'
+    : '<button type="button" class="ar-varios" onclick="servVarios()">' + escHtml(t('servVarios')) + '</button>';
   if (box._html === h) return;
   // o teclado continua no mesmo botão depois de redesenhar
   const f = box.contains(document.activeElement) ? document.activeElement.dataset : null;
@@ -8941,20 +9009,32 @@ function renderSectorFilters() {
   if (f) { const b = [...box.querySelectorAll('button')].find(x => (f.k && x.dataset.k === f.k) || (f.g && x.dataset.g === f.g)); if (b) b.focus({ preventScroll: true }); }
 }
 function areaAbre(g) {
-  const antes = _areaAberta;
-  _areaAberta = g;
+  const antes = _areaAberta, sm = _semMapa();
+  _areaAberta = !sm && g === antes ? '' : g;   // no computador, um segundo clique fecha
   renderSectorFilters();
-  const box = document.getElementById(_semMapa() ? 'smAreas' : 'sectorFilters');
-  const b = box && box.querySelector(g ? '[data-volta]' : '[data-g="' + antes + '"]');
+  const box = document.getElementById(sm ? 'smAreas' : 'sectorFilters');
+  const b = box && sm && box.querySelector(g ? '[data-volta]' : '[data-g="' + antes + '"]');
+  if (b) b.focus({ preventScroll: true });
+  const sub = !sm && box && box.querySelector('.ar-sub');
+  if (sub) sub.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function servVarios() {
+  _servVarios = true;
+  renderSectorFilters();
+  const b = document.querySelector('#sectorFilters .ar-serv.on, #sectorFilters .ar-area');
   if (b) b.focus({ preventScroll: true });
 }
+window.servVarios = servVarios;
 function areaServico(k) {
   const subs = _smSubsDe(_areaAberta);
-  if (!_arVarios()) {
-    if (k !== '*') { iniServico(k); return; }
-    activeSectors.clear();
-    subs.forEach(x => activeSectors.add(x));
-  } else if (k === '*') {
+  if (!_arVarios()) {   // um clique troca de serviço e mostra logo as empresas
+    const painel = _servAberto();
+    if (painel) _ccFechaPops();
+    iniServico(k === '*' ? subs : k);
+    if (painel) document.getElementById('ccChipServ').focus({ preventScroll: true });
+    return;
+  }
+  if (k === '*') {
     const todas = subs.every(x => activeSectors.has(x));
     subs.forEach(x => { if (todas) activeSectors.delete(x); else activeSectors.add(x); });
   } else if (activeSectors.has(k)) activeSectors.delete(k);
@@ -8963,7 +9043,6 @@ function areaServico(k) {
   _keywordFilter = '';
   _pqSujo = false;
   if (_semMapa()) { _smSetoresMudaram(); return; }
-  if (!_servAberto()) _areaAberta = '';
   updateSectorActiveStates();
   applyFilters.now();
 }
@@ -10181,7 +10260,8 @@ async function _runApplyFilters() {
     _colVoltar = true;
     document.getElementById('searchPane').classList.add('a-pesquisar');
     const pergunta = JSON.stringify(_srvParams());
-    if (pergunta !== _colPergunta) { _colPergunta = pergunta; _vistaNova = _pesqAtiva(); _colTrocar(true); }
+    if (pergunta !== _colPergunta) { _colPergunta = pergunta; _vistaNova = _pesqAtiva() && !(_pqRepoe && _pqRepoe.v); _colTrocar(true); }
+    _pqHistoria();
     try { _colTitulo(); } catch (_) {}
     if (_colEspera) _colAoTopo();
     // 1.ª pesquisa deste browser: agora sim, pede a localização (se não disse onde)
@@ -10274,6 +10354,7 @@ async function _vistaAbre(base, bb) {
   const t = map.getSize(), meio = Math.min(t.x, t.y) / 2 - 40;
   const z = Math.log2(156543.03 * Math.cos(lat * Math.PI / 180) * meio / (Math.max(longe, 1) * 1000));
   if (z > map.getZoom() - .4) return false;
+  delete _pqVistas[_pqChave(_pqHist)];   // se se sair a meio do voo, ao voltar abre-se outra vez
   map.flyTo([lat, lng], z, { duration: .9 });
   return true;   // o fim do voo volta a pedir a vista
 }
@@ -10936,7 +11017,7 @@ function _updateViewCount() {
   if (n == null) return;
   el.textContent = n.toLocaleString('pt-PT') + ' ' + t(n === 1 ? 'resultCompany' : 'resultCompanies');
 }
-try { if (map) map.on('moveend', _scheduleNearbyRefresh); } catch (_) {}
+try { if (map) { map.on('moveend', _scheduleNearbyRefresh); map.on('moveend', _pqGuardaVista); } } catch (_) {}
 
 // Outra pesquisa, outro filtro ou outra ordem: a lista começa do princípio, com o
 // cabeçalho dos resultados no topo. Mexer no mapa não conta.
@@ -10978,7 +11059,7 @@ function renderNearbyPanel() {
   panel.style.display = '';   // restore the CSS default (flex) when populated
   // com destacadas por cima, diz-se onde começam as outras (e a ordem pedida)
   const tit = document.getElementById('nearbyTitulo'), feat = document.getElementById('featPanel');
-  if (tit) { tit.hidden = !feat || feat.classList.contains('feat-sem') || !L.total; tit.textContent = t('colTodas'); }
+  if (tit) { tit.hidden = !feat || feat.classList.contains('feat-sem') || !L.total; tit.querySelector('span').textContent = t(naVista ? 'colTodas' : 'ordPerto'); }
   _ccNearbyN = todas;
   _nearbyData = L.itens.map(c => ({ c, v: naVista }));
   // quem anda com o teclado não perde o sítio quando a lista se refaz
@@ -11433,7 +11514,7 @@ function _ccFechaMenu(foco) {
   if (foco && b) b.focus({ preventScroll: true });
 }
 (function () {
-  const m = document.getElementById('ccMenu'), l1 = document.getElementById('colL1');
+  const m = document.getElementById('ccMenu'), l1 = document.getElementById('colCima');
   if (!m) return;
   // num ecrã baixo, ao rolar sobe o título e ficam só os filtros (o CSS usa a altura dele)
   if (l1 && window.ResizeObserver) new ResizeObserver(() => l1.parentElement.style.setProperty('--l1', l1.offsetHeight + 14 + 'px')).observe(l1);
@@ -11476,15 +11557,26 @@ function ccChipServ(e) {
   if (side.classList.contains('cc-serv-aberto')) { _ccFechaPops(); try { document.getElementById('ccChipServ').focus(); } catch (_) {} return; }
   _ccFechaPops('serv');
   _ccPopTopo();
-  // abre na área do que já está escolhido
-  _areaAberta = Object.keys(SECTOR_HIERARCHY).find(g => _smSubsDe(g).some(k => activeSectors.has(k))) || '';
+  // abre na área do que já está escolhido; com vários, já a juntar
+  _areaAberta = _ccAreaDe();
+  _servVarios = activeSectors.size > 1 && !_smSubsDe(_areaAberta).every(k => activeSectors.has(k));
   side.classList.add('cc-serv-aberto');
   renderSectorFilters();
   _ccChipsSync();
-  const b = document.querySelector('#sectorFilters button');
+  const b = document.querySelector('#sectorFilters .ar-serv.on') || document.querySelector('#sectorFilters button');
   if (b) b.focus({ preventScroll: true });
 }
 window.ccChipServ = ccChipServ;
+// A área do (primeiro) serviço escolhido
+function _ccAreaDe() { return Object.keys(SECTOR_HIERARCHY).find(g => _smSubsDe(g).some(k => activeSectors.has(k))) || ''; }
+// O × da distância
+function ccTiraRaio() {
+  _ccFechaPops();
+  _expandRadiusTo(100);
+  const b = document.getElementById('ccChipRaio');
+  if (b && !b.hidden) b.focus({ preventScroll: true });
+}
+window.ccTiraRaio = ccTiraRaio;
 function _ccChipsSync() {
   const bar = document.getElementById('ccChips');
   if (!bar) return;
@@ -11497,6 +11589,8 @@ function _ccChipsSync() {
     b.querySelector('span').textContent = txt;
     b.classList.toggle('cc-on', !!on);
     b.setAttribute('aria-expanded', !!aberto);
+    const x = b.nextElementSibling;   // o × de o tirar
+    if (x && x.classList.contains('cc-x')) { x.hidden = !on; x.setAttribute('aria-label', _tnFmt(t('pqRetirar'), { x: txt })); }
   };
   const sl = document.getElementById('radiusSlider'), todo = !sl || parseInt(sl.value, 10) >= 100;
   cel('ccChipRaio', sliderToKm(sl ? sl.value : 50) + ' km', !todo, _ccMenuDe === 'raio');
@@ -11509,6 +11603,11 @@ function _ccChipsSync() {
   if (ico && (ico.dataset.de || '') !== qual) { ico.dataset.de = qual; ico.innerHTML = qual ? '<i data-lucide="' + qual + '"></i>' : _CC_ICO(_CC_ICOS.serv); if (qual) refreshLucide(); }
   bar.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', _ccFiltros[b.dataset.f]));
   cel('ccChipOrdem', t(_CC_ORDENS[_ccOrdem()]), false, _ccMenuDe === 'ordem');
+  // "Limpar tudo" só quando há mais do que um filtro: um só tira-se no seu ×
+  const v0 = document.getElementById('colVolta'), lt = document.getElementById('colLimpa');
+  v0.hidden = !(q || _keywordFilter || activeTag);
+  lt.hidden = (q || _keywordFilter ? 1 : 0) + (todo ? 0 : 1) + Object.values(_ccFiltros).filter(Boolean).length < 2;
+  v0.parentElement.hidden = v0.hidden && lt.hidden;
 }
 // Fecha os popovers ao clicar fora e com Escape (o foco volta ao chip)
 document.addEventListener('click', (e) => {
@@ -20805,11 +20904,14 @@ function _smVerFiltros() {
 // Cada entrada do histórico leva o ecrã em que foi criada (a ficha de uma
 // empresa empurra entradas próprias); o "voltar" repõe esse ecrã.
 (function () {
-  const push0 = history.pushState.bind(history);
+  const push0 = history.pushState.bind(history), troca0 = history.replaceState.bind(history);
+  // no computador leva a pesquisa em curso (_pqHistoria)
+  const comPesq = st => !_semMapa() && _pqHist && (st == null || typeof st === 'object') && !(st && st.pq) ? Object.assign({}, st, { pq: _pqHist }) : st;
   history.pushState = function (st, ...resto) {
     if (_semMapa() && (st == null || typeof st === 'object') && !(st && 'sm' in st)) st = Object.assign({}, st || {}, { sm: _smTela });
-    return push0(st, ...resto);
+    return push0(comPesq(st), ...resto);
   };
+  history.replaceState = function (st, ...resto) { return troca0(comPesq(st), ...resto); };
 })();
 window.addEventListener('popstate', (e) => {
   if (!_semMapa()) return;
