@@ -252,6 +252,11 @@ test('16. pesquisa no servidor: filtros, texto sem acentos, mapa, contagens e te
   assert.deepEqual((await pede('pesquisa?ordem=nome&n=2&de=2')).itens.length, 2);
   // texto sem acentos; gralhas só quando o exato não encontra nada
   assert.deepEqual(ids(await pede('pesquisa?q=canalizacoes')), [104]);
+  // por texto: o total, a ordem e as páginas são os mesmos, venham de onde vierem
+  const doPorto = await pede('pesquisa?q=pintura&por=perto&clat=41.15&clng=-8.61&n=50');
+  assert.equal(doPorto.itens.length, doPorto.total);
+  assert.deepEqual(doPorto.itens.map(x => x.km), doPorto.itens.map(x => x.km).sort((x, y) => x - y));
+  assert.deepEqual(ids(await pede('pesquisa?q=pintura&por=perto&clat=41.15&clng=-8.61&n=1&de=1')), ids({ itens: doPorto.itens.slice(1, 2) }));
   const nada = await pede('pesquisa?q=zzzzqqqq&por=perto&clat=41.15&clng=-8.61&n=10');
   assert.deepEqual([nada.total, nada.itens], [0, []]);
   assert.ok((await pede('pesquisa?q=eletrecidade')).total >= 3);

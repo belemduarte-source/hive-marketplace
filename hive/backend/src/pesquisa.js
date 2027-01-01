@@ -137,16 +137,21 @@ async function resultados(q, COLS) {
   const f = await montarOnde(q);
   const n = Math.round(num(q.n, 0, 100) ?? 10), de = Math.round(num(q.de, 0, 100000) ?? 0);
   const onde = f.onde.join(' AND ');
-  const conta = pool.query(`SELECT COUNT(*)::int AS n FROM companies WHERE ${onde}`, f.params);
-  // Um texto que não existe em lado nenhum: contar é rápido, mas ordenar por
-  // distância percorria o catálogo todo à procura. Conta-se primeiro.
-  if (q.q && n && !(await conta).rows[0].n) return { total: 0, rows: [] };
+  const buscar = (mais, params) => pool.query(
+    `SELECT ${COLS}${f.dist ? `, round((${f.dist})::numeric, 2)::float8 AS km` : ''}
+       FROM companies WHERE ${mais}${onde} ORDER BY ${ordenar(q, f.dist)} LIMIT ${n} OFFSET ${de}`, params);
+  // Com texto, a procura é a parte cara (nomes parecidos): faz-se uma só vez, a
+  // contar, e com poucos resultados a lista vai buscar só esses, pelo id
+  if (q.q && n) {
+    const MAX = 500;
+    const { rows: [c] } = await pool.query(`SELECT COUNT(*)::int AS n, (array_agg(id))[1:${MAX}] AS ids FROM companies WHERE ${onde}`, f.params);
+    if (!c.n) return { total: 0, rows: [] };
+    const r = c.n <= MAX ? await buscar(`id = ANY($${f.params.length + 1}::bigint[]) AND `, [...f.params, c.ids]) : await buscar('', f.params);
+    return { total: c.n, rows: r.rows };
+  }
   const [t, r] = await Promise.all([
-    conta,
-    n ? pool.query(
-      `SELECT ${COLS}${f.dist ? `, round((${f.dist})::numeric, 2)::float8 AS km` : ''}
-         FROM companies WHERE ${onde} ORDER BY ${ordenar(q, f.dist)} LIMIT ${n} OFFSET ${de}`, f.params)
-      : { rows: [] },
+    pool.query(`SELECT COUNT(*)::int AS n FROM companies WHERE ${onde}`, f.params),
+    n ? buscar('', f.params) : { rows: [] },
   ]);
   return { total: t.rows[0].n, rows: r.rows };
 }
