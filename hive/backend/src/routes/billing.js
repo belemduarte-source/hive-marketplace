@@ -50,7 +50,7 @@ router.post('/billing/feature-checkout', requireAuth, async (req, res, next) => 
           unit_amount: amount,
           product_data: {
             name: `Destaque Hivex — ${co[0].name} (${months} ${months === 1 ? 'mês' : 'meses'})`,
-            description: 'Posição destacada nas listas e selo ★ Destacado',
+            description: 'Primeiros lugares para quem procura até 25 km da empresa e selo Destacado',
           },
         },
       }],

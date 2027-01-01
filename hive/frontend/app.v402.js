@@ -650,7 +650,7 @@ const translations = {
     loadingGeneric:"A carregar...",
     statusTitle:"Estado do Registo", statusPrompt:"Introduza o email com que registou a sua empresa para verificar o estado.", statusVerify:"Verificar",
     dpDragClose:"puxe para fechar", dpCloseTitle:"Fechar", dpCallTitle:"Ligar", dpShareTitle:"Partilhar",
-    dpDirectionsTitle:"Como chegar", routeLocating:"A obter a sua localização…", routeNoLocation:"Não foi possível obter a sua localização.", routeError:"Não foi possível calcular a rota.", routeGps:"Iniciar GPS", routeStepsBtn:"Passos", routeArrived:"Chegou ao destino!", navMsgs:"Mensagens", nearMe:"Perto de mim", sortDist:"Distância", sortRating2:"Avaliação", sortName2:"Nome", sheetHint:"Toque em \"Ver lista\" para ver as empresas", refreshing:"A atualizar…", regPortfolio:"Portfólio de trabalhos", regPortfolioPick:"Adicionar fotos…", regPortfolioHint:"Até 6 fotos de obras concluídas. São comprimidas automaticamente e aparecem na ficha da empresa.", regPortfolioMax:"Máximo 6 fotos no portfólio", dpNoEmail:"Esta empresa ainda não tem email registado — contacte por telefone ou pelo site.", navMenu:"Menu", proofSpecialties:"especialidades", dpMoreInfo:"Mais informação",
+    dpDirectionsTitle:"Como chegar", dpVoltar:"Voltar aos resultados", routeLocating:"A obter a sua localização…", routeNoLocation:"Não foi possível obter a sua localização.", routeError:"Não foi possível calcular a rota.", routeGps:"Iniciar GPS", routeStepsBtn:"Passos", routeArrived:"Chegou ao destino!", navMsgs:"Mensagens", nearMe:"Perto de mim", sortDist:"Distância", sortRating2:"Avaliação", sortName2:"Nome", sheetHint:"Toque em \"Ver lista\" para ver as empresas", refreshing:"A atualizar…", regPortfolio:"Portfólio de trabalhos", regPortfolioPick:"Adicionar fotos…", regPortfolioHint:"Até 6 fotos de obras concluídas. São comprimidas automaticamente e aparecem na ficha da empresa.", regPortfolioMax:"Máximo 6 fotos no portfólio", dpNoEmail:"Esta empresa ainda não tem email registado — contacte por telefone ou pelo site.", navMenu:"Menu", proofSpecialties:"especialidades", dpMoreInfo:"Mais informação",
     loginGateTitle:"Inicie sessão para ver os contactos", loginGateDesc:"Crie uma conta gratuita para aceder aos contactos, morada, avaliações e pedir orçamentos.", loginGateBtn:"Entrar / Criar Conta Grátis",
     reviewsHeading:"Avaliações", reviewFormTitle:"A sua avaliação", reviewPh:"Partilhe a sua experiência com esta empresa...", reviewSubmit:"Publicar Avaliação", reviewWrite:"+ Escrever Avaliação",
     closeBtn:"Fechar",
@@ -1700,7 +1700,7 @@ const translations = {
     loadingGeneric:"Loading...",
     statusTitle:"Registration Status", statusPrompt:"Enter the email you registered your company with to check its status.", statusVerify:"Check",
     dpDragClose:"pull to close", dpCloseTitle:"Close", dpCallTitle:"Call", dpShareTitle:"Share",
-    dpDirectionsTitle:"Directions", routeLocating:"Getting your location…", routeNoLocation:"Could not get your location.", routeError:"Could not calculate the route.", routeGps:"Start GPS", routeStepsBtn:"Steps", routeArrived:"You have arrived!", navMsgs:"Messages", nearMe:"Near me", sortDist:"Distance", sortRating2:"Rating", sortName2:"Name", sheetHint:"Tap \"View list\" to see the companies", refreshing:"Refreshing…", regPortfolio:"Work portfolio", regPortfolioPick:"Add photos…", regPortfolioHint:"Up to 6 photos of completed work. Automatically compressed; shown on the company page.", regPortfolioMax:"Maximum 6 portfolio photos", dpNoEmail:"This company has no registered email yet — contact them by phone or via their website.", navMenu:"Menu", proofSpecialties:"specialties", dpMoreInfo:"Additional information",
+    dpDirectionsTitle:"Directions", dpVoltar:"Back to results", routeLocating:"Getting your location…", routeNoLocation:"Could not get your location.", routeError:"Could not calculate the route.", routeGps:"Start GPS", routeStepsBtn:"Steps", routeArrived:"You have arrived!", navMsgs:"Messages", nearMe:"Near me", sortDist:"Distance", sortRating2:"Rating", sortName2:"Name", sheetHint:"Tap \"View list\" to see the companies", refreshing:"Refreshing…", regPortfolio:"Work portfolio", regPortfolioPick:"Add photos…", regPortfolioHint:"Up to 6 photos of completed work. Automatically compressed; shown on the company page.", regPortfolioMax:"Maximum 6 portfolio photos", dpNoEmail:"This company has no registered email yet — contact them by phone or via their website.", navMenu:"Menu", proofSpecialties:"specialties", dpMoreInfo:"Additional information",
     loginGateTitle:"Sign in to view contacts", loginGateDesc:"Create a free account to access contacts, address, reviews and request quotes.", loginGateBtn:"Sign in / Create free account",
     reviewsHeading:"Reviews", reviewFormTitle:"Your review", reviewPh:"Share your experience with this company...", reviewSubmit:"Publish Review", reviewWrite:"+ Write Review",
     closeBtn:"Close",
@@ -2741,7 +2741,7 @@ const translations = {
     loadingGeneric:"Chargement...",
     statusTitle:"Statut de l'inscription", statusPrompt:"Saisissez l'e-mail utilisé pour enregistrer votre entreprise afin de vérifier le statut.", statusVerify:"Vérifier",
     dpDragClose:"tirer pour fermer", dpCloseTitle:"Fermer", dpCallTitle:"Appeler", dpShareTitle:"Partager",
-    dpDirectionsTitle:"Itinéraire", routeLocating:"Localisation en cours…", routeNoLocation:"Impossible d'obtenir votre position.", routeError:"Impossible de calculer l'itinéraire.", routeGps:"Démarrer GPS", routeStepsBtn:"Étapes", routeArrived:"Vous êtes arrivé !", navMsgs:"Messages", nearMe:"Près de moi", sortDist:"Distance", sortRating2:"Note", sortName2:"Nom", sheetHint:"Touchez \"Voir la liste\" pour voir les entreprises", refreshing:"Actualisation…", regPortfolio:"Portfolio de travaux", regPortfolioPick:"Ajouter des photos…", regPortfolioHint:"Jusqu à 6 photos de travaux terminés. Compressées automatiquement ; affichées sur la fiche.", regPortfolioMax:"Maximum 6 photos", dpNoEmail:"Cette entreprise n a pas encore d email enregistré — contactez-la par téléphone ou via son site.", navMenu:"Menu", proofSpecialties:"spécialités", dpMoreInfo:"Plus d'informations",
+    dpDirectionsTitle:"Itinéraire", dpVoltar:"Retour aux résultats", routeLocating:"Localisation en cours…", routeNoLocation:"Impossible d'obtenir votre position.", routeError:"Impossible de calculer l'itinéraire.", routeGps:"Démarrer GPS", routeStepsBtn:"Étapes", routeArrived:"Vous êtes arrivé !", navMsgs:"Messages", nearMe:"Près de moi", sortDist:"Distance", sortRating2:"Note", sortName2:"Nom", sheetHint:"Touchez \"Voir la liste\" pour voir les entreprises", refreshing:"Actualisation…", regPortfolio:"Portfolio de travaux", regPortfolioPick:"Ajouter des photos…", regPortfolioHint:"Jusqu à 6 photos de travaux terminés. Compressées automatiquement ; affichées sur la fiche.", regPortfolioMax:"Maximum 6 photos", dpNoEmail:"Cette entreprise n a pas encore d email enregistré — contactez-la par téléphone ou via son site.", navMenu:"Menu", proofSpecialties:"spécialités", dpMoreInfo:"Plus d'informations",
     loginGateTitle:"Connectez-vous pour voir les contacts", loginGateDesc:"Créez un compte gratuit pour accéder aux contacts, à l'adresse, aux avis et demander des devis.", loginGateBtn:"Se connecter / Créer un compte gratuit",
     reviewsHeading:"Avis", reviewFormTitle:"Votre avis", reviewPh:"Partagez votre expérience avec cette entreprise...", reviewSubmit:"Publier l'avis", reviewWrite:"+ Écrire un avis",
     closeBtn:"Fermer",
@@ -3786,7 +3786,7 @@ const translations = {
     loadingGeneric:"Cargando...",
     statusTitle:"Estado del registro", statusPrompt:"Introduce el correo con el que registraste tu empresa para verificar el estado.", statusVerify:"Verificar",
     dpDragClose:"desliza para cerrar", dpCloseTitle:"Cerrar", dpCallTitle:"Llamar", dpShareTitle:"Compartir",
-    dpDirectionsTitle:"Cómo llegar", routeLocating:"Obteniendo su ubicación…", routeNoLocation:"No se pudo obtener su ubicación.", routeError:"No se pudo calcular la ruta.", routeGps:"Iniciar GPS", routeStepsBtn:"Pasos", routeArrived:"¡Ha llegado a su destino!", navMsgs:"Mensajes", nearMe:"Cerca de mí", sortDist:"Distancia", sortRating2:"Valoración", sortName2:"Nombre", sheetHint:"Toque \"Ver lista\" para ver las empresas", refreshing:"Actualizando…", regPortfolio:"Portafolio de trabajos", regPortfolioPick:"Añadir fotos…", regPortfolioHint:"Hasta 6 fotos de obras terminadas. Se comprimen automáticamente y aparecen en la ficha.", regPortfolioMax:"Máximo 6 fotos", dpNoEmail:"Esta empresa aún no tiene email registrado — contacte por teléfono o por su web.", navMenu:"Menú", proofSpecialties:"especialidades", dpMoreInfo:"Más información",
+    dpDirectionsTitle:"Cómo llegar", dpVoltar:"Volver a los resultados", routeLocating:"Obteniendo su ubicación…", routeNoLocation:"No se pudo obtener su ubicación.", routeError:"No se pudo calcular la ruta.", routeGps:"Iniciar GPS", routeStepsBtn:"Pasos", routeArrived:"¡Ha llegado a su destino!", navMsgs:"Mensajes", nearMe:"Cerca de mí", sortDist:"Distancia", sortRating2:"Valoración", sortName2:"Nombre", sheetHint:"Toque \"Ver lista\" para ver las empresas", refreshing:"Actualizando…", regPortfolio:"Portafolio de trabajos", regPortfolioPick:"Añadir fotos…", regPortfolioHint:"Hasta 6 fotos de obras terminadas. Se comprimen automáticamente y aparecen en la ficha.", regPortfolioMax:"Máximo 6 fotos", dpNoEmail:"Esta empresa aún no tiene email registrado — contacte por teléfono o por su web.", navMenu:"Menú", proofSpecialties:"especialidades", dpMoreInfo:"Más información",
     loginGateTitle:"Inicia sesión para ver los contactos", loginGateDesc:"Crea una cuenta gratuita para acceder a contactos, dirección, valoraciones y pedir presupuestos.", loginGateBtn:"Iniciar sesión / Crear cuenta gratis",
     reviewsHeading:"Valoraciones", reviewFormTitle:"Tu valoración", reviewPh:"Comparte tu experiencia con esta empresa...", reviewSubmit:"Publicar valoración", reviewWrite:"+ Escribir valoración",
     closeBtn:"Cerrar",
@@ -4823,7 +4823,7 @@ const translations = {
     loadingGeneric:"Wird geladen...",
     statusTitle:"Registrierungsstatus", statusPrompt:"Geben Sie die E-Mail-Adresse ein, mit der Sie Ihr Unternehmen registriert haben, um den Status zu prüfen.", statusVerify:"Prüfen",
     dpDragClose:"zum Schließen ziehen", dpCloseTitle:"Schließen", dpCallTitle:"Anrufen", dpShareTitle:"Teilen",
-    dpDirectionsTitle:"Route", routeLocating:"Standort wird ermittelt…", routeNoLocation:"Standort konnte nicht ermittelt werden.", routeError:"Route konnte nicht berechnet werden.", routeGps:"GPS starten", routeStepsBtn:"Schritte", routeArrived:"Sie haben Ihr Ziel erreicht!", navMsgs:"Nachrichten", nearMe:"In meiner Nähe", sortDist:"Entfernung", sortRating2:"Bewertung", sortName2:"Name", sheetHint:"Tippen Sie auf \"Liste ansehen\", um die Unternehmen zu sehen", refreshing:"Aktualisierung…", regPortfolio:"Arbeitsportfolio", regPortfolioPick:"Fotos hinzufügen…", regPortfolioHint:"Bis zu 6 Fotos abgeschlossener Arbeiten. Automatisch komprimiert; auf der Firmenseite sichtbar.", regPortfolioMax:"Maximal 6 Fotos", dpNoEmail:"Dieses Unternehmen hat noch keine E-Mail hinterlegt — kontaktieren Sie es telefonisch oder über die Website.", navMenu:"Menü", proofSpecialties:"Fachbereiche", dpMoreInfo:"Weitere Informationen",
+    dpDirectionsTitle:"Route", dpVoltar:"Zurück zu den Ergebnissen", routeLocating:"Standort wird ermittelt…", routeNoLocation:"Standort konnte nicht ermittelt werden.", routeError:"Route konnte nicht berechnet werden.", routeGps:"GPS starten", routeStepsBtn:"Schritte", routeArrived:"Sie haben Ihr Ziel erreicht!", navMsgs:"Nachrichten", nearMe:"In meiner Nähe", sortDist:"Entfernung", sortRating2:"Bewertung", sortName2:"Name", sheetHint:"Tippen Sie auf \"Liste ansehen\", um die Unternehmen zu sehen", refreshing:"Aktualisierung…", regPortfolio:"Arbeitsportfolio", regPortfolioPick:"Fotos hinzufügen…", regPortfolioHint:"Bis zu 6 Fotos abgeschlossener Arbeiten. Automatisch komprimiert; auf der Firmenseite sichtbar.", regPortfolioMax:"Maximal 6 Fotos", dpNoEmail:"Dieses Unternehmen hat noch keine E-Mail hinterlegt — kontaktieren Sie es telefonisch oder über die Website.", navMenu:"Menü", proofSpecialties:"Fachbereiche", dpMoreInfo:"Weitere Informationen",
     loginGateTitle:"Anmelden, um Kontakte zu sehen", loginGateDesc:"Erstellen Sie ein kostenloses Konto für Zugriff auf Kontakte, Adresse, Bewertungen und Angebotsanfragen.", loginGateBtn:"Anmelden / Kostenloses Konto erstellen",
     reviewsHeading:"Bewertungen", reviewFormTitle:"Ihre Bewertung", reviewPh:"Teilen Sie Ihre Erfahrung mit diesem Unternehmen...", reviewSubmit:"Bewertung veröffentlichen", reviewWrite:"+ Bewertung schreiben",
     closeBtn:"Schließen",
@@ -5925,6 +5925,7 @@ function pqEscreve(el) {
 // O × de cada campo
 function pqTira(qual) {
   _hideSuggest();
+  _fichaSai();
   if (qual === 'oque') {
     document.getElementById('searchUnified').value = '';
     activeSectors.clear();
@@ -5977,6 +5978,7 @@ async function pesqEnviar() {
   const u = document.getElementById('searchUnified'), o = document.getElementById('searchOnde');
   if (!u || !o) return;
   const a = u.value.trim(), b = o.value.trim(), vez = ++_pqVez;
+  _fichaSai();
   const novoA = a !== _pqTxtOque(), novoB = b !== _pqTxtOnde();
   _hideSuggest();
   _areaAberta = '';
@@ -8272,6 +8274,17 @@ function companyMonogram(c) {
 }
 window.companyMonogram = companyMonogram;
 
+// Logótipo que falha ou que não é da empresa: o pin fica com as iniciais, como os outros
+function _pinSemLogo(im) {
+  const pin = im.closest('.hx-pin'), s = document.createElement('span');
+  s.style.cssText = 'font-size:12px;font-weight:700;color:#fff;letter-spacing:.3px;line-height:1';
+  s.textContent = im.dataset.ini;
+  pin.classList.remove('hx-logo');
+  const borda = pin.lastElementChild.previousElementSibling;
+  if (!pin.querySelector(':scope > span')) borda.style.background = '#fff';   // as destacadas ficam com a borda dourada
+  im.replaceWith(s);
+}
+window._pinSemLogo = _pinSemLogo;
 function createMarkerIcon(c) {
   const sectorColor = getSectorColor(c);
   const bg = c.pinType === 'gold' ? '#f59e0b' : sectorColor;
@@ -8293,7 +8306,7 @@ function createMarkerIcon(c) {
   const borderColor = featured ? '#f59e0b' : c.logo ? '#1e3a8a' : '#ffffff';
   // HTML do pin (hexágono com logo/monograma). O adaptador MapLibre cria o
   // elemento DOM a partir disto apenas quando o pin fica visível no viewport.
-  icon = `<div class="hx-pin${c.logo ? ' hx-logo' : ''}" style="width:40px;height:42px;position:relative;cursor:pointer;filter:drop-shadow(0 3px 5px ${glow})${featured ? ' drop-shadow(0 0 2px rgba(245,158,11,.9))' : ''}">${featuredBadge}<div style="position:absolute;inset:0;background:${borderColor};clip-path:${hex}"></div><div style="position:absolute;inset:3px;background:${c.logo ? '#fff' : bg};clip-path:${hex};display:flex;align-items:center;justify-content:center;overflow:hidden">${c.logo ? `<img src="${_logoUrl(c.logo, 96)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"/>` : `<span style="font-size:12px;font-weight:700;color:#fff;letter-spacing:.3px;display:block;line-height:1;font-family:inherit">${mono}</span>`}</div></div>`;
+  icon = `<div class="hx-pin${c.logo ? ' hx-logo' : ''}" style="width:40px;height:42px;position:relative;cursor:pointer;filter:drop-shadow(0 3px 5px ${glow})${featured ? ' drop-shadow(0 0 2px rgba(245,158,11,.9))' : ''}">${featuredBadge}<div style="position:absolute;inset:0;background:${borderColor};clip-path:${hex}"></div><div style="position:absolute;inset:3px;background:${c.logo ? '#fff' : bg};clip-path:${hex};display:flex;align-items:center;justify-content:center;overflow:hidden">${c.logo ? `<img src="${_logoUrl(c.logo, 96)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onload="_logoVeErro(this)" onerror="_pinSemLogo(this)" data-ini="${escHtml(mono)}"/>` : `<span style="font-size:12px;font-weight:700;color:#fff;letter-spacing:.3px;display:block;line-height:1;font-family:inherit">${mono}</span>`}</div></div>`;
   _markerIconCache.set(key, icon);
   return icon;
 }
@@ -8435,6 +8448,7 @@ function _hxEnsure3D() {
         'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 0],
         'fill-extrusion-color': HX_CORES[_hxDark() ? 'escuro' : 'claro'].predio,
         'fill-extrusion-opacity': 0.8,
+        'fill-extrusion-vertical-gradient': false,   // o mapa vê-se de cima: o sombreado das paredes eram riscos
       },
     }, before);
   } catch (_) {}
@@ -10263,6 +10277,14 @@ async function _vistaAbre(base, bb) {
   map.flyTo([lat, lng], z, { duration: .9 });
   return true;   // o fim do voo volta a pedir a vista
 }
+// Uma destacada só aparece a quem a pode chamar: à vista no mapa, ou até 25 km do
+// lugar pesquisado (do centro do mapa, se este já anda noutra zona). O servidor
+// faz o mesmo na Lista e no telemóvel (DEST_KM, em pesquisa.js).
+const _DEST_KM = 25;
+function _destNaZona(bb) {
+  const r = _ccRef(), [lat, lng] = bb && !_naVista(bb, { lat: r[0], lng: r[1] }) ? _nearbyViewPoint() : r;
+  return c => (bb && _naVista(bb, c)) || calculateDistance(lat, lng, +c.lat, +c.lng) <= _DEST_KM;
+}
 // Os pins e grupos da zona, as "Próximas" e as destacadas (computador)
 async function _atualizarVista() {
   const vez = ++_vistaVez;
@@ -10284,19 +10306,20 @@ async function _atualizarVista() {
   base.por = _ccOrdem();
   // as destacadas já têm o seu grupo por cima: saem daqui para não aparecerem duas vezes
   if (coluna) Object.assign(base, { semdest: 1, destprimeiro: 0 });
+  const naZona = _destNaZona(bb);
   const pertoP = (async () => {
-    const destacadas = await destP;
+    const destacadas = (await destP).filter(naZona);
     let acima = coluna && bb ? destacadas.filter(c => _naVista(bb, c)).length : 0;
     // há destacadas à vista: só contam as que passam em todos os filtros
     if (acima) acima = (await _srv('pesquisa', { ...filtros, dest: 1, destprimeiro: 0, n: 0, bbox: _bboxVista(bb, 0.001) })).total;
     let L = await _srvLista(bb ? { ...base, bbox: _bboxVista(bb, 0.001) } : base, _NEARBY_PAGE), naVista = !!bb;
     if (_vistaNova && bb && vez === _vistaVez) { if (L.total + acima < _VISTA_POUCAS && await _vistaAbre(base, bb)) return null; _vistaNova = false; }
     // sem nenhuma à vista, mostra as mais próximas de todas
-    if (bb && !L.total && !acima) { L = await _srvLista(base, _NEARBY_PAGE); naVista = false; }
+    if (bb && !L.total && !acima) { L = await _srvLista(destacadas.length ? base : { ...base, semdest: undefined }, _NEARBY_PAGE); naVista = false; }
     return { L, naVista, acima: naVista ? acima : 0 };
   })();
 
-  const [destacadas, m, perto] = await Promise.all([destP, mapaP, pertoP]);
+  const [todasDest, m, perto] = await Promise.all([destP, mapaP, pertoP]);
   if (vez !== _vistaVez || !perto) return;
   if (m) {
     let pins = _juntar(m.itens);
@@ -10312,7 +10335,7 @@ async function _atualizarVista() {
   // Com a ficha aberta o mapa aproxima-se da empresa e a lista ficava só
   // com ela ("1 · 0,0 km"): mantém-se a de antes; o closeDetail refresca-a.
   if (_vista && document.body.classList.contains('dp-aberto')) { if (_colEspera) { _colTrocar(false); _colTitulo(); } return; }
-  _vista = { total: perto.naVista ? perto.L.total + perto.acima : null, perto, destacadas };
+  _vista = { total: perto.naVista ? perto.L.total + perto.acima : null, perto, destacadas: todasDest.filter(naZona) };
   _colTrocar(false);
   try { renderNearbyPanel(); } catch (e) { console.warn('painel:', e.message); }
   _colAoTopo();
@@ -10488,9 +10511,7 @@ function setSearchView(mode) {
     renderSearchList();
     try { _colTitulo(); } catch (_) {}
     try { _updateViewCount(); } catch (_) {}
-    // mapa escondido: o tapa dá 0 e as variáveis da ficha saem (o Mapa | Lista
-    // volta ao centro da lista)
-    try { _dpMarcaTapa(); } catch (_) {}
+    try { _fichaSai(); } catch (_) {}   // quem pede a lista quer vê-la, não a ficha
   } else {
     if (mapEl) mapEl.style.display = 'block';
     if (listEl) listEl.style.display = 'none';
@@ -10499,14 +10520,12 @@ function setSearchView(mode) {
     hints.forEach(h => h.style.visibility = '');
     if (typeof map !== 'undefined' && map) setTimeout(() => {
       map.invalidateSize();
-      // ficha aberta na vista Lista: só agora o mapa tem tamanho — medir o que
-      // a ficha tapa e pôr o pin na parte que se vê
+      // ficha aberta na vista Lista: volta para o lugar da coluna, e o pin à vista
       if (document.body.classList.contains('dp-aberto')) {
         try {
-          _sizeDetailPanel();   // na Lista o .map-panel é mais largo: volta aos 45% do mapa
-          _dpMarcaTapa();
+          _sizeDetailPanel();
           const c = companies.find(x => String(x.id) === String(selectedId));
-          if (c && Number.isFinite(+c.lat) && map._ml) map._ml.easeTo({ center: [+c.lng, +c.lat], padding: { top: 0, bottom: 0, left: 0, right: _dpTapaMapa() }, duration: 400 });
+          if (c && Number.isFinite(+c.lat)) _dpEnquadra(c.id, +c.lat, +c.lng);
         } catch (_) {}
       }
     }, 100);
@@ -10729,7 +10748,7 @@ function _hexHtml(c, cls) {
   const k = 'hex' + (cls ? ' ' + cls : ''), ini = escHtml(companyMonogram(c));
   if (!c || !c.logo) return '<span class="' + k + '" aria-hidden="true"><span>' + ini + '</span></span>';
   // logótipo que falha: caem as iniciais
-  return '<span class="' + k + ' hex-logo" data-ini="' + ini + '" aria-hidden="true"><span><img src="' + escHtml(_logoUrl(c.logo, 128)) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
+  return '<span class="' + k + ' hex-logo" data-ini="' + ini + '" aria-hidden="true"><span><img src="' + escHtml(_logoUrl(c.logo, 128)) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="_logoVeErro(this)" ' +
     'onerror="var s=this.parentNode,x=s.parentNode;x.classList.remove(\x27hex-logo\x27);s.textContent=x.dataset.ini"/></span></span>';
 }
 window._hexHtml = _hexHtml;
@@ -10743,9 +10762,29 @@ function _logoSai(im) {
   l.className = 'lg lg-ini';
   l.innerHTML = '<span class="hex"><span>' + escHtml(l.dataset.ini) + '</span></span>';
 }
-// Há logótipos em branco (caem as iniciais) e logótipos brancos sem fundo, que num
-// quadrado branco não se viam (passam a fundo azul-escuro)
-function _logoVe(im) {
+// O que está na imagem: 'mau' (em branco, ou o símbolo do programa com que o site foi
+// feito: caem as iniciais), 'claro' (logótipo branco sem fundo, que em fundo
+// branco não se via: passa a fundo azul-escuro) ou '' (serve).
+const _LOGOS_MODELO = [   // WordPress, Joomla e as rodas dentadas de um modelo de site
+  'fffacd5ab5abacdfffcde59b49b39a9cdcde8bcacd39b9cd5ab8bc6abbdd49bbde49b6abacd7bc7bc7bc8bcacdfffbde8bc7bccdefff',
+  '444665555555765444453693684b85e83653333583b74b43a63333222266474357a4422213327a257823d33422011123111111411100',
+  'ddd9bccddeeefffeee8bc6ab49afffceeeeebdd49a8bc4bd6ce8cdfffeff5bd7cd3ad6bdeeedee6bd5bd7ce5bdeeeeee7cd7cd4ad5bd',
+];
+// 6 × 6 quadrados de cor, um algarismo hexadecimal por canal
+function _logoMarca(d) {
+  let m = '';
+  for (let by = 0; by < 6; by++) for (let bx = 0; bx < 6; bx++) {
+    const so = [0, 0, 0];
+    for (let y = by * 4; y < by * 4 + 4; y++) for (let x = bx * 4; x < bx * 4 + 4; x++) {
+      const i = (y * 24 + x) * 4, a = d[i + 3] / 255;
+      for (let k = 0; k < 3; k++) so[k] += d[i + k] * a + 255 * (1 - a);
+    }
+    for (const v of so) m += Math.min(15, Math.round(v / 16 / 17)).toString(16);
+  }
+  return m;
+}
+function _logoDif(a, b) { let n = 0; for (let i = 0; i < a.length; i++) n += Math.abs(parseInt(a[i], 16) - parseInt(b[i], 16)); return n / a.length; }
+function _logoLe(im) {
   try {
     const k = document.createElement('canvas'), x = k.getContext('2d', { willReadFrequently: true });
     k.width = k.height = 24;
@@ -10754,11 +10793,24 @@ function _logoVe(im) {
     const d = x.getImageData(0, 0, 24, 24).data;
     let cheios = 0, claros = 0;
     for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 40) { cheios++; if (Math.min(d[i], d[i + 1], d[i + 2]) > 236) claros++; }
-    if (cheios < 8 || (cheios > 560 && claros === cheios)) _logoSai(im);
-    else if (claros > cheios * 0.96 && cheios < 560) im.parentNode.classList.add('lg-claro');
-  } catch (_) {}   // imagem de outro domínio: não se consegue ler, fica como está
+    if (cheios < 8 || (cheios > 560 && claros === cheios)) return 'mau';
+    if (claros > cheios * 0.96 && cheios < 560) return 'claro';
+    const m = _logoMarca(d);
+    return _LOGOS_MODELO.some(r => _logoDif(r, m) < .6) ? 'mau' : '';
+  } catch (_) { return ''; }   // imagem de outro domínio: não se consegue ler, fica como está
 }
-Object.assign(window, { _logoVe, _logoSai });
+function _logoVe(im) {
+  const r = _logoLe(im);
+  if (r === 'mau') _logoSai(im);
+  else if (r) im.parentNode.classList.add('lg-claro');
+}
+// O mesmo nos sítios que já trocam pelas iniciais quando a imagem falha (onerror)
+function _logoVeErro(im) {
+  const r = _logoLe(im);
+  if (r === 'mau') im.onerror();
+  else if (r) im.closest('.hx-pin,.hex,.hx-logo').classList.add('logo-claro');
+}
+Object.assign(window, { _logoVe, _logoSai, _logoVeErro });
 // A empresa da ficha aberta fica marcada na lista
 var _ccAberta = null;
 function _ccMarcaAberta(id) {
@@ -10929,9 +10981,12 @@ function renderNearbyPanel() {
   if (tit) { tit.hidden = !feat || feat.classList.contains('feat-sem') || !L.total; tit.textContent = t('colTodas'); }
   _ccNearbyN = todas;
   _nearbyData = L.itens.map(c => ({ c, v: naVista }));
+  // quem anda com o teclado não perde o sítio quando a lista se refaz
+  const foco = listEl.contains(document.activeElement) && document.activeElement.closest('.hxc');
   listEl.innerHTML = '';
   _nearbyRendered = 0;
   _appendNearbyCards(listEl, _nearbyData.length);
+  if (foco) { const a = listEl.querySelector('.hxc[data-company-id="' + Number(foco.dataset.companyId) + '"] .cc-nome'); if (a) a.focus({ preventScroll: true }); }
   if (_nearbyData.length > 3) {
     const v = document.createElement('div');
     v.className = 'col-rfq';
@@ -11503,7 +11558,7 @@ function renderFeaturedPanel() {
   // (guardadas por _carregarBase) — nunca "ainda não há" a carregar.
   const aCarregar = !_vista;
   if (aCarregar) {
-    try { feat = (JSON.parse(localStorage.getItem('hivex_featured_cache') || '[]') || []).filter(c => c && isFinite(+c.lat) && isFinite(+c.lng)); } catch (_) { feat = []; }
+    try { feat = (JSON.parse(localStorage.getItem('hivex_featured_cache') || '[]') || []).filter(c => c && isFinite(+c.lat) && isFinite(+c.lng)).filter(_destNaZona(_nearbyViewBounds())); } catch (_) { feat = []; }
   }
   // Sem destacadas não há grupo: a coluna começa nas Próximas
   if (!feat.length) { list.innerHTML = ''; panel.classList.add('feat-sem'); return; }
@@ -12079,7 +12134,7 @@ function toggleRouteSteps() {
   if (tg) tg.setAttribute('aria-expanded', String(!rs.hidden));
   _rotaPassosTopo();
 }
-// Os passos abrem logo por baixo da caixa do percurso, que muda de altura com a ficha aberta
+// Os passos abrem logo por baixo da caixa do percurso
 function _rotaPassosTopo() {
   const rs = document.getElementById('routeSteps'), ri = document.getElementById('routeInfo');
   if (rs && ri && !rs.hidden) rs.style.top = ri.offsetTop + ri.offsetHeight + 8 + 'px';
@@ -12214,13 +12269,10 @@ async function routeToCompany(id) {
       if (time) time.textContent = timeStr;
       ri.hidden = false;
     }
-    // o percurso inteiro na parte do mapa que se vê: por baixo da caixa e ao lado da
-    // ficha (o que a ficha tapa pode já estar reservado no mapa, de quando se abriu)
+    // o percurso inteiro à vista, por baixo da caixa
     try {
       const alto = ri ? ri.getBoundingClientRect().bottom - map.getContainer().getBoundingClientRect().top : 0;
-      const reservado = (map._ml.getPadding() || {}).right || 0;
-      const ficha = document.body.classList.contains('dp-aberto') ? _dpTapaMapa() : 0;
-      map.fitBounds(latlngs, { padding: { top: Math.max(60, alto + 60), bottom: 60, left: 60, right: 60 + Math.max(0, ficha - reservado) }, maxZoom: 15 });
+      map.fitBounds(latlngs, { padding: { top: Math.max(60, alto + 60), bottom: 60, left: 60, right: 60 }, maxZoom: 15 });
     } catch (_) {}
     // modo GPS: guarda o destino (para "Iniciar GPS") e as indicações, e
     // liga o seguimento em tempo real da posição do utilizador
@@ -12278,7 +12330,7 @@ async function openDetail(id) {
   } catch (_) {}
   document.getElementById('detailPanel').classList.add('open');
   document.body.classList.add('dp-aberto');
-  _dpMarcaTapa();
+  _dpColuna();
   const _dpLat = parseFloat(c.lat), _dpLng = parseFloat(c.lng);
   if (map && Number.isFinite(_dpLat) && Number.isFinite(_dpLng)) {
     // Num deep link o painel abre antes de o mapa ter tamanho (contentor ainda
@@ -12316,82 +12368,62 @@ async function openDetail(id) {
   } catch (_) { /* keep the cached render */ }
 }
 
-/* Alinha o painel de detalhe com o que fica por baixo: no Início, a coluna
-   Empresas Destacadas (as bordas coincidem); no Mapa, a borda direita do mapa
-   (a coluna esquerda, com filtros, Destacadas e Próximas, fica à vista).
+/* Onde a ficha abre no computador. No Mapa: no lugar da coluna dos resultados, com
+   "Voltar aos resultados", e o mapa fica inteiro (pedido do dono, 01/01/2027). Na
+   Lista: à direita, por cima da 2.ª coluna de cartões. No Início: sobre as
+   Empresas Destacadas.
    O body tem zoom fluido (--z), por isso as medidas visuais convertem-se em
-   px de CSS dividindo por z. As larguras
-   entram como variáveis CSS para não partir a animação de deslize. */
+   px de CSS dividindo por z. As larguras entram como variáveis CSS. */
 function _sizeDetailPanel() {
   const panel = document.getElementById('detailPanel');
   if (!panel) return;
-  const clear = () => { panel.style.removeProperty('--dp-w'); panel.style.removeProperty('--dp-right'); };
+  const clear = () => { panel.style.removeProperty('--dp-w'); panel.style.removeProperty('--dp-right'); document.body.classList.remove('dp-coluna'); _dpColuna(); };
   if (window.innerWidth <= 1023) { clear(); return; }
   const homeEl = document.getElementById('tab-home');
   const onHome = homeEl && getComputedStyle(homeEl).display !== 'none';
-  const ref = onHome ? document.getElementById('lpFeatPanel') : document.querySelector('#searchPane > .map-panel');
+  const coluna = !onHome && !_semMapa() && !document.getElementById('searchPane').classList.contains('vista-lista');
+  const ref = onHome ? document.getElementById('lpFeatPanel') : document.querySelector(coluna ? '#searchPane > .filter-sidebar' : '#searchPane > .map-panel');
   if (!ref || getComputedStyle(ref).display === 'none') { clear(); return; }
   const r = ref.getBoundingClientRect();
   if (r.width < 80 || r.height < 40) { clear(); return; }
   const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
-  const f = z;
-  // No Mapa a ficha ocupa 45% do mapa, à direita; o resto do mapa fica à
-  // vista com o pin (o openDetail reserva o espaço tapado: _dpTapaMapa).
-  // Nunca mais estreita do que 440px: os botões partiam em duas linhas.
-  const w = onHome ? r.width : r.width * 0.45;
-  panel.style.setProperty('--dp-w', Math.max(440, Math.round(w / f)) + 'px');
-  panel.style.setProperty('--dp-right', Math.max(0, Math.round((window.innerWidth - r.right) / f)) + 'px');
+  // Na Lista, nunca mais estreita do que 440px: os botões partiam em duas linhas
+  const w = onHome || coluna ? r.width / z : Math.max(440, r.width * 0.45 / z);
+  panel.style.setProperty('--dp-w', w.toFixed(2) + 'px');
+  panel.style.setProperty('--dp-right', Math.max(0, (window.innerWidth - r.right) / z).toFixed(2) + 'px');
+  document.body.classList.toggle('dp-coluna', coluna);
+  _dpColuna();
+}
+// Com a ficha por cima, a coluna sai do teclado e dos leitores de ecrã; o foco
+// passa para o "Voltar" e, ao fechar, volta ao cartão de onde se veio
+let _dpFoco = null;
+function _dpColuna() {
+  const col = document.querySelector('#searchPane > .filter-sidebar');
+  if (!col) return;
+  const tapa = document.body.classList.contains('dp-aberto') && document.body.classList.contains('dp-coluna');
+  if (tapa === !!col.inert) return;
+  const el = document.activeElement;
+  if (tapa) _dpFoco = col.contains(el) ? el : null;
+  col.inert = tapa;
+  if (tapa && _dpFoco) document.querySelector('.dp-volta').focus({ preventScroll: true });
+  if (!tapa && _dpFoco) { if (_dpFoco.isConnected) _dpFoco.focus({ preventScroll: true }); _dpFoco = null; }
+}
+// A ficha está no lugar dos resultados: uma pesquisa nova fecha-a
+function _fichaSai() {
+  if (!document.body.classList.contains('dp-aberto') || !document.body.classList.contains('dp-coluna')) return;
+  window._vistaAntesFicha = null;   // quem pesquisou quer ver o lugar novo, não o de antes
+  closeDetail();
 }
 window._sizeDetailPanel = _sizeDetailPanel;
-// Quanto da direita do mapa fica por baixo da ficha, mais uma margem: o flyTo
-// do openDetail põe o pin na parte do mapa que se vê. A ficha mede-se como em
-// _sizeDetailPanel (zoom do body); o #map tem contra-zoom (1/--z), por
-// isso os px do MapLibre já são px visuais e a sobreposição não se divide.
-// O pin já se vê sozinho: o mapa fica como está (e desliza só se a ficha o tapar),
-// para não se perder a zona nem as vizinhas. Dentro de um grupo ou fora da vista,
-// aproxima-se até o pin aparecer.
+// O pin já se vê sozinho: o mapa fica como está, para não se perder a zona nem as
+// vizinhas. Dentro de um grupo ou fora da vista, aproxima-se até o pin aparecer.
 function _dpEnquadra(id, lat, lng) {
-  const ml = map._ml, tapa = _dpTapaMapa(), pad = { top: 0, bottom: 0, left: 0, right: tapa };
-  const q = ml.project([lng, lat]), t = map.getSize();
-  const so = _hxShown.has('p' + id), dentro = q.x > 50 && q.x < t.x - tapa - 50 && q.y > 90 && q.y < t.y - 50;
-  if (so && dentro) return;
-  if (so && q.x > 0 && q.x < t.x && q.y > 0 && q.y < t.y) ml.easeTo({ center: [lng, lat], padding: pad, duration: 600 });
-  else map.flyTo([lat, lng], Math.max(15, map.getZoom()), { duration: 1.2, padding: pad });
+  const q = map._ml.project([lng, lat]), t = map.getSize(), so = _hxShown.has('p' + id);
+  if (so && q.x > 50 && q.x < t.x - 50 && q.y > 90 && q.y < t.y - 50) return;
+  if (so && q.x > 0 && q.x < t.x && q.y > 0 && q.y < t.y) map._ml.easeTo({ center: [lng, lat], duration: 600 });
+  else map.flyTo([lat, lng], Math.max(15, map.getZoom()), { duration: 1.2 });
 }
-function _dpTapaMapa() {
-  try {
-    const dp = document.getElementById('detailPanel');
-    if (!map || !dp || window.innerWidth <= 1023) return 0;
-    const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
-    const dir = parseFloat(dp.style.getPropertyValue('--dp-right')) || 0;
-    const esq = window.innerWidth - dir * z - dp.getBoundingClientRect().width;
-    const tapa = map.getContainer().getBoundingClientRect().right - esq;
-    return tapa > 0 ? Math.round(tapa + 24) : 0;
-  } catch (_) { return 0; }
-}
-// A ficha abre por cima da direita do mapa: --dp-tapa (px de CSS do
-// .map-panel, que tem o zoom do body) diz quanto fica tapado, para o Mapa |
-// Lista, a rota, o "localizar" e o aviso de sem área se arrumarem na parte
-// que se vê (CSS "Coluna esquerda 40% | mapa 60%"). O Mapa | Lista fica ao
-// centro dessa parte sem passar por cima do + / − (canto superior esquerdo);
-// se não couber ao lado dele, desce para baixo dele (e encolhe, se nem aí
-// couber). O "localizar" desce para
-// baixo do Mapa | Lista quando os dois não cabem na mesma linha. Fechada: sai.
-function _dpMarcaTapa() {
-  try {
-    const mp = document.querySelector('#searchPane > .map-panel');
-    if (!mp) return;
-    const tapa = document.body.classList.contains('dp-aberto') ? _dpTapaMapa() : 0;
-    requestAnimationFrame(_rotaPassosTopo);
-    if (!tapa) { mp.style.removeProperty('--dp-tapa'); return; }
-    const z = parseFloat(getComputedStyle(document.body).zoom) || 1;
-    mp.style.setProperty('--dp-tapa', Math.round((tapa - 24) / z) + 'px');
-    // a atribuição recolhe-se no (i): por extenso ficava meio tapada pela ficha
-    const at = mp.querySelector('.maplibregl-ctrl-attrib');
-    if (at) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); }
-  } catch (_) {}
-}
-window.addEventListener('resize', () => { try { _sizeDetailPanel(); _dpMarcaTapa(); } catch (_) {} }, { passive: true });
+window.addEventListener('resize', () => { try { _sizeDetailPanel(); } catch (_) {} }, { passive: true });
 
 function _renderDetailPanel(c) {
   const tr = translations[currentLang];
@@ -12586,11 +12618,9 @@ function _hxMarcarPin(id) {
 function closeDetail() {
   document.getElementById('detailPanel').classList.remove('open');
   document.body.classList.remove('dp-aberto');
-  _dpMarcaTapa();
+  _dpColuna();
   selectedId = null;
   _hxMarcarPin(null);
-  // Sem mapa à vista não há flyTo (mais abaixo): o espaço da ficha sai já.
-  try { if (map && !(map.getSize().x > 0)) map._ml.setPadding({ top: 0, right: 0, bottom: 0, left: 0 }); } catch (_) {}
   // Drop ?company from the URL unless the close was triggered by popstate.
   if (!window._suppressCompanyHistory) {
     try {
@@ -12605,20 +12635,21 @@ function closeDetail() {
   // no openDetail). Antes voava para currentMapCenter ao zoom 12, que não segue
   // o mapa: com a vista do país inteiro guardada dava Ortiga/Belver. Se o
   // utilizador mexeu no mapa com a ficha aberta (gesto ou balão de cluster) ou
-  // mudou de local (pesquisa, localizar, país), a câmara fica onde está. Em
-  // ambos os casos sai o espaço que o openDetail reservou à ficha (padding).
+  // mudou de local (pesquisa, localizar, país), a câmara fica onde está e a
+  // lista, que esperou por baixo da ficha, acerta-se pela zona nova.
   // Guarded: a hidden or zero-size map can't animate (detail closed from the
   // list view or right after a tab switch).
   const _v = window._vistaAntesFicha;
   window._vistaAntesFicha = null;
   try {
     if (map && map.getSize().x > 0) {
-      const _semPad = { top: 0, right: 0, bottom: 0, left: 0 };
       if (_v && !_v.mexeu && _v.cmc === currentMapCenter) {
-        map._ml.easeTo({ center: _v.center, zoom: _v.zoom, pitch: _v.pitch, bearing: _v.bearing, padding: _semPad, duration: 800 });
-      } else {
-        map._ml.easeTo({ padding: _semPad, duration: 400 });
-      }
+        // o mapa nem chegou a mexer: nada a repor, e a lista fica no sítio onde estava
+        const ce = map._ml.getCenter();
+        if (Math.abs(ce.lng - _v.center[0]) > 1e-6 || Math.abs(ce.lat - _v.center[1]) > 1e-6 || Math.abs(map._ml.getZoom() - _v.zoom) > 1e-3) {
+          map._ml.easeTo({ center: _v.center, zoom: _v.zoom, pitch: _v.pitch, bearing: _v.bearing, duration: 800 });
+        }
+      } else _scheduleNearbyRefresh();
     }
   } catch (_) {}
 }
@@ -18593,7 +18624,7 @@ function _logoHtml(c, cls) {
   let cor = '#475569';
   try { cor = getSectorColor(c) || cor; } catch (_) {}
   return '<div class="' + cls + ' hx-logo hx-logo-img" style="--mc:' + cor + '" data-ini="' + escHtml(companyMonogram(c)) + '">' +
-    '<img src="' + escHtml(_logoUrl(c.logo, 128)) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
+    '<img src="' + escHtml(_logoUrl(c.logo, 128)) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="_logoVeErro(this)" ' +
     'onerror="var p=this.parentNode;p.classList.remove(\'hx-logo-img\');p.classList.add(\'logo-mono\');p.textContent=p.dataset.ini"/></div>';
 }
 window._logoHtml = _logoHtml;

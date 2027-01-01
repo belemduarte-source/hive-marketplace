@@ -257,6 +257,15 @@ test('16. pesquisa no servidor: filtros, texto sem acentos, mapa, contagens e te
   assert.equal(doPorto.itens.length, doPorto.total);
   assert.deepEqual(doPorto.itens.map(x => x.km), doPorto.itens.map(x => x.km).sort((x, y) => x - y));
   assert.deepEqual(ids(await pede('pesquisa?q=pintura&por=perto&clat=41.15&clng=-8.61&n=1&de=1')), ids({ itens: doPorto.itens.slice(1, 2) }));
+  // uma destacada só passa à frente até 25 km de quem procura; sem se saber de onde, passa sempre
+  await a.db.query('UPDATE companies SET featured = TRUE WHERE id IN (106, 107)');
+  const primeira = async (q) => Number((await pede('pesquisa?areas=pintores&n=1&' + q)).itens[0].id);
+  for (const q of ['', '&por=perto', '&por=nome']) {
+    assert.ok(![106, 107].includes(await primeira('clat=41.16&clng=-8.62' + q)), 'no Porto, as de Braga e de Faro não passam à frente' + q);
+    assert.equal(await primeira('clat=41.5&clng=-8.4' + q), 106, 'em Braga, a de Braga passa' + q);
+  }
+  assert.ok([106, 107].includes(await primeira('ordem=geral')));
+  await a.db.query('UPDATE companies SET featured = FALSE');
   const nada = await pede('pesquisa?q=zzzzqqqq&por=perto&clat=41.15&clng=-8.61&n=10');
   assert.deepEqual([nada.total, nada.itens], [0, []]);
   assert.ok((await pede('pesquisa?q=eletrecidade')).total >= 3);

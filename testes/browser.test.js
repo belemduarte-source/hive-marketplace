@@ -192,6 +192,55 @@ test('3g. no computador: filtros numa fila, nomes curtos nos pins e o mapa abre 
   }), ['30 km 20 min', '15 km 10 min']);
 }, { largura: 1440 }));
 
+test('3h. no computador: a ficha abre no lugar dos resultados, e volta-se a eles ou pesquisa-se de novo', () => visita(async p => {
+  await p.goto(a.web);
+  await p.locator('#sectorFilters .ar-area').first().waitFor();
+  const estado = () => p.evaluate(() => {
+    const c = document.querySelector('#searchPane > .filter-sidebar'), x = c.getBoundingClientRect(), f = detailPanel.getBoundingClientRect();
+    return { aberta: detailPanel.classList.contains('open'), inerte: c.inert, encaixa: Math.abs(x.left - f.left) < 1 && Math.abs(x.right - f.right) < 1, volta: getComputedStyle(document.querySelector('.dp-volta')).display, fecha: getComputedStyle(document.querySelector('.dp-close')).display };
+  });
+  const abre = async () => { await p.evaluate(() => suggestPickRemote(104)); await p.locator('#detailPanel.open').getByText('Canalizações do Norte, Lda').first().waitFor(); };
+  await abre();
+  await ate(async () => (await estado()).encaixa, 'a ficha ocupar o lugar da coluna');
+  assert.deepEqual(await estado(), { aberta: true, inerte: true, encaixa: true, volta: 'flex', fecha: 'none' });
+  await p.click('.dp-volta');
+  assert.deepEqual([(await estado()).aberta, (await estado()).inerte], [false, false]);
+  await abre();
+  await p.fill('#searchUnified', 'pintor'); await p.press('#searchUnified', 'Enter');
+  await ate(async () => !(await estado()).aberta && !(await estado()).inerte, 'uma pesquisa nova mostrar os resultados');
+  await abre();
+  await p.click('#btnViewList');
+  assert.equal((await estado()).aberta, false);
+  // destaques: até 25 km do lugar pesquisado (sem mapa, conta só a distância)
+  assert.deepEqual(await p.evaluate(() => { _ccDefLugar('Porto', 41.15, -8.61); const z = _destNaZona(null); return [[41.2, -8.6], [41.35, -8.6], [40.93, -8.24]].map(([lat, lng]) => z({ lat, lng })); }), [true, true, false]);
+}, { largura: 1440 }));
+
+test('3i. no computador: Comparar só no cartão em que se está, e os logótipos de modelo dão lugar às iniciais', () => visita(async p => {
+  await p.goto(a.web);
+  await p.locator('#sectorFilters .ar-area').first().waitFor();
+  await p.evaluate(async () => {
+    await _garantirIds([104, 105]);
+    const d = document.createElement('div'); d.id = 'prova'; d.style.cssText = 'position:fixed;left:20px;top:240px;width:520px;z-index:900;background:#fff';
+    [104, 105].forEach(i => d.appendChild(_cartaoEl(companies.find(c => Number(c.id) === i), {})));
+    document.body.appendChild(d);
+  });
+  const ve = async () => (await p.evaluate(() => [...document.querySelectorAll('#prova .cc-cmp')].map(e => Number(getComputedStyle(e).opacity)))).join();
+  await ate(async () => await ve() === '0,0', 'começar escondido');
+  await p.locator('#prova .hxc').first().hover();
+  await ate(async () => await ve() === '1,0', 'aparecer só no cartão com o rato');
+  await p.locator('#prova .cc-cmp input').first().check();
+  await p.mouse.move(1200, 20);
+  await ate(async () => await ve() === '1,1', 'ficar em todos enquanto se escolhe');
+  const le = await p.evaluate(async () => {
+    const tela = f => new Promise(ok => { const k = document.createElement('canvas'); k.width = k.height = 48; f(k.getContext('2d')); const im = new Image(); im.onload = () => ok(_logoLe(im)); im.src = k.toDataURL(); });
+    const marca = m => x => { for (let i = 0; i < 36; i++) { x.fillStyle = 'rgb(' + [0, 1, 2].map(n => parseInt(m[i * 3 + n], 16) * 17) + ')'; x.fillRect((i % 6) * 8, Math.floor(i / 6) * 8, 8, 8); } };
+    const r = [await tela(() => {}), await tela(x => { x.fillStyle = '#fff'; x.fillRect(14, 14, 20, 20); }), await tela(x => { x.fillStyle = '#c2410c'; x.fillRect(4, 4, 40, 30); })];
+    for (const m of _LOGOS_MODELO) r.push(await tela(marca(m)));
+    return r;
+  });
+  assert.deepEqual(le, ['mau', 'claro', '', 'mau', 'mau', 'mau']);   // em branco, branco sem fundo, verdadeiro, os três de modelo
+}, { largura: 1440 }));
+
 test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telemóvel não se descarrega', async () => {
   await visita(async p => {
     await p.goto(a.web);

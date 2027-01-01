@@ -105,8 +105,12 @@ async function montarOnde(q) {
   return f;
 }
 
+// Sabendo de onde se procura, uma destacada só passa à frente até esta distância:
+// mais longe, não serve a quem procura (pedido do dono, 01/01/2027). A coluna do
+// mapa faz o mesmo no browser (_DEST_KM).
+const DEST_KM = 25;
 function ordenar(q, dist) {
-  const dest = q.destprimeiro === '0' ? '' : 'featured DESC NULLS LAST, ';
+  const dest = q.destprimeiro === '0' ? '' : dist ? `COALESCE(featured AND ${dist} <= ${DEST_KM}, FALSE) DESC, ` : 'featured DESC NULLS LAST, ';
   const fim = 'created_at DESC, id DESC';
   // `por` manda na ordem sem mexer nos filtros (o "Ordenar" da página)
   // Sem a zona do mapa a limitar, as empresas até 300 km vêm primeiro: por nome,

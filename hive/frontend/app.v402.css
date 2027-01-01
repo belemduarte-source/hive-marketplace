@@ -4038,18 +4038,15 @@ a.tn-file-name:hover{text-decoration:underline}
    "Destaque a sua empresa" no fim do grupo) e as Empresas Próximas por
    distância, sem repetir as destacadas (renderNearbyPanel). O mapa leva 60%
    (sem zoom próprio) e a coluna o resto: uma largura em % na coluna, que tem
-   zoom 1,3, não daria 40% certos. A ficha abre à direita, por cima do mapa
-   (_sizeDetailPanel), e o openDetail reserva-lhe o espaço (_dpTapaMapa).
+   zoom 1,3, não daria 40% certos. A ficha abre no lugar da coluna
+   (_sizeDetailPanel): o mapa fica inteiro.
    Vista Lista: a coluna volta à largura fixa de antes (as destacadas saem) e
    os cartões ficam com o resto. Telemóveis e tablets (≤1024px) não têm
    #searchPane (hx-sem-mapa): nada muda lá. */
 @media (min-width:1025px){
   #searchPane > .filter-sidebar{flex:1 1 0 !important;width:auto !important;min-width:0 !important;max-width:none !important;overflow-x:hidden !important;overflow-y:auto !important;overscroll-behavior:contain}
   #searchPane > .map-panel{flex:0 0 60%;min-width:0}
-  /* ficha aberta: o que flutua no mapa arruma-se na parte que se vê (--dp-tapa,
-     _dpMarcaTapa) — a rota por baixo do Mapa | Lista, ele próprio, os comandos e o
-     aviso de sem área encostados à ficha */
-  /* o percurso: à esquerda do Mapa | Lista; com a ficha aberta, por baixo dele */
+  /* o percurso: à esquerda do Mapa | Lista */
   #searchPane .route-info,#searchPane .route-steps{left:20px;transform:none}
   #searchPane .route-info{top:10px;max-width:calc(100% - 270px);padding:10px 10px 10px 16px;gap:12px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,.14)}
   #searchPane .route-info-ico{display:none}
@@ -4059,17 +4056,6 @@ a.tn-file-name:hover{text-decoration:underline}
   #searchPane .route-info-gps,#searchPane .route-info-steps-toggle{flex:none;min-height:40px;border-radius:8px;font-size:16px;white-space:nowrap}
   #searchPane .route-info-close{min-width:40px;min-height:40px}
   #searchPane .route-steps{width:min(460px,calc(100% - 40px))}
-  body.dp-aberto #searchPane .route-info{top:66px;right:calc(20px + var(--dp-tapa,0px));max-width:520px;flex-wrap:wrap;row-gap:8px}
-  body.dp-aberto #searchPane .route-info-text{flex:1 1 calc(100% - 60px)}
-  body.dp-aberto #searchPane .route-info-dest{max-width:100%}
-  body.dp-aberto #searchPane .route-info-close{order:1}
-  body.dp-aberto #searchPane :is(.route-info-gps,.route-info-steps-toggle){order:2;flex:1 1 0;justify-content:center}
-  body.dp-aberto #searchPane .route-steps{width:auto;max-width:520px;right:calc(20px + var(--dp-tapa,0px))}
-  body.dp-aberto #searchPane:not(.vista-lista) .view-toggle-bar{right:calc(20px + var(--dp-tapa,0px))}
-  body.dp-aberto #searchPane .map-empty-hint{right:calc(16px + var(--dp-tapa,0px));max-width:min(520px,calc(100% - 32px - var(--dp-tapa,0px)))}
-  /* atribuição do mapa (licença OSM): dentro do #map os px são visuais
-     (contra-zoom 1/--z) e o --dp-tapa vem em px de CSS do .map-panel — daí o × --z */
-  body.dp-aberto #searchPane .maplibregl-ctrl-bottom-right{right:calc(var(--dp-tapa,0px) * var(--z,1))}
 }
 /* ── Coluna do mapa mais legível (pedido do dono, 19/12/2026) ─────────────
    Letra maior onde estava pequena (raio, marcas, país, cabeçalhos, convite),
@@ -4345,7 +4331,8 @@ nav.nav-map-grid .btn-login:hover{background:rgba(255,255,255,.1) !important;bor
 #mapEmptyHint{display:none !important}
 /* Pinos a uma só cor (o laranja fica para os grupos e as destacadas) */
 .hx-pin{filter:drop-shadow(0 3px 5px rgba(15,23,42,.35)) !important}
-.hx-pin:not(.hx-logo) > div:last-child{background:#1e3a8a !important}
+.hx-pin:is(:not(.hx-logo),.logo-claro) > div:last-child{background:#1e3a8a !important}
+.hx-logo-img.logo-claro{background:#1e3a8a !important}
 /* Telemóveis e tablets: Marketplace numa barra discreta (escura, como o cabeçalho) */
 @media (max-width:1024px){
 body .mk-mob-bar{background:#1e293b !important;background-image:none !important;color:#fff !important;border-bottom:1px solid rgba(255,255,255,.08) !important;font-size:16px !important;font-weight:700 !important;text-shadow:none !important;height:50px !important;justify-content:flex-start !important}
@@ -4481,6 +4468,7 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 .hex > span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#fff;font-size:calc(var(--hx) * .33);font-weight:700;letter-spacing:.01em;line-height:1;clip-path:inherit}
 .hex-logo{background:#b6c2d4}
 .hex-logo > span{background:#fff}
+.hex-logo.logo-claro > span{background:#1e3a8a}
 .hex-logo img{display:block;max-width:70%;max-height:56%;object-fit:contain}
 [data-theme="dark"] .hex:not(.hex-logo){background:#3b5bdb}
 
@@ -4562,6 +4550,17 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   .hxc-g > .lg{grid-row:1/4}
   .hxc-bts{flex:1 1 100%}
   .hxc-bts .bt{flex:1 1 auto;padding:0 10px}
+}
+/* entre o telemóvel e o cartão médio: os botões passam para baixo do logótipo e cabem numa linha */
+@container (min-width:441px) and (max-width:500px){
+  .hxc-g > .lg{grid-row:1/4}
+  .hxc-g > :is(.hxc-acoes,.cc-tel){grid-column:1/-1}
+}
+/* com rato, Comparar só aparece no cartão em que se está (pedido do dono, 01/01/2027);
+   fica à vista no que já está marcado e em todos enquanto se escolhem empresas */
+@media (hover:hover) and (min-width:769px){
+  .cc-cmp{opacity:0;transition:opacity .12s}
+  :is(.hxc:hover,.hxc:focus-within) .cc-cmp,.cc-cmp.on,body:has(#compareBar:not([hidden])) .cc-cmp{opacity:1}
 }
 @media (max-width:768px){.cc-cmp{display:none}}
 [data-theme="dark"] .hxc-lic{color:#6ee7a0}
@@ -4950,11 +4949,16 @@ select.sm-dist.on{background-color:var(--primary);background-repeat:no-repeat;ba
 
 [data-theme="dark"] :is(.tn-rfq-link,.mk-card-sem,.mk-prop-emp,.tn-kicker){color:#93c5fd}
 /* ══ FICHA DA EMPRESA (2027) ══
-   Computador: painel à direita, por cima do mapa (larguras em --dp-w e
-   --dp-right: _sizeDetailPanel). Telemóvel: folha que sobe, com as duas ações
+   Computador: no lugar da coluna dos resultados e, na Lista, à direita (medidas
+   em --dp-w e --dp-right: _sizeDetailPanel). Telemóvel: folha que sobe, com as duas ações
    principais presas ao fundo. */
 .detail-panel{position:fixed;z-index:200;display:flex;flex-direction:column;background:var(--surface);color:var(--text)}
 .dp-header{position:relative;display:flex;align-items:center;gap:14px;flex:none;padding:16px;background:var(--nav);color:#fff}
+.dp-volta{display:none;align-items:center;gap:6px;flex:none;min-height:48px;padding:0 16px 0 10px;border:0;border-bottom:1px solid var(--border);background:var(--surface);color:var(--primary);font-family:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer}
+.dp-volta svg{width:20px;height:20px}
+.dp-volta:hover{background:var(--border-light)}
+.dp-volta:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+[data-theme="dark"] .dp-volta{color:#93c5fd}
 .dp-logo{flex:none}
 .dp-logo .hex{--hx:54px}
 .dp-logo .hex:not(.hex-logo){background:#fff}
@@ -5044,7 +5048,14 @@ select.sm-dist.on{background-color:var(--primary);background-repeat:no-repeat;ba
   .detail-panel{top:var(--nav-h,64px);right:0;width:var(--dp-w,min(460px,64vw));height:calc(100dvh / var(--z,1) - var(--nav-h,64px));visibility:hidden;transform:translateX(100%);transition:transform .25s cubic-bezier(.25,.46,.45,.94),visibility 0s .25s}
   .detail-panel.open{right:var(--dp-right,0);visibility:visible;transform:none;box-shadow:-8px 0 24px rgba(15,23,42,.16);transition:transform .25s cubic-bezier(.25,.46,.45,.94),visibility 0s}
   .dp-drag-handle{display:none}
+  /* no Mapa, no lugar da coluna dos resultados: o mapa fica inteiro */
+  body.dp-coluna .detail-panel{right:var(--dp-right,0);transform:none;transition:none;box-shadow:none;border-right:1px solid var(--border)}
+  body.dp-coluna .detail-panel.open{animation:dpEntra .18s ease-out}
+  body.dp-coluna .dp-volta{display:flex}
+  body.dp-coluna .dp-close{display:none}
 }
+@keyframes dpEntra{from{opacity:0;transform:translateX(-12px)}}
+@media (prefers-reduced-motion:reduce){body.dp-coluna .detail-panel.open{animation:none}}
 @media (max-width:768px){
   .detail-panel{left:0;right:0;bottom:0;height:calc(100dvh - 64px);border-radius:14px 14px 0 0;overflow:hidden;visibility:hidden;transform:translateY(100%);transition:transform .25s cubic-bezier(.25,.46,.45,.94),visibility 0s .25s}
   .detail-panel.open{visibility:visible;transform:translateY(var(--dp-drag,0px));transition:transform .25s cubic-bezier(.25,.46,.45,.94),visibility 0s}
