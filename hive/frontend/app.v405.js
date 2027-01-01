@@ -5914,7 +5914,8 @@ function _pqHistoria() {
 function _pqGuardaVista() {
   try {
     const ml = map._ml, c = ml.getCenter();
-    if (!ml.isMoving()) _pqVistas[_pqChave(_pqHist)] = { center: [c.lng, c.lat], zoom: ml.getZoom() };
+    // com o mapa ainda por abrir (_vistaAbre) ou a mexer-se, esta não é a vista final
+    if (!_vistaNova && !ml.isMoving() && ml.getContainer().offsetWidth) _pqVistas[_pqChave(_pqHist)] = { center: [c.lng, c.lat], zoom: ml.getZoom() };
   } catch (_) {}   // sem mapa, ou antes da primeira pesquisa
 }
 window.addEventListener('popstate', (e) => {
@@ -5929,6 +5930,7 @@ window.addEventListener('popstate', (e) => {
   _pesqPoeRaio(f.ra);
   _pesqRaioAntes = f.ra !== f.r ? { antes: f.r, posto: f.ra, lugar: true } : null;
   const v = _pqVistas[_pqChave(f)];
+  _pqHist = f;   // antes de mexer no mapa: a vista reposta é desta pesquisa, não da que se deixou
   if (_ccSabeOnde()) {
     currentMapCenter = _ccRef();
     try { radiusCircle.setLatLng(currentMapCenter); } catch (_) {}
@@ -10345,13 +10347,16 @@ async function _vistaAbre(base, bb) {
   if (!_ccSabeOnde() || document.body.classList.contains('dp-aberto')) return false;
   const [lat, lng] = _ccRef();
   if (!_naVista(bb, { lat, lng })) return false;
+  const desta = JSON.stringify(_srvParams());
   const r = await _srv('pesquisa', { ...base, por: 'perto', semdest: undefined, destprimeiro: 0, n: 12 });
+  if (desta !== JSON.stringify(_srvParams())) return false;   // entretanto pediu-se outra coisa
   // até 60 km; se aí não há nenhuma, só até à mais próxima
   const kms = r.itens.map(x => x.km).filter(k => k != null), ao = kms.filter(k => k <= 60);
   const longe = ao.length ? Math.max(...ao) : Math.min(...kms, Infinity);
   if (longe > 150) return false;
   // zoom em que um círculo com esse raio cabe na parte mais curta do mapa
   const t = map.getSize(), meio = Math.min(t.x, t.y) / 2 - 40;
+  if (meio <= 0) return false;   // o mapa está escondido (Marketplace, Lista)
   const z = Math.log2(156543.03 * Math.cos(lat * Math.PI / 180) * meio / (Math.max(longe, 1) * 1000));
   if (z > map.getZoom() - .4) return false;
   delete _pqVistas[_pqChave(_pqHist)];   // se se sair a meio do voo, ao voltar abre-se outra vez
@@ -10394,7 +10399,7 @@ async function _atualizarVista() {
     // há destacadas à vista: só contam as que passam em todos os filtros
     if (acima) acima = (await _srv('pesquisa', { ...filtros, dest: 1, destprimeiro: 0, n: 0, bbox: _bboxVista(bb, 0.001) })).total;
     let L = await _srvLista(bb ? { ...base, bbox: _bboxVista(bb, 0.001) } : base, _NEARBY_PAGE), naVista = !!bb;
-    if (_vistaNova && bb && vez === _vistaVez) { if (L.total + acima < _VISTA_POUCAS && await _vistaAbre(base, bb)) return null; _vistaNova = false; }
+    if (_vistaNova && bb && vez === _vistaVez) { if (L.total + acima < _VISTA_POUCAS && await _vistaAbre(base, bb)) return null; if (vez === _vistaVez) { _vistaNova = false; _pqGuardaVista(); } }
     // sem nenhuma à vista, mostra as mais próximas de todas
     if (bb && !L.total && !acima) { L = await _srvLista(destacadas.length ? base : { ...base, semdest: undefined }, _NEARBY_PAGE); naVista = false; }
     return { L, naVista, acima: naVista ? acima : 0 };

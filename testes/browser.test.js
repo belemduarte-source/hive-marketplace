@@ -169,16 +169,18 @@ test('3g. no computador: filtros numa fila, nomes curtos nos pins e o mapa abre 
     ['Sanipintos Comércio…', 'Farcimar', 'Hexagen', 'Scaledrop']);
   const voos = await p.evaluate(async () => {
     const v = [], real = map; let zoom = 13;
-    map = { getSize: () => ({ x: 860, y: 640 }), getZoom: () => zoom, flyTo: (c, z) => v.push(Math.round(z)) };
+    let largo = 860;
+    map = { getSize: () => ({ x: largo, y: largo && 640 }), getZoom: () => zoom, flyTo: (c, z) => v.push(Math.round(z)) };
     _ccDefLugar('Braga', 41.5454, -8.4265);
     const perto = { w: -8.5, e: -8.3, s: 41.5, n: 41.6 };
     const base = { areas: 'picheleiros', clat: 41.545, clng: -8.427 };
     const abriu = [await _vistaAbre(base, perto)];          // a mais perto está no Porto
     zoom = 8; abriu.push(await _vistaAbre(base, perto));    // já se vê tudo
     zoom = 13; abriu.push(await _vistaAbre(base, { w: -8, e: -7.9, s: 37, n: 37.1 }));   // o mapa está noutro sítio
+    largo = 0; abriu.push(await _vistaAbre(base, perto));   // mapa escondido: não há zoom que sirva
     map = real; return { v, abriu };
   });
-  assert.deepEqual(voos.abriu, [true, false, false]);
+  assert.deepEqual(voos.abriu, [true, false, false, false]);
   assert.ok(voos.v.length === 1 && voos.v[0] >= 8 && voos.v[0] <= 11, JSON.stringify(voos));
   // "Como chegar": no ponto de partida ficam os km da estrada, não os da linha reta; a meio, metade
   assert.deepEqual(await p.evaluate(() => {
