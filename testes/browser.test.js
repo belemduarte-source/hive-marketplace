@@ -139,6 +139,23 @@ test('8. a intro 3D aparece sempre que se abre a página inicial, e salta-se', (
   assert.equal(await p.evaluate(naIntro), true, 'a exceção só vale uma vez');
 }, { pessoa: true }));
 
+test('10. na intro 3D, cada atividade acende-se à sua vez, com a etiqueta na casa', { timeout: 60000 }, () => visita(async p => {
+  await p.goto(a.web + '/?intro=1');
+  await p.locator('#introCasa.pronta').waitFor({ timeout: 30000 });
+  const mal = await p.evaluate(() => {
+    const { ini, ver, total } = hxIntro.agora, r = [], e = document.querySelector('.intro-etiqueta');
+    INTRO_FASES.slice(0, -1).forEach((f, i) => Object.entries(f.prof).forEach(([k, ponto]) => {
+      ver(ini[i] + f.dur * ponto[3] + 0.3);
+      const nome = (t('sectors') || {})[k] || t('sectorOptions')[k], acesos = [...document.querySelectorAll('.intro-prof.na-vez')].map(b => b.textContent);
+      const q = e.getBoundingClientRect();
+      if (acesos.join() !== nome || e.textContent !== nome || q.left < 0 || q.right > innerWidth || q.top < 0) r.push(k);
+    }));
+    ver(total);
+    if (!e.hidden || document.querySelector('.na-vez')) r.push('no fim não há etiqueta');
+    return r;
+  });
+  assert.deepEqual(mal, []);
+}, { largura: 390 }));
 for (const largura of [390, 1440]) test(`9. na intro 3D, clicar num profissional abre a pesquisa dele (${largura} px)`, { timeout: 60000 }, () => visita(async p => {
   const pedidos = [];
   p.on('request', r => { const u = new URL(r.url()); if (u.pathname.endsWith('/companies/pesquisa')) pedidos.push(u.searchParams.get('areas')); });

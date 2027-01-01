@@ -4947,9 +4947,9 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 
 /* ══ INTRO 3D — a casa a ser construída (intro-casa.vN.js) ═══════════════════
    Azul do cabeçalho, letra branca; o azul vivo fica só no botão final. Acima de tudo (13000),
-   avisos do site incluídos: voltam a ver-se quando ela fecha. Cada
-   profissional é um texto sublinhado cujo traço continua até à peça da casa,
-   como numa planta. .ao-alto = ecrã ao alto: casa em cima, painel em baixo. */
+   avisos do site incluídos: voltam a ver-se quando ela fecha. A atividade que
+   está a trabalhar (.na-vez) tem uma etiqueta presa à casa; o laranja do
+   logótipo serve só para isso. .ao-alto = ecrã ao alto: casa em cima, painel em baixo. */
 .intro{display:none;position:fixed;inset:0;z-index:13000;outline:none !important;border-radius:0 !important;background:radial-gradient(90% 80% at 62% 48%,#1a2b52 0%,#121d38 52%,#0f172a 100%);color:#fff;overflow:hidden;font-family:inherit;user-select:none;-webkit-user-select:none}
 .hx-intro .intro,.intro.a-sair{display:block}
 .intro.a-sair{opacity:0;pointer-events:none;transition:opacity .38s ease}
@@ -4961,9 +4961,14 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 .intro:not(.ao-alto)::before{content:'';position:absolute;z-index:1;inset:0 auto 0 0;width:44%;background:linear-gradient(90deg,rgba(12,19,38,.82) 0%,rgba(12,19,38,.6) 52%,rgba(12,19,38,0) 100%);pointer-events:none}
 .intro::after{content:'';position:absolute;z-index:1;inset:auto 0 0 0;height:190px;background:linear-gradient(0deg,rgba(12,19,38,.88) 0%,rgba(12,19,38,.62) 48%,rgba(12,19,38,0) 100%);pointer-events:none}
 .intro-linhas{z-index:2}
-.intro-linhas path{fill:none;stroke:rgba(255,255,255,.62);stroke-width:1.5}
-.intro-linhas circle{fill:#0f172a;stroke:#fff;stroke-width:2}
-.intro-linhas g{animation:introSurge .3s ease both}
+/* a etiqueta da atividade que está a trabalhar, e o traço que a liga à casa */
+.intro-linhas{animation:introSurge .25s ease both}
+.intro-linhas path{fill:none;stroke:#fb923c;stroke-width:2.5}
+.intro-linhas circle{fill:#0f172a;stroke:#fb923c;stroke-width:3}
+.intro-etiqueta{position:absolute;z-index:2;left:0;top:0;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 12px;border-radius:8px;background:#fff;color:#0f172a;font-size:18px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 6px 20px rgba(2,6,23,.35);animation:introSurge .25s ease both}
+.intro-etiqueta[hidden]{display:none}
+.intro-ico{flex-shrink:0;width:24px;height:24px;stroke-width:2}
+.intro-etiqueta .intro-ico{color:#c2410c}
 .intro-marca{position:absolute;z-index:2;top:max(20px,env(safe-area-inset-top));left:28px;height:46px;display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700}
 .intro-marca .hx-brand-mark{width:42px;height:42px}
 .intro button{font-family:inherit;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -4977,10 +4982,13 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 .intro-painel{position:absolute;z-index:2;left:clamp(28px,4.5%,76px);top:50%;transform:translateY(-54%);width:min(330px,28%);min-width:270px}
 .intro-titulo{margin:0 0 18px;font-size:clamp(32px,3.4vw,50px);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance;animation:introEntra .35s ease both}
 .intro-sub{margin:-4px 0 22px;font-size:19px;line-height:1.45;color:#dbe4f5}
-.intro-prof{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:8px 2px;border:0;border-bottom:1.5px solid rgba(255,255,255,.62);background:none;font-size:19px;font-weight:600;line-height:1.25;text-align:left;animation:introEntra .35s ease both}
+.intro-prof{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 2px;border:0;border-bottom:1.5px solid rgba(255,255,255,.62);background:none;font-size:19px;font-weight:600;line-height:1.25;text-align:left;animation:introEntra .35s ease both}
+.intro-prof span{flex:1;min-width:0}
 .intro-prof svg{flex-shrink:0;opacity:.75;transition:transform .2s ease}
+.intro-prof.na-vez{border-bottom-color:#fb923c;background:linear-gradient(90deg,rgba(249,115,22,.3),rgba(249,115,22,.06))}
+.intro-prof.na-vez .intro-ico{color:#fdba74;opacity:1}
 .intro-prof:hover{background:linear-gradient(90deg,rgba(255,255,255,.13),rgba(255,255,255,.03))}
-.intro-prof:hover svg{transform:translateX(4px);opacity:1}
+.intro-prof:hover svg:last-child{transform:translateX(4px);opacity:1}
 .intro .intro-cta{display:block;width:100%;min-height:56px;margin-bottom:14px;border:0;border-radius:8px;background:#2563eb;font-size:19px;font-weight:700}
 .intro .intro-cta:hover{background:#1d4ed8}
 .intro-barra{position:absolute;z-index:2;left:clamp(28px,4.5%,76px);right:clamp(28px,4.5%,76px);bottom:max(22px,env(safe-area-inset-bottom));display:flex;gap:10px}
@@ -4990,7 +4998,6 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 .intro-nome{display:block;margin-top:9px;font-size:16px;font-weight:600;color:#c3cfe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .intro-fase:hover .intro-nome,.intro-fase[aria-current] .intro-nome{color:#fff}
 .intro-fase:hover .intro-trilho{background:rgba(255,255,255,.45)}
-.intro.ao-alto .intro-linhas{display:none}
 .intro.ao-alto::after{height:400px}
 .intro.ao-alto .intro-marca{left:16px;font-size:22px}
 .intro.ao-alto .intro-marca .hx-brand-mark{width:34px;height:34px}
@@ -4998,6 +5005,8 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 .intro.ao-alto .intro-painel{left:20px;right:20px;top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 50px);width:auto;min-width:0;min-height:236px;transform:none}
 .intro.ao-alto .intro-titulo{margin-bottom:6px;font-size:30px}
 .intro.ao-alto .intro-prof{min-height:46px;padding:4px 2px;font-size:18px;border-bottom-color:rgba(255,255,255,.3)}
+.intro.ao-alto .intro-etiqueta{height:auto;min-height:40px;max-width:min(calc(100% - 24px),320px);font-size:16px;line-height:1.15;white-space:normal;gap:8px;padding:4px 12px 4px 10px}
+.intro.ao-alto .intro-ico{width:21px;height:21px}
 .intro.ao-alto .intro-sub{margin:0 0 14px;font-size:18px}
 .intro.ao-alto .intro-cta{margin-bottom:6px}
 .intro.ao-alto .intro-barra{left:20px;right:20px;bottom:max(10px,env(safe-area-inset-bottom));gap:6px}
