@@ -1171,6 +1171,9 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
   // ── CENA ─────────────────────────────────────────────────────────────────────
   function criaCena(T, canvas, leve) {
     const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    // sem placa gráfica (o processador faz tudo): começa logo na versão leve, sem sombras de contacto e com menos resolução
+    const gl = r.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info'), semPlaca = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    if (semPlaca) leve = true;
     r.setClearColor(0, 0); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
     r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
     const cena = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, 5, 260), pc = pecas(leve);
@@ -1311,7 +1314,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       return noite;
     }
     const medida = { w: 1, h: 1, alto: false, livre: { x: 0, y: 0, w: 1, h: 1 } };
-    let densidade = Math.min(window.devicePixelRatio || 1, leve ? 1.6 : 2), cadaSombra = 1, nq = 0, cantos = contacto(T, r, leve);
+    let densidade = Math.min(window.devicePixelRatio || 1, semPlaca ? 0.8 : leve ? 1.6 : 2), cadaSombra = 1, nq = 0, cantos = semPlaca ? null : contacto(T, r, leve);
     const poeTamanho = () => { const { w, h } = medida, e = Math.min(densidade, leve ? 0.8 : 1); r.setPixelRatio(densidade); r.setSize(w, h, false); if (cantos) { cantos.mede(w * e, h * e); comum.uCont.value = cantos.tex; } comum.uTela.value = [1 / (w * densidade), 1 / (h * densidade), cantos ? 1 : 0]; };
     return {
       estado,
