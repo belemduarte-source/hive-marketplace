@@ -43,6 +43,7 @@ function filtros(q) {
   if (q.alvara === '1') onde.push(LICENCA);
   if (q.comalvara === '1') onde.push(`COALESCE(alvara, '') <> '' AND NOT alvara_declarado`);
   if (q.tel === '1') onde.push(`COALESCE(phone, '') <> ''`);
+  if (q.email === '1') onde.push(`COALESCE(email, '') <> ''`);
   if (q.site === '1') onde.push(`COALESCE(website, '') <> ''`);
   if (q.gerida === '1') onde.push('created_by IS NOT NULL AND created_by <> 7');
   if (q.dest === '1') onde.push('featured IS TRUE');
@@ -309,7 +310,7 @@ async function recomendar(q, COLS) {
 // ── Rotas (montadas em routes/companies.js) ──
 // Só parâmetros conhecidos chegam à base: um parâmetro inventado fazia um endereço
 // novo, que a CDN não conhece, e com ele mais uma leitura.
-const FILTRO = ['q', 'areas', 'tag', 'pais', 'aval', 'top', 'ver', 'novo', 'alvara', 'comalvara', 'tel', 'site', 'gerida', 'dest', 'semdest', 'ordem', 'lat', 'lng', 'km', 'bbox'];
+const FILTRO = ['q', 'areas', 'tag', 'pais', 'aval', 'top', 'ver', 'novo', 'alvara', 'comalvara', 'tel', 'email', 'site', 'gerida', 'dest', 'semdest', 'ordem', 'lat', 'lng', 'km', 'bbox'];
 const ACEITES = {
   pesquisa: new Set([...FILTRO, 'clat', 'clng', 'por', 'destprimeiro', 'n', 'de', 'ids', 'nif']),
   mapa: new Set([...FILTRO, 'z']),

@@ -305,6 +305,10 @@ test('16. pesquisa no servidor: filtros, texto sem acentos, mapa, contagens e te
   await a.sql("UPDATE companies SET website = 'https://exemplo.pt' WHERE id = 105");
   assert.deepEqual(ids(await pede('pesquisa?tel=1&n=100')), ids(todas).filter(x => x !== 106));
   assert.deepEqual(ids(await pede('pesquisa?site=1&n=100')), [105]);
+  const [{ email }] = await a.sql('SELECT email FROM companies WHERE id = 106');
+  await a.sql("UPDATE companies SET email = '' WHERE id = 106");
+  assert.deepEqual(ids(await pede('pesquisa?email=1&n=100')), ids(todas).filter(x => x !== 106));
+  await a.sql('UPDATE companies SET email = $1 WHERE id = 106', [email]);
   const porNome = (await pede('pesquisa?por=nome&destprimeiro=0&n=100')).itens.map(x => Number(x.id));
   assert.deepEqual(porNome, (await a.sql('SELECT id FROM companies WHERE id = ANY($1::bigint[]) ORDER BY lower(name), id', [porNome])).map(x => Number(x.id)));
   // com um lugar, as de perto vêm antes das de outro país (a 108 está na Alemanha), e nenhuma sai
