@@ -7,8 +7,9 @@ const translations = {
     pfVer30:"Últimos 30 dias: {v} visitas à ficha, {s} cliques no site, {c} contactos", pfMsgs:"Mensagens", pfStats:"Estatísticas", pfDest:"Destacar", recsOrdem:"Por ordem de distância, ficha completa e avaliações", recsCmpN:"Comparar estas empresas", cmpAval:"Avaliações", cmpResp:"Tempo de resposta", cmpDist:"Distância", cmpLocal:"Localidade", cmpAlv:"Alvará ou licença", cmpVerif:"Empresa verificada", cmpSim:"Sim", cmpAtiv:"Atividade", cmpCont:"Contactos", cmpEsp:"Especialidades", cmpMelhor:"Melhor", cmpEmpate:"Estas empresas estão empatadas nos critérios principais. Veja as fichas para os detalhes.", favVazio:"Ainda não guardou nenhuma empresa", favVazioSub:"Toque no coração de uma empresa para a guardar aqui.", estAprov:"Aprovada", estPend:"A aguardar aprovação", estRej:"Rejeitada",
     dpMoreAcoes:"Mais",
     dpMsg:"Mensagem", dpMais:"Mais ações", dpRua:"Vista de rua", dpEdit:"Editar", dpSemAval:"Ainda sem avaliações", dpEscAval:"Escrever avaliação", dpFotos:"Trabalhos feitos", dpEstrelas:"{n} de 5",
-    trustCompanies:"empresas", pqOque:"O que precisa?", pqOquePh:"Serviço ou empresa", pqOndePh:"Cidade ou vila", pqPaises:"Países", arEscolha:"Ou escolha uma área", arTudo:"Tudo em {x}", ccServ:"Serviço", ccServMais:"Juntar serviço", ccServN:"{n} serviços", smMudar:"Mudar a pesquisa",
-    pqRetirar:"Retirar {x}", pqMais:"{x} e mais {n}", pqTodos:"Todos os serviços", colEmpresas:"Empresas", colPerto:"{s} perto de {x}", colPertoSi:"{s} perto de si", colZona:"{n} empresas nesta zona do mapa", colZona1:"1 empresa nesta zona do mapa", colLonge:"Nenhuma nesta zona do mapa. Estas são as mais próximas", colVarias:"Pedir orçamento a várias", colVariasTip:"Um só pedido de orçamento para várias empresas", iniAjuda:"Não sabe quem escolher? Responda a 3 perguntas", favGuardar:"Guardar",
+    iniSub:"Escolha uma área ou pesquise entre {n} empresas.", ordenar:"Ordenar", ordPerto:"Mais perto", ordFicha:"Mais completas", ccComTel:"Com telefone", ccComSite:"Com site", ccVerTel:"Ver telefone", colNoMapa:"{n} empresas no mapa", ccCom:"Com", ccFAlvara:"Alvará", ccFTel:"Telefone", ccFSite:"Site", rfqFrase:"Descreva o trabalho uma vez e peça orçamento a várias empresas.", rfqVarias:"Pedir a várias",
+    pqOque:"O que precisa?", pqOquePh:"Serviço ou empresa", pqOndePh:"Cidade ou vila", pqPaises:"Países", arEscolha:"Ou escolha uma área", arTudo:"Tudo em {x}", ccServ:"Serviço", ccServN:"{n} serviços", smMudar:"Mudar a pesquisa",
+    pqRetirar:"Retirar {x}", pqMais:"{x} e mais {n}", pqTodos:"Todos os serviços", colEmpresas:"Empresas", colPerto:"{s} perto de {x}", colPertoSi:"{s} perto de si", colZona:"{n} empresas nesta zona do mapa", colZona1:"1 empresa nesta zona do mapa", colLonge:"Nenhuma nesta zona do mapa. Estas são as mais próximas", iniAjuda:"Não sabe quem escolher? Responda a 3 perguntas", favGuardar:"Guardar",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Gerir esta ficha',
     gfIntro:'Para gerir esta ficha, prove que tem acesso ao email público da empresa: enviamos-lhe um código de 6 dígitos. Depois a Hivex confirma o pedido e passa a poder editar os dados, responder a avaliações e receber pedidos.',
@@ -649,7 +650,7 @@ const translations = {
     loadingGeneric:"A carregar...",
     statusTitle:"Estado do Registo", statusPrompt:"Introduza o email com que registou a sua empresa para verificar o estado.", statusVerify:"Verificar",
     dpDragClose:"puxe para fechar", dpCloseTitle:"Fechar", dpCallTitle:"Ligar", dpShareTitle:"Partilhar",
-    dpDirectionsTitle:"Como chegar", routeLocating:"A obter a sua localização…", routeNoLocation:"Não foi possível obter a sua localização.", routeError:"Não foi possível calcular a rota.", routeGps:"Iniciar GPS", routeStepsBtn:"Passos", routeArrived:"Chegou ao destino!", navMsgs:"Mensagens", nearMe:"Perto de mim", sortDist:"Distância", sortRating2:"Avaliação", sortName2:"Nome", sheetHint:"Toque em \"Ver lista\" para ver as empresas", refreshing:"A atualizar…", regPortfolio:"Portfólio de trabalhos", regPortfolioPick:"Adicionar fotos…", regPortfolioHint:"Até 6 fotos de obras concluídas. São comprimidas automaticamente e aparecem na ficha da empresa.", regPortfolioMax:"Máximo 6 fotos no portfólio", dpNoEmail:"Esta empresa ainda não tem email registado — contacte por telefone ou pelo site.", navMenu:"Menu", proofCountries:"países", proofSpecialties:"especialidades", dpMoreInfo:"Mais informação",
+    dpDirectionsTitle:"Como chegar", routeLocating:"A obter a sua localização…", routeNoLocation:"Não foi possível obter a sua localização.", routeError:"Não foi possível calcular a rota.", routeGps:"Iniciar GPS", routeStepsBtn:"Passos", routeArrived:"Chegou ao destino!", navMsgs:"Mensagens", nearMe:"Perto de mim", sortDist:"Distância", sortRating2:"Avaliação", sortName2:"Nome", sheetHint:"Toque em \"Ver lista\" para ver as empresas", refreshing:"A atualizar…", regPortfolio:"Portfólio de trabalhos", regPortfolioPick:"Adicionar fotos…", regPortfolioHint:"Até 6 fotos de obras concluídas. São comprimidas automaticamente e aparecem na ficha da empresa.", regPortfolioMax:"Máximo 6 fotos no portfólio", dpNoEmail:"Esta empresa ainda não tem email registado — contacte por telefone ou pelo site.", navMenu:"Menu", proofSpecialties:"especialidades", dpMoreInfo:"Mais informação",
     loginGateTitle:"Inicie sessão para ver os contactos", loginGateDesc:"Crie uma conta gratuita para aceder aos contactos, morada, avaliações e pedir orçamentos.", loginGateBtn:"Entrar / Criar Conta Grátis",
     reviewsHeading:"Avaliações", reviewFormTitle:"A sua avaliação", reviewPh:"Partilhe a sua experiência com esta empresa...", reviewSubmit:"Publicar Avaliação", reviewWrite:"+ Escrever Avaliação",
     closeBtn:"Fechar",
@@ -863,7 +864,7 @@ const translations = {
     helpVisionTitle:'Visão', helpVisionDesc:'Ser a plataforma de referência em Portugal para ligar empresas e profissionais, promovendo crescimento económico e criando oportunidades para todos.',
     navLogin:'Entrar / Registar', navHelp:'Ajuda',
     introProjeto:'Projeto', introFundacoes:'Fundações', introEstrutura:'Estrutura', introCobertura:'Cobertura', introInstalacoes:'Instalações', introJanelas:'Janelas', introAcabamentos:'Acabamentos', introExterior:'Exterior', introFim:'Da planta às chaves', introSub:'Encontre na Hivex quem faz cada parte da sua obra.', introCta:'Encontrar profissionais', introSaltar:'Saltar', introPausa:'Parar a animação', introContinuar:'Continuar a animação', introFases:'Fases da obra', introAria:'A casa a ser construída', introRever:'Ver a casa a ser construída',
-    welcomeExplore:'Explorar o mapa', authOneDoorSub:"Entre ou crie conta em segundos — sem palavras-passe.", authSendCode:"Receber código por email", authSendNote:"Enviamos um código de 6 dígitos. Se ainda não tem conta, é criada na hora.", authUsePassword:"Prefiro entrar com palavra-passe", authUseCode:"Entrar com código por email", authCodeSentTo:"Enviámos um código de 6 dígitos para", authNoCode:"Não recebeu? Veja o spam ou", authResend:"reenviar", authChangeEmail:"mudar email", authNameAsk:"Conta criada! Como gostaria de ser tratado?", authContinue:"Continuar", authOwnerHint:"Tem uma empresa?", authOwnerCta:"Registe-a ou reclame a sua ficha →", authEmailInvalid:"Indique um email válido.", authCodeResent:"Enviámos um novo código.", claimTargetLbl:"Enviaremos o código para", claimGuestNote:"Não precisa de criar conta: ao confirmar o código, entra na Hivex com este email e a ficha fica sua.", claimNoEmailMsg:"Esta ficha não tem email público. Escreva-nos para geral.hivex@gmail.com e tratamos do pedido.", claimNoAccess:"Não tem acesso a este email? Escreva-nos para <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"A sua empresa na Hivex", cfIntro:"Muitas empresas já estão no mapa. Procure a sua — se já existir, basta reclamá-la, sem preencher nada.", cfPh:"Nome ou NIF da empresa", cfNotFound:"Não encontro a minha empresa — registar nova →", cfNoResults:"Nenhuma empresa encontrada com esse nome.", cfClaimBtn:"É a minha — reclamar", cfAlreadyOwned:"Já tem gestor", cfEdit:"Editar a minha ficha", regDupClaim:"Esta empresa já está na Hivex — reclame a ficha existente.", welcomeOwnerCta:"Apareça no mapa — registe ou reclame a sua ficha →", listShowMore:'Mostrar mais empresas', listShownOf:'{a} de {b}', aboutTitle:'Sobre', aboutAutoNote:'Resumo automático, com base nos dados públicos da empresa.', claimIncomplete:'Esta ficha está incompleta. É a sua empresa? Reclame-a e acrescente descrição, logótipo e fotos.', contactReviewNote:'Cerca de uma semana depois, poderemos enviar-lhe um único email a pedir que avalie esta empresa.', reviewLoginNeeded:'Inicie sessão para escrever uma avaliação.', welcomeTrustMod:"Alvará ou licença à vista na ficha", welcomeTrustEu:"Pedir orçamentos é grátis",
+    welcomeExplore:'Explorar o mapa', authOneDoorSub:"Entre ou crie conta em segundos — sem palavras-passe.", authSendCode:"Receber código por email", authSendNote:"Enviamos um código de 6 dígitos. Se ainda não tem conta, é criada na hora.", authUsePassword:"Prefiro entrar com palavra-passe", authUseCode:"Entrar com código por email", authCodeSentTo:"Enviámos um código de 6 dígitos para", authNoCode:"Não recebeu? Veja o spam ou", authResend:"reenviar", authChangeEmail:"mudar email", authNameAsk:"Conta criada! Como gostaria de ser tratado?", authContinue:"Continuar", authOwnerHint:"Tem uma empresa?", authOwnerCta:"Registe-a ou reclame a sua ficha →", authEmailInvalid:"Indique um email válido.", authCodeResent:"Enviámos um novo código.", claimTargetLbl:"Enviaremos o código para", claimGuestNote:"Não precisa de criar conta: ao confirmar o código, entra na Hivex com este email e a ficha fica sua.", claimNoEmailMsg:"Esta ficha não tem email público. Escreva-nos para geral.hivex@gmail.com e tratamos do pedido.", claimNoAccess:"Não tem acesso a este email? Escreva-nos para <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"A sua empresa na Hivex", cfIntro:"Muitas empresas já estão no mapa. Procure a sua — se já existir, basta reclamá-la, sem preencher nada.", cfPh:"Nome ou NIF da empresa", cfNotFound:"Não encontro a minha empresa — registar nova →", cfNoResults:"Nenhuma empresa encontrada com esse nome.", cfClaimBtn:"É a minha — reclamar", cfAlreadyOwned:"Já tem gestor", cfEdit:"Editar a minha ficha", regDupClaim:"Esta empresa já está na Hivex — reclame a ficha existente.", welcomeOwnerCta:"Apareça no mapa — registe ou reclame a sua ficha →", listShowMore:'Mostrar mais empresas', listShownOf:'{a} de {b}', aboutTitle:'Sobre', aboutAutoNote:'Resumo automático, com base nos dados públicos da empresa.', claimIncomplete:'Esta ficha está incompleta. É a sua empresa? Reclame-a e acrescente descrição, logótipo e fotos.', contactReviewNote:'Cerca de uma semana depois, poderemos enviar-lhe um único email a pedir que avalie esta empresa.', reviewLoginNeeded:'Inicie sessão para escrever uma avaliação.', welcomeTrustEu:"Pedir orçamentos é grátis",
     themeToDark:'Escuro', themeToLight:'Claro', themeModeDark:'Modo escuro', themeModeLight:'Modo claro',
     navFavourites:'Favoritos', navFaq:'FAQ', navPrivacy:'Privacidade', avatarLogout:'Terminar Sessão', avatarFaqHelp:'FAQ & Ajuda',
     lpHeroRegisterCta:'Criar conta grátis', lpHeroRegisterHint:'Peça orçamentos, guarde favoritos e registe a sua empresa.',
@@ -1056,8 +1057,9 @@ const translations = {
     pfVer30:"Last 30 days: {v} page views, {s} website clicks, {c} contacts", pfMsgs:"Messages", pfStats:"Statistics", pfDest:"Feature", recsOrdem:"Ranked by distance, complete listing and reviews", recsCmpN:"Compare these companies", cmpAval:"Reviews", cmpResp:"Response time", cmpDist:"Distance", cmpLocal:"Town", cmpAlv:"Licence", cmpVerif:"Verified company", cmpSim:"Yes", cmpAtiv:"Trade", cmpCont:"Contact", cmpEsp:"Specialties", cmpMelhor:"Best", cmpEmpate:"These companies are level on the main criteria. Open each listing for the details.", favVazio:"You have not saved any companies yet", favVazioSub:"Tap the heart on a company to save it here.", estAprov:"Approved", estPend:"Awaiting approval", estRej:"Rejected",
     dpMoreAcoes:"More",
     dpMsg:"Message", dpMais:"More actions", dpRua:"Street View", dpEdit:"Edit", dpSemAval:"No reviews yet", dpEscAval:"Write a review", dpFotos:"Past work", dpEstrelas:"{n} of 5",
-    trustCompanies:"companies", pqOque:"What do you need?", pqOquePh:"Service or company", pqOndePh:"Town or city", pqPaises:"Countries", arEscolha:"Or pick a category", arTudo:"Everything in {x}", ccServ:"Service", ccServMais:"Add a service", ccServN:"{n} services", smMudar:"Change search",
-    pqRetirar:"Remove {x}", pqMais:"{x} and {n} more", pqTodos:"All services", colEmpresas:"Companies", colPerto:"{s} near {x}", colPertoSi:"{s} near you", colZona:"{n} companies in this map area", colZona1:"1 company in this map area", colLonge:"None in this map area. These are the closest", colVarias:"Ask several for a quote", colVariasTip:"One quote request to several companies", iniAjuda:"Not sure who to choose? Answer 3 questions", favGuardar:"Save",
+    iniSub:"Pick a category or search {n} companies.", ordenar:"Sort", ordPerto:"Nearest", ordFicha:"Most complete", ccComTel:"With phone", ccComSite:"With website", ccVerTel:"Show phone", colNoMapa:"{n} companies on the map", ccCom:"With", ccFAlvara:"Licence", ccFTel:"Phone", ccFSite:"Website", rfqFrase:"Describe the job once and ask several companies for a quote.", rfqVarias:"Ask several",
+    pqOque:"What do you need?", pqOquePh:"Service or company", pqOndePh:"Town or city", pqPaises:"Countries", arEscolha:"Or pick a category", arTudo:"Everything in {x}", ccServ:"Service", ccServN:"{n} services", smMudar:"Change search",
+    pqRetirar:"Remove {x}", pqMais:"{x} and {n} more", pqTodos:"All services", colEmpresas:"Companies", colPerto:"{s} near {x}", colPertoSi:"{s} near you", colZona:"{n} companies in this map area", colZona1:"1 company in this map area", colLonge:"None in this map area. These are the closest", iniAjuda:"Not sure who to choose? Answer 3 questions", favGuardar:"Save",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Manage this listing',
     gfIntro:'To manage this listing, show that you can access the company’s public email: we’ll send it a 6-digit code. Hivex then confirms the request and you can edit the details, reply to reviews and receive requests.',
@@ -1698,7 +1700,7 @@ const translations = {
     loadingGeneric:"Loading...",
     statusTitle:"Registration Status", statusPrompt:"Enter the email you registered your company with to check its status.", statusVerify:"Check",
     dpDragClose:"pull to close", dpCloseTitle:"Close", dpCallTitle:"Call", dpShareTitle:"Share",
-    dpDirectionsTitle:"Directions", routeLocating:"Getting your location…", routeNoLocation:"Could not get your location.", routeError:"Could not calculate the route.", routeGps:"Start GPS", routeStepsBtn:"Steps", routeArrived:"You have arrived!", navMsgs:"Messages", nearMe:"Near me", sortDist:"Distance", sortRating2:"Rating", sortName2:"Name", sheetHint:"Tap \"View list\" to see the companies", refreshing:"Refreshing…", regPortfolio:"Work portfolio", regPortfolioPick:"Add photos…", regPortfolioHint:"Up to 6 photos of completed work. Automatically compressed; shown on the company page.", regPortfolioMax:"Maximum 6 portfolio photos", dpNoEmail:"This company has no registered email yet — contact them by phone or via their website.", navMenu:"Menu", proofCountries:"countries", proofSpecialties:"specialties", dpMoreInfo:"Additional information",
+    dpDirectionsTitle:"Directions", routeLocating:"Getting your location…", routeNoLocation:"Could not get your location.", routeError:"Could not calculate the route.", routeGps:"Start GPS", routeStepsBtn:"Steps", routeArrived:"You have arrived!", navMsgs:"Messages", nearMe:"Near me", sortDist:"Distance", sortRating2:"Rating", sortName2:"Name", sheetHint:"Tap \"View list\" to see the companies", refreshing:"Refreshing…", regPortfolio:"Work portfolio", regPortfolioPick:"Add photos…", regPortfolioHint:"Up to 6 photos of completed work. Automatically compressed; shown on the company page.", regPortfolioMax:"Maximum 6 portfolio photos", dpNoEmail:"This company has no registered email yet — contact them by phone or via their website.", navMenu:"Menu", proofSpecialties:"specialties", dpMoreInfo:"Additional information",
     loginGateTitle:"Sign in to view contacts", loginGateDesc:"Create a free account to access contacts, address, reviews and request quotes.", loginGateBtn:"Sign in / Create free account",
     reviewsHeading:"Reviews", reviewFormTitle:"Your review", reviewPh:"Share your experience with this company...", reviewSubmit:"Publish Review", reviewWrite:"+ Write Review",
     closeBtn:"Close",
@@ -1913,7 +1915,7 @@ const translations = {
     helpVisionTitle:'Vision', helpVisionDesc:'To be the reference platform in Portugal for connecting companies and professionals, promoting economic growth and creating opportunities for all.',
     navLogin:'Login / Sign up', navHelp:'Help',
     introProjeto:'Design', introFundacoes:'Foundations', introEstrutura:'Structure', introCobertura:'Roof', introInstalacoes:'Installations', introJanelas:'Windows', introAcabamentos:'Finishes', introExterior:'Outdoors', introFim:'From the plans to the keys', introSub:'Find the right people on Hivex for every part of your build.', introCta:'Find professionals', introSaltar:'Skip', introPausa:'Pause the animation', introContinuar:'Resume the animation', introFases:'Building stages', introAria:'A house being built', introRever:'Watch the house being built',
-    welcomeExplore:'Explore the map', authOneDoorSub:"Sign in or create an account in seconds — no passwords.", authSendCode:"Email me a code", authSendNote:"We'll send a 6-digit code. If you don't have an account yet, it's created on the spot.", authUsePassword:"I'd rather sign in with a password", authUseCode:"Sign in with an email code", authCodeSentTo:"We sent a 6-digit code to", authNoCode:"Didn't get it? Check spam or", authResend:"resend", authChangeEmail:"change email", authNameAsk:"Account created! What should we call you?", authContinue:"Continue", authOwnerHint:"Own a business?", authOwnerCta:"Register it or claim your listing →", authEmailInvalid:"Enter a valid email.", authCodeResent:"We sent you a new code.", claimTargetLbl:"We'll send the code to", claimGuestNote:"No account needed: once you confirm the code, you're signed in to Hivex with this email and the listing is yours.", claimNoEmailMsg:"This listing has no public email. Write to geral.hivex@gmail.com and we will handle it.", claimNoAccess:"No access to this email? Write to <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Your business on Hivex", cfIntro:"Many businesses are already on the map. Search for yours — if it's there, just claim it, no forms.", cfPh:"Business name or tax ID (NIF)", cfNotFound:"I can't find my business — register a new one →", cfNoResults:"No business found with that name.", cfClaimBtn:"It's mine — claim it", cfAlreadyOwned:"Already managed", cfEdit:"Edit my listing", regDupClaim:"This business is already on Hivex — claim the existing listing.", welcomeOwnerCta:"Get on the map — register or claim your listing →", listShowMore:'Show more companies', listShownOf:'{a} of {b}', aboutTitle:'About', aboutAutoNote:"Automatic summary based on the company's public data.", claimIncomplete:'This listing is incomplete. Is it your business? Claim it and add a description, logo and photos.', contactReviewNote:'About a week later, we may send you a single email asking you to review this company.', reviewLoginNeeded:'Log in to write a review.', welcomeTrustMod:"Licence number shown on the listing", welcomeTrustEu:"Requesting quotes is free",
+    welcomeExplore:'Explore the map', authOneDoorSub:"Sign in or create an account in seconds — no passwords.", authSendCode:"Email me a code", authSendNote:"We'll send a 6-digit code. If you don't have an account yet, it's created on the spot.", authUsePassword:"I'd rather sign in with a password", authUseCode:"Sign in with an email code", authCodeSentTo:"We sent a 6-digit code to", authNoCode:"Didn't get it? Check spam or", authResend:"resend", authChangeEmail:"change email", authNameAsk:"Account created! What should we call you?", authContinue:"Continue", authOwnerHint:"Own a business?", authOwnerCta:"Register it or claim your listing →", authEmailInvalid:"Enter a valid email.", authCodeResent:"We sent you a new code.", claimTargetLbl:"We'll send the code to", claimGuestNote:"No account needed: once you confirm the code, you're signed in to Hivex with this email and the listing is yours.", claimNoEmailMsg:"This listing has no public email. Write to geral.hivex@gmail.com and we will handle it.", claimNoAccess:"No access to this email? Write to <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Your business on Hivex", cfIntro:"Many businesses are already on the map. Search for yours — if it's there, just claim it, no forms.", cfPh:"Business name or tax ID (NIF)", cfNotFound:"I can't find my business — register a new one →", cfNoResults:"No business found with that name.", cfClaimBtn:"It's mine — claim it", cfAlreadyOwned:"Already managed", cfEdit:"Edit my listing", regDupClaim:"This business is already on Hivex — claim the existing listing.", welcomeOwnerCta:"Get on the map — register or claim your listing →", listShowMore:'Show more companies', listShownOf:'{a} of {b}', aboutTitle:'About', aboutAutoNote:"Automatic summary based on the company's public data.", claimIncomplete:'This listing is incomplete. Is it your business? Claim it and add a description, logo and photos.', contactReviewNote:'About a week later, we may send you a single email asking you to review this company.', reviewLoginNeeded:'Log in to write a review.', welcomeTrustEu:"Requesting quotes is free",
     themeToDark:'Dark', themeToLight:'Light', themeModeDark:'Dark mode', themeModeLight:'Light mode',
     navFavourites:'Favourites', navFaq:'FAQ', navPrivacy:'Privacy', avatarLogout:'Sign out', avatarFaqHelp:'FAQ & Help',
     lpHeroRegisterCta:'Create free account', lpHeroRegisterHint:'Request quotes, save favourites and register your company.',
@@ -2096,8 +2098,9 @@ const translations = {
     pfVer30:"30 derniers jours : {v} vues, {s} clics vers le site, {c} contacts", pfMsgs:"Messages", pfStats:"Statistiques", pfDest:"Mettre en avant", recsOrdem:"Classées par distance, fiche complète et avis", recsCmpN:"Comparer ces entreprises", cmpAval:"Avis", cmpResp:"Temps de réponse", cmpDist:"Distance", cmpLocal:"Localité", cmpAlv:"Licence", cmpVerif:"Entreprise vérifiée", cmpSim:"Oui", cmpAtiv:"Activité", cmpCont:"Contact", cmpEsp:"Spécialités", cmpMelhor:"Meilleur", cmpEmpate:"Ces entreprises sont à égalité sur les critères principaux. Consultez les fiches pour plus de détails.", favVazio:"Vous n’avez encore enregistré aucune entreprise", favVazioSub:"Touchez le cœur d’une entreprise pour l’enregistrer ici.", estAprov:"Approuvée", estPend:"En attente d’approbation", estRej:"Refusée",
     dpMoreAcoes:"Plus",
     dpMsg:"Message", dpMais:"Plus d’actions", dpRua:"Vue de la rue", dpEdit:"Modifier", dpSemAval:"Pas encore d’avis", dpEscAval:"Écrire un avis", dpFotos:"Réalisations", dpEstrelas:"{n} sur 5",
-    trustCompanies:"entreprises", pqOque:"De quoi avez-vous besoin ?", pqOquePh:"Service ou entreprise", pqOndePh:"Ville ou village", pqPaises:"Pays", arEscolha:"Ou choisissez un domaine", arTudo:"Tout dans {x}", ccServ:"Service", ccServMais:"Ajouter un service", ccServN:"{n} services", smMudar:"Modifier la recherche",
-    pqRetirar:"Retirer {x}", pqMais:"{x} et {n} autres", pqTodos:"Tous les services", colEmpresas:"Entreprises", colPerto:"{s} près de {x}", colPertoSi:"{s} près de vous", colZona:"{n} entreprises dans cette zone de la carte", colZona1:"1 entreprise dans cette zone de la carte", colLonge:"Aucune dans cette zone. Voici les plus proches", colVarias:"Devis à plusieurs", colVariasTip:"Une seule demande de devis à plusieurs entreprises", iniAjuda:"Vous hésitez ? Répondez à 3 questions", favGuardar:"Enregistrer",
+    iniSub:"Choisissez un domaine ou cherchez parmi {n} entreprises.", ordenar:"Trier", ordPerto:"Plus proches", ordFicha:"Plus complètes", ccComTel:"Avec téléphone", ccComSite:"Avec site", ccVerTel:"Voir le numéro", colNoMapa:"{n} entreprises sur la carte", ccCom:"Avec", ccFAlvara:"Licence", ccFTel:"Téléphone", ccFSite:"Site", rfqFrase:"Décrivez les travaux une seule fois et demandez un devis à plusieurs entreprises.", rfqVarias:"Demander à plusieurs",
+    pqOque:"De quoi avez-vous besoin ?", pqOquePh:"Service ou entreprise", pqOndePh:"Ville ou village", pqPaises:"Pays", arEscolha:"Ou choisissez un domaine", arTudo:"Tout dans {x}", ccServ:"Service", ccServN:"{n} services", smMudar:"Modifier la recherche",
+    pqRetirar:"Retirer {x}", pqMais:"{x} et {n} autres", pqTodos:"Tous les services", colEmpresas:"Entreprises", colPerto:"{s} près de {x}", colPertoSi:"{s} près de vous", colZona:"{n} entreprises dans cette zone de la carte", colZona1:"1 entreprise dans cette zone de la carte", colLonge:"Aucune dans cette zone. Voici les plus proches", iniAjuda:"Vous hésitez ? Répondez à 3 questions", favGuardar:"Enregistrer",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Gérer cette fiche',
     gfIntro:'Pour gérer cette fiche, prouvez que vous avez accès à l’e-mail public de l’entreprise : nous y envoyons un code à 6 chiffres. Hivex confirme ensuite la demande et vous pourrez modifier les données, répondre aux avis et recevoir des demandes.',
@@ -2738,7 +2741,7 @@ const translations = {
     loadingGeneric:"Chargement...",
     statusTitle:"Statut de l'inscription", statusPrompt:"Saisissez l'e-mail utilisé pour enregistrer votre entreprise afin de vérifier le statut.", statusVerify:"Vérifier",
     dpDragClose:"tirer pour fermer", dpCloseTitle:"Fermer", dpCallTitle:"Appeler", dpShareTitle:"Partager",
-    dpDirectionsTitle:"Itinéraire", routeLocating:"Localisation en cours…", routeNoLocation:"Impossible d'obtenir votre position.", routeError:"Impossible de calculer l'itinéraire.", routeGps:"Démarrer GPS", routeStepsBtn:"Étapes", routeArrived:"Vous êtes arrivé !", navMsgs:"Messages", nearMe:"Près de moi", sortDist:"Distance", sortRating2:"Note", sortName2:"Nom", sheetHint:"Touchez \"Voir la liste\" pour voir les entreprises", refreshing:"Actualisation…", regPortfolio:"Portfolio de travaux", regPortfolioPick:"Ajouter des photos…", regPortfolioHint:"Jusqu à 6 photos de travaux terminés. Compressées automatiquement ; affichées sur la fiche.", regPortfolioMax:"Maximum 6 photos", dpNoEmail:"Cette entreprise n a pas encore d email enregistré — contactez-la par téléphone ou via son site.", navMenu:"Menu", proofCountries:"pays", proofSpecialties:"spécialités", dpMoreInfo:"Plus d'informations",
+    dpDirectionsTitle:"Itinéraire", routeLocating:"Localisation en cours…", routeNoLocation:"Impossible d'obtenir votre position.", routeError:"Impossible de calculer l'itinéraire.", routeGps:"Démarrer GPS", routeStepsBtn:"Étapes", routeArrived:"Vous êtes arrivé !", navMsgs:"Messages", nearMe:"Près de moi", sortDist:"Distance", sortRating2:"Note", sortName2:"Nom", sheetHint:"Touchez \"Voir la liste\" pour voir les entreprises", refreshing:"Actualisation…", regPortfolio:"Portfolio de travaux", regPortfolioPick:"Ajouter des photos…", regPortfolioHint:"Jusqu à 6 photos de travaux terminés. Compressées automatiquement ; affichées sur la fiche.", regPortfolioMax:"Maximum 6 photos", dpNoEmail:"Cette entreprise n a pas encore d email enregistré — contactez-la par téléphone ou via son site.", navMenu:"Menu", proofSpecialties:"spécialités", dpMoreInfo:"Plus d'informations",
     loginGateTitle:"Connectez-vous pour voir les contacts", loginGateDesc:"Créez un compte gratuit pour accéder aux contacts, à l'adresse, aux avis et demander des devis.", loginGateBtn:"Se connecter / Créer un compte gratuit",
     reviewsHeading:"Avis", reviewFormTitle:"Votre avis", reviewPh:"Partagez votre expérience avec cette entreprise...", reviewSubmit:"Publier l'avis", reviewWrite:"+ Écrire un avis",
     closeBtn:"Fermer",
@@ -2956,7 +2959,7 @@ const translations = {
     helpVisionTitle:'Vision', helpVisionDesc:'Être la plateforme de référence au Portugal pour connecter entreprises et professionnels, en favorisant la croissance économique et en créant des opportunités pour tous.',
     navLogin:'Connexion / Inscription', navHelp:'Aide',
     introProjeto:'Projet', introFundacoes:'Fondations', introEstrutura:'Structure', introCobertura:'Toiture', introInstalacoes:'Installations', introJanelas:'Fenêtres', introAcabamentos:'Finitions', introExterior:'Extérieur', introFim:'Du plan à la remise des clés', introSub:'Trouvez sur Hivex les bons professionnels pour chaque étape de vos travaux.', introCta:'Trouver des professionnels', introSaltar:'Passer', introPausa:'Mettre l’animation en pause', introContinuar:'Reprendre l’animation', introFases:'Étapes du chantier', introAria:'Une maison en construction', introRever:'Voir la maison se construire',
-    welcomeExplore:'Explorer la carte', authOneDoorSub:"Connectez-vous ou créez un compte en quelques secondes — sans mot de passe.", authSendCode:"Recevoir un code par e-mail", authSendNote:"Nous envoyons un code à 6 chiffres. Si vous n'avez pas encore de compte, il est créé aussitôt.", authUsePassword:"Je préfère me connecter avec un mot de passe", authUseCode:"Se connecter avec un code par e-mail", authCodeSentTo:"Nous avons envoyé un code à 6 chiffres à", authNoCode:"Rien reçu ? Vérifiez les spams ou", authResend:"renvoyer", authChangeEmail:"changer d'e-mail", authNameAsk:"Compte créé ! Comment souhaitez-vous être appelé ?", authContinue:"Continuer", authOwnerHint:"Vous avez une entreprise ?", authOwnerCta:"Inscrivez-la ou revendiquez votre fiche →", authEmailInvalid:"Indiquez un e-mail valide.", authCodeResent:"Nous vous avons envoyé un nouveau code.", claimTargetLbl:"Nous enverrons le code à", claimGuestNote:"Pas besoin de créer de compte : en confirmant le code, vous êtes connecté à Hivex avec cet e-mail et la fiche est à vous.", claimNoEmailMsg:"Cette fiche n'a pas d'e-mail public. Écrivez-nous à geral.hivex@gmail.com et nous nous en occupons.", claimNoAccess:"Pas d'accès à cet e-mail ? Écrivez-nous à <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Votre entreprise sur Hivex", cfIntro:"Beaucoup d'entreprises sont déjà sur la carte. Cherchez la vôtre — si elle existe, il suffit de la revendiquer.", cfPh:"Nom ou NIF de l'entreprise", cfNotFound:"Je ne trouve pas mon entreprise — en inscrire une nouvelle →", cfNoResults:"Aucune entreprise trouvée avec ce nom.", cfClaimBtn:"C'est la mienne — revendiquer", cfAlreadyOwned:"Déjà gérée", cfEdit:"Modifier ma fiche", regDupClaim:"Cette entreprise est déjà sur Hivex — revendiquez la fiche existante.", welcomeOwnerCta:"Apparaissez sur la carte — inscrivez ou revendiquez votre fiche →", listShowMore:"Afficher plus d'entreprises", listShownOf:'{a} sur {b}', aboutTitle:'À propos', aboutAutoNote:"Résumé automatique basé sur les données publiques de l'entreprise.", claimIncomplete:"Cette fiche est incomplète. C'est votre entreprise ? Revendiquez-la et ajoutez une description, un logo et des photos.", contactReviewNote:"Environ une semaine plus tard, nous pourrons vous envoyer un seul e-mail pour vous demander d'évaluer cette entreprise.", reviewLoginNeeded:'Connectez-vous pour écrire un avis.', welcomeTrustMod:"Licence affichée sur la fiche", welcomeTrustEu:"Demander un devis est gratuit",
+    welcomeExplore:'Explorer la carte', authOneDoorSub:"Connectez-vous ou créez un compte en quelques secondes — sans mot de passe.", authSendCode:"Recevoir un code par e-mail", authSendNote:"Nous envoyons un code à 6 chiffres. Si vous n'avez pas encore de compte, il est créé aussitôt.", authUsePassword:"Je préfère me connecter avec un mot de passe", authUseCode:"Se connecter avec un code par e-mail", authCodeSentTo:"Nous avons envoyé un code à 6 chiffres à", authNoCode:"Rien reçu ? Vérifiez les spams ou", authResend:"renvoyer", authChangeEmail:"changer d'e-mail", authNameAsk:"Compte créé ! Comment souhaitez-vous être appelé ?", authContinue:"Continuer", authOwnerHint:"Vous avez une entreprise ?", authOwnerCta:"Inscrivez-la ou revendiquez votre fiche →", authEmailInvalid:"Indiquez un e-mail valide.", authCodeResent:"Nous vous avons envoyé un nouveau code.", claimTargetLbl:"Nous enverrons le code à", claimGuestNote:"Pas besoin de créer de compte : en confirmant le code, vous êtes connecté à Hivex avec cet e-mail et la fiche est à vous.", claimNoEmailMsg:"Cette fiche n'a pas d'e-mail public. Écrivez-nous à geral.hivex@gmail.com et nous nous en occupons.", claimNoAccess:"Pas d'accès à cet e-mail ? Écrivez-nous à <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Votre entreprise sur Hivex", cfIntro:"Beaucoup d'entreprises sont déjà sur la carte. Cherchez la vôtre — si elle existe, il suffit de la revendiquer.", cfPh:"Nom ou NIF de l'entreprise", cfNotFound:"Je ne trouve pas mon entreprise — en inscrire une nouvelle →", cfNoResults:"Aucune entreprise trouvée avec ce nom.", cfClaimBtn:"C'est la mienne — revendiquer", cfAlreadyOwned:"Déjà gérée", cfEdit:"Modifier ma fiche", regDupClaim:"Cette entreprise est déjà sur Hivex — revendiquez la fiche existante.", welcomeOwnerCta:"Apparaissez sur la carte — inscrivez ou revendiquez votre fiche →", listShowMore:"Afficher plus d'entreprises", listShownOf:'{a} sur {b}', aboutTitle:'À propos', aboutAutoNote:"Résumé automatique basé sur les données publiques de l'entreprise.", claimIncomplete:"Cette fiche est incomplète. C'est votre entreprise ? Revendiquez-la et ajoutez une description, un logo et des photos.", contactReviewNote:"Environ une semaine plus tard, nous pourrons vous envoyer un seul e-mail pour vous demander d'évaluer cette entreprise.", reviewLoginNeeded:'Connectez-vous pour écrire un avis.', welcomeTrustEu:"Demander un devis est gratuit",
     themeToDark:'Sombre', themeToLight:'Clair', themeModeDark:'Mode sombre', themeModeLight:'Mode clair',
     navFavourites:'Favoris', navFaq:'FAQ', navPrivacy:'Confidentialité', avatarLogout:'Se déconnecter', avatarFaqHelp:'FAQ & Aide',
     lpHeroRegisterCta:'Créer un compte gratuit', lpHeroRegisterHint:"Demandez des devis, enregistrez des favoris et inscrivez votre entreprise.",
@@ -3140,8 +3143,9 @@ const translations = {
     pfVer30:"Últimos 30 días: {v} visitas a la ficha, {s} clics en la web, {c} contactos", pfMsgs:"Mensajes", pfStats:"Estadísticas", pfDest:"Destacar", recsOrdem:"Por orden de distancia, ficha completa y valoraciones", recsCmpN:"Comparar estas empresas", cmpAval:"Valoraciones", cmpResp:"Tiempo de respuesta", cmpDist:"Distancia", cmpLocal:"Localidad", cmpAlv:"Licencia", cmpVerif:"Empresa verificada", cmpSim:"Sí", cmpAtiv:"Actividad", cmpCont:"Contacto", cmpEsp:"Especialidades", cmpMelhor:"Mejor", cmpEmpate:"Estas empresas están empatadas en los criterios principales. Consulte las fichas para más detalles.", favVazio:"Aún no ha guardado ninguna empresa", favVazioSub:"Toque el corazón de una empresa para guardarla aquí.", estAprov:"Aprobada", estPend:"Pendiente de aprobación", estRej:"Rechazada",
     dpMoreAcoes:"Más",
     dpMsg:"Mensaje", dpMais:"Más acciones", dpRua:"Vista de calle", dpEdit:"Editar", dpSemAval:"Aún sin valoraciones", dpEscAval:"Escribir valoración", dpFotos:"Trabajos realizados", dpEstrelas:"{n} de 5",
-    trustCompanies:"empresas", pqOque:"¿Qué necesita?", pqOquePh:"Servicio o empresa", pqOndePh:"Ciudad o pueblo", pqPaises:"Países", arEscolha:"O elija un área", arTudo:"Todo en {x}", ccServ:"Servicio", ccServMais:"Añadir servicio", ccServN:"{n} servicios", smMudar:"Cambiar la búsqueda",
-    pqRetirar:"Quitar {x}", pqMais:"{x} y {n} más", pqTodos:"Todos los servicios", colEmpresas:"Empresas", colPerto:"{s} cerca de {x}", colPertoSi:"{s} cerca de usted", colZona:"{n} empresas en esta zona del mapa", colZona1:"1 empresa en esta zona del mapa", colLonge:"Ninguna en esta zona. Estas son las más cercanas", colVarias:"Pedir presupuesto a varias", colVariasTip:"Una sola solicitud de presupuesto a varias empresas", iniAjuda:"¿No sabe a quién elegir? Responda a 3 preguntas", favGuardar:"Guardar",
+    iniSub:"Elija un área o busque entre {n} empresas.", ordenar:"Ordenar", ordPerto:"Más cercanas", ordFicha:"Más completas", ccComTel:"Con teléfono", ccComSite:"Con web", ccVerTel:"Ver teléfono", colNoMapa:"{n} empresas en el mapa", ccCom:"Con", ccFAlvara:"Licencia", ccFTel:"Teléfono", ccFSite:"Web", rfqFrase:"Describa el trabajo una vez y pida presupuesto a varias empresas.", rfqVarias:"Pedir a varias",
+    pqOque:"¿Qué necesita?", pqOquePh:"Servicio o empresa", pqOndePh:"Ciudad o pueblo", pqPaises:"Países", arEscolha:"O elija un área", arTudo:"Todo en {x}", ccServ:"Servicio", ccServN:"{n} servicios", smMudar:"Cambiar la búsqueda",
+    pqRetirar:"Quitar {x}", pqMais:"{x} y {n} más", pqTodos:"Todos los servicios", colEmpresas:"Empresas", colPerto:"{s} cerca de {x}", colPertoSi:"{s} cerca de usted", colZona:"{n} empresas en esta zona del mapa", colZona1:"1 empresa en esta zona del mapa", colLonge:"Ninguna en esta zona. Estas son las más cercanas", iniAjuda:"¿No sabe a quién elegir? Responda a 3 preguntas", favGuardar:"Guardar",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Gestionar esta ficha',
     gfIntro:'Para gestionar esta ficha, demuestre que tiene acceso al email público de la empresa: le enviamos un código de 6 dígitos. Después Hivex confirma la solicitud y podrá editar los datos, responder a reseñas y recibir solicitudes.',
@@ -3782,7 +3786,7 @@ const translations = {
     loadingGeneric:"Cargando...",
     statusTitle:"Estado del registro", statusPrompt:"Introduce el correo con el que registraste tu empresa para verificar el estado.", statusVerify:"Verificar",
     dpDragClose:"desliza para cerrar", dpCloseTitle:"Cerrar", dpCallTitle:"Llamar", dpShareTitle:"Compartir",
-    dpDirectionsTitle:"Cómo llegar", routeLocating:"Obteniendo su ubicación…", routeNoLocation:"No se pudo obtener su ubicación.", routeError:"No se pudo calcular la ruta.", routeGps:"Iniciar GPS", routeStepsBtn:"Pasos", routeArrived:"¡Ha llegado a su destino!", navMsgs:"Mensajes", nearMe:"Cerca de mí", sortDist:"Distancia", sortRating2:"Valoración", sortName2:"Nombre", sheetHint:"Toque \"Ver lista\" para ver las empresas", refreshing:"Actualizando…", regPortfolio:"Portafolio de trabajos", regPortfolioPick:"Añadir fotos…", regPortfolioHint:"Hasta 6 fotos de obras terminadas. Se comprimen automáticamente y aparecen en la ficha.", regPortfolioMax:"Máximo 6 fotos", dpNoEmail:"Esta empresa aún no tiene email registrado — contacte por teléfono o por su web.", navMenu:"Menú", proofCountries:"países", proofSpecialties:"especialidades", dpMoreInfo:"Más información",
+    dpDirectionsTitle:"Cómo llegar", routeLocating:"Obteniendo su ubicación…", routeNoLocation:"No se pudo obtener su ubicación.", routeError:"No se pudo calcular la ruta.", routeGps:"Iniciar GPS", routeStepsBtn:"Pasos", routeArrived:"¡Ha llegado a su destino!", navMsgs:"Mensajes", nearMe:"Cerca de mí", sortDist:"Distancia", sortRating2:"Valoración", sortName2:"Nombre", sheetHint:"Toque \"Ver lista\" para ver las empresas", refreshing:"Actualizando…", regPortfolio:"Portafolio de trabajos", regPortfolioPick:"Añadir fotos…", regPortfolioHint:"Hasta 6 fotos de obras terminadas. Se comprimen automáticamente y aparecen en la ficha.", regPortfolioMax:"Máximo 6 fotos", dpNoEmail:"Esta empresa aún no tiene email registrado — contacte por teléfono o por su web.", navMenu:"Menú", proofSpecialties:"especialidades", dpMoreInfo:"Más información",
     loginGateTitle:"Inicia sesión para ver los contactos", loginGateDesc:"Crea una cuenta gratuita para acceder a contactos, dirección, valoraciones y pedir presupuestos.", loginGateBtn:"Iniciar sesión / Crear cuenta gratis",
     reviewsHeading:"Valoraciones", reviewFormTitle:"Tu valoración", reviewPh:"Comparte tu experiencia con esta empresa...", reviewSubmit:"Publicar valoración", reviewWrite:"+ Escribir valoración",
     closeBtn:"Cerrar",
@@ -3996,7 +4000,7 @@ const translations = {
     helpVisionTitle:'Visión', helpVisionDesc:'Ser la plataforma de referencia en Portugal para conectar empresas y profesionales, fomentando el crecimiento económico y creando oportunidades para todos.',
     navLogin:'Entrar / Registrarse', navHelp:'Ayuda',
     introProjeto:'Proyecto', introFundacoes:'Cimientos', introEstrutura:'Estructura', introCobertura:'Cubierta', introInstalacoes:'Instalaciones', introJanelas:'Ventanas', introAcabamentos:'Acabados', introExterior:'Exterior', introFim:'Del plano a las llaves', introSub:'Encuentre en Hivex a quien hace cada parte de su obra.', introCta:'Encontrar profesionales', introSaltar:'Saltar', introPausa:'Pausar la animación', introContinuar:'Continuar la animación', introFases:'Fases de la obra', introAria:'La casa en construcción', introRever:'Ver cómo se construye la casa',
-    welcomeExplore:'Explorar el mapa', authOneDoorSub:"Entre o cree una cuenta en segundos — sin contraseñas.", authSendCode:"Recibir código por email", authSendNote:"Enviamos un código de 6 dígitos. Si aún no tiene cuenta, se crea al momento.", authUsePassword:"Prefiero entrar con contraseña", authUseCode:"Entrar con código por email", authCodeSentTo:"Enviamos un código de 6 dígitos a", authNoCode:"¿No lo recibió? Mire el spam o", authResend:"reenviar", authChangeEmail:"cambiar email", authNameAsk:"¡Cuenta creada! ¿Cómo quiere que le llamemos?", authContinue:"Continuar", authOwnerHint:"¿Tiene una empresa?", authOwnerCta:"Regístrela o reclame su ficha →", authEmailInvalid:"Indique un email válido.", authCodeResent:"Le enviamos un código nuevo.", claimTargetLbl:"Enviaremos el código a", claimGuestNote:"No necesita crear cuenta: al confirmar el código, entra en Hivex con este email y la ficha es suya.", claimNoEmailMsg:"Esta ficha no tiene email público. Escríbanos a geral.hivex@gmail.com y lo gestionamos.", claimNoAccess:"¿No tiene acceso a este email? Escríbanos a <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Su empresa en Hivex", cfIntro:"Muchas empresas ya están en el mapa. Busque la suya — si existe, basta con reclamarla.", cfPh:"Nombre o NIF de la empresa", cfNotFound:"No encuentro mi empresa — registrar una nueva →", cfNoResults:"No se encontró ninguna empresa con ese nombre.", cfClaimBtn:"Es la mía — reclamar", cfAlreadyOwned:"Ya tiene gestor", cfEdit:"Editar mi ficha", regDupClaim:"Esta empresa ya está en Hivex — reclame la ficha existente.", welcomeOwnerCta:"Aparezca en el mapa — registre o reclame su ficha →", listShowMore:'Mostrar más empresas', listShownOf:'{a} de {b}', aboutTitle:'Acerca de', aboutAutoNote:'Resumen automático basado en los datos públicos de la empresa.', claimIncomplete:'Esta ficha está incompleta. ¿Es su empresa? Reclámela y añada descripción, logotipo y fotos.', contactReviewNote:'Aproximadamente una semana después, podremos enviarle un único correo para pedirle que valore esta empresa.', reviewLoginNeeded:'Inicie sesión para escribir una reseña.', welcomeTrustMod:"Licencia a la vista en la ficha", welcomeTrustEu:"Pedir presupuestos es gratis",
+    welcomeExplore:'Explorar el mapa', authOneDoorSub:"Entre o cree una cuenta en segundos — sin contraseñas.", authSendCode:"Recibir código por email", authSendNote:"Enviamos un código de 6 dígitos. Si aún no tiene cuenta, se crea al momento.", authUsePassword:"Prefiero entrar con contraseña", authUseCode:"Entrar con código por email", authCodeSentTo:"Enviamos un código de 6 dígitos a", authNoCode:"¿No lo recibió? Mire el spam o", authResend:"reenviar", authChangeEmail:"cambiar email", authNameAsk:"¡Cuenta creada! ¿Cómo quiere que le llamemos?", authContinue:"Continuar", authOwnerHint:"¿Tiene una empresa?", authOwnerCta:"Regístrela o reclame su ficha →", authEmailInvalid:"Indique un email válido.", authCodeResent:"Le enviamos un código nuevo.", claimTargetLbl:"Enviaremos el código a", claimGuestNote:"No necesita crear cuenta: al confirmar el código, entra en Hivex con este email y la ficha es suya.", claimNoEmailMsg:"Esta ficha no tiene email público. Escríbanos a geral.hivex@gmail.com y lo gestionamos.", claimNoAccess:"¿No tiene acceso a este email? Escríbanos a <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Su empresa en Hivex", cfIntro:"Muchas empresas ya están en el mapa. Busque la suya — si existe, basta con reclamarla.", cfPh:"Nombre o NIF de la empresa", cfNotFound:"No encuentro mi empresa — registrar una nueva →", cfNoResults:"No se encontró ninguna empresa con ese nombre.", cfClaimBtn:"Es la mía — reclamar", cfAlreadyOwned:"Ya tiene gestor", cfEdit:"Editar mi ficha", regDupClaim:"Esta empresa ya está en Hivex — reclame la ficha existente.", welcomeOwnerCta:"Aparezca en el mapa — registre o reclame su ficha →", listShowMore:'Mostrar más empresas', listShownOf:'{a} de {b}', aboutTitle:'Acerca de', aboutAutoNote:'Resumen automático basado en los datos públicos de la empresa.', claimIncomplete:'Esta ficha está incompleta. ¿Es su empresa? Reclámela y añada descripción, logotipo y fotos.', contactReviewNote:'Aproximadamente una semana después, podremos enviarle un único correo para pedirle que valore esta empresa.', reviewLoginNeeded:'Inicie sesión para escribir una reseña.', welcomeTrustEu:"Pedir presupuestos es gratis",
     themeToDark:'Oscuro', themeToLight:'Claro', themeModeDark:'Modo oscuro', themeModeLight:'Modo claro',
     navFavourites:'Favoritos', navFaq:'FAQ', navPrivacy:'Privacidad', avatarLogout:'Cerrar sesión', avatarFaqHelp:'FAQ y Ayuda',
     lpHeroRegisterCta:'Crear cuenta gratis', lpHeroRegisterHint:'Pida presupuestos, guarde favoritos y registre su empresa.',
@@ -4176,8 +4180,9 @@ const translations = {
     pfVer30:"Letzte 30 Tage: {v} Aufrufe, {s} Website-Klicks, {c} Kontakte", pfMsgs:"Nachrichten", pfStats:"Statistik", pfDest:"Hervorheben", recsOrdem:"Nach Entfernung, vollständigem Eintrag und Bewertungen", recsCmpN:"Diese Unternehmen vergleichen", cmpAval:"Bewertungen", cmpResp:"Antwortzeit", cmpDist:"Entfernung", cmpLocal:"Ort", cmpAlv:"Lizenz", cmpVerif:"Geprüftes Unternehmen", cmpSim:"Ja", cmpAtiv:"Gewerk", cmpCont:"Kontakt", cmpEsp:"Fachgebiete", cmpMelhor:"Beste", cmpEmpate:"Diese Unternehmen liegen in den Hauptkriterien gleichauf. Details finden Sie in den Einträgen.", favVazio:"Sie haben noch keine Unternehmen gespeichert", favVazioSub:"Tippen Sie auf das Herz eines Unternehmens, um es hier zu speichern.", estAprov:"Freigegeben", estPend:"Wartet auf Freigabe", estRej:"Abgelehnt",
     dpMoreAcoes:"Mehr",
     dpMsg:"Nachricht", dpMais:"Weitere Aktionen", dpRua:"Straßenansicht", dpEdit:"Bearbeiten", dpSemAval:"Noch keine Bewertungen", dpEscAval:"Bewertung schreiben", dpFotos:"Referenzen", dpEstrelas:"{n} von 5",
-    trustCompanies:"Unternehmen", pqOque:"Was brauchen Sie?", pqOquePh:"Dienst oder Firma", pqOndePh:"Stadt oder Ort", pqPaises:"Länder", arEscolha:"Oder Bereich wählen", arTudo:"Alles in {x}", ccServ:"Leistung", ccServMais:"Leistung hinzufügen", ccServN:"{n} Leistungen", smMudar:"Suche ändern",
-    pqRetirar:"{x} entfernen", pqMais:"{x} und {n} weitere", pqTodos:"Alle Leistungen", colEmpresas:"Unternehmen", colPerto:"{s} in der Nähe von {x}", colPertoSi:"{s} in Ihrer Nähe", colZona:"{n} Unternehmen in diesem Kartenausschnitt", colZona1:"1 Unternehmen in diesem Kartenausschnitt", colLonge:"Keine in diesem Ausschnitt. Das sind die nächsten", colVarias:"Angebote anfragen", colVariasTip:"Eine Anfrage an mehrere Unternehmen", iniAjuda:"Unsicher? Beantworten Sie 3 Fragen", favGuardar:"Merken",
+    iniSub:"Wählen Sie einen Bereich oder suchen Sie in {n} Unternehmen.", ordenar:"Sortieren", ordPerto:"Am nächsten", ordFicha:"Vollständigste", ccComTel:"Mit Telefon", ccComSite:"Mit Website", ccVerTel:"Telefon", colNoMapa:"{n} Unternehmen auf der Karte", ccCom:"Mit", ccFAlvara:"Lizenz", ccFTel:"Telefon", ccFSite:"Website", rfqFrase:"Beschreiben Sie die Arbeit einmal und fragen Sie mehrere Unternehmen an.", rfqVarias:"Mehrere anfragen",
+    pqOque:"Was brauchen Sie?", pqOquePh:"Dienst oder Firma", pqOndePh:"Stadt oder Ort", pqPaises:"Länder", arEscolha:"Oder Bereich wählen", arTudo:"Alles in {x}", ccServ:"Leistung", ccServN:"{n} Leistungen", smMudar:"Suche ändern",
+    pqRetirar:"{x} entfernen", pqMais:"{x} und {n} weitere", pqTodos:"Alle Leistungen", colEmpresas:"Unternehmen", colPerto:"{s} in der Nähe von {x}", colPertoSi:"{s} in Ihrer Nähe", colZona:"{n} Unternehmen in diesem Kartenausschnitt", colZona1:"1 Unternehmen in diesem Kartenausschnitt", colLonge:"Keine in diesem Ausschnitt. Das sind die nächsten", iniAjuda:"Unsicher? Beantworten Sie 3 Fragen", favGuardar:"Merken",
     // ── Gestão de fichas: pedidos para gerir uma ficha (aprovados pela Hivex no site) ──
     gfTitle:'Diesen Eintrag verwalten',
     gfIntro:'Um diesen Eintrag zu verwalten, zeigen Sie, dass Sie Zugriff auf die öffentliche E-Mail des Unternehmens haben: Wir senden dorthin einen 6-stelligen Code. Danach bestätigt Hivex die Anfrage und Sie können die Daten bearbeiten, auf Bewertungen antworten und Anfragen erhalten.',
@@ -4818,7 +4823,7 @@ const translations = {
     loadingGeneric:"Wird geladen...",
     statusTitle:"Registrierungsstatus", statusPrompt:"Geben Sie die E-Mail-Adresse ein, mit der Sie Ihr Unternehmen registriert haben, um den Status zu prüfen.", statusVerify:"Prüfen",
     dpDragClose:"zum Schließen ziehen", dpCloseTitle:"Schließen", dpCallTitle:"Anrufen", dpShareTitle:"Teilen",
-    dpDirectionsTitle:"Route", routeLocating:"Standort wird ermittelt…", routeNoLocation:"Standort konnte nicht ermittelt werden.", routeError:"Route konnte nicht berechnet werden.", routeGps:"GPS starten", routeStepsBtn:"Schritte", routeArrived:"Sie haben Ihr Ziel erreicht!", navMsgs:"Nachrichten", nearMe:"In meiner Nähe", sortDist:"Entfernung", sortRating2:"Bewertung", sortName2:"Name", sheetHint:"Tippen Sie auf \"Liste ansehen\", um die Unternehmen zu sehen", refreshing:"Aktualisierung…", regPortfolio:"Arbeitsportfolio", regPortfolioPick:"Fotos hinzufügen…", regPortfolioHint:"Bis zu 6 Fotos abgeschlossener Arbeiten. Automatisch komprimiert; auf der Firmenseite sichtbar.", regPortfolioMax:"Maximal 6 Fotos", dpNoEmail:"Dieses Unternehmen hat noch keine E-Mail hinterlegt — kontaktieren Sie es telefonisch oder über die Website.", navMenu:"Menü", proofCountries:"Länder", proofSpecialties:"Fachbereiche", dpMoreInfo:"Weitere Informationen",
+    dpDirectionsTitle:"Route", routeLocating:"Standort wird ermittelt…", routeNoLocation:"Standort konnte nicht ermittelt werden.", routeError:"Route konnte nicht berechnet werden.", routeGps:"GPS starten", routeStepsBtn:"Schritte", routeArrived:"Sie haben Ihr Ziel erreicht!", navMsgs:"Nachrichten", nearMe:"In meiner Nähe", sortDist:"Entfernung", sortRating2:"Bewertung", sortName2:"Name", sheetHint:"Tippen Sie auf \"Liste ansehen\", um die Unternehmen zu sehen", refreshing:"Aktualisierung…", regPortfolio:"Arbeitsportfolio", regPortfolioPick:"Fotos hinzufügen…", regPortfolioHint:"Bis zu 6 Fotos abgeschlossener Arbeiten. Automatisch komprimiert; auf der Firmenseite sichtbar.", regPortfolioMax:"Maximal 6 Fotos", dpNoEmail:"Dieses Unternehmen hat noch keine E-Mail hinterlegt — kontaktieren Sie es telefonisch oder über die Website.", navMenu:"Menü", proofSpecialties:"Fachbereiche", dpMoreInfo:"Weitere Informationen",
     loginGateTitle:"Anmelden, um Kontakte zu sehen", loginGateDesc:"Erstellen Sie ein kostenloses Konto für Zugriff auf Kontakte, Adresse, Bewertungen und Angebotsanfragen.", loginGateBtn:"Anmelden / Kostenloses Konto erstellen",
     reviewsHeading:"Bewertungen", reviewFormTitle:"Ihre Bewertung", reviewPh:"Teilen Sie Ihre Erfahrung mit diesem Unternehmen...", reviewSubmit:"Bewertung veröffentlichen", reviewWrite:"+ Bewertung schreiben",
     closeBtn:"Schließen",
@@ -5032,7 +5037,7 @@ const translations = {
     helpVisionTitle:'Vision', helpVisionDesc:'Die führende Plattform in Portugal zur Vernetzung von Unternehmen und Fachleuten werden, Wirtschaftswachstum fördern und Chancen für alle schaffen.',
     navLogin:'Anmelden / Registrieren', navHelp:'Hilfe',
     introProjeto:'Planung', introFundacoes:'Fundament', introEstrutura:'Rohbau', introCobertura:'Dach', introInstalacoes:'Haustechnik', introJanelas:'Fenster', introAcabamentos:'Ausbau', introExterior:'Außenanlagen', introFim:'Vom Plan bis zum Schlüssel', introSub:'Finden Sie auf Hivex die richtigen Fachleute für jeden Teil Ihres Bauprojekts.', introCta:'Fachleute finden', introSaltar:'Überspringen', introPausa:'Animation anhalten', introContinuar:'Animation fortsetzen', introFases:'Bauphasen', introAria:'Ein Haus entsteht', introRever:'Dem Haus beim Entstehen zusehen',
-    welcomeExplore:'Karte erkunden', authOneDoorSub:"In Sekunden anmelden oder registrieren — ohne Passwort.", authSendCode:"Code per E-Mail erhalten", authSendNote:"Wir senden einen 6-stelligen Code. Ohne Konto wird es sofort angelegt.", authUsePassword:"Lieber mit Passwort anmelden", authUseCode:"Mit E-Mail-Code anmelden", authCodeSentTo:"Wir haben einen 6-stelligen Code gesendet an", authNoCode:"Nichts erhalten? Spam prüfen oder", authResend:"erneut senden", authChangeEmail:"E-Mail ändern", authNameAsk:"Konto erstellt! Wie dürfen wir Sie nennen?", authContinue:"Weiter", authOwnerHint:"Haben Sie ein Unternehmen?", authOwnerCta:"Registrieren oder Eintrag übernehmen →", authEmailInvalid:"Bitte eine gültige E-Mail angeben.", authCodeResent:"Wir haben Ihnen einen neuen Code gesendet.", claimTargetLbl:"Wir senden den Code an", claimGuestNote:"Kein Konto nötig: Nach Bestätigung des Codes sind Sie mit dieser E-Mail bei Hivex angemeldet und der Eintrag gehört Ihnen.", claimNoEmailMsg:"Dieser Eintrag hat keine öffentliche E-Mail. Schreiben Sie an geral.hivex@gmail.com, wir kümmern uns darum.", claimNoAccess:"Kein Zugriff auf diese E-Mail? Schreiben Sie an <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Ihr Unternehmen auf Hivex", cfIntro:"Viele Unternehmen sind bereits auf der Karte. Suchen Sie Ihres — wenn es existiert, einfach übernehmen.", cfPh:"Firmenname oder Steuernummer (NIF)", cfNotFound:"Ich finde mein Unternehmen nicht — neu registrieren →", cfNoResults:"Kein Unternehmen mit diesem Namen gefunden.", cfClaimBtn:"Das ist meins — übernehmen", cfAlreadyOwned:"Bereits verwaltet", cfEdit:"Meinen Eintrag bearbeiten", regDupClaim:"Dieses Unternehmen ist bereits auf Hivex — übernehmen Sie den bestehenden Eintrag.", welcomeOwnerCta:"Auf die Karte kommen — Eintrag registrieren oder übernehmen →", listShowMore:'Mehr Unternehmen anzeigen', listShownOf:'{a} von {b}', aboutTitle:'Über uns', aboutAutoNote:'Automatische Zusammenfassung auf Basis öffentlicher Unternehmensdaten.', claimIncomplete:'Dieser Eintrag ist unvollständig. Ist das Ihr Unternehmen? Beanspruchen Sie ihn und ergänzen Sie Beschreibung, Logo und Fotos.', contactReviewNote:'Etwa eine Woche später senden wir Ihnen eventuell eine einzige E-Mail mit der Bitte, dieses Unternehmen zu bewerten.', reviewLoginNeeded:'Melden Sie sich an, um eine Bewertung zu schreiben.', welcomeTrustMod:"Lizenz im Eintrag sichtbar", welcomeTrustEu:"Angebote anfragen ist kostenlos",
+    welcomeExplore:'Karte erkunden', authOneDoorSub:"In Sekunden anmelden oder registrieren — ohne Passwort.", authSendCode:"Code per E-Mail erhalten", authSendNote:"Wir senden einen 6-stelligen Code. Ohne Konto wird es sofort angelegt.", authUsePassword:"Lieber mit Passwort anmelden", authUseCode:"Mit E-Mail-Code anmelden", authCodeSentTo:"Wir haben einen 6-stelligen Code gesendet an", authNoCode:"Nichts erhalten? Spam prüfen oder", authResend:"erneut senden", authChangeEmail:"E-Mail ändern", authNameAsk:"Konto erstellt! Wie dürfen wir Sie nennen?", authContinue:"Weiter", authOwnerHint:"Haben Sie ein Unternehmen?", authOwnerCta:"Registrieren oder Eintrag übernehmen →", authEmailInvalid:"Bitte eine gültige E-Mail angeben.", authCodeResent:"Wir haben Ihnen einen neuen Code gesendet.", claimTargetLbl:"Wir senden den Code an", claimGuestNote:"Kein Konto nötig: Nach Bestätigung des Codes sind Sie mit dieser E-Mail bei Hivex angemeldet und der Eintrag gehört Ihnen.", claimNoEmailMsg:"Dieser Eintrag hat keine öffentliche E-Mail. Schreiben Sie an geral.hivex@gmail.com, wir kümmern uns darum.", claimNoAccess:"Kein Zugriff auf diese E-Mail? Schreiben Sie an <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Ihr Unternehmen auf Hivex", cfIntro:"Viele Unternehmen sind bereits auf der Karte. Suchen Sie Ihres — wenn es existiert, einfach übernehmen.", cfPh:"Firmenname oder Steuernummer (NIF)", cfNotFound:"Ich finde mein Unternehmen nicht — neu registrieren →", cfNoResults:"Kein Unternehmen mit diesem Namen gefunden.", cfClaimBtn:"Das ist meins — übernehmen", cfAlreadyOwned:"Bereits verwaltet", cfEdit:"Meinen Eintrag bearbeiten", regDupClaim:"Dieses Unternehmen ist bereits auf Hivex — übernehmen Sie den bestehenden Eintrag.", welcomeOwnerCta:"Auf die Karte kommen — Eintrag registrieren oder übernehmen →", listShowMore:'Mehr Unternehmen anzeigen', listShownOf:'{a} von {b}', aboutTitle:'Über uns', aboutAutoNote:'Automatische Zusammenfassung auf Basis öffentlicher Unternehmensdaten.', claimIncomplete:'Dieser Eintrag ist unvollständig. Ist das Ihr Unternehmen? Beanspruchen Sie ihn und ergänzen Sie Beschreibung, Logo und Fotos.', contactReviewNote:'Etwa eine Woche später senden wir Ihnen eventuell eine einzige E-Mail mit der Bitte, dieses Unternehmen zu bewerten.', reviewLoginNeeded:'Melden Sie sich an, um eine Bewertung zu schreiben.', welcomeTrustEu:"Angebote anfragen ist kostenlos",
     themeToDark:'Dunkel', themeToLight:'Hell', themeModeDark:'Dunkelmodus', themeModeLight:'Heller Modus',
     navFavourites:'Favoriten', navFaq:'FAQ', navPrivacy:'Datenschutz', avatarLogout:'Abmelden', avatarFaqHelp:'FAQ & Hilfe',
     lpHeroRegisterCta:'Kostenloses Konto erstellen', lpHeroRegisterHint:'Angebote anfragen, Favoriten speichern und Ihren Betrieb registrieren.',
@@ -6047,8 +6052,10 @@ function _colTitulo() {
     n = _vista.total != null ? _vista.total : _vista.perto.L.total;
     txt = _vista.total == null && n ? t('colLonge') : n === 1 ? t('colZona1') : String(t('colZona')).replace('{n}', _ccNum(n, 0));
   }
-  sub.textContent = n === 0 ? '' : txt || t('smACarregar');
-  document.getElementById('colVarias').hidden = !activeSectors.size || !n;
+  // sem nada pedido, a contagem diz tudo: fica ela como título
+  const so = !ativa && !pais && !_ccLugar && n && txt;
+  if (so) h2.textContent = _tnFmt(t(_vista && !naLista && _vista.total != null ? 'colNoMapa' : 'colZona'), { n: _ccNum(n, 0) });
+  sub.textContent = n === 0 || so ? '' : txt || t('smACarregar');
 }
 window._colTitulo = _colTitulo;
 
@@ -6212,38 +6219,21 @@ function lpOpenCompany(companyId) {
   } catch (_) {}
 })();
 
+// A frase do início leva o total do servidor (/companies/totals); sem ele não se
+// mostra número. Um catálogo a começar (até 10 empresas) não se anuncia.
+function _iniFrase(total) {
+  const p = document.getElementById('wProof');
+  total = total || (window._hxTotals && window._hxTotals.total) || 0;
+  if (p && total > 10) p.textContent = _tnFmt(t('iniSub'), { n: _ccNum(total, 0) });
+}
+
 function updateLandingStats() {
   // Empresas registadas — real count
   const total = (window._hxTotals && window._hxTotals.total) || (_facetas && _facetas.total) || 0;
   const elCompanies = document.getElementById('lpStatCompanies');
   if (elCompanies && total) elCompanies.textContent = total;
 
-  // Prova social do hero: números reais quando o catálogo está carregado
-  try {
-    const pc = document.getElementById('proofCompanies');
-    const pn = document.getElementById('proofCountries');
-    // espelha também no início (topo da coluna do computador)
-    const wc = document.getElementById('wProofCompanies');
-    const wn = document.getElementById('wProofCountries');
-    // Fonte única: os totais do servidor (/companies/totals); sem eles não se mostram números
-    const T = window._hxTotals;
-    const paises = (T && T.countries) || Object.keys((_facetas && _facetas.paises) || {}).length;
-    if (total) {
-      const nTxt = total.toLocaleString('pt-PT');
-      if (pc) pc.textContent = nTxt;
-      if (wc) wc.textContent = nTxt;
-    }
-    if (paises) {
-      if (pn) pn.textContent = paises;
-      if (wn) wn.textContent = paises;
-    }
-    const prova = document.getElementById('wProof');
-    if (prova) {
-      prova.hidden = !(total > 10);   // um catálogo a começar não se anuncia
-      const bloco = wn && wn.parentElement;   // "1 países" não diz nada
-      if (bloco) { bloco.hidden = paises < 2; if (bloco.nextElementSibling) bloco.nextElementSibling.hidden = paises < 2; }
-    }
-  } catch (_) {}
+  _iniFrase(total);
 
   // Painel lateral de Empresas Destacadas (25% à direita das categorias)
   try { renderLpFeatured(); } catch (_) {}
@@ -6422,6 +6412,7 @@ function applyI18n() {
   renderSectorFilters();
   renderTagCloud();
   document.title = t('siteTitle');
+  _iniFrase();
   applyFilters.now();
 
   // Skip home-page-only renders when the user isn't looking at the home tab.
@@ -7255,7 +7246,7 @@ function _srvFiltros() {
   if (marcado('filterTopRated')) p.top = 1;
   if (marcado('filterVerified')) p.ver = 1;
   if (marcado('filterNew')) p.novo = 1;
-  if (_ccSoAlvaraAtivo()) p.alvara = 1;
+  if (!_semMapa()) for (const k in _ccFiltros) if (_ccFiltros[k]) p[k] = 1;
   if (_keywordFilter) p.q = _keywordFilter;
   const ordem = (document.querySelector('input[name="sort"]:checked') || {}).value;
   if (ordem === 'rating') p.ordem = 'nota';
@@ -7275,6 +7266,7 @@ function _srvParams() {
   if (g) Object.assign(p, { clat: _r3(g.lat), clng: _r3(g.lng) });
   // sem lugar, as mais perto do centro do mapa (senão misturavam-se países)
   else if (!p.ordem) Object.assign(p, { clat: _r3(cc.lat), clng: _r3(cc.lng) });
+  if (!_semMapa() && !p.ordem) p.por = _ccOrdem();
   return p;
 }
 // Só o que escolhe empresas (para o mapa e as destacadas, a ordem não conta)
@@ -8781,17 +8773,19 @@ const _SETA_ESQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function _servAberto() { const s = _ccSide(); return !!s && s.classList.contains('cc-serv-aberto'); }
 // No telemóvel e no tablet (#smAreas) também se junta mais do que um: quem fecha é o "Ver N empresas"
 function _arVarios() { return _semMapa() || _servAberto(); }
+// Cada área é a mesma casa da intro, na fase certa da obra (hive/scripts/gerar-areas.js)
+const AREAS_IMG = 1;
 function renderSectorFilters() {
   const sm = _semMapa(), box = document.getElementById(sm ? 'smAreas' : 'sectorFilters');
   if (!box) return;
   const tr = translations[currentLang] || translations.pt, sg = tr.sectorGroups || {}, sc = tr.sectors || {};
-  const n = (_facetas && _facetas.setores) || {}, ic = _iconesGrupos(), varios = _arVarios();
+  const n = (_facetas && _facetas.setores) || {}, varios = _arVarios();
   const nome = g => escHtml(sg[g] || SECTOR_HIERARCHY[g].label);
   let h;
   if (!SECTOR_HIERARCHY[_areaAberta]) {
     h = '<h2 class="ar-tit">' + escHtml(t(varios && !sm ? 'smTodas' : 'arEscolha')) + '</h2><div class="ar-grelha">' + Object.keys(SECTOR_HIERARCHY).map(g => {
       const q = varios ? _smSubsDe(g).filter(k => activeSectors.has(k)).length : 0;
-      return '<button type="button" class="ar-area' + (q ? ' on' : '') + '" data-g="' + g + '" onclick="areaAbre(\x27' + g + '\x27)"><i data-lucide="' + (ic[g] || 'box') + '"></i><span>' + nome(g) + '</span>' + (q ? '<em>' + q + '</em>' : '') + '</button>';
+      return '<button type="button" class="ar-area' + (q ? ' on' : '') + '" data-g="' + g + '" onclick="areaAbre(\x27' + g + '\x27)"><img src="/areas/' + g + '.v' + AREAS_IMG + '.webp" alt="" width="400" height="200" decoding="async"/><span>' + nome(g) + '</span>' + (q ? '<em>' + q + '</em>' : '') + '</button>';
     }).join('') + '</div>';
   } else {
     const g = _areaAberta, subs = _smSubsDe(g), todas = subs.every(k => activeSectors.has(k));
@@ -10040,6 +10034,8 @@ let _vista = null;  // o que se vê no mapa: { total, perto, destacadas }
 async function _runApplyFilters() {
   const vez = ++_resVez;
   if (!_semMapa()) {
+    _colVoltar = true;
+    document.getElementById('searchPane').classList.add('a-pesquisar');
     try { _colTitulo(); } catch (_) {}
     // 1.ª pesquisa deste browser: agora sim, pede a localização (se não disse onde)
     try {
@@ -10051,9 +10047,10 @@ async function _runApplyFilters() {
   }
   try {
     if (_semMapa()) await _correrSemMapa(vez); else await _correrComMapa(vez);
-    if (vez === _resVez) _erroCarga(null);   // tira a faixa de um erro anterior
+    if (vez === _resVez) { _erroCarga(null); document.getElementById('searchPane').classList.remove('a-pesquisar'); }   // tira a faixa de um erro anterior
   } catch (e) {
     if (vez !== _resVez) return;
+    document.getElementById('searchPane').classList.remove('a-pesquisar');
     console.error('Pesquisa falhou:', e && e.message, (e && e.body) || '');
     const msg = (!e || !e.status) ? t('errCarga') : t('errCargaCod').replace('{c}', e.status);
     // com resultados no ecrã, ficam; sem nada, a faixa com "Tentar novamente"
@@ -10066,6 +10063,7 @@ async function _correrSemMapa(vez) {
   if (!_smPronto) return;
   const p = _srvFiltros();
   if (_smExtra.alvara) p.comalvara = 1;
+  if (_smExtra.tel) p.tel = 1;
   if (_smExtra.gerida) p.gerida = 1;
   const [lat, lng] = currentMapCenter;
   Object.assign(p, { clat: _r3(lat), clng: _r3(lng) });
@@ -10118,15 +10116,15 @@ async function _atualizarVista() {
   const fp = document.getElementById('featPanel');
   const coluna = !!fp && getComputedStyle(fp).display !== 'none';
   const chips = {};
-  for (const k of ['pais', 'areas', 'alvara']) if (filtros[k]) chips[k] = filtros[k];
+  for (const k of ['pais', 'areas', 'alvara', 'tel', 'site']) if (filtros[k]) chips[k] = filtros[k];
   const destP = _srv('pesquisa', { ...chips, dest: 1, n: 100 }).then(r => _juntar(r.itens));
   const mapaP = bb ? _srv('mapa', { ...filtros, bbox: _bboxVista(bb, 90 / Math.pow(2, z)), z }) : Promise.resolve(null);
 
-  // "Empresas Próximas": as da zona visível, da mais perto do centro para a mais longe
-  const [clat, clng] = _nearbyViewPoint();
+  // Só as da zona visível; "Mais perto" conta do mesmo sítio que a distância do cartão
+  const [clat, clng] = _ccRef();
   const base = { ...filtros, clat: _r3(clat), clng: _r3(clng) };
   // "ordem" também filtra (≥4★, ≥100 avaliações), por isso a ordem das Próximas vai à parte
-  base.por = _nearbySort === 'rating' ? 'nota' : 'perto';
+  base.por = _ccOrdem();
   // as destacadas já têm o seu grupo por cima: saem daqui para não aparecerem duas vezes
   if (coluna) Object.assign(base, { semdest: 1, destprimeiro: 0 });
   const pertoP = (async () => {
@@ -10158,6 +10156,7 @@ async function _atualizarVista() {
   if (_vista && document.body.classList.contains('dp-aberto')) return;
   _vista = { total: perto.naVista ? perto.L.total + perto.acima : null, perto, destacadas };
   try { renderNearbyPanel(); } catch (e) { console.warn('painel:', e.message); }
+  _colAoTopo();
   _updateViewCount();
 }
 
@@ -10229,7 +10228,7 @@ function _pintarContagens() {
     if (rAny && !rAny.checked) filterCount++;
     if (_keywordFilter !== '') filterCount++;
     if (rSld && parseInt(rSld.value, 10) < 100) filterCount++;
-    if (_ccSoAlvaraAtivo()) filterCount++;
+    if (map) filterCount += Object.values(_ccFiltros).filter(Boolean).length;
     const hasFilters = filterCount > 0;
     if (clearBtn) clearBtn.dataset.active = hasFilters ? 'true' : 'false';
     if (filterBadge) {
@@ -10291,7 +10290,7 @@ function clearAllFilters(semAviso) {
   const _chk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = v; };
   _chk('filterTopRated', false); _chk('filterVerified', false); _chk('filterNew', false);
   _chk('ratingAny', true); _chk('sortAll', true);
-  _ccSoAlvara = false;   // chip "Com alvará" da coluna do mapa
+  for (const k in _ccFiltros) _ccFiltros[k] = false;
   const _rs = document.getElementById('radiusSlider'); if (_rs) _rs.value = 100;   // "Todo o país"
   const _ir = document.getElementById('ignoreRadius');
   if (_ir && _ir.checked) { _ir.checked = false; toggleIgnoreRadius(); }
@@ -10575,30 +10574,68 @@ function _hexHtml(c, cls) {
     'onerror="var s=this.parentNode,x=s.parentNode;x.classList.remove(\x27hex-logo\x27);s.textContent=x.dataset.ini"/></span></span>';
 }
 window._hexHtml = _hexHtml;
+// No cartão, o logótipo num quadrado onde se consegue ler; sem ele, o hexágono
+function _lgHtml(c) {
+  if (!c.logo) return '<span class="lg lg-ini">' + _hexHtml({ name: c.name }) + '</span>';
+  return '<span class="lg" data-ini="' + escHtml(companyMonogram(c)) + '" aria-hidden="true"><img src="' + escHtml(_logoUrl(c.logo, 256)) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="_logoVe(this)" onerror="_logoSai(this)"/></span>';
+}
+function _logoSai(im) {
+  const l = im.parentNode;
+  l.className = 'lg lg-ini';
+  l.innerHTML = '<span class="hex"><span>' + escHtml(l.dataset.ini) + '</span></span>';
+}
+// Há logótipos em branco (caem as iniciais) e logótipos brancos sem fundo, que num
+// quadrado branco não se viam (passam a fundo azul-escuro)
+function _logoVe(im) {
+  try {
+    const k = document.createElement('canvas'), x = k.getContext('2d', { willReadFrequently: true });
+    k.width = k.height = 24;
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(im, 0, 0, 24, 24);
+    const d = x.getImageData(0, 0, 24, 24).data;
+    let cheios = 0, claros = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 40) { cheios++; if (Math.min(d[i], d[i + 1], d[i + 2]) > 236) claros++; }
+    if (cheios < 8 || (cheios > 560 && claros === cheios)) _logoSai(im);
+    else if (claros > cheios * 0.96 && cheios < 560) im.parentNode.classList.add('lg-claro');
+  } catch (_) {}   // imagem de outro domínio: não se consegue ler, fica como está
+}
+Object.assign(window, { _logoVe, _logoSai });
+// A empresa da ficha aberta fica marcada na lista
+var _ccAberta = null;
+function _ccMarcaAberta(id) {
+  _ccAberta = id;
+  document.querySelectorAll('.cc-card').forEach(el => el.classList.toggle('hxc-aberta', Number(el.dataset.companyId) === id));
+}
+_addOpenDetailHook(id => _ccMarcaAberta(Number(id)));
+_addCloseDetailHook(() => _ccMarcaAberta(null));
 // o: { km: texto da distância, desc: linha do que faz, abrir: nome da função }
 function _cartaoEl(c, o) {
   o = o || {};
   const id = Number(c.id), sc = (translations[currentLang] || translations.pt).sectors || {};
   const s = _ccOficioEscolhido(c) || c.sector || '', local = _ccLocal(c);
+  // o que faz: o serviço pedido primeiro e, se couber, mais um (todos no title e na ficha)
+  const serv = [...new Set([s, c.sector, ...(c.sectors || [])].filter(Boolean))].map(k => sc[k] || k);
+  const faz = serv.length > 1 && (serv[0] + serv[1]).length <= 40 ? serv[0] + ', ' + serv[1] : serv[0] || '';
   const km = o.km != null ? o.km : (_ccSabeOnde() ? _ccDist(c) : '');
   const lic = _ccLicenca(c), rv = Number(c.rating) || 0, n = Number(c.reviews) || 0;
-  const meta = s || local ? '<span>' + escHtml([sc[s] || s, local].filter(Boolean).join('\u00a0·\u00a0')) + '</span>' : '';
-  const sinais = (lic ? '<span class="hxc-lic' + (lic.par ? ' hxc-par' : '') + '" title="' + escHtml(lic.tip) + '">' + _CC_ESCUDO + escHtml(lic.lbl) + '</span>' : '') +
+  const sinais = (c.featured ? '<span class="hxc-sel">' + escHtml(t('featuredBadge')) + '</span>' : '') +
+    (local ? '<span class="hxc-loc">' + _ic('pin') + escHtml(local) + '</span>' : '') +
+    (lic ? '<span class="hxc-lic' + (lic.par ? ' hxc-par' : '') + '" title="' + escHtml(lic.tip) + '">' + _CC_ESCUDO + escHtml(lic.lbl) + '</span>' : '') +
     (c.verified === true ? '<span class="hxc-lic" title="' + escHtml(t('verifiedTooltip') || '') + '">' + _CC_ESCUDO + escHtml(t('ccEmpresaVerif')) + '</span>' : '') +
     (rv > 0 && n > 0 ? '<span class="hxc-aval" title="' + escHtml(String(t('ccAvalTip')).replace('{n}', n)) + '">★ <strong>' + _ccNum(rv, 1) + '</strong> (' + n + ')</span>' : '');
   const desc = o.desc ? _ccTextoReal(c) : '';
   const el = document.createElement('div');
-  el.className = 'hxc cc-card' + (c.featured ? ' hxc-dest' : '');
+  el.className = 'hxc cc-card' + (c.featured ? ' hxc-dest' : '') + (_ccAberta === id ? ' hxc-aberta' : '');
   el.dataset.companyId = c.id;
   // O cartão é clicável com o rato; para o teclado e leitores de ecrã o controlo
   // é o nome (ligação para a ficha).
   el.onclick = () => (o.abrir || openDetail)(c.id);
-  el.innerHTML = '<div class="hxc-topo">' + _hexHtml(c) +
-      '<div class="hxc-txt"><div class="hxc-nome slc-name">' + _ccNomeHtml(c) + '</div>' +
-      '<div class="hxc-meta">' + meta + sinais + '</div>' +
-      (desc ? '<p class="hxc-desc">' + escHtml(desc) + '</p>' : '') + '</div>' +
-      (km || c.featured ? '<div class="hxc-lado">' + (km ? '<span class="hxc-km">' + escHtml(km) + '</span>' : '') + (c.featured ? '<span class="hxc-sel">' + escHtml(t('featuredBadge')) + '</span>' : '') + '</div>' : '') +
-    '</div>' + _ccAcoesHtml(c) + _ccTelHtml(c);
+  el.innerHTML = '<div class="hxc-g">' + _lgHtml(c) +
+    '<div class="hxc-topo"><div class="hxc-nome slc-name">' + _ccNomeHtml(c) + '</div>' + (km ? '<span class="hxc-km">' + escHtml(km) + '</span>' : '') + _ccFavHtml(c) + '</div>' +
+    (faz ? '<div class="hxc-serv" title="' + escHtml(serv.join(', ')) + '">' + escHtml(faz) + '</div>' : '') +
+    '<div class="hxc-meta">' + sinais + '</div>' +
+    (desc ? '<p class="hxc-desc">' + escHtml(desc) + '</p>' : '') +
+    _ccAcoesHtml(c) + _ccTelHtml(c) + '</div>';
   return el;
 }
 function _appendListCards(frag, data, start, end, kmDe) {
@@ -10625,9 +10662,8 @@ function _nearbyRefPoint() {
   return currentMapCenter;
 }
 
-// "Empresas Próximas" segue a zona que o utilizador está a VER no mapa (pedido
-// do dono): ordena pelo centro da vista, com as empresas dentro do ecrã
-// primeiro, e refresca sozinha quando o mapa pára de se mexer. O raio de
+// A lista segue a zona que se está a VER no mapa (pedido do dono): só as empresas
+// dentro do ecrã, e refresca sozinha quando o mapa pára de se mexer. O raio de
 // pesquisa continua ancorado onde o utilizador pesquisou.
 let _nearbyMoveT = null;
 function _nearbyViewPoint() {
@@ -10655,12 +10691,16 @@ function _ccTemGps() { try { return typeof userLocationMarker !== 'undefined' &&
 // Na coluna do mapa só há "N km" quando se sabe de onde: localização do
 // visitante ou lugar pesquisado. Do centro do mapa não diz nada a ninguém.
 function _ccSabeOnde() { return _ccTemGps() || !!_ccLugar; }
+// De onde se conta (a distância escrita no cartão e a ordem "Mais perto"): o lugar
+// pesquisado ganha à localização (quem escreve "Lisboa" quer saber dali); sem
+// nenhum dos dois, o centro do mapa.
+function _ccRef() {
+  if (_ccLugar) return [_ccLugar.lat, _ccLugar.lng];
+  if (_ccTemGps()) { const ll = userLocationMarker.getLatLng(); return [ll.lat, ll.lng]; }
+  return _nearbyViewPoint();
+}
 function _nearbyLabelDist(c) {
-  let ref = null;
-  // o lugar que pesquisou ganha à localização: quem escreve "Lisboa" quer saber dali
-  if (_ccLugar) ref = [_ccLugar.lat, _ccLugar.lng];
-  try { if (!ref && typeof userLocationMarker !== 'undefined' && userLocationMarker) { const ll = userLocationMarker.getLatLng(); ref = [ll.lat, ll.lng]; } } catch (_) {}
-  if (!ref) ref = _nearbyViewPoint();
+  const ref = _ccRef();
   return calculateDistance(ref[0], ref[1], c.lat, c.lng);
 }
 function _scheduleNearbyRefresh() {
@@ -10687,6 +10727,18 @@ function _updateViewCount() {
 }
 try { if (map) map.on('moveend', _scheduleNearbyRefresh); } catch (_) {}
 
+// Outra pesquisa, outro filtro ou outra ordem: a lista começa do princípio, com o
+// cabeçalho dos resultados no topo. Mexer no mapa não conta.
+var _colVoltar = false;
+function _colAoTopo() {
+  if (!_colVoltar) return;
+  _colVoltar = false;
+  const side = _ccSide(), feat = document.getElementById('colTopo');
+  if (!side || !feat) return;
+  const s = side.getBoundingClientRect(), antes = feat.previousElementSibling;   // o que está por cima diz onde o cabeçalho pertence
+  const y = document.documentElement.classList.contains('hx-pesq') || !antes ? 0 : (antes.getBoundingClientRect().bottom - s.top) / (s.height / side.offsetHeight || 1) + side.scrollTop;
+  if (side.scrollTop > y) side.scrollTop = y;
+}
 function renderNearbyPanel() {
   const listEl = document.getElementById('nearbyList');
   const panel = document.getElementById('nearbyPanel');
@@ -10718,6 +10770,12 @@ function renderNearbyPanel() {
   listEl.innerHTML = '';
   _nearbyRendered = 0;
   _appendNearbyCards(listEl, _nearbyData.length);
+  if (_nearbyData.length > 3) {
+    const v = document.createElement('div');
+    v.className = 'col-rfq';
+    v.innerHTML = '<p>' + escHtml(t('rfqFrase')) + '</p><button type="button" class="bt bt-forte" onclick="openRfqModal([...activeSectors][0]||\x27\x27)">' + escHtml(t('rfqVarias')) + '</button>';
+    listEl.insertBefore(v, listEl.children[3]);
+  }
   if (!_nearbyData.length && acima) {
     const so = document.createElement('div');
     so.className = 'nearby-so-dest';
@@ -10904,10 +10962,8 @@ function _ccTelCopiar(b) {
 }
 window._ccTelCopiar = _ccTelCopiar;
 
-// Ações rápidas (aparecem no hover/foco; sempre à vista em ecrãs táteis):
-// Comparar, Ligar (só com telefone) e Pedir orçamento (só com email — o mesmo
-// critério dos cartões da Lista; abre o formulário de pedido dessa empresa sem
-// passar pela ficha, via pedirOrcamento). Nenhum clique abre a ficha.
+// Ações de um cartão: Pedir orçamento (só com email: abre o formulário dessa
+// empresa sem passar pela ficha), telefone e Comparar. Nenhum clique abre a ficha.
 // Ícones de linha para os textos montados em JS (o mesmo traço dos do index.html)
 const _IC = {
   lapis: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
@@ -10922,25 +10978,23 @@ const _IC = {
 };
 const _ic = n => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + _IC[n] + '</svg>';
 const _ICO_TEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
-const _ICO_CMP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></svg>';
 const _ICO_FAV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"/></svg>';
+function _ccFavHtml(c) {
+  const id = Number(c.id), fav = !!(_favIds && _favIds.has(id)), txt = escHtml(t('favGuardar'));
+  return '<button type="button" class="bt-ico hxc-fav' + (fav ? ' on' : '') + '" data-id="' + id + '" aria-pressed="' + fav + '" onclick="event.stopPropagation();toggleFavourite(' + id + ')" onkeydown="event.stopPropagation()" title="' + txt + '" aria-label="' + txt + ' — ' + escHtml(c.name) + '">' + _ICO_FAV + '</button>';
+}
 function _ccAcoesHtml(c) {
-  const id = Number(c.id), tel = _telLista(c.phone)[0], nome = escHtml(c.name);
-  const cmp = typeof _compareIds !== 'undefined' && _compareIds.has(id), fav = _favIds && _favIds.has(id);
-  const orc = String(c.email || '').trim();
-  const ligTxt = _ICO_TEL + '<span>' + escHtml(t('fcCall')) + '</span>';
-  // No telemóvel "Ligar" marca logo; no computador mostra o número no cartão
+  const id = Number(c.id), tel = _telLista(c.phone)[0], nome = '<span class="so-leitor"> — ' + escHtml(c.name) + '</span>';
+  const cmp = typeof _compareIds !== 'undefined' && _compareIds.has(id), orc = String(c.email || '').trim();
+  // No telemóvel "Ligar" marca logo; no computador "Ver telefone" mostra o número no cartão
   const ligar = !tel ? '' : _semMapa()
-    ? '<a class="bt bt-sec cc-ligar" href="tel:' + escHtml(tel.tel) + '" onclick="_ev(\x27telefone\x27)">' + ligTxt + '<span class="so-leitor"> — ' + nome + '</span></a>'
-    : '<button type="button" class="bt bt-sec cc-ligar" aria-expanded="' + (_ccTelAberto === id) + '" aria-controls="ccTel' + id + '" onclick="_ccLigar(' + id + ',this)" title="' + escHtml(tel.txt) + '">' + ligTxt + '<span class="so-leitor"> — ' + nome + '</span></button>';
-  return '<div class="hxc-acoes" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">' +
-    (orc ? '<button type="button" class="bt bt-suave cc-orc" onclick="_ccPedirOrc(' + id + ')">' + escHtml(t('ccPedirOrc')) + '<span class="so-leitor"> — ' + nome + '</span></button>' : '') +
+    ? '<a class="bt bt-sec cc-ligar" href="tel:' + escHtml(tel.tel) + '" onclick="_ev(\x27telefone\x27)">' + _ICO_TEL + '<span>' + escHtml(t('fcCall')) + '</span>' + nome + '</a>'
+    : '<button type="button" class="bt bt-sec cc-ligar" aria-expanded="' + (_ccTelAberto === id) + '" aria-controls="ccTel' + id + '" onclick="_ccLigar(' + id + ',this)">' + _ICO_TEL + '<span>' + escHtml(t('ccVerTel')) + '</span>' + nome + '</button>';
+  return '<div class="hxc-acoes" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"><div class="hxc-bts">' +
+    (orc ? '<button type="button" class="bt bt-suave cc-orc" onclick="_ccPedirOrc(' + id + ')">' + escHtml(t('ccPedirOrc')) + nome + '</button>' : '') +
     ligar +
-    (!orc && !tel ? '<button type="button" class="bt bt-suave" onclick="_abrirDaLista(' + id + ')">' + escHtml(t('recsSeeProfile')) + '<span class="so-leitor"> — ' + nome + '</span></button>' : '') +
-    '<span class="hxc-extra">' +
-    '<button type="button" class="bt-ico hxc-fav' + (fav ? ' on' : '') + '" data-id="' + id + '" aria-pressed="' + !!fav + '" onclick="toggleFavourite(' + id + ')" title="' + escHtml(t('favGuardar')) + '" aria-label="' + escHtml(t('favGuardar')) + ' — ' + nome + '">' + _ICO_FAV + '</button>' +
-    '<label class="bt-ico cc-cmp' + (cmp ? ' on' : '') + '" title="' + escHtml(t('dpCompare')) + '">' +
-      '<input type="checkbox" aria-label="' + escHtml(t('dpCompare')) + ' — ' + nome + '" ' + (cmp ? 'checked ' : '') + 'onchange="this.parentNode.classList.toggle(\x27on\x27,this.checked);toggleCompare(' + id + ')"/>' + _ICO_CMP + '</label></span></div>';
+    (!orc && !tel ? '<button type="button" class="bt bt-suave" onclick="_abrirDaLista(' + id + ')">' + escHtml(t('recsSeeProfile')) + nome + '</button>' : '') +
+    '</div><label class="cc-cmp' + (cmp ? ' on' : '') + '"><input type="checkbox" ' + (cmp ? 'checked ' : '') + 'onchange="this.parentNode.classList.toggle(\x27on\x27,this.checked);toggleCompare(' + id + ')"/><span>' + escHtml(t('dpCompare')) + nome + '</span></label></div>';
 }
 // "Pedir orçamento" num cartão com a ficha de OUTRA empresa aberta: o
 // formulário usa o selectedId global, que a ficha aberta também usa (favorito,
@@ -11055,6 +11109,7 @@ function _ccEntraCartao(card) {
 (function () {
   const side = document.querySelector('#searchPane > .filter-sidebar');
   if (!side) return;
+  side.addEventListener('scroll', () => { if (side.classList.contains('cc-raio-aberto') || _servAberto()) _ccPopTopo(); }, { passive: true });
   side.addEventListener('mouseover', (e) => { const c = _ccCartaoDe(e.target); if (c) _ccEntraCartao(c); });
   side.addEventListener('mouseout', (e) => {
     const c = _ccCartaoDe(e.target);
@@ -11082,18 +11137,36 @@ function _ccPinSobre(id, dentro) {
 }
 window._ccPinSobre = _ccPinSobre;
 
-// ── Barra de filtros compacta (computador, vista Mapa) ───────────────────────
-// Uma linha de chips no lugar do bloco do raio e do "Explorar por país":
-// "Raio: Todo ▾" abre o próprio #radiusSlider num popover (a mesma lógica,
-// updateRadius), "País ▾" abre o menu de países que já existe, "Com alvará"
-// filtra (no servidor — pins, contagens e listas batem certo) e "Melhor
-// avaliados" é a mesma ordenação do cabeçalho das Próximas (_nearbySort).
-var _ccSoAlvara = false;
-function _ccSoAlvaraAtivo() { return _ccSoAlvara && !!map; }
+// ── Cabeçalho dos resultados (computador): ordem e filtros ────────────────────
+// Tudo no servidor: pins, contagens e listas batem certo. "Distância" abre o
+// próprio #radiusSlider num popover (updateRadius) e "Serviço" as áreas.
+var _ccFiltros = { alvara: false, tel: false, site: false };
+function ccFiltra(k) {
+  _ccFiltros[k] = !_ccFiltros[k];
+  _ccChipsSync();
+  applyFilters.now();
+}
+// Sem escolha: as mais perto, quando se sabe de onde; senão as fichas mais
+// completas (as mais perto do centro do mapa não dizem nada a ninguém).
+var _ccOrdemPedida = '';
+function _ccOrdem() {
+  if (_ccOrdemPedida && (_ccOrdemPedida !== 'perto' || _ccSabeOnde())) return _ccOrdemPedida;
+  return _ccSabeOnde() ? 'perto' : 'ficha';
+}
+function ccOrdena(k) {
+  _ccOrdemPedida = k;
+  applyFilters.now();
+}
+Object.assign(window, { ccFiltra, ccOrdena });
 function _ccSide() { return document.querySelector('#searchPane > .filter-sidebar'); }
 function _ccPopTopo() {
   const side = _ccSide(), bar = document.getElementById('ccChips');
-  if (side && bar) side.style.setProperty('--cc-pop-top', (bar.offsetTop + bar.offsetHeight + 4) + 'px');
+  if (!side || !bar) return;
+  // o cabeçalho fica preso ao topo: mede-se onde está agora (o zoom da página conta)
+  const s = side.getBoundingClientRect(), e = s.height / side.offsetHeight || 1;
+  const y = Math.round((bar.getBoundingClientRect().bottom - s.top) / e + 4);
+  side.style.setProperty('--cc-pop-y', y + 'px');                        // no ecrã: a altura que sobra
+  side.style.setProperty('--cc-pop-top', y + side.scrollTop + 'px');   // dentro da coluna: onde abre
 }
 function _ccFechaPops(exceto) {
   const side = _ccSide();
@@ -11130,12 +11203,6 @@ function ccChipServ(e) {
   if (b) b.focus({ preventScroll: true });
 }
 window.ccChipServ = ccChipServ;
-function ccChipAlvara() {
-  _ccSoAlvara = !_ccSoAlvara;
-  _ccChipsSync();
-  try { applyFilters.now(); } catch (_) { applyFilters(); }
-}
-function ccChipAval() { setNearbySort(_nearbySort === 'rating' ? 'dist' : 'rating'); }
 function _ccChipsSync() {
   const bar = document.getElementById('ccChips');
   if (!bar) return;
@@ -11153,12 +11220,18 @@ function _ccChipsSync() {
     const q = activeSectors.size;
     cs.setAttribute('aria-expanded', _servAberto() ? 'true' : 'false');
     cs.classList.toggle('cc-on', q > 1);
-    document.getElementById('ccServVal').textContent = q > 1 ? _tnFmt(t('ccServN'), { n: q }) : t(q ? 'ccServMais' : 'ccServ');
+    document.getElementById('ccServVal').textContent = q > 1 ? _tnFmt(t('ccServN'), { n: q }) : t('ccServ');
   }
-  const ca = document.getElementById('ccChipAlvara');
-  if (ca) { ca.setAttribute('aria-pressed', _ccSoAlvara ? 'true' : 'false'); ca.classList.toggle('cc-on', _ccSoAlvara); }
-  const cv = document.getElementById('ccChipAval');
-  if (cv) { cv.setAttribute('aria-pressed', _nearbySort === 'rating' ? 'true' : 'false'); cv.classList.toggle('cc-on', _nearbySort === 'rating'); }
+  bar.querySelectorAll('[data-f]').forEach(b => {
+    b.setAttribute('aria-pressed', _ccFiltros[b.dataset.f]);
+    b.classList.toggle('cc-on', _ccFiltros[b.dataset.f]);
+  });
+  const so = document.getElementById('colOrdem');
+  if (so) {
+    so.querySelector('[value="perto"]').hidden = !_ccSabeOnde();
+    so.querySelector('[value="nota"]').hidden = document.documentElement.classList.contains('hx-no-reviews');
+    so.value = _ccOrdem();
+  }
 }
 // Fecha os popovers ao clicar fora e com Escape (o foco volta ao chip)
 document.addEventListener('click', (e) => {
@@ -11195,8 +11268,6 @@ document.addEventListener('keydown', (e) => {
   }
 }, true);
 window.ccChipRaio = ccChipRaio;
-window.ccChipAlvara = ccChipAlvara;
-window.ccChipAval = ccChipAval;
 window._ccChipsSync = _ccChipsSync;
 window.renderNearbyPanel = renderNearbyPanel;
 
@@ -11221,7 +11292,7 @@ function renderFeaturedPanel() {
   }
   // Sem destacadas não há grupo: a coluna começa nas Próximas
   if (!feat.length) { list.innerHTML = ''; panel.classList.add('feat-sem'); return; }
-  const [lat, lng] = _nearbyViewPoint();
+  const [lat, lng] = _ccRef();
   const ordem = feat.map(c => ({ c, d: calculateDistance(lat, lng, +c.lat, +c.lng) })).sort((a, b) => a.d - b.d);
   // Só as 3 primeiras (pedido do dono): com todas abertas as Próximas ficavam
   // muito abaixo. O botão abre/fecha as restantes.
@@ -17809,13 +17880,6 @@ window.suggestPickSector = suggestPickSector;
 window.suggestPickCompany = suggestPickCompany;
 window._renderSearchSuggest = _renderSearchSuggest;
 
-var _nearbySort = 'dist';   // var: a pesquisa do arranque lê-o antes de esta linha correr
-function setNearbySort(k) {
-  _nearbySort = k;
-  try { _ccChipsSync(); } catch (_) {}   // o chip "Melhor avaliados" é o mesmo estado
-  try { applyFilters.now(); } catch (_) { applyFilters(); }
-}
-window.setNearbySort = setNearbySort;
 
 /* ══ LOTE UX v242: vista do mapa persistida + badge não-lidas + teclado ══ */
 function _savedMapView() {
@@ -18619,7 +18683,7 @@ function recsRun() {
           el.addEventListener('click', e => { if (e.target.closest('.bt-suave,.bt-forte')) closeRecs(); }, true);
           bloco.appendChild(el);
         });
-        if (top.length >= 2) bloco.insertAdjacentHTML('beforeend', '<button type="button" class="bt bt-sec" onclick="recsCompareTop(\'' + top.map(x => x.c.id).join(',') + '\')">' + _ICO_CMP + '<span>' + _recsEsc(t('recsCmpN')) + '</span></button>');
+        if (top.length >= 2) bloco.insertAdjacentHTML('beforeend', '<button type="button" class="bt bt-sec" onclick="recsCompareTop(\'' + top.map(x => x.c.id).join(',') + '\')">' + '<span>' + _recsEsc(t('recsCmpN')) + '</span></button>');
         else if (!top.length && raio < 200) bloco.insertAdjacentHTML('beforeend', '<button type="button" class="bt bt-sec" onclick="recsWiden()">' + _recsEsc(t('recsWiden')) + ' (' + Math.min(200, raio * 2) + ' km)</button>');
         out.appendChild(bloco);
       }
@@ -19964,7 +20028,7 @@ var _smTela = 'filtros';
 var _smOnde = null;          // { label, lat, lng, fonte: 'gps' | 'local' | 'ip', cc }
 var _smRes = null;           // a resposta do servidor: { total, itens, mais() }
 var _smMostradas = 0;
-var _smExtra = { alvara: false, gerida: false };
+var _smExtra = { alvara: false, tel: false, gerida: false };
 var _smSugT = null;
 var _smGpsGen = 0;
 
@@ -20406,7 +20470,7 @@ function _smRenderResultados() {
     '<div class="sm-res-topo"><button type="button" class="sm-pil" onclick="_smVerFiltros()"><i data-lucide="search"></i><span><span class="sr-only">' + escHtml(t('smMudar')) + ': </span><strong id="smPilS"></strong><small id="smPilL"></small></span></button>' +
     '<button type="button" class="sm-guardar" id="smGuardar" onclick="_smGuardarPesquisa(this)" title="' + escHtml(t('smGuardar')) + '" aria-label="' + escHtml(t('smGuardar')) + '"><i data-lucide="bell"></i><span>' + escHtml(t('smGuardarCurto')) + '</span></button></div>' +
     '<div class="sm-filtros"><span id="smRaios">' + _smHtmlRaios() + '</span>' +
-    [['alvara', 'ccComAlvara'], ['gerida', 'tnBadgeClaimed']].map(([k, r]) => '<button type="button" class="sm-chip' + (_smExtra[k] ? ' on' : '') + '" aria-pressed="' + _smExtra[k] + '" onclick="_smExtraMuda(\'' + k + '\',this)">' + escHtml(t(r)) + '</button>').join('') + '</div>' +
+    [['alvara', 'ccComAlvara'], ['tel', 'ccComTel'], ['gerida', 'tnBadgeClaimed']].map(([k, r]) => '<button type="button" class="sm-chip' + (_smExtra[k] ? ' on' : '') + '" aria-pressed="' + _smExtra[k] + '" onclick="_smExtraMuda(\'' + k + '\',this)">' + escHtml(t(r)) + '</button>').join('') + '</div>' +
     '<p class="sm-res-n"><strong id="smResN"></strong> <span id="smResOrdem"></span></p>' +
     '<div class="sm-lista" id="smLista"></div>' +
     '<div class="sm-fim" id="smFim" hidden><p>' + escHtml(t('smFimTitulo')) + '</p>' +

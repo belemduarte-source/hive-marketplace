@@ -102,6 +102,27 @@ test('3c. no computador: os dois campos, as áreas e o × de cada um', () => vis
   assert.deepEqual(await p.evaluate(() => [_keywordFilter, activeSectors.size]), ['', 0]);
 }, { largura: 1440 }));
 
+test('3e. no computador: ordenar e filtrar chegam ao servidor, e o telefone abre no cartão', () => visita(async p => {
+  let ultimo = null;
+  p.on('request', r => { const u = new URL(r.url()); if (u.pathname.endsWith('/companies/pesquisa') && !u.searchParams.has('dest')) ultimo = Object.fromEntries(u.searchParams); });
+  await p.goto(a.web);
+  await p.locator('#sectorFilters .ar-area img').first().waitFor();
+  assert.match(await p.textContent('#wProof'), /^$|\d/);
+  await p.fill('#searchUnified', 'pintor'); await p.press('#searchUnified', 'Enter');
+  await ate(async () => ultimo && ultimo.areas === 'pintores', 'o serviço chegar ao servidor');
+  await p.click('#btnViewList');
+  await p.locator('#searchPane.vista-lista .hxc').first().waitFor();
+  await p.selectOption('#colOrdem', 'nome');
+  await ate(async () => ultimo.por === 'nome', 'a ordem chegar ao servidor');
+  await p.click('#ccChips [data-f="tel"]');
+  await ate(async () => ultimo.tel === '1' && ultimo.por === 'nome' && ultimo.areas === 'pintores', 'o filtro juntar-se ao que já estava pedido');
+  assert.equal(await p.getAttribute('#ccChips [data-f="tel"]', 'aria-pressed'), 'true');
+  await p.locator('#searchPane.vista-lista .hxc .cc-ligar').first().click();
+  assert.match(await p.locator('.cc-tel:not([hidden]) .cc-tel-num').first().textContent(), /\d{3}/);
+  await p.click('#ccChips [data-f="tel"]');
+  await ate(async () => !ultimo.tel || await p.getAttribute('#ccChips [data-f="tel"]', 'aria-pressed') === 'false', 'tirar o filtro');
+}, { largura: 1440 }));
+
 test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telemóvel não se descarrega', async () => {
   await visita(async p => {
     await p.goto(a.web);

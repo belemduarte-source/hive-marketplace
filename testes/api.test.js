@@ -283,6 +283,20 @@ test('16. pesquisa no servidor: filtros, texto sem acentos, mapa, contagens e te
   assert.equal(Number((await pede('pesquisa?areas=pintores&ordem=geral&destprimeiro=0&n=1')).itens[0].id), 105);
   await a.sql('UPDATE companies SET rating = 0, reviews = 0 WHERE id IN (106, 105)');
   assert.ok('verificadas' in f);
+  // os filtros e a ordem da coluna de resultados: com telefone, com site, por nome e pela ficha mais completa
+  const [{ phone }] = await a.sql('SELECT phone FROM companies WHERE id = 106');
+  await a.sql("UPDATE companies SET phone = '' WHERE id = 106");
+  await a.sql("UPDATE companies SET website = 'https://exemplo.pt' WHERE id = 105");
+  assert.deepEqual(ids(await pede('pesquisa?tel=1&n=100')), ids(todas).filter(x => x !== 106));
+  assert.deepEqual(ids(await pede('pesquisa?site=1&n=100')), [105]);
+  const porNome = (await pede('pesquisa?por=nome&destprimeiro=0&n=100')).itens.map(x => Number(x.id));
+  assert.deepEqual(porNome, (await a.sql('SELECT id FROM companies WHERE id = ANY($1::bigint[]) ORDER BY lower(name), id', [porNome])).map(x => Number(x.id)));
+  const porFicha = await pede('pesquisa?por=ficha&destprimeiro=0&n=100');
+  assert.equal(porFicha.total, todas.total, 'ordenar não tira empresas');
+  const lugar = (id) => porFicha.itens.findIndex(x => Number(x.id) === id);
+  assert.ok(lugar(105) < lugar(106), 'a ficha com site e telefone vem antes da que não tem nenhum');
+  await a.sql('UPDATE companies SET phone = $1 WHERE id = 106', [phone]);
+  await a.sql('UPDATE companies SET website = NULL WHERE id = 105');
   // sem uma zona válida o mapa não responde
   assert.equal((await a.pede(null, 'GET', '/companies/mapa?bbox=x')).status, 400);
   // parâmetros desconhecidos não chegam à base; texto com aspas não parte nada

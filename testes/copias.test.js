@@ -48,6 +48,11 @@ test('os ficheiros com número de versão são os mesmos em todo o lado', () => 
   assert.equal(fs.readdirSync(FRONT).filter(f => /^app\.v\d+\.(js|css)$/.test(f)).length, 2, 'ficou uma versão antiga na pasta');
 });
 
+test('cada área tem o seu retrato', () => {
+  const v = app.match(/const AREAS_IMG = (\d+)/)[1], site = corre(pedaco(app, 'const SECTOR_HIERARCHY = {', '\n};'), 'SECTOR_HIERARCHY');
+  for (const g of Object.keys(site)) assert.ok(fs.existsSync(path.join(FRONT, 'areas', `${g}.v${v}.webp`)), g);
+});
+
 test('a intro 3D só usa ficheiros, atividades e textos que existem', () => {
   const fich = [...html.match(/_introPedir=function[^\n]*/)[0].matchAll(/'([\w.-]+\.v\d+\.js)'/g)].map(m => m[1]);
   assert.equal(fich.length, 2);

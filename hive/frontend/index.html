@@ -205,7 +205,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v395.css"/>
+  <link rel="stylesheet" href="app.v396.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -728,8 +728,8 @@
          (html.hx-pesq). No telemóvel é o #smFiltros. -->
     <section class="ini" id="colInicio">
       <h1 data-i18n="smTitulo">Encontre profissionais perto de si</h1>
-      <!-- sem números fixos: aparece quando o servidor disser quantas empresas há -->
-      <p class="ini-prova" id="wProof" hidden><span><b id="wProofCompanies"></b> <span data-i18n="trustCompanies">empresas</span></span><i aria-hidden="true"> · </i><span><b id="wProofCountries"></b> <span data-i18n="proofCountries">países</span></span><i aria-hidden="true"> · </i><span data-i18n="welcomeTrustMod">Alvará ou licença à vista na ficha</span></p>
+      <!-- quantas empresas há: só com o número do servidor (updateLandingStats) -->
+      <p class="ini-prova" id="wProof"></p>
     </section>
 
     <!-- As 8 áreas e, ao escolher uma, os serviços dela (renderSectorFilters). No
@@ -739,31 +739,27 @@
 
     <button type="button" class="ini-ajuda" onclick="openRecs()"><span data-i18n="iniAjuda">Não sabe quem escolher? Responda a 3 perguntas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 
-    <!-- O que se está a ver: serviço, lugar e quantas empresas (_colTitulo) -->
-    <div class="col-cab" id="colCab">
-      <div class="col-cab-txt"><h2 id="colTitulo" data-i18n="colEmpresas">Empresas</h2><p id="colSub"></p></div>
-      <button type="button" class="col-varias" id="colVarias" onclick="openRfqModal([...activeSectors][0]||'')" hidden data-i18n="colVarias" data-i18n-title="colVariasTip">Pedir a várias</button>
-    </div>
-
-    <!-- Barra de filtros compacta (computador, vista Mapa; pedido do dono,
-         19/12/2026): uma linha de chips no lugar do bloco do raio. O Serviço
-         abre as áreas (#sectorFilters) e a Distância o próprio #radiusSlider, cada
-         um num popover; o país escolhe-se no "Onde?" do cabeçalho;
-         "Com alvará" filtra e "Melhor avaliados" ordena as Próximas (o mesmo
-         estado do cabeçalho delas). Telemóveis, tablets e vista Lista: escondida. -->
-    <div class="cc-chips" id="ccChips" role="toolbar" aria-label="Filtros" data-i18n-aria="filterTitle">
-      <button type="button" class="cc-fchip" id="ccChipServ" aria-controls="sectorFilters" aria-expanded="false" onclick="ccChipServ(event)"><span id="ccServVal">Serviço</span><span class="cc-seta" aria-hidden="true">▾</span></button>
-      <button type="button" class="cc-fchip" id="ccChipRaio" aria-expanded="false" onclick="ccChipRaio(event)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-        <span id="ccRaioVal">Distância</span><span class="cc-seta" aria-hidden="true">▾</span>
-      </button>
-      <button type="button" class="cc-fchip" id="ccChipAlvara" aria-pressed="false" onclick="ccChipAlvara()" data-i18n-title="ccComAlvaraTip" title="Mostrar só empresas com alvará ou licença de um registo oficial">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-        <span data-i18n="ccComAlvara">Com alvará</span>
-      </button>
-      <button type="button" class="cc-fchip hx-rating-ui" id="ccChipAval" aria-pressed="false" onclick="ccChipAval()" data-i18n-title="ccMelhorAval" title="Melhor avaliados">
-        <span class="cc-estrela" aria-hidden="true">★</span><span class="cc-aval-txt" data-i18n="ccMelhorAval">Melhor avaliados</span>
-      </button>
+    <!-- Cabeçalho dos resultados, sempre à vista ao rolar: o que se está a ver e
+         quantas são (_colTitulo), a ordem (ccOrdena) e os filtros. O Serviço abre as
+         áreas (#sectorFilters) e a Distância o #radiusSlider, cada um num popover; o
+         país escolhe-se no "Onde?" do cabeçalho. Só no computador. -->
+    <div class="col-topo" id="colTopo">
+      <div class="col-cab" id="colCab"><h2 id="colTitulo" data-i18n="colEmpresas">Empresas</h2><p id="colSub"></p></div>
+      <div class="col-ord">
+        <select id="colOrdem" onchange="ccOrdena(this.value)" aria-label="Ordenar" data-i18n-aria="ordenar" title="Ordenar" data-i18n-title="ordenar">
+          <option value="perto" data-i18n="ordPerto">Mais perto</option>
+          <option value="ficha" data-i18n="ordFicha">Mais completas</option>
+          <option value="nota" data-i18n="ccMelhorAval">Melhor avaliados</option>
+          <option value="nome" data-i18n="sortName">Nome A–Z</option>
+        </select></div>
+      <div class="cc-chips" id="ccChips" role="group" aria-label="Filtros" data-i18n-aria="filterTitle">
+        <button type="button" class="cc-fchip" id="ccChipServ" aria-controls="sectorFilters" aria-expanded="false" onclick="ccChipServ(event)"><span id="ccServVal">Serviço</span><span class="cc-seta" aria-hidden="true"></span></button>
+        <button type="button" class="cc-fchip" id="ccChipRaio" aria-expanded="false" onclick="ccChipRaio(event)"><span id="ccRaioVal">Distância</span><span class="cc-seta" aria-hidden="true"></span></button>
+        <span class="cc-com" aria-hidden="true" data-i18n="ccCom">Com</span>
+        <button type="button" class="cc-fchip" data-f="alvara" aria-pressed="false" onclick="ccFiltra('alvara')" aria-label="Com alvará" data-i18n="ccFAlvara" data-i18n-aria="ccComAlvara" data-i18n-title="ccComAlvaraTip" title="Mostrar só empresas com alvará ou licença de um registo oficial">Alvará</button>
+        <button type="button" class="cc-fchip" data-f="tel" aria-pressed="false" onclick="ccFiltra('tel')" aria-label="Com telefone" data-i18n="ccFTel" data-i18n-aria="ccComTel">Telefone</button>
+        <button type="button" class="cc-fchip" data-f="site" aria-pressed="false" onclick="ccFiltra('site')" aria-label="Com site" data-i18n="ccFSite" data-i18n-aria="ccComSite">Site</button>
+      </div>
     </div>
 
     <div class="filter-result">
@@ -868,7 +864,7 @@
          depois por proximidade à zona visível do mapa (renderFeaturedPanel).
          Só no computador com mapa (≥1025px). -->
     <aside class="feat-panel" id="featPanel" aria-labelledby="featPanelTitle">
-      <h3 class="col-h3" id="featPanelTitle" data-i18n="ubFeaturedBtn">Empresas Destacadas</h3>
+      <h3 class="so-leitor" id="featPanelTitle" data-i18n="ubFeaturedBtn">Empresas Destacadas</h3>
       <div class="feat-panel-body" id="featList"></div>
     </aside>
 
@@ -879,7 +875,7 @@
          Lista as empresas na zona visível do mapa, sem repetir as destacadas
          que já estão por cima. Só no computador. -->
     <div class="nearby-panel" id="nearbyPanel">
-      <div class="nearby-panel-body" id="nearbyList"></div>
+      <div class="nearby-panel-body" id="nearbyList"><div class="hxc-esq"></div><div class="hxc-esq"></div><div class="hxc-esq"></div></div>
     </div>
 
     <!-- Fim da coluna: convite a destacar, a intro 3D e as páginas legais -->
@@ -1948,7 +1944,7 @@
      vetoriais OpenFreeMap sem chave, clustering nativo e 3D) entra nesta fila
      pelo <head>, e só nos computadores (ver hx-sem-mapa). -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v395.js"></script>
+<script defer src="app.v396.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->
