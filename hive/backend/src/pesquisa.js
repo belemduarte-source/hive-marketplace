@@ -109,9 +109,12 @@ function ordenar(q, dist) {
   const dest = q.destprimeiro === '0' ? '' : 'featured DESC NULLS LAST, ';
   const fim = 'created_at DESC, id DESC';
   // `por` manda na ordem sem mexer nos filtros (o "Ordenar" da página)
-  if (q.por === 'nota') return `${dest}rating DESC NULLS LAST, ${dist ? dist + ', ' : ''}id`;
-  if (q.por === 'ficha') return `${dest}${FICHA} DESC, ${dist ? dist + ', ' : ''}id`;
-  if (q.por === 'nome') return `${dest}lower(name), id`;
+  // Sem a zona do mapa a limitar, as empresas até 300 km vêm primeiro: por nome,
+  // quem está em Portugal via à cabeça empresas de outros países
+  const zona = dist && !q.bbox ? `(${dist} <= 300) DESC NULLS LAST, ` : '';
+  if (q.por === 'nota') return `${dest}${zona}rating DESC NULLS LAST, ${dist ? dist + ', ' : ''}id`;
+  if (q.por === 'ficha') return `${dest}${zona}${FICHA} DESC, ${dist ? dist + ', ' : ''}id`;
+  if (q.por === 'nome') return `${dest}${zona}lower(name), id`;
   if (q.por === 'perto' && dist) return `${dest}${dist} ASC NULLS LAST, id`;
   // as três melhores da página inicial: a nota pesada pelo número de avaliações
   if (q.ordem === 'geral') return `${dest}COALESCE(rating, 0) * log(COALESCE(reviews, 0) + 10) DESC, ${fim}`;

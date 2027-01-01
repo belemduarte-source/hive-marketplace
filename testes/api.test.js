@@ -291,6 +291,11 @@ test('16. pesquisa no servidor: filtros, texto sem acentos, mapa, contagens e te
   assert.deepEqual(ids(await pede('pesquisa?site=1&n=100')), [105]);
   const porNome = (await pede('pesquisa?por=nome&destprimeiro=0&n=100')).itens.map(x => Number(x.id));
   assert.deepEqual(porNome, (await a.sql('SELECT id FROM companies WHERE id = ANY($1::bigint[]) ORDER BY lower(name), id', [porNome])).map(x => Number(x.id)));
+  // com um lugar, as de perto vêm antes das de outro país (a 108 está na Alemanha), e nenhuma sai
+  const nomePerto = await pede('pesquisa?por=nome&destprimeiro=0&n=100&clat=41.16&clng=-8.62');
+  assert.equal(nomePerto.total, todas.total);
+  const longe = nomePerto.itens.map(x => x.km == null || x.km > 300);
+  assert.ok(longe.includes(true) && !longe.slice(longe.indexOf(true)).includes(false), 'as de perto todas primeiro');
   const porFicha = await pede('pesquisa?por=ficha&destprimeiro=0&n=100');
   assert.equal(porFicha.total, todas.total, 'ordenar não tira empresas');
   const lugar = (id) => porFicha.itens.findIndex(x => Number(x.id) === id);
