@@ -6,7 +6,7 @@
    Só se carrega a partir de 1280px e depois do load (ver o #bannerCasa no index.html).
    Servido com cache de 1 ano: ao editar, mudar o número no nome do ficheiro e no
    index.html. As durações e as frações são as do INTRO_FASES (testes/copias.test.js). */
-const BANNER_VIDEO = '/intro-banner.v1.mp4';
+const BANNER_VIDEO = '/intro-banner.v2.mp4';
 // [nome da fase, segundos, [[atividade, fração da fase em que entra], …]]
 const BANNER_FASES = [
   ['introProjeto', 2.4, [['topografia', 0], ['arquitetura_projetos', 0.3], ['engenharia_civil', 0.64]]],

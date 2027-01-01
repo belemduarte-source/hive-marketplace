@@ -9,7 +9,7 @@
  * browser: subir VERSAO aqui e o número no banner-casa.vN.js e no index.html.
  *
  * Uso:  node hive/frontend/serve.js            (noutro terminal: o site local)
- *       node hive/scripts/gerar-banner.js [endereço do site] [--provas pasta]
+ *       node hive/scripts/gerar-banner.js [endereço do site] [--provas pasta]   (cerca de 2 minutos)
  * Precisa do Chrome, do `npm install` feito em testes/ e de internet (ffmpeg, por npm).
  * --provas: só 12 instantes em PNG, para ver o enquadramento sem gravar tudo.
  */
@@ -18,25 +18,40 @@ const fs = require('fs'), os = require('os'), path = require('path');
 const { createRequire } = require('module');
 const { chromium } = createRequire(path.resolve(__dirname, '..', '..', 'testes', 'package.json'))('playwright-core');
 
-const VERSAO = 1, FFMPEG = '5.3.0';
-const W = 960, H = 392;           // o banner tem ~480 a ~700 × 200 px: dá para ecrãs de alta densidade
+const VERSAO = 2, FFMPEG = '5.3.0';
+// A proporção do banner num ecrã de 1920 (930 × 198), ao dobro para ecrãs de alta densidade.
+// Nos outros ecrãs o CSS encolhe-o ou encosta-o à direita (.bn-img): a casa nunca é cortada.
+const W = 1860, H = 396;
+// A câmara da intro é para um ecrã quase quadrado. Aqui fica mais baixa (a casa ocupa mais largura
+// e menos altura), nunca se aproxima tanto que corte o terreno, e deixa a esquerda livre para o texto.
+const CAMARA = `((v) => [v[0], v[1] * 0.64, v[2], Math.max(v[3] * 0.8, 13.4), v[4], v[5] + 0.25, v[6]])`, CASA = { x: 0.36, w: 0.62 };
+const FUNDO = '#16213a';          // o mesmo do .bn no CSS: as margens do vídeo não se notam
 const FPS = 30, FICA = 6, FUNDE = 0.8;   // segundos com a casa pronta (as pessoas andam) e a passar ao início
 const JANELAS = 4;                // páginas a gravar ao mesmo tempo
 
 const args = process.argv.slice(2), iP = args.indexOf('--provas'), provas = iP >= 0 ? args[iP + 1] : null;
 const url = args.find(a => /^http/.test(a)) || 'http://localhost:9091';
 if (!/^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(url + '/')) { console.error('Só se grava a partir do site local.'); process.exit(1); }
+// o guião da câmara e o sítio da casa mudam-se no próprio ficheiro da intro, à passagem
+const PECA = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'index.html'), 'utf8').match(/intro-casa\.v\d+\.js/)[0];
+let codigo = fs.readFileSync(path.join(__dirname, '..', 'frontend', PECA), 'utf8');
+for (const [a, b] of [['= vista(t), tx =', `= ${CAMARA}(vista(t)), tx =`], ['L = medida.livre, aperto', `L = { x: medida.w * ${CASA.x}, y: 0, w: medida.w * ${CASA.w}, h: medida.h }, aperto`]]) {
+  if (codigo.split(a).length !== 2) { console.error('O ' + PECA + ' mudou: não encontrei "' + a + '"'); process.exit(1); }
+  codigo = codigo.replace(a, b);
+}
 const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'hivex-banner-')), site = path.resolve(__dirname, '..', 'frontend');
 
 async function abre(browser) {
   // a página é maior do que o vídeo: reduzir no fim deixa as arestas limpas
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: Math.round(1440 * H / W) }, deviceScaleFactor: 1.5, serviceWorkers: 'block' });
+  const ctx = await browser.newContext({ viewport: { width: W * 0.75, height: H * 0.75 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
   await ctx.addInitScript(() => localStorage.setItem('hive_cookie_consent', 'rejected'));
   const p = await ctx.newPage();
+  await p.route('**/' + PECA + '*', r => r.fulfill({ contentType: 'text/javascript', body: codigo }));
   await p.goto(url + '/?intro=1', { waitUntil: 'commit' });
   await p.locator('#introCasa.pronta').waitFor({ timeout: 60000 });
   await p.addStyleTag({ content: `body>*:not(#introCasa){display:none!important} body{zoom:1!important}
-    #introCasa::before,#introCasa::after,.intro-marca,.intro-acoes,.intro-barra,.intro-etiqueta,.intro-linhas{display:none!important}
+    #introCasa::before,#introCasa::after,.intro-marca,.intro-acoes,.intro-barra,.intro-etiqueta,.intro-linhas,.intro-noite{display:none!important}
+    #introCasa{background:${FUNDO}!important}
     .intro-painel{visibility:hidden!important} .intro-tela{transition:none!important}` });
   await p.evaluate(() => window.dispatchEvent(new Event('resize')));
   await p.waitForTimeout(600);

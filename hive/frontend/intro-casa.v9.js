@@ -1345,16 +1345,16 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     const icone = (k) => { try { const n = SECTOR_ICONS[k].replace(/(^|-)([a-z0-9])/g, (_, a, b) => b.toUpperCase()), e = lucide.createElement(lucide[n] || lucide.icons[n]); e.setAttribute('aria-hidden', 'true'); e.classList.add('intro-ico'); return e; } catch (_) { return ''; } };
     const canvas = el('canvas', 'intro-tela'), noite = el('div', 'intro-noite'), linhas = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), etiqueta = el('div', 'intro-etiqueta'), painel = el('div', 'intro-painel'), barra = el('div', 'intro-barra'), pausa = el('button', 'intro-pausa', PAUSA);
     canvas.setAttribute('aria-hidden', 'true'); linhas.setAttribute('class', 'intro-linhas'); linhas.setAttribute('aria-hidden', 'true'); linhas.innerHTML = '<path/><circle r="5"/>'; etiqueta.setAttribute('aria-hidden', 'true'); pausa.type = 'button';
-    barra.setAttribute('role', 'group'); barra.setAttribute('aria-label', t('introFases'));
+    barra.setAttribute('role', 'group');
     let cena;
     try { cena = criaCena(T, canvas, window.matchMedia('(pointer:coarse)').matches || window.innerWidth <= 1024); }
     catch (e) { console.warn('[intro]', e && e.message); window._introSair(); return false; }
 
     let tempo = 0, seg = 0, antes = 0, rodando = true, vivo = true, faseVista = -1, paraEm = null, salto = null, ponteiro = [0, 0], desvio = { az: 0, el: 0 }, profs = [], naEtiqueta = null, larguraEt = 0, alturaEt = 0, margem = 0, lentos = 0, medidos = 0, presos = 0;
-    const saltar = document.getElementById('introSaltar');
+    const saltar = document.getElementById('introSaltar'), lingua = document.getElementById('introLingua');
     INTRO_FASES.slice(0, FIM).forEach((f, i) => {
       const b = el('button', 'intro-fase', '<span class="intro-trilho"><i></i></span><span class="intro-nome"></span>'); b.type = 'button';
-      b.lastChild.textContent = t(f.nome); b.setAttribute('aria-label', t(f.nome)); b.onclick = () => irFase(i); barra.append(b);
+      b.onclick = () => irFase(i); barra.append(b);
     });
     const enche = [...barra.querySelectorAll('i')];
     raiz.prepend(noite, canvas, linhas, etiqueta); raiz.append(painel, barra); saltar.before(pausa);
@@ -1437,19 +1437,26 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     const tecla = (e) => {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); window._introSair(); return; }
       if (e.key !== 'Tab') return;
-      const b = [...raiz.querySelectorAll('button')].filter(x => x.offsetParent !== null), i = b.indexOf(document.activeElement);
+      const b = [...raiz.querySelectorAll('button, select')].filter(x => x.offsetParent !== null), i = b.indexOf(document.activeElement);
       if (i < 0 || (e.shiftKey ? i === 0 : i === b.length - 1)) { e.preventDefault(); b[e.shiftKey ? b.length - 1 : 0].focus(); }
     };
     canvas.addEventListener('webglcontextlost', () => { if (vivo) window._introSair(); });
     window.addEventListener('pointermove', mexe); window.addEventListener('resize', mede); document.addEventListener('keydown', tecla, true);
     window.addEventListener('hx-intro-fim', () => {
-      window.removeEventListener('pointermove', mexe); window.removeEventListener('resize', mede); document.removeEventListener('keydown', tecla, true);
+      vigia.disconnect(); window.removeEventListener('pointermove', mexe); window.removeEventListener('resize', mede); document.removeEventListener('keydown', tecla, true);
       // espera pelo fim do esbatimento do ecrã (ver _introSair)
       setTimeout(() => { vivo = false; cena.fecha(); [canvas, noite, linhas, etiqueta, painel, barra, pausa].forEach(x => x.remove()); raiz.classList.remove('pronta', 'no-fim'); window.hxIntro.agora = null; }, 420);
     }, { once: true });
 
-    saltar.textContent = t('introSaltar'); raiz.setAttribute('aria-label', t('introAria')); mostraPausa();
-    poePainel(0); mede(); desenhaInstante();
+    // Os textos todos, na língua do site. Mudá-la (no #introLingua) não recomeça a obra.
+    function escreve() {
+      saltar.textContent = t('introSaltar'); raiz.setAttribute('aria-label', t('introAria')); barra.setAttribute('aria-label', t('introFases')); mostraPausa();
+      if (lingua) { lingua.value = currentLang; lingua.previousElementSibling.textContent = currentLang.toUpperCase(); }
+      [...barra.children].forEach((b, i) => { const n = t(INTRO_FASES[i].nome); b.lastChild.textContent = n; b.setAttribute('aria-label', n); });
+      const i = Math.max(0, faseVista); faseVista = -1; naEtiqueta = null; poePainel(i); mede(); desenhaInstante();
+    }
+    const vigia = new MutationObserver(escreve); vigia.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    escreve();
     raiz.classList.add('pronta'); raiz.tabIndex = -1; raiz.focus({ preventScroll: true });
     requestAnimationFrame((x) => { antes = x; quadro(x); });
     // para os testes e para afinar: mostrar um instante exato, parado (`mais` = segundos depois do fim)

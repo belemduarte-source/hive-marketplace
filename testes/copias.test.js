@@ -71,5 +71,5 @@ test('o banner segue os tempos e as atividades da intro 3D', () => {
   const le = (nome, abre) => corre(pedaco('\n' + fs.readFileSync(path.join(FRONT, html.match(new RegExp(nome + '\\.v\\d+\\.js'))[0]), 'utf8'), 'const ' + abre + ' = [', '\n];'), abre);
   const intro = le('intro-casa', 'INTRO_FASES').map(f => [f.nome, f.dur, Object.entries(f.prof).map(([k, p]) => [k, p[3]])]);
   assert.equal(JSON.stringify(le('banner-casa', 'BANNER_FASES')), JSON.stringify(intro.map((f, i) => i === intro.length - 1 ? [f[0], f[1], []] : f)));
-  for (const f of ['intro-banner.v1.mp4', 'intro-banner.v1.webp']) assert.ok(fs.existsSync(path.join(FRONT, f)), f);
+  for (const f of ['intro-banner.v2.mp4', 'intro-banner.v2.webp']) assert.ok(fs.existsSync(path.join(FRONT, f)), f);
 });

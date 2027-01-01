@@ -112,15 +112,22 @@ test('3e. no computador: ordenar e filtrar chegam ao servidor, e o telefone abre
   await ate(async () => ultimo && ultimo.areas === 'pintores', 'o serviço chegar ao servidor');
   await p.click('#btnViewList');
   await p.locator('#searchPane.vista-lista .hxc').first().waitFor();
-  await p.selectOption('#colOrdem', 'nome');
+  await p.click('#ccChipOrdem');
+  await p.click('#ccMenu [data-v="nome"]');
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'ccChipOrdem', 'o foco volta ao campo');
   await ate(async () => ultimo.por === 'nome', 'a ordem chegar ao servidor');
-  await p.click('#ccChips [data-f="tel"]');
+  await p.click('#ccChipFiltros');
+  await p.click('#ccMenu [data-v="tel"]');
   await ate(async () => ultimo.tel === '1' && ultimo.por === 'nome' && ultimo.areas === 'pintores', 'o filtro juntar-se ao que já estava pedido');
-  assert.equal(await p.getAttribute('#ccChips [data-f="tel"]', 'aria-pressed'), 'true');
+  assert.equal(await p.getAttribute('#ccMenu [data-v="tel"]', 'aria-checked'), 'true');   // a lista fica aberta, para juntar outro
+  assert.equal(await p.textContent('#ccChipFiltros span'), 'Com telefone');
+  await p.keyboard.press('Escape');
+  assert.deepEqual(await p.evaluate(() => [document.getElementById('ccMenu').hidden, document.activeElement.id]), [true, 'ccChipFiltros']);
   await p.locator('#searchPane.vista-lista .hxc .cc-ligar').first().click();
   assert.match(await p.locator('.cc-tel:not([hidden]) .cc-tel-num').first().textContent(), /\d{3}/);
-  await p.click('#ccChips [data-f="tel"]');
-  await ate(async () => !ultimo.tel || await p.getAttribute('#ccChips [data-f="tel"]', 'aria-pressed') === 'false', 'tirar o filtro');
+  await p.click('#ccChipFiltros');
+  await p.click('#ccMenu .cc-limpa');
+  await ate(async () => await p.evaluate(() => !searchPane.classList.contains('a-trocar') && !_ccFiltros.tel && document.querySelector('#ccChipFiltros span').textContent === 'Todas'), 'tirar o filtro');   // sem pedido novo: a resposta já cá estava
 }, { largura: 1440 }));
 
 test('3f. no computador: enquanto uma pesquisa nova não chega, não ficam à vista os números da anterior', () => visita(async (p, c) => {
@@ -136,7 +143,7 @@ test('3f. no computador: enquanto uma pesquisa nova não chega, não ficam à vi
   // se falhar, há aviso com botão, e tentar de novo resolve
   await c.unroute('**/api/companies/pesquisa**');
   await c.route('**/api/companies/pesquisa**', falhaApi);
-  await p.click('#ccChips [data-f="tel"]');
+  await p.evaluate(() => ccFiltra('tel'));
   await p.locator('#erroCarga button').waitFor();
   assert.equal((await estado())[0], true);
   await c.unroute('**/api/companies/pesquisa**');
@@ -150,6 +157,12 @@ test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telem
     await p.goto(a.web);
     await p.locator('#bannerCasa video').waitFor({ state: 'attached' });
     assert.deepEqual(await p.evaluate(() => { const v = document.querySelector('#bannerCasa video'); return [v.loop, v.muted, v.playbackRate, v.defaultPlaybackRate]; }), [true, true, 1, 1]);
+    // em qualquer largura o vídeo cabe no banner em altura (a casa nunca é cortada) e enche-o pelo menos a meio
+    for (const width of [1280, 1440, 1600, 1920, 2560]) {
+      await p.setViewportSize({ width, height: 900 });
+      const [cabe, parte] = await p.evaluate(() => { const v = document.querySelector('#bannerCasa video').getBoundingClientRect(), q = document.getElementById('bannerCasa').getBoundingClientRect(); return [v.top >= q.top - 1 && v.bottom <= q.bottom + 1, v.height / q.height]; });
+      assert.ok(cabe && parte > 0.6, width + ' px: ' + parte);
+    }
     await p.click('.bn-pausa');
     assert.deepEqual(await p.evaluate(() => [document.querySelector('#bannerCasa video').paused, document.querySelector('.bn-pausa').getAttribute('aria-label') === t('introContinuar')]), [true, true]);
   }, { largura: 1440 });
@@ -244,6 +257,23 @@ test('8. a intro 3D aparece sempre que se abre a página inicial, e salta-se', (
   await p.reload();
   assert.equal(await p.evaluate(naIntro), true, 'a exceção só vale uma vez');
 }, { pessoa: true }));
+
+for (const largura of [360, 1440]) test(`12. na intro 3D escolhe-se a língua, e o site fica nela (${largura} px)`, { timeout: 60000 }, () => visita(async p => {
+  await abreIntro(p);
+  await p.evaluate(() => hxIntro.agora.ver(8));
+  for (const l of ['de', 'en']) {
+    await p.selectOption('#introLingua', l);
+    const mal = await p.evaluate(l => {
+      const tx = s => document.querySelector(s).textContent, q = [...document.querySelectorAll('.intro-marca svg, .intro-marca span, .intro-acoes > *')].map(e => e.getBoundingClientRect()).filter(r => r.width);
+      const sobre = q.some((r, i) => q.some((o, k) => k > i && r.left < o.right - 1 && o.left < r.right - 1) || r.right > innerWidth || r.left < 0);
+      return { lang: document.documentElement.lang !== l, saltar: tx('#introSaltar') !== translations[l].introSaltar, titulo: tx('.intro-titulo') !== t(INTRO_FASES[2].nome), fases: [...document.querySelectorAll('.intro-nome')].some((n, i) => n.textContent !== t(INTRO_FASES[i].nome)), sobre };
+    }, l);
+    assert.deepEqual(mal, { lang: false, saltar: false, titulo: false, fases: false, sobre: false }, l);
+  }
+  await p.click('#introSaltar');
+  await p.locator('#introCasa').waitFor({ state: 'hidden' });
+  assert.deepEqual(await p.evaluate(() => [currentLang, localStorage.getItem('hive_lang')]), ['en', 'en']);
+}, { largura, pessoa: true }));
 
 test('10. na intro 3D, cada atividade acende-se à sua vez, com a etiqueta na casa', { timeout: 60000 }, () => visita(async p => {
   await abreIntro(p);
