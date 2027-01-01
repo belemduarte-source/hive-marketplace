@@ -205,7 +205,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v405.css"/>
+  <link rel="stylesheet" href="app.v406.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -895,6 +895,12 @@
       <a href="#legal/cookies" onclick="openLegal('cookies');return false" data-i18n="footerCookies">Cookies</a>
       <a href="#legal/rgpd" onclick="openLegal('rgpd');return false" data-i18n="footerRgpd">RGPD</a></div>
     </footer>
+
+    <!-- Um só pedido para várias empresas: fixo no fundo da coluna, com um serviço
+         escolhido (_colTitulo). Na vista Lista fica à direita dos filtros. -->
+    <div class="col-varias" id="colVarias" hidden>
+      <button type="button" class="bt bt-forte" onclick="openRfqModal([...activeSectors][0]||'')" title="" data-i18n-title="rfqFrase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg><span data-i18n="smFimRfq">Pedir orçamentos a várias empresas</span></button>
+    </div>
 
   </div>
 
@@ -1953,7 +1959,7 @@
      vetoriais OpenFreeMap sem chave, clustering nativo e 3D) entra nesta fila
      pelo <head>, e só nos computadores (ver hx-sem-mapa). -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v405.js"></script>
+<script defer src="app.v406.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->

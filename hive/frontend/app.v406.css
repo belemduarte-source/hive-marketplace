@@ -4681,11 +4681,12 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   .a-pesquisar :is(#nearbyList,#featList,#searchListView){opacity:.5}
   #searchPane.a-trocar:not(.vista-lista) :is(#nearbyList,#featList,#colVazia){display:none}
   #searchPane.a-trocar:not(.vista-lista) .col-esq{display:grid;gap:12px;padding:14px 16px 16px}
-  /* um só pedido para várias empresas, no meio da lista */
-  .col-rfq{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 16px;border-radius:var(--rad-md);background:var(--primary-light)}
-  .col-rfq p{margin:0;font-size:18px;font-weight:600;line-height:1.4;color:#1e3a8a;text-wrap:balance}
-  .col-rfq .bt{flex:none}
-  [data-theme="dark"] .col-rfq p{color:#dbeafe}
+  /* um só pedido para várias empresas: fixo no fundo da coluna */
+  .col-varias{flex:none;position:sticky;bottom:0;z-index:25;padding:9px 16px;border-top:1px solid var(--border);background:var(--surface);box-shadow:0 -6px 18px rgba(15,23,42,.08)}
+  .col-varias[hidden],body:has(#compareBar:not([hidden])) .col-varias,#searchPane:not(.vista-lista):has(#ccChipServ[aria-expanded="true"]) .col-varias{display:none}
+  .col-varias .bt{width:100%;min-height:50px;font-size:18px}
+  .col-varias .bt svg{width:21px;height:21px}
+  #searchPane > .filter-sidebar:has(> .col-varias:not([hidden])){scroll-padding-bottom:84px}
   .nearby-so-dest{padding:16px 20px;font-size:15px;color:var(--text-secondary)}
   .col-mais{display:block;width:100%;min-height:40px;border:0;background:none;color:var(--primary-dark);font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
   .col-mais:hover{text-decoration:underline;text-underline-offset:3px}
@@ -4711,6 +4712,11 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   #searchPane.vista-lista > .filter-sidebar{flex:0 0 auto !important;flex-direction:row;align-items:center;overflow:visible !important;border-right:0 !important;border-bottom:1px solid var(--border);padding-right:290px;z-index:20}
   #searchPane.vista-lista > .filter-sidebar > :is(.ini,#featPanel,.nearby-panel,.col-vazia,.col-pe,.filter-result,#mobileSectorsSection){display:none !important}
   #searchPane.vista-lista > .filter-sidebar{background:var(--surface)}
+  #searchPane.vista-lista .col-varias{position:static;align-self:flex-end;margin:0 0 10px 16px;padding:0;border:0;background:none;box-shadow:none}
+  #searchPane.vista-lista .col-varias .bt{width:auto;min-height:48px;font-size:17px;white-space:nowrap}
+  /* o botão fica por baixo de Mapa | Lista, que é mais estreito do que ele em todas as línguas */
+  #searchPane.vista-lista > .filter-sidebar:has(> .col-varias:not([hidden])){padding-right:20px}
+  body:has(#compareBar:not([hidden])) #searchPane.vista-lista > .filter-sidebar{padding-right:290px}
   #searchPane.vista-lista .col-topo{position:relative;top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px 8px 10px 20px;border:0}
   #searchPane.vista-lista #colCima{display:contents}
   #searchPane.vista-lista .col-l0{order:3;margin:0}

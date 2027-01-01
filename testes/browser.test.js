@@ -254,12 +254,17 @@ test('3j. no computador: trocar de serviço num clique, um × em cada filtro, e 
   // as 8 áreas ficam à vista com os serviços por baixo: muda-se de área sem voltar atrás
   await p.click('#sectorFilters [data-g="instalacoes"]');
   assert.equal(await vistos('#sectorFilters .ar-area'), 8);
+  assert.equal(await p.isVisible('#colVarias'), false, 'pedir a várias só com um serviço escolhido');
   await p.click('#sectorFilters [data-g="acabamentos"]');
   await p.click('#sectorFilters [data-k="pintores"]');
   await fica(['pintores', false, '', false], 'um clique no serviço mostra as empresas');
+  // "Pedir orçamentos a várias empresas" está fixo no fundo da coluna, não entre os cartões
+  await p.locator('#colVarias').waitFor();
+  assert.equal(await p.evaluate(() => { const c = document.querySelector('#searchPane > .filter-sidebar').getBoundingClientRect(), b = document.getElementById('colVarias').getBoundingClientRect(); return Math.abs(c.bottom - b.bottom) < 2 && !document.querySelector('#nearbyList #colVarias'); }), true);
   // no filtro, outro serviço substitui o primeiro e o painel fecha
   await p.click('#ccChipServ');
   await fica(['pintores', false, 'acabamentos', true], 'o painel abrir na área certa');
+  assert.equal(await p.isVisible('#colVarias'), false, 'o painel aberto fica sem a barra por baixo');
   await p.click('#sectorFilters [data-g="instalacoes"]');
   await p.click('#sectorFilters [data-k="eletricistas"]');
   await fica(['eletricistas', false, '', false], 'trocar de serviço');
