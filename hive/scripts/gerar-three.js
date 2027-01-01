@@ -13,13 +13,14 @@
 const { execFileSync } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
 
-const THREE = '0.188.0', ESBUILD = '0.25.12', FICHEIRO = 'three-intro.v1.js';
+const THREE = '0.188.0', ESBUILD = '0.25.12', FICHEIRO = 'three-intro.v2.js';
 const PECAS = [
-  'ACESFilmicToneMapping', 'BoxGeometry', 'BufferGeometry', 'CanvasTexture', 'Color', 'DirectionalLight', 'DoubleSide',
+  'ACESFilmicToneMapping', 'BoxGeometry', 'BufferGeometry', 'CanvasTexture', 'Color', 'DepthTexture', 'DirectionalLight', 'DoubleSide',
   'DynamicDrawUsage', 'EquirectangularReflectionMapping', 'Euler', 'Float32BufferAttribute', 'HemisphereLight',
-  'IcosahedronGeometry', 'InstancedBufferAttribute', 'InstancedMesh', 'Matrix4', 'Mesh', 'MeshBasicMaterial',
+  'InstancedBufferAttribute', 'InstancedMesh', 'Matrix4', 'Mesh', 'MeshBasicMaterial',
   'MeshStandardMaterial', 'PCFShadowMap', 'PMREMGenerator', 'PerspectiveCamera', 'PlaneGeometry', 'PointLight',
-  'Quaternion', 'SRGBColorSpace', 'Scene', 'ShaderMaterial', 'ShadowMaterial', 'Vector3', 'WebGLRenderer',
+  'Quaternion', 'SRGBColorSpace', 'Scene', 'ShaderMaterial', 'ShadowMaterial', 'Vector3', 'WebGLRenderTarget',
+  'WebGLRenderer',
 ];
 
 const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'hivex-three-'));

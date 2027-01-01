@@ -1,7 +1,7 @@
 /* ══ INTRO 3D — a casa a ser construída, da planta às chaves ══════════════════
    Aparece sempre que se abre a página inicial (decide-se no <head> do
    index.html) e a quem a pede no menu (openIntro, no app.vNNN.js). Precisa do
-   three-intro.v1.js, que se gera com hive/scripts/gerar-three.js.
+   three-intro.v2.js, que se gera com hive/scripts/gerar-three.js.
 
    Não há modelos nem imagens: a casa são peças (caixas, almofadas, cilindros e
    copas de árvore) com hora de entrada, e o que se vê é sempre função do tempo
@@ -56,7 +56,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     solar: 0x14284f, agua: 0x2aa7c4, tecido: 0xd8d3c8, escuro: 0x3c4450, vidro: 0x9cc3dc, lajeta: 0xcfc9be,
     branco: 0xf4f2ee, inox: 0xb9bec4, preto: 0x1b1e23, nogueira: 0x6b4429, azul: 0x3d5a80, barro: 0xb4593a, mostarda: 0xd6a23e, salva: 0x8a9a78, luz: 0xffe2b0, calcada: 0x9a958c,
   };
-  const TEX = { liso: 0, madeira: 1, betao: 2, pedra: 3, relva: 4, agua: 5, terra: 6, solar: 7, calcada: 17, folha: 18, chama: 19, carga: 20, colete: 8, pintura: 9, vidroEscuro: 10, tijolo: 11, tecido: 12, fogo: 13, ecra: 14, cara: 15, lacado: 16 };
+  const TEX = { liso: 0, madeira: 1, betao: 2, pedra: 3, relva: 4, agua: 5, terra: 6, solar: 7, calcada: 17, folha: 18, chama: 19, carga: 20, barro: 21, godo: 22, folhinha: 23, erva: 24, colete: 8, pintura: 9, vidroEscuro: 10, tijolo: 11, tecido: 12, fogo: 13, ecra: 14, cara: 15, lacado: 16 };
   const G = -0.06;   // chão do terreno antes da relva
   const H_LAJE = [0.09, 0.19, 0.29, 0.54].map(q => em(E, q));   // hora a que a grua pousa cada laje
   const ABRE = em(X, 0.8), CHEGA = em(X, 0.9);                   // o portão da garagem abre e o carro chega
@@ -68,8 +68,8 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
   // entrada. Opções: tex, brilho (luz interior ao anoitecer), sai (hora a que
   // desaparece), rx (entra na vista de raio X das instalações), rot, grupo (anda
   // agarrada a uma máquina ou a uma pessoa), ar (atividade que a fez).
-  function pecas() {
-    const opacas = [], macios = [], cils = [], vidros = [], folhas = [], arame = [], tubos = [], tracos = [], carros = [], fumos = [];
+  function pecas(leve) {
+    const ramos = [], ervas = [], opacas = [], macios = [], cils = [], vidros = [], folhas = [], arame = [], tubos = [], tracos = [], carros = [], fumos = [];
     const cx = (lista) => (x0, x1, y0, y1, z0, z1, cor, t, d, modo, o) => {
       lista.push(Object.assign({ c: [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], s: [x1 - x0, y1 - y0, z1 - z0], cor, t, d, modo, n: lista.length }, o));
     };
@@ -78,7 +78,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     const roda = (eixo, x, y, z, r, l, ...resto) => { const o = resto[4] || {}; cils.push(Object.assign({ c: [x, y, z], s: [r * 2, l, r * 2], cor: resto[0], t: resto[1], d: resto[2], modo: resto[3], n: cils.length, rot: eixo === 'x' ? [0, 0, Math.PI / 2] : eixo === 'z' ? [Math.PI / 2, 0, 0] : undefined }, o)); };
 
     // zona('pintores') diz que tudo o que se pôs desde a última chamada é obra dos pintores
-    const LISTAS = [opacas, macios, cils, vidros, folhas, arame, tubos], marcas = LISTAS.map(() => 0);
+    const LISTAS = [opacas, macios, cils, vidros, folhas, arame, tubos, ramos], marcas = LISTAS.map(() => 0);
     const zona = (k) => LISTAS.forEach((l, i) => { if (k) for (let n = marcas[i]; n < l.length; n++) l[n].ar = l[n].ar || k; marcas[i] = l.length; });
 
     // ── Planta: traços no chão, desenhados por ordem ──
@@ -198,7 +198,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
             const i = Math.max(a, u), fim = Math.min(b, u + 0.6); if (fim - i < 0.05) continue;
             poe(i + 0.008, fim - 0.008, y + 0.008, Math.min(yb, y + 0.3) - 0.008, 0.1, COR.tijolo,
               em(E, q) + 1.15 * (y - y0) / (y1 - y0) + 0.2 * (i - a0) / (a1 - a0) + 0.05 * acaso(opacas.length), 0.22, 'cai',
-              { alto: 0.7, fd: 0.25, tom: 0.82 + 0.36 * acaso(opacas.length + 9), sai: em(A, 0.7), saiD: 0.01, rx: 1, ar: y0 < 3 ? 'pedreiros' : 'alvenaria' });
+              { alto: 0.7, fd: 0.25, tex: TEX.barro, tom: 0.82 + 0.36 * acaso(opacas.length + 9), sai: em(A, 0.7), saiD: 0.01, rx: 1, ar: y0 < 3 ? 'pedreiros' : 'alvenaria' });
           }
         }
         poe(a, b, ya, yb, 0.15, pedra ? COR.pedra : COR.reboco, em(A, pedra ? 0.0 : 0.03) + 0.75 * (a - a0) / (a1 - a0), 0.35 + 0.1 * (b - a), eixo + '+', { tex: pedra ? TEX.pedra : TEX.liso, fd: 0.3, ar: pedra ? '' : 'pintores' });
@@ -228,7 +228,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       const nx = Math.round((x1 - x0) / 1.4), nz = Math.round((z1 - z0) / 1.4), lx = (x1 - x0) / nx, lz = (z1 - z0) / nz;
       for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) casa(x0 + i * lx + 0.02, x0 + (i + 1) * lx - 0.02, y, y + 0.1, z0 + k * lz + 0.02, z0 + (k + 1) * lz - 0.02, COR.isolante, em(C, q + 0.012 * (i + k)), 0.25, 'cai', { alto: 1, fd: 0.25, rx: 1, ar: 'isolamento' });
       for (let k = 0; k < nz; k++) casa(x0, x1, y + 0.1, y + 0.13, z0 + k * lz, z0 + (k + 1) * lz + 0.01, COR.tela, em(C, q + 0.3 + 0.03 * k), 0.35, k % 2 ? 'x-' : 'x+', { fd: 0.2, rx: 1, ar: 'impermeabilizacao' });
-      casa(x0, x1, y + 0.13, y + 0.18, z0, z1, COR.godo, em(C, q + 0.68), 0.3, 'z+', { tex: TEX.betao, fd: 0.3, rx: 1, ar: 'telhados_coberturas' });
+      casa(x0, x1, y + 0.13, y + 0.18, z0, z1, COR.godo, em(C, q + 0.68), 0.3, 'z+', { tex: TEX.godo, fd: 0.3, rx: 1, ar: 'telhados_coberturas' });
     };
     telhado(-6.95, -1.55, -5.95, 0.95, 3.35, 0.0);
     telhado(-1.3, 7.3, -5.3, 2.3, 6.55, 0.08); telhado(7.55, 11.2, -4.3, 2.3, 3.35, 0.04);
@@ -511,23 +511,41 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       for (let i = 0; i + 1 < xs.length; i++) for (let k = 0; k + 1 < zs.length; k++) r.push([xs[i], xs[i + 1], zs[k], zs[k + 1]]);
       return r;
     }
+    // ervas: tufos sobre a relva, fora de tudo o que é pavimento
+    const PAV = [[-8.35, 1.05, 1.1, 4.05], [-9.95, -1.05, 3.85, 7.8], [-1.3, 1.05, 4.2, 7.8], [1.25, 3.05, 1.1, 8.9], [-7.3, 6.5, -6.3, 1.3], [6, 11.5, -4.6, 2.65], [6.5, 11.2, 2.5, 9], [-12.75, -8.3, -3.65, 3.5]], passo = leve ? 0.44 : 0.29;
+    for (let x = -12.6; x < 12.6; x += passo) for (let z = -8.6; z < 8.8; z += passo) {
+      const k = ervas.length, a = x + passo * acaso(k + x * 7), b = z + passo * acaso(k * 2 + z * 5); if (PAV.some(([x0, x1, z0, z1]) => a > x0 && a < x1 && b > z0 && b < z1)) continue;
+      const g = 0.3 + 0.16 * acaso(k + 8); ervas.push({ c: [a, 0.05, b], s: [g, 0.1 + 0.07 * acaso(k + 9), g], cor: [0x5f8a3c, 0x6b9440, 0x527a36, 0x7a9a4a][k % 4], t: em(X, 0.2) + 0.05 * Math.hypot(a - 1, b - 1), d: 0.3, modo: 'sobe', fd: 0, tex: TEX.erva, n: k, rot: [0, k * 1.7, 0] });
+    }
     zona();
     const muro = (x0, x1, h, z0, z1, q, modo) => { casa(x0, x1, -0.06, h, z0, z1, COR.reboco, em(X, q), 0.5, modo, { fd: 0.3 }); casa(x0 - 0.03, x1 + 0.03, h, h + 0.05, z0 - 0.03, z1 + 0.03, COR.lajeta, em(X, q + 0.15), 0.5, modo, { fd: 0.3 }); };
     muro(-12.94, 12.94, 1.7, -8.94, -8.74, 0.05, 'x+'); muro(12.74, 12.94, 1.1, -8.74, 8.74, 0.12, 'z+'); muro(4.2, 6.3, 0.55, 8.74, 8.94, 0.2, 'x+'); muro(11.4, 12.94, 0.55, 8.74, 8.94, 0.2, 'x+'); muro(-12.94, -12.74, 0.45, -8.74, 8.94, 0.08, 'z+'); zona('vedacoes_muros');
-    mac(11.7, 12.6, -0.05, 1.5, -5.6, 3, COR.sebe, em(X, 0.66), 0.5, 'sobe', { tex: TEX.folha });
+    mac(11.74, 12.56, -0.05, 1.46, -5.56, 2.96, COR.sebe, em(X, 0.66), 0.5, 'sobe', { tex: TEX.folha });
     for (const [x0, x1] of [[4.4, 6.2], [11.6, 12.7]]) mac(x0, x1, -0.05, 0.8, 7.95, 8.6, COR.sebe, em(X, 0.7), 0.5, 'sobe', { tex: TEX.folha });
-    const copa = (x, y, z, l, h, cor, q, atraso) => folhas.push({ c: [x, y, z], s: [l, h, l], cor, t: em(X, q) + atraso, d: 0.55, modo: 'cresce', tex: TEX.folha, n: folhas.length, rot: [0, x * 3 + z, 0], tom: 0.85 + 0.3 * acaso(folhas.length + 3) });
+    // raminhos de folhas à volta de uma copa: n por metro quadrado, virados para fora (`sobe`: para cima, como no cipreste)
+    const enrama = (x, y, z, l, h, e, cor, t, porM2, tam, paraCima = 0, caixa = 0) => {
+      const n = Math.round((caixa ? 2 * h * (l + e) + l * e : 2.6 * (l + e) / 2 * h) * porM2 * (leve ? 0.5 : 1));
+      for (let i = 0; i < n; i++) {
+        const k = ramos.length, v = 1 - 1.75 * (i + 0.5) / n, a = i * 2.39996 + acaso(k), r = Math.sqrt(1 - v * v); let d = [r * Math.cos(a), v, r * Math.sin(a)], q = d;
+        if (caixa) { const m = Math.max(Math.abs(d[0]), Math.abs(d[1]), Math.abs(d[2])), u = [d[0] / m, d[1] / m, d[2] / m]; q = u.map((w, j) => (Math.abs(w) > 0.999 ? w : (acaso(k * 3 + j) * 2 - 1))); }
+        const f = (caixa ? 0.97 : 0.8 + 0.26 * acaso(k + 5)) / 2, c = [x + q[0] * l * f, y + q[1] * h * f, z + q[2] * e * f];
+        d = [d[0] + (acaso(k + 1) - 0.5) * 0.7, d[1] + paraCima + 0.25, d[2] + (acaso(k + 2) - 0.5) * 0.7]; const m = Math.hypot(...d), g = tam * (0.75 + 0.6 * acaso(k + 7));
+        ramos.push({ c, s: [g, g * (paraCima ? 1.5 : 1), g], cor, t: t + 0.12 + 0.25 * acaso(k + 3), d: 0.4, modo: 'cresce', fd: 0, tex: TEX.folhinha, n: k, tom: 0.72 + 0.5 * acaso(k + 4), rot: [Math.atan2(d[2], d[1]), (acaso(k + 6) - 0.5) * 1.4, -Math.asin(lim(d[0] / m, -1, 1))] });
+      }
+    };
+    const copa = (x, y, z, l, h, cor, q, atraso, o = {}) => enrama(x, y, z, l, h, l, cor, em(X, q) + atraso, o.m2 || 15, o.tam || 0.36, o.cima) || folhas.push({ c: [x, y, z], s: [l * 0.86, h * 0.88, l * 0.86], cor, t: em(X, q) + atraso, d: 0.55, modo: 'cresce', tex: TEX.folha, n: folhas.length, rot: [0, x * 3 + z, 0], tom: 0.5 + 0.2 * acaso(folhas.length + 3) });
     const oliveira = (x, z, k, q) => {
       casa(x - 0.13 * k, x + 0.13 * k, -0.05, 1.7 * k, z - 0.13 * k, z + 0.13 * k, COR.tronco, em(X, q), 0.4, 'sobe', { rot: [0.06, 0.5, -0.1], tex: TEX.madeira });
       casa(x - 0.08 * k, x + 0.08 * k, 1 * k, 2.3 * k, z - 0.08 * k, z + 0.08 * k, COR.tronco, em(X, q), 0.4, 'sobe', { rot: [-0.35, 0, 0.5], tex: TEX.madeira });
-      [[0, 2.75, 0, 2.1, 1.6], [0.85, 2.4, 0.3, 1.6, 1.25], [-0.8, 2.45, 0.25, 1.7, 1.3], [0.15, 2.35, -0.85, 1.6, 1.2], [0.1, 2.3, 0.85, 1.45, 1.1], [-0.35, 3.15, -0.2, 1.3, 1], [0.5, 2.95, 0.5, 1, 0.8], [-0.75, 2.8, 0.75, 0.95, 0.75], [1.15, 2.75, -0.4, 0.95, 0.75], [-1.25, 2.6, -0.3, 0.9, 0.7]].forEach(([dx, y, dz, l, h], i) => copa(x + dx * k, y * k, z + dz * k, l * k, h * k, COR.oliveira, q + 0.1, i * 0.05));
+      [[0, 2.75, 0, 2.1, 1.6], [0.85, 2.4, 0.3, 1.6, 1.25], [-0.8, 2.45, 0.25, 1.7, 1.3], [0.15, 2.35, -0.85, 1.6, 1.2], [0.1, 2.3, 0.85, 1.45, 1.1], [-0.35, 3.15, -0.2, 1.3, 1], [0.5, 2.95, 0.5, 1, 0.8], [-0.75, 2.8, 0.75, 0.95, 0.75], [1.15, 2.75, -0.4, 0.95, 0.75], [-1.25, 2.6, -0.3, 0.9, 0.7]].forEach(([dx, y, dz, l, h], i) => copa(x + dx * k, y * k, z + dz * k, l * k, h * k, COR.oliveira, q + 0.1, i * 0.05, { tam: 0.34 + 0.1 * k, m2: 15 }));
     };
     oliveira(-10.9, -5.9, 1.05, 0.62); oliveira(12.1, 5.9, 0.62, 0.66);
     for (const [x, h, q] of [[-8.6, 4.4, 0.6], [8.2, 5.4, 0.64], [9.7, 6.2, 0.66], [11.2, 5.6, 0.68]]) {
       casa(x - 0.08, x + 0.08, -0.05, 0.7, -8.08, -7.92, COR.tronco, em(X, q), 0.3, 'sobe');
-      copa(x, 0.4 + h / 2, -8, 1.15, h, COR.cipreste, q, 0.05);
+      copa(x, 0.4 + h / 2, -8, 1.15, h, COR.cipreste, q, 0.05, { cima: 1.8, tam: 0.3, m2: 22 });
     }
-    [[3.5, 1.9, 0.7], [4.3, 2, 0.9], [5.2, 1.95, 0.75], [0.9, 7.6, 0.6], [-10.9, 5, 0.8], [-11.3, 6.4, 1], [-10.9, 7.7, 0.7], [-12.2, -4.4, 0.9], [-9.2, -4.2, 0.7], [12.1, 3.9, 0.9], [12.2, 7.3, 0.8], [5, 8.1, 0.6]].forEach(([x, z, l], i) => copa(x, l * 0.38, z, l, l * 0.85, i % 3 ? COR.sebe : COR.oliveira, 0.7, i * 0.03));
+    [[3.5, 1.9, 0.7], [4.3, 2, 0.9], [5.2, 1.95, 0.75], [0.9, 7.6, 0.6], [-10.9, 5, 0.8], [-11.3, 6.4, 1], [-10.9, 7.7, 0.7], [-12.2, -4.4, 0.9], [-9.2, -4.2, 0.7], [12.1, 3.9, 0.9], [12.2, 7.3, 0.8], [5, 8.1, 0.6]].forEach(([x, z, l], i) => copa(x, l * 0.38, z, l, l * 0.85, i % 3 ? COR.sebe : COR.oliveira, 0.7, i * 0.03, { m2: 42, tam: 0.24 }));
+    enrama(12.15, 0.72, -1.3, 0.9, 1.5, 8.5, COR.sebe, em(X, 0.7), 26, 0.28, 0, 1); for (const [a, b] of [[4.4, 6.2], [11.6, 12.7]]) enrama((a + b) / 2, 0.38, 8.28, b - a, 0.8, 0.62, COR.sebe, em(X, 0.74), 34, 0.24, 0, 1);
     zona('paisagismo_jardins');
 
     // ── Obra: grua, escavadora e andaime, que saem quando acabam ──
@@ -601,7 +619,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     zona();
 
     const gente = elenco({ opacas, macios, cils, folhas, vidros });
-    return { opacas, macios, cils, vidros, folhas, arame, tubos, tracos, carros, fumos, gente, membros: gente.membros, capacetes: gente.capacetes, bolas: gente.bolas };
+    return { ramos, ervas, opacas, macios, cils, vidros, folhas, arame, tubos, tracos, carros, fumos, gente, membros: gente.membros, capacetes: gente.capacetes, bolas: gente.bolas };
   }
 
   // ── GENTE ────────────────────────────────────────────────────────────────────
@@ -857,7 +875,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
   // ── MATERIAIS ────────────────────────────────────────────────────────────────
   // O material normal do Three.js com três acrescentos: textura por cálculo (sem
   // imagens), luz interior ao anoitecer e o estado "desenho" (linhas brancas).
-  const comum = { uLuz: { value: 0 }, uRaioX: { value: 0 }, uTempo: { value: 0 }, uZona: { value: [0, 0, 0, 0] } };   // uZona: [atividade, força, a anterior, força]
+  const comum = { uLuz: { value: 0 }, uRaioX: { value: 0 }, uTempo: { value: 0 }, uZona: { value: [0, 0, 0, 0] }, uCont: { value: null }, uTela: { value: [1, 1, 0] } };   // uZona: [atividade, força, a anterior, força]
   // `recorta`: aparece por grão e tem folhas soltas; só para pessoas, carro e folhagem,
   // porque um material com recortes obriga a pintar também o que está tapado.
   function veste(mat, opacidade, recorta) {
@@ -873,7 +891,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
           vMun = (modelMatrix * instanceMatrix * vec4(position, 1.)).xyz;`);
       s.fragmentShader = s.fragmentShader
         .replace('#include <common>', `#include <common>
-          uniform float uLuz, uRaioX, uTempo; uniform vec4 uZona;
+          uniform float uLuz, uRaioX, uTempo; uniform vec4 uZona; uniform sampler2D uCont; uniform vec3 uTela;
           varying vec3 vLoc, vMeia, vNl, vMun; varying vec4 vFixo; varying float vFant;
           float hx(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
           float ruido(vec3 p) {
@@ -884,28 +902,34 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
         .replace('#include <color_fragment>', `#include <color_fragment>
           ${recorta ? 'if (vFant < -.002 && hx(vec3(floor(gl_FragCoord.xy), 3.)) < -vFant) discard;' : ''}
           float tx = vFixo.x; vec3 agua = vec3(0.);
+          // alt: relevo em metros, que mais abaixo inclina a luz; ao longe apaga-se para não cintilar
+          float alt = 0., perto = clamp(.03 / max(length(fwidth(vMun)), 1e-4), 0., 1.);
           vec2 uvM = vNl.x > .5 ? vMun.zy : vNl.y > .5 ? vMun.xz : vMun.xy;
-          if (tx > .5 && tx < 1.5) {          // madeira: veio ao longo do lado maior
+          if (tx < .5) {                      // reboco e tinta: manchas muito leves nas peças grandes
+            if (max(vMeia.x, max(vMeia.y, vMeia.z)) > .7) { float m = ruido(vMun * .8) * .55 + ruido(vMun * 3.3) * .3; diffuseColor.rgb *= .94 + .11 * m; alt = .0016 * ruido(vMun * 38.); }
+          } else if (tx < 1.5) {              // madeira: veio ao longo do lado maior
             vec3 e = vMeia.x > max(vMeia.y, vMeia.z) ? vec3(.5, 9., 9.) : vMeia.y > vMeia.z ? vec3(9., .5, 9.) : vec3(9., 9., .5);
-            float v = ruido(vLoc * e + vFixo.z * 91.); diffuseColor.rgb *= .8 + .36 * v;
+            vec3 w = vLoc * e + vFixo.z * 91.; float v = ruido(w), fio = ruido(w * vec3(3.7, 3.7, 3.7)) * .6 + ruido(w * 8.3) * .4;
+            diffuseColor.rgb *= .78 + .3 * v + .2 * vFixo.z; diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(.66, .54, .44), smoothstep(.5, .85, fio) * .6 * perto); alt = .0022 * fio;
           } else if (tx > 1.5 && tx < 2.5) {  // betão
-            diffuseColor.rgb *= .9 + .1 * ruido(vLoc * 1.3 + vFixo.z * 31.) + .07 * ruido(vLoc * 9.);
+            float po = smoothstep(.68, .92, ruido(vMun * 34.)) * perto; diffuseColor.rgb *= (.84 + .16 * ruido(vMun * .9 + vFixo.z * 31.) + .1 * ruido(vMun * 6.)) * (1. - .2 * po); alt = .0022 * ruido(vMun * 15.) - .0012 * po;
           } else if (tx > 2.5 && tx < 3.5) {  // pedra em fiadas
             float fi = floor(uvM.y / .24), de = hx(vec3(fi, 3., 1.)) * 5., lg = .55 + .5 * hx(vec3(fi, 1., 7.));
             vec2 q = vec2(fract(uvM.x / lg + de) * lg, fract(uvM.y / .24) * .24);
             float tom = hx(vec3(fi, floor(uvM.x / lg + de), 5.)), ju = min(min(q.x, lg - q.x), min(q.y, .24 - q.y));
-            diffuseColor.rgb *= (.74 + .46 * tom) * mix(.55, 1., smoothstep(.0, .022, ju)) * (.92 + .16 * ruido(vMun * 7.));
+            float gr = ruido(vMun * 9.) * .6 + ruido(vMun * 27.) * .4, cz = hx(vec3(floor(uvM.x / lg + de), fi, 9.));
+            diffuseColor.rgb *= mix(mix(vec3(.72, .74, .78), vec3(1.16, 1.02, .84), cz), vec3(1.), .25) * (.66 + .5 * tom) * mix(.38, 1., smoothstep(.0, .026, ju)) * (.78 + .42 * gr); alt = .02 * smoothstep(0., .035, ju) * (.6 + .6 * tom) + .011 * gr;
           } else if (tx > 3.5 && tx < 4.5) {  // relva e folhagem
-            diffuseColor.rgb *= .72 + .3 * ruido(vMun * 1.1) + .34 * ruido(vMun * vec3(13., 4., 13.));
+            float m = ruido(vMun * .7) * .6 + ruido(vMun * 2.3) * .4, fn = ruido(vMun * vec3(24., 4., 24.)); diffuseColor.rgb *= mix(vec3(.62, .72, .5), vec3(1.12, 1.04, .72), m) * (.62 + .62 * fn); alt = .02 * fn;
           } else if (tx > 4.5 && tx < 5.5) {  // água da piscina
             vec2 w = vMun.xz * 3.1; float s = 0.;
             for (int i = 0; i < 3; i++) { w += vec2(sin(w.y * 1.7 + uTempo * .9 + float(i)), cos(w.x * 1.5 - uTempo * .7)) * .45; s += abs(sin(w.x + w.y)); }
             float ca = pow(1. - s / 3., 2.2);
-            diffuseColor.rgb = mix(diffuseColor.rgb * .8, vec3(.55, .95, 1.), ca * .5);
+            alt = .016 * (sin(w.x * .9) + sin(w.y * 1.1)) + .006 * sin(w.x * 3.1 + w.y * 2.3); vec2 lj = abs(fract(vMun.xz / .42 + .035 * vec2(sin(w.x), cos(w.y))) - .5); diffuseColor.rgb = mix(diffuseColor.rgb * (.82 - .16 * smoothstep(.455, .49, max(lj.x, lj.y)) * perto), vec3(.55, .95, 1.), ca * .5);
             agua = vec3(.05, .5, .62) * (.18 + 1.1 * uLuz) * (.7 + 1.1 * ca);
           } else if (tx > 5.5 && tx < 6.5) {  // terra em camadas
             float c = vMun.y + .12 * ruido(vec3(vMun.xz * .7, 1.));
-            diffuseColor.rgb *= .74 + .3 * ruido(vMun * 3.2) + .2 * ruido(vMun * 11.);
+            float pe = smoothstep(.6, .95, ruido(vMun * 15.)); diffuseColor.rgb *= .6 + .34 * ruido(vMun * 2.2) + .3 * ruido(vMun * 12.); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.3, .25, .2), pe * .42 * perto); alt = .045 * ruido(vMun * 4.) + .018 * ruido(vMun * 13.) + .004 * pe;
             if (vNl.y < .5) diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.35, 1.25, 1.12), smoothstep(-.42, -.5, c) * .8);
           } else if (tx > 6.5 && tx < 7.5) {  // painel solar
             vec2 g = abs(fract(vLoc.xz / vec2(.28, .28)) - .5); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.35, .42, .55), smoothstep(.46, .49, max(g.x, g.y)) * .55);
@@ -917,9 +941,9 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
             diffuseColor.rgb *= mix(c, vec3(.72, .28, .14), smoothstep(.6, .68, ruido(vLoc * 3.3 + 9. + vFixo.z * 20.)));
           } else if (tx > 10.5 && tx < 11.5) { // tijolo e azulejo miúdos
             float fi = floor(uvM.y / .1); vec2 q = vec2(fract(uvM.x / .25 + .5 * mod(fi, 2.)) * .25, fract(uvM.y / .1) * .1);
-            float ju = min(min(q.x, .25 - q.x), min(q.y, .1 - q.y)); diffuseColor.rgb *= mix(.62, .9 + .2 * hx(vec3(fi, floor(uvM.x / .25 + .5 * mod(fi, 2.)), 2.)), smoothstep(.0, .012, ju));
+            float ju = min(min(q.x, .25 - q.x), min(q.y, .1 - q.y)); diffuseColor.rgb *= mix(.62, .84 + .3 * hx(vec3(fi, floor(uvM.x / .25 + .5 * mod(fi, 2.)), 2.)), smoothstep(.0, .012, ju)) * (.9 + .2 * ruido(vMun * 20.)); alt = .008 * smoothstep(0., .014, ju);
           } else if (tx > 11.5 && tx < 12.5) { // tecido
-            diffuseColor.rgb *= .88 + .2 * ruido(vLoc * 7. + vFixo.z * 20.);
+            diffuseColor.rgb *= .86 + .24 * ruido(vLoc * 7. + vFixo.z * 20.); alt = .004 * ruido(vLoc * 26. + vFixo.z * 20.);
           } else if (tx > 12.5 && tx < 13.5) { // lume e brasas
             float c = ruido(vLoc * 13. + vec3(0., -uTempo * 1.6, uTempo * .7)); agua = vec3(1., .3, .05) * (.15 + 1.5 * c * c) * (.5 + uLuz);
           } else if (tx > 13.5 && tx < 14.5) { // ecrã ligado
@@ -928,6 +952,14 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
             vec2 o = vec2(abs(vLoc.x) - vMeia.x * .42, vLoc.y - vMeia.y * .1); float fr = step(0., vLoc.z);
             float tr = max(step(length(o), vMeia.x * .16), step(abs(o.x), vMeia.x * .22) * step(abs(o.y - vMeia.y * .2), vMeia.y * .045));
             tr = max(tr, step(abs(vLoc.x), vMeia.x * .32) * step(abs(vLoc.y + vMeia.y * .48), vMeia.y * .05) * .7); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.09, .05, .04), tr * fr * .85);
+          } else if (tx > 23.5) {              // erva: mais escura junto à terra
+            diffuseColor.rgb *= mix(.5, 1.28, smoothstep(-.5, .6, vLoc.y / max(vMeia.y * 2., .01))) * (.8 + .4 * vFixo.z);
+          } else if (tx > 22.5) {              // folhas soltas
+            diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.35, 1.22, .7), step(.72, vFixo.z) * .6) * mix(.5, 1.3, smoothstep(.02, .9, length(vLoc) / max(vMeia.y * 2., .01)));
+          } else if (tx > 21.5) {              // godo: seixos do telhado
+            float g1 = ruido(vMun * 17.), g2 = ruido(vMun * 31.); diffuseColor.rgb *= mix(.9, .5 + .62 * g1 + .36 * g2, perto); alt = .02 * g1 + .01 * g2;
+          } else if (tx > 20.5) {              // tijolo furado, com estrias
+            float et = smoothstep(.1, .3, abs(fract(vLoc.y / .05) - .5)); diffuseColor.rgb *= (.78 + .3 * ruido(vMun * 11.) + .14 * ruido(vMun * 41.)) * mix(1., .86 + .14 * et, perto); alt = .005 * et;
           } else if (tx > 19.5) {              // luz verde que corre: cabo e wallbox
             float c = fract((vMun.z - vMun.y * .4) * 1.5 - uTempo * 1.3); agua = vec3(.08, 1., .42) * (.16 + 1.5 * smoothstep(.45, .95, c) * (1. - smoothstep(.95, 1., c))) * (.7 + .5 * uLuz);
           } else if (tx > 18.5) {              // chama do recuperador
@@ -939,12 +971,20 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
             diffuseColor.rgb *= (.42 + .62 * f1 + .5 * f2) * mix(.72, 1.12, smoothstep(-.5, .5, vLoc.y / max(.1, vMeia.y * 2.)));
           } else if (tx > 16.5) {              // calçada
             vec2 q = uvM / .15; vec2 c = floor(q); q = fract(q) * .15; float ju = min(min(q.x, .15 - q.x), min(q.y, .15 - q.y));
-            diffuseColor.rgb *= mix(.66, .84 + .34 * hx(vec3(c, 4.)), smoothstep(.0, .02, ju));
+            diffuseColor.rgb *= mix(.5, .74 + .46 * hx(vec3(c, 4.)), smoothstep(.0, .025, ju)) * (.88 + .24 * ruido(vMun * 31.)); alt = .012 * smoothstep(0., .035, ju) + .004 * ruido(vMun * 40.);
           }
           // sombra de contacto: as paredes escurecem junto ao chão
           if (vNl.y < .5 && (tx < 3.5 || tx > 7.5)) diffuseColor.rgb *= mix(.8, 1., smoothstep(-.06, .5, vMun.y));`)
         .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-          if (tx > 4.5 && tx < 5.5) roughnessFactor = .08; else if (tx > 6.5 && tx < 7.5) roughnessFactor = .18; else if (tx > 9.5 && tx < 10.5) roughnessFactor = .1; else if (tx > 15.5 && tx < 16.5) roughnessFactor = .3;`)
+          if (tx > 4.5 && tx < 5.5) roughnessFactor = .08; else if (tx > 6.5 && tx < 7.5) roughnessFactor = .18; else if (tx > 9.5 && tx < 10.5) roughnessFactor = .1; else if (tx > 15.5 && tx < 16.5) roughnessFactor = .26; else if (tx > .5 && tx < 1.5) roughnessFactor = .62; else if (tx > 22.5) roughnessFactor = .7;`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+          if (tx > 22.5) normal = normalize(vNormal);   // folhas: a mesma luz dos dois lados
+          else {
+            vec3 pX = dFdx(-vViewPosition), pY = dFdy(-vViewPosition), r1 = cross(pY, normal), r2 = cross(normal, pX); float det = dot(pX, r1); vec2 dA = vec2(dFdx(alt), dFdy(alt)) * perto;
+            normal = normalize(abs(det) * normal - sign(det) * (dA.x * r1 + dA.y * r2));
+          }`)
+        .replace('#include <aomap_fragment>', opacidade ? '' : `float oc = mix(1., texture2D(uCont, gl_FragCoord.xy * uTela.xy).x, uTela.z);
+          reflectedLight.indirectDiffuse *= oc; reflectedLight.indirectSpecular *= oc; reflectedLight.directDiffuse *= mix(1., oc, .4);`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
           totalEmissiveRadiance += diffuseColor.rgb * vec3(1., .66, .34) * vFixo.y * uLuz + agua;`)
         .replace('#include <opaque_fragment>', `
@@ -995,6 +1035,61 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     for (let i = 0; i + 1 < est.length; i++) for (let k = 0; k < n; k++) { const a = i * N + k, b = a + N; idx.push(a, a + 1, b, a + 1, b + 1, b); }
     [0, est.length - 1].forEach((i, q) => { const c = pos.length / 3; pos.push(0, (est[i][1] + est[i][2]) / 2, est[i][0]); for (let k = 0; k < n; k++) { const a = i * N + k; idx.push(...(q ? [c, a, a + 1] : [c, a + 1, a])); } });
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  }
+
+  // folhas ou ervas soltas: cada lâmina é um losango dobrado que sai do centro (folhas) ou do chão (erva)
+  function laminas(T, n, erva) {
+    const pos = [], nor = [], idx = [];
+    for (let i = 0; i < n; i++) {
+      const g = i * 2.39996 + acaso(i + 40), ab = erva ? 0.12 + 0.5 * acaso(i + 50) : 0.25 + 1.05 * (i + 0.5) / n, c = erva ? 0.75 + 0.35 * acaso(i + 60) : 0.6 + 0.35 * acaso(i + 60), l = erva ? 0.055 : 0.15;
+      const d = [Math.cos(g) * Math.sin(ab), Math.cos(ab), Math.sin(g) * Math.sin(ab)], w = [-Math.sin(g) * l, 0, Math.cos(g) * l], o = erva ? [0.3 * (acaso(i + 70) - 0.5), -0.5, 0.3 * (acaso(i + 80) - 0.5)] : [0, 0, 0], k = pos.length / 3, m = erva ? 0.35 : 0.5;
+      const em = (q, h) => o.map((v, j) => v + d[j] * c * q + w[j] * h - (j === 1 ? 0.16 * q * q * c : 0));
+      pos.push(...em(0, erva ? 1 : 0.1), ...em(0, erva ? -1 : -0.1), ...em(m, 1), ...em(m, -1), ...em(1, 0));
+      const nx = [d[0] * 0.55, erva ? 1 : 0.8, d[2] * 0.55], t = Math.hypot(...nx); for (let j = 0; j < 5; j++) nor.push(nx[0] / t, nx[1] / t, nx[2] / t);
+      idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3, k + 2, k + 4, k + 3);
+    }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setIndex(idx); return g;
+  }
+
+  // Sombras de contacto: a partir da profundidade da cena (desenhada antes, em pequeno)
+  // mede-se quanto cada ponto está rodeado de outras peças. Os materiais opacos leem o
+  // resultado e escurecem os cantos, as juntas e o que está debaixo de alguma coisa.
+  function contacto(T, r, leve) {
+    const alvoP = new T.WebGLRenderTarget(1, 1, { depthTexture: new T.DepthTexture(1, 1) }), cru = new T.WebGLRenderTarget(1, 1, { depthBuffer: false }), fim = new T.WebGLRenderTarget(1, 1, { depthBuffer: false });
+    const comuns = { uProf: { value: alvoP.depthTexture }, uCru: { value: cru.texture }, uP: { value: new T.Matrix4() }, uPi: { value: new T.Matrix4() }, uPx: { value: [1, 1] } };
+    const passo = (corpo) => new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: comuns, vertexShader: 'varying vec2 u; void main() { u = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }',
+      fragmentShader: `varying vec2 u; uniform sampler2D uProf, uCru; uniform mat4 uP, uPi; uniform vec2 uPx;
+        vec3 ponto(vec2 v) { vec4 p = uPi * vec4(vec3(v, texture2D(uProf, v).x) * 2. - 1., 1.); return p.xyz / p.w; }
+        void main() { if (texture2D(uProf, u).x > .99999) { gl_FragColor = vec4(1.); return; } ${corpo} }` });
+    const medir = passo(`
+          vec3 p = ponto(u), a = ponto(u + vec2(uPx.x, 0.)) - p, b = p - ponto(u - vec2(uPx.x, 0.)), c = ponto(u + vec2(0., uPx.y)) - p, d = p - ponto(u - vec2(0., uPx.y));
+          vec3 n = normalize(cross(abs(a.z) < abs(b.z) ? a : b, abs(c.z) < abs(d.z) ? c : d));
+          float gira = 6.2832 * fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(.06711, .00584)))), soma = 0.;
+          for (int i = 0; i < ${leve ? 9 : 16}; i++) {
+            float q = (float(i) + .5) / ${leve ? '9.' : '16.'}, R = i % 2 == 0 ? 1.5 : .45, g = gira + float(i) * 2.39996;
+            vec2 o = vec2(cos(g), sin(g)) * sqrt(q) * R * .5 * vec2(uP[0][0], uP[1][1]) / -p.z;
+            vec3 v = ponto(u + o) - p; float l = dot(v, v), f = max(0., 1. - l / (R * R));
+            soma += f * max(0., dot(v, n) / sqrt(l + 1e-4) - .12);
+          }
+          gl_FragColor = vec4(vec3(clamp(1. - soma * ${leve ? '2.1 / 9.' : '2.1 / 16.'}, 0., 1.)), 1.);`);
+    const alisar = passo(`
+          float z = ponto(u).z, s = 0., w = 0.;
+          for (int i = -2; i < 2; i++) for (int j = -2; j < 2; j++) { vec2 v = u + (vec2(float(i), float(j)) + .5) * uPx; float k = exp(-abs(ponto(v).z - z) * 5.) + 1e-3; s += texture2D(uCru, v).x * k; w += k; }
+          gl_FragColor = vec4(vec3(s / w), 1.);`);
+    const quadro = new T.Mesh(new T.PlaneGeometry(2, 2), medir), palco = new T.Scene(), so = new T.MeshBasicMaterial({ side: T.DoubleSide }); quadro.frustumCulled = false; palco.add(quadro);
+    return {
+      tex: fim.texture,
+      mede(w, h) { w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h)); alvoP.setSize(w, h); cru.setSize(w, h); fim.setSize(w, h); comuns.uPx.value = [1 / w, 1 / h]; },
+      // só entram as peças da camada 1 (as opacas)
+      desenha(cena, cam) {
+        const auto = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false; cena.overrideMaterial = so; cam.layers.set(1);
+        r.setRenderTarget(alvoP); r.render(cena, cam);
+        cam.layers.set(0); cena.overrideMaterial = null; comuns.uP.value.copy(cam.projectionMatrix); comuns.uPi.value.copy(cam.projectionMatrixInverse);
+        quadro.material = medir; r.setRenderTarget(cru); r.render(palco, cam); quadro.material = alisar; r.setRenderTarget(fim); r.render(palco, cam);
+        r.setRenderTarget(null); r.shadowMap.autoUpdate = auto;
+      },
+      fecha() { [alvoP, cru, fim, medir, alisar, so, quadro.geometry].forEach(x => x.dispose()); },
+    };
   }
 
   // Um lote = muitas peças numa só chamada à placa gráfica
@@ -1078,18 +1173,20 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     r.setClearColor(0, 0); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
     r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
-    const cena = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, 5, 260), pc = pecas();
+    const cena = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, 5, 260), pc = pecas(leve);
 
     // reflexos do vidro e da água: um céu em degradê, sem imagem
-    const cv = document.createElement('canvas'); cv.width = 64; cv.height = 32;
-    const c2 = cv.getContext('2d'), gr = c2.createLinearGradient(0, 0, 0, 32);
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
+    const c2 = cv.getContext('2d'), gr = c2.createLinearGradient(0, 0, 0, 128);
     [[0, '#9fc0ea'], [0.42, '#e9eef6'], [0.5, '#f4dcc0'], [0.54, '#3a4358'], [1, '#1b2233']].forEach(([o, c]) => gr.addColorStop(o, c));
-    c2.fillStyle = gr; c2.fillRect(0, 0, 64, 32);
+    c2.fillStyle = gr; c2.fillRect(0, 0, 256, 128);
+    for (let i = 0; i < 46; i++) { const x = acaso(i) * 256, y = 14 + 44 * acaso(i + 90), l = 12 + 34 * acaso(i + 180); c2.fillStyle = `rgba(255,255,255,${0.1 + 0.2 * acaso(i + 270)})`; c2.beginPath(); c2.ellipse(x, y, l, l * 0.16, 0, 0, 7); c2.fill(); }
+    for (let x = 0; x < 256; x += 3) { c2.fillStyle = x % 2 ? '#4c5a4a' : '#3d4b45'; c2.fillRect(x, 62 - 7 * acaso(x + 7), 4, 12); }   // arvoredo ao longe, que se vê nos vidros
     const ceu = new T.CanvasTexture(cv); ceu.mapping = T.EquirectangularReflectionMapping; ceu.colorSpace = T.SRGBColorSpace;
     const pm = new T.PMREMGenerator(r), amb = pm.fromEquirectangular(ceu).texture; pm.dispose(); ceu.dispose();
     cena.environment = amb;
 
-    const hemi = new T.HemisphereLight(0xdde8ff, 0x6a5f55, 1.1), sol = new T.DirectionalLight(0xfff0da, 3.1);
+    const hemi = new T.HemisphereLight(0xdde8ff, 0x6a5f55, 0.95), sol = new T.DirectionalLight(0xfff0da, 3.1);
     sol.position.set(13, 21, 17); sol.castShadow = true;
     const sc = sol.shadow; sc.mapSize.set(leve ? 1024 : 2048, leve ? 1024 : 2048); sc.camera.left = sc.camera.bottom = -19; sc.camera.right = sc.camera.top = 19; sc.camera.near = 4; sc.camera.far = 60; sc.bias = -0.0006; sc.normalBias = 0.035; sc.radius = 2.5;
     cena.add(hemi, sol, sol.target);
@@ -1097,16 +1194,18 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
 
     const cubo = new T.BoxGeometry(1, 1, 1), copa = almofadada(T, 1, leve ? 13 : 18, leve ? 9 : 12), ps = copa.attributes.position;
     for (let i = 0; i < ps.count; i++) { const x = ps.getX(i), y = ps.getY(i), z = ps.getZ(i), k = 1 + 0.07 * Math.sin(x * 15 + 1) * Math.sin(y * 13 + 2) + 0.06 * Math.sin(z * 17 + x * 6) + 0.05 * Math.sin(y * 24 + z * 9); ps.setXYZ(i, x * k, y * k, z * k); }
-    const opaco = veste(new T.MeshStandardMaterial({ roughness: 0.82, metalness: 0, envMapIntensity: 0.35 }), '');
+    const opaco = veste(new T.MeshStandardMaterial({ roughness: 0.82, metalness: 0, envMapIntensity: 0.55 }), '');
     const mVidro = veste(new T.MeshStandardMaterial({ roughness: 0.04, metalness: 0.55, transparent: true, opacity: 0.3, depthWrite: false, envMapIntensity: 1.5 }), 'diffuseColor.a = mix(mix(diffuseColor.a, .1 + .85 * traco, fant), .5, zn);');
     const mArame = veste(new T.MeshStandardMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide }), 'diffuseColor.a = opacity * (.05 + .95 * traco); outgoingLight = vec3(.62, .76, 1.);');
     const mTubo = () => new T.MeshBasicMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
     const mFumo = veste(new T.MeshStandardMaterial({ transparent: true, opacity: 0.26, depthWrite: false, roughness: 1 }), 'float bf = abs(dot(normalize(vNormal), normalize(vViewPosition))); diffuseColor.a = opacity * smoothstep(.15, 1., bf) * bf * bf * smoothstep(.25, .75, ruido(vMun * 2.6 - vec3(0., uTempo * .9, 0.)));');
-    const recorte = veste(new T.MeshStandardMaterial({ roughness: 0.82, metalness: 0, envMapIntensity: 0.35 }), '', true), lotes = [];
+    const recorte = veste(new T.MeshStandardMaterial({ roughness: 0.82, metalness: 0, envMapIntensity: 0.55 }), '', true), lotes = [];
     const poe = (geo, mat, itens, sombra, ordem) => { const l = lote(T, geo, mat, itens, sombra); l.renderOrder = ordem || 0; lotes.push(l); return l; };
     const solto = (i) => i.dis || i.tex === TEX.folha, f = (a, b) => (leve ? a : b);
     const almofadas = almofadada(T, 0.5, f(12, 16), f(6, 8)), cilindro = torno(T, [[0, -0.5], [0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [0.5, 0.5], [0, 0.5]], f(10, 16)), esfera = almofadada(T, 1, f(10, 14), f(7, 9));
     for (const [geo, itens] of [[cubo, pc.opacas], [almofadas, pc.macios], [cilindro, pc.cils]]) { poe(geo, opaco, itens.filter(i => !solto(i)), true); poe(geo, recorte, itens.filter(solto), true); }
+    const folhagem = veste(new T.MeshStandardMaterial({ roughness: 0.7, metalness: 0, envMapIntensity: 0.4, side: T.DoubleSide }), '');
+    poe(laminas(T, f(7, 9)), folhagem, pc.ramos, true); poe(laminas(T, f(5, 7), true), folhagem, pc.ervas).receiveShadow = true;
     poe(copa, recorte, pc.folhas, true); poe(esfera, recorte, pc.bolas).receiveShadow = true;
     poe(torno(T, [[0, -0.5], [0.33, -0.46], [0.37, -0.39], [0.5, 0.3], [0.47, 0.41], [0.3, 0.49], [0, 0.5]], f(7, 10)), recorte, pc.membros, true);
     poe(torno(T, [[0, -0.42], [0.5, -0.42], [0.5, -0.42], [0.5, -0.36], [0.5, -0.36], [0.42, -0.33], [0.42, -0.1], [0.37, 0.16], [0.26, 0.36], [0, 0.5]], f(10, 14)), recorte, pc.capacetes, true);
@@ -1115,7 +1214,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       [[-1.5, 1.36, 1.4, 0.5], [-1.1, 1.45, 1.51, 0.58], [-0.4, 1.49, 1.557, 0.6], [0.1, 1.46, 1.525, 0.58], [0.36, 1.42, 1.46, 0.52]]].forEach((est, parte) => poe(casco(T, est, parte === 1 ? 0.24 : 0, f(16, 24)), recorte, pc.carros.filter(i => i.parte === parte), true));
     poe(cubo, mVidro, pc.vidros, false, 2); poe(esfera, mFumo, pc.fumos, false, 3);
     const lArame = poe(cubo, mArame, pc.arame.map(i => ({ ...i, fd: 1e6 })), false, 3), lTubos = ['eletricistas', 'picheleiros', 'climatizacao_avac'].map(k => { const l = poe(cubo, mTubo(), pc.tubos.filter(i => i.ar === k), false, 4); l.zona = INTRO_ZONA[k]; return l; });
-    cena.add(...lotes);
+    cena.add(...lotes); lotes.forEach(l => { if (!l.material.transparent) l.layers.enable(1); });
 
     // a folha: quadrícula de desenho que se perde no fundo, e a sombra do terreno
     const folha = new T.Mesh(new T.PlaneGeometry(120, 120), new T.ShaderMaterial({
@@ -1190,7 +1289,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       const noite = entre(t, em(X, 0.62), em(FIM, 0.45));
       comum.uLuz.value = noite * 2.1; comum.uTempo.value = seg;
       comum.uRaioX.value = 0.93 * entre(t, em(I, 0), em(I, 0.14)) * (1 - entre(t, em(I, 0.72), em(I, 0.84)));
-      sol.intensity = 3.1 - 2.45 * noite; sol.color.setRGB(1 - 0.3 * noite, 0.94 - 0.14 * noite, 0.84 + 0.16 * noite); hemi.intensity = 1.1 - 0.5 * noite; hemi.color.setRGB(0.86 - 0.46 * noite, 0.91 - 0.33 * noite, 1);
+      sol.intensity = 3.1 - 2.45 * noite; sol.color.setRGB(1 - 0.3 * noite, 0.94 - 0.14 * noite, 0.84 + 0.16 * noite); hemi.intensity = 0.95 - 0.4 * noite; hemi.color.setRGB(0.86 - 0.46 * noite, 0.91 - 0.33 * noite, 1);
       cena.environmentIntensity = 1 - 0.45 * noite; luzes.forEach(l => { l.intensity = l.forca * noite; });
       mArame.opacity = 0.85 * (1 - entre(t, em(E, 0.05), em(E, 0.5))); lArame.visible = mArame.opacity > 0.01;
       { const o = 1 - entre(t, em(I, 0.76), em(I, 0.98)), z = comum.uZona.value; for (const l of lTubos) { l.material.opacity = o * (0.3 + 0.7 * Math.min(1, (l.zona === z[0] ? z[1] : 0) + (l.zona === z[2] ? z[3] : 0))); l.visible = o > 0.01 && t > em(I, 0); } }
@@ -1212,16 +1311,17 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       return noite;
     }
     const medida = { w: 1, h: 1, alto: false, livre: { x: 0, y: 0, w: 1, h: 1 } };
-    let densidade = Math.min(window.devicePixelRatio || 1, leve ? 1.6 : 2), cadaSombra = 1, nq = 0;
+    let densidade = Math.min(window.devicePixelRatio || 1, leve ? 1.6 : 2), cadaSombra = 1, nq = 0, cantos = contacto(T, r, leve);
+    const poeTamanho = () => { const { w, h } = medida, e = Math.min(densidade, leve ? 0.8 : 1); r.setPixelRatio(densidade); r.setSize(w, h, false); if (cantos) { cantos.mede(w * e, h * e); comum.uCont.value = cantos.tex; } comum.uTela.value = [1 / (w * densidade), 1 / (h * densidade), cantos ? 1 : 0]; };
     return {
       estado,
-      desenha() { if (cadaSombra > 1 && nq++ % cadaSombra === 0) r.shadowMap.needsUpdate = true; r.render(cena, cam); },
-      mede(w, h, alto, livre) { Object.assign(medida, { w, h, alto, livre }); cam.aspect = w / h; r.setPixelRatio(densidade); r.setSize(w, h, false); },
-      // aparelho lento: primeiro menos resolução, depois sombras de 3 em 3 fotogramas
-      alivia() { if (densidade <= 0.8) { r.shadowMap.autoUpdate = false; cadaSombra = 3; return false; } densidade = Math.max(0.8, densidade * 0.72); r.setPixelRatio(densidade); r.setSize(medida.w, medida.h, false); return true; },
+      desenha() { if (cadaSombra > 1 && nq++ % cadaSombra === 0) r.shadowMap.needsUpdate = true; if (cantos) cantos.desenha(cena, cam); r.render(cena, cam); },
+      mede(w, h, alto, livre) { Object.assign(medida, { w, h, alto, livre }); cam.aspect = w / h; poeTamanho(); },
+      // aparelho lento: primeiro sem sombras de contacto, depois menos resolução e, no fim, sombras de 3 em 3 fotogramas
+      alivia() { if (cantos) { cantos.fecha(); cantos = null; poeTamanho(); return true; } if (densidade <= 0.8) { r.shadowMap.autoUpdate = false; cadaSombra = 3; return false; } densidade = Math.max(0.8, densidade * 0.72); poeTamanho(); return true; },
       // ponto da casa → píxeis do ecrã da intro
       projeta(p3) { const q = alvo.set(...p3).project(cam); return [(q.x * 0.5 + 0.5) * medida.w, (0.5 - q.y * 0.5) * medida.h]; },
-      fecha() { lotes.forEach(l => { l.geometry.dispose(); l.dispose(); }); amb.dispose(); r.dispose(); r.forceContextLoss(); },
+      fecha() { lotes.forEach(l => { l.geometry.dispose(); l.dispose(); }); if (cantos) cantos.fecha(); amb.dispose(); r.dispose(); r.forceContextLoss(); },
     };
   }
 
@@ -1244,7 +1344,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     try { cena = criaCena(T, canvas, window.matchMedia('(pointer:coarse)').matches || window.innerWidth <= 1024); }
     catch (e) { console.warn('[intro]', e && e.message); window._introSair(); return false; }
 
-    let tempo = 0, seg = 0, antes = 0, rodando = true, vivo = true, faseVista = -1, paraEm = null, salto = null, ponteiro = [0, 0], desvio = { az: 0, el: 0 }, profs = [], naEtiqueta = null, larguraEt = 0, alturaEt = 0, margem = 0, lentos = 0, medidos = 0;
+    let tempo = 0, seg = 0, antes = 0, rodando = true, vivo = true, faseVista = -1, paraEm = null, salto = null, ponteiro = [0, 0], desvio = { az: 0, el: 0 }, profs = [], naEtiqueta = null, larguraEt = 0, alturaEt = 0, margem = 0, lentos = 0, medidos = 0, presos = 0;
     const saltar = document.getElementById('introSaltar');
     INTRO_FASES.slice(0, FIM).forEach((f, i) => {
       const b = el('button', 'intro-fase', '<span class="intro-trilho"><i></i></span><span class="intro-nome"></span>'); b.type = 'button';
@@ -1292,7 +1392,9 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     function mede() {
       const w = raiz.clientWidth, h = raiz.clientHeight, alto = w < h * 1.1; if (!w || !h) return;
       raiz.classList.toggle('ao-alto', alto);
-      const topo = alto ? 64 : 40, base = alto ? 296 : 96, lado = alto ? 0 : Math.min(420, w * 0.34);
+      // os nomes das fases são grandes: se não couberem numa linha, passam a duas de quatro
+      barra.classList.remove('dupla'); barra.classList.toggle('dupla', barra.scrollWidth > barra.clientWidth + 1); painel.style.setProperty('--barra', barra.offsetHeight + 'px');
+      const topo = alto ? 64 : 40, base = alto ? 296 : barra.offsetHeight + 40, lado = alto ? 0 : Math.min(420, w * 0.34);
       cena.mede(w, h, alto, alto ? { x: 10, y: topo, w: w - 20, h: Math.max(150, h - topo - base) } : { x: lado, y: topo, w: w - lado - 30, h: h - topo - base });
       margem = alto ? 12 : painel.offsetLeft + painel.offsetWidth + 16;
     }
@@ -1306,7 +1408,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       if (!vivo) return;
       const dt = Math.min(0.05, (agora - antes) / 1000 || 0), bruto = agora - antes; antes = agora; if (rodando) seg += dt;
       // aparelho lento: baixa a resolução até a animação correr bem
-      if (bruto > 0 && bruto < 400 && seg > 0.4) { medidos++; if (bruto > 30) lentos++; if (medidos >= 24) { if (lentos > 12) cena.alivia(); medidos = lentos = 0; } }
+      if (bruto > 0 && bruto < 400 && seg > 0.4) { medidos++; if (bruto > 30) lentos++; if (bruto > 55) presos++; if (presos >= 5) { cena.alivia(); medidos = lentos = presos = 0; } else if (medidos >= 24) { if (lentos > 12) cena.alivia(); medidos = lentos = presos = 0; } }
       if (salto) {
         salto.q = Math.min(1, salto.q + dt / 0.9); tempo = salto.de + (salto.para - salto.de) * suave(salto.q);
         poePainel(faseDe(salto.para)); if (salto.q === 1) salto = null;

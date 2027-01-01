@@ -156,6 +156,16 @@ test('10. na intro 3D, cada atividade acende-se à sua vez, com a etiqueta na ca
   });
   assert.deepEqual(mal, []);
 }, { largura: 390 }));
+for (const largura of [1100, 1440, 1920]) test(`11. na intro 3D, os nomes das fases são grandes e cabem (${largura} px)`, { timeout: 60000 }, () => visita(async p => {
+  await p.goto(a.web + '/?intro=1');
+  await p.locator('#introCasa.pronta').waitFor({ timeout: 30000 });
+  const nomes = await p.evaluate(() => [...document.querySelectorAll('.intro-nome')].map(n => {
+    const q = n.getBoundingClientRect();
+    return { nome: n.textContent, letra: parseFloat(getComputedStyle(n).fontSize), cabe: q.left >= 0 && q.right <= innerWidth && q.bottom <= innerHeight && n.scrollWidth <= n.clientWidth + 1 };
+  }));
+  assert.equal(nomes.length, 8);
+  assert.deepEqual(nomes.filter(n => n.letra < 32 || !n.cabe), []);
+}, { largura }));
 for (const largura of [390, 1440]) test(`9. na intro 3D, clicar num profissional abre a pesquisa dele (${largura} px)`, { timeout: 60000 }, () => visita(async p => {
   const pedidos = [];
   p.on('request', r => { const u = new URL(r.url()); if (u.pathname.endsWith('/companies/pesquisa')) pedidos.push(u.searchParams.get('areas')); });
