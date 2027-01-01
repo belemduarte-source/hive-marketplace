@@ -454,14 +454,22 @@ test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telem
     await p.goto(a.web);
     await p.locator('#bannerCasa video').waitFor({ state: 'attached' });
     assert.deepEqual(await p.evaluate(() => { const v = document.querySelector('#bannerCasa video'); return [v.loop, v.muted, v.playbackRate, v.defaultPlaybackRate]; }), [true, true, 1, 1]);
-    // em qualquer largura o vídeo cabe no banner em altura (a casa nunca é cortada) e enche-o pelo menos a meio
+    // em qualquer largura o vídeo cabe no banner em altura (a casa nunca é cortada) e enche-o pelo menos a meio;
+    // o logótipo e o menu ficam na mesma linha e a frase não fica por baixo dos botões da conta
     for (const width of [1280, 1440, 1600, 1920, 2560]) {
       await p.setViewportSize({ width, height: 900 });
+      const [marca, menu, frase, conta] = await p.evaluate(() => ['.hx-brand', '.px-menu', '#bnTxt strong', '.nav-right'].map(q => document.querySelector(q).getBoundingClientRect().toJSON()));
+      assert.ok(menu.left >= marca.right && menu.top < marca.bottom && frase.right <= conta.left, width + ' px: cabeçalho');
       const [cabe, parte] = await p.evaluate(() => { const v = document.querySelector('#bannerCasa video').getBoundingClientRect(), q = document.getElementById('bannerCasa').getBoundingClientRect(); return [v.top >= q.top - 1 && v.bottom <= q.bottom + 1, v.height / q.height]; });
       assert.ok(cabe && parte > 0.6, width + ' px: ' + parte);
     }
     await p.click('.bn-pausa');
     assert.deepEqual(await p.evaluate(() => [document.querySelector('#bannerCasa video').paused, document.querySelector('.bn-pausa').getAttribute('aria-label') === t('introContinuar')]), [true, true]);
+    // o modo escuro tem o seu vídeo, e ao trocar de tema troca-se de vídeo
+    const video = () => p.evaluate(() => new URL(document.querySelector('#bannerCasa video').src).pathname);
+    assert.match(await video(), /^\/intro-banner-claro\./);
+    await p.click('#themeToggle');
+    await ate(async () => /^\/intro-banner\.v/.test(await video()), 'o vídeo do modo escuro');
   }, { largura: 1440 });
   await visita(async p => {
     const pedidos = [];

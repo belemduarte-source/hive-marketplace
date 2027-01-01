@@ -199,7 +199,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v409.css"/>
+  <link rel="stylesheet" href="app.v410.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -375,16 +375,17 @@
   <!-- BANNER PUBLICITÁRIO — coluna central da grelha do nav (Início e Mapa) -->
   <div class="nav-ad" id="navAdBanner">
     <!-- A intro 3D em vídeo, em ciclo e à velocidade 1 (gravada por
-         scripts/gerar-banner.js). Aqui só a imagem parada, para pintar logo; o
+         scripts/gerar-banner.js; um vídeo claro e um escuro). Aqui só a frase e
+         a imagem parada (.bn-foto, no CSS), para pintar logo; o
          vídeo, os nomes das fases e o botão de parar vêm do banner-casa.vN.js,
          só onde o banner existe (≥1280px) e depois de a página carregar.
          Clicar abre a intro em ecrã inteiro. -->
     <div class="bn" id="bannerCasa">
-      <picture><source media="(min-width:1280px)" srcset="/intro-banner.v2.webp"><img class="bn-img" alt="" width="1860" height="396" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></picture>
-      <div class="bn-txt" id="bnTxt" aria-hidden="true"><strong></strong><span></span></div>
+      <div class="bn-cena" id="bnCena" aria-hidden="true"><div class="bn-foto"></div></div>
+      <div class="bn-txt" id="bnTxt"><strong data-i18n="introFim">Da planta às chaves</strong><span data-i18n="introSub">Encontre na Hivex quem faz cada parte da sua obra.</span></div>
       <button type="button" class="bn-abre" onclick="openIntro()" data-i18n-aria="introRever" aria-label="Ver a casa a ser construída"></button>
     </div>
-    <script>/* ≥1280px e depois do load: o vídeo não atrasa o mapa nem a pesquisa. */(function(){var m=window.matchMedia&&matchMedia('(min-width:1280px)'),p=0;function c(){if(p||!m.matches)return;p=1;var s=document.createElement('script');s.src='/banner-casa.v2.js';document.head.appendChild(s)}if(!m)return;function v(){setTimeout(c,600)}if(document.readyState==='complete')v();else window.addEventListener('load',v);if(m.addEventListener)m.addEventListener('change',c)})()</script>
+    <script>/* ≥1280px e depois do load: o vídeo não atrasa o mapa nem a pesquisa. */(function(){var m=window.matchMedia&&matchMedia('(min-width:1280px)'),p=0;function c(){if(p||!m.matches)return;p=1;var s=document.createElement('script');s.src='/banner-casa.v3.js';document.head.appendChild(s)}if(!m)return;function v(){setTimeout(c,600)}if(document.readyState==='complete')v();else window.addEventListener('load',v);if(m.addEventListener)m.addEventListener('change',c)})()</script>
     <!-- AdSense display unit for the banner — hidden until ADSENSE_BANNER_SLOT is
          set (see <head>). When active, JS fills in client/slot, hides the house
          video above, and shows this ad. -->
@@ -1971,7 +1972,7 @@
 <!-- defer preserva a ordem (lucide → app) mas deixa o HTML pintar sem esperar
      pela execução dos scripts. -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v409.js"></script>
+<script defer src="app.v410.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->

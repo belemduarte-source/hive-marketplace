@@ -4308,24 +4308,32 @@ html.hx-mkt #tab-marketplace{display:block;flex:1 1 auto;min-height:0;overflow-y
    Marketplace · Para empresas no lugar do botão laranja, assistente discreto. ═══ */
 :root{--px-ink:#0f172a;--px-ink2:#334155;--px-line:#e2e8f0;--px-blue:#2563eb;--px-blue-soft:#eff6ff}
 @media (min-width:1025px){
-nav.nav-map-grid .btn-login{background:transparent !important;color:#fff !important;border:1.5px solid rgba(255,255,255,.55) !important;box-shadow:none !important;font-weight:700 !important}
-nav.nav-map-grid .btn-login:hover{background:rgba(255,255,255,.1) !important;border-color:#fff !important}
-.px-menu{display:flex;align-items:center;gap:6px;margin-left:20px;min-width:0}
-.px-menu button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:46px;padding:0 16px;border-radius:10px;font:700 18px/1 Inter,system-ui,sans-serif;color:#fff;white-space:nowrap;cursor:pointer;transition:background-color .15s}
-.px-menu button:hover{background:rgba(255,255,255,.1);color:#fff}
-.px-menu button:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
-.px-menu button.on,.hx-mkt .px-menu button[data-px="mk"]{color:#fff;background:var(--px-blue)}
-.hx-mkt .px-menu button.on{color:#fff;background:transparent}
+/* Cabeçalho claro (pedido do dono, 01/01/2027, com imagem): quase branco, letra
+   escura, o menu ao lado do logótipo, a pesquisa num cartão redondo e o banner sem caixa até à borda.
+   No modo escuro é o mesmo desenho em azul-escuro: só mudam estas cores. */
+nav.nav-map-grid{--cb-fundo:#fbfcff;--cb-tinta:#0f172a;--cb-tinta2:#475569;--cb-linha:#dbe3ef;--cb-menu:#1e293b;--cb-passa:#f1f5f9;--cb-on:#e5eefe;--cb-on-tinta:#1d4ed8;--cb-botao:#fff;--cb-sombra:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.07);
+  background:var(--cb-fundo) !important;border-bottom:1px solid var(--cb-linha);box-shadow:0 2px 10px rgba(15,23,42,.05) !important}
+[data-theme="dark"] nav.nav-map-grid{--cb-fundo:var(--nav);--cb-tinta:#fff;--cb-tinta2:#cbd5e1;--cb-linha:rgba(255,255,255,.16);--cb-menu:#fff;--cb-passa:rgba(255,255,255,.1);--cb-on:#2563eb;--cb-on-tinta:#fff;--cb-botao:#1b2947;--cb-sombra:none}
+nav.nav-map-grid .hx-brand-name{color:var(--cb-tinta)}
+nav.nav-map-grid > .nav-right{background:none}
+nav.nav-map-grid > .nav-right :is(.btn-login,.lang-btn,.theme-toggle){background:var(--cb-botao) !important;color:var(--cb-tinta) !important;border:1px solid var(--cb-linha) !important;border-radius:999px !important;box-shadow:var(--cb-sombra) !important;font-weight:700 !important}
+nav.nav-map-grid > .nav-right :is(.btn-login,.lang-btn,.theme-toggle):hover{border-color:#2563eb !important}
+nav.nav-map-grid > .nav-right :is(.btn-login,.lang-btn,.theme-toggle):focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.px-menu{display:flex;align-items:center;gap:4px;margin-left:20px;min-width:0}
+.px-menu button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:50px;padding:0 14px;border-radius:999px;font:700 17px/1 Inter,system-ui,sans-serif;color:var(--cb-menu);white-space:nowrap;cursor:pointer;transition:background-color .15s}
+.px-menu button:hover{background:var(--cb-passa)}
+.px-menu button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.px-menu button.on,.hx-mkt .px-menu button[data-px="mk"]{color:var(--cb-on-tinta);background:var(--cb-on)}
+.hx-mkt .px-menu button.on:not([data-px="mk"]){color:var(--cb-menu);background:none}
 }
-@media (min-width:1025px) and (max-width:1279px){.px-menu{gap:2px;margin-left:14px}.px-menu button{padding:0 13px}}
-/* ≥1280px: uma linha só para o menu, da largura da pesquisa que está por baixo (ao lado do logótipo os botões não podiam crescer) */
+@media (min-width:1025px) and (max-width:1279px){.px-menu{gap:2px;margin-left:14px}}
+/* ≥1280px: o menu cabe ao lado do logótipo; numa língua mais comprida passa para a linha de baixo */
 @media (min-width:1280px){
   nav.nav-map-grid > .nav-banner,.nav-map-grid .banner-content{width:100%}
-  .nav-map-grid .banner-content{flex-direction:column;align-items:stretch;gap:8px}
-  .nav-map-grid .hx-brand{align-self:flex-start;margin:-5px 0 -4px}
-  .nav-map-grid .px-menu{margin:0;padding:4px;gap:4px;border-radius:12px;background:rgba(255,255,255,.08)}
-  .nav-map-grid .px-menu button{flex:1 1 auto;height:46px;padding:0 10px;border-radius:9px;font-size:19px;letter-spacing:-.01em}
+  .nav-map-grid .banner-content{flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
+  .nav-map-grid .px-menu{margin:0}
 }
+@media (min-width:1280px) and (max-width:1439px){.nav-map-grid .px-menu button{padding:0 10px}}
 @media (max-width:1024px){.px-menu{display:none}}
 /* Assistente "Encontramos as melhores empresas": cartão discreto, letra escura */
 /* Aviso "Selecione uma área" no mapa: fora */
@@ -4802,7 +4810,12 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   .pq-ir{padding:0 16px}
 }
 @media (min-width:769px){
-  nav.nav-map-grid > .pq-barra{grid-area:search;width:100%}
+  nav.nav-map-grid > .pq-barra{grid-area:search;width:100%;z-index:3}
+}
+@media (min-width:1025px){
+  nav.nav-map-grid > .pq-barra{border-radius:20px;box-shadow:0 0 0 1px var(--cb-linha),0 8px 24px rgba(15,23,42,.09)}
+  .pq-campo{border-radius:20px}
+  .pq-ir{margin:7px;padding:0 24px;border-radius:14px}
 }
 /* 1025–1279px: logótipo, menu e conta numa linha; a pesquisa na de baixo, a toda a largura */
 @media (min-width:1025px) and (max-width:1279px){
@@ -4812,59 +4825,73 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   nav.nav-map-grid:has(> .pq-barra){grid-template-rows:72px 64px !important}
 }
 @media (min-width:1280px){
-  nav.nav-map-grid{grid-template-rows:121px 64px !important;align-content:center;row-gap:10px !important}
+  nav.nav-map-grid{--cb-col:clamp(682px, calc(100vw / var(--z, 1) * .487), 720px);grid-template-columns:var(--cb-col) minmax(0,1fr) auto !important;grid-template-rows:auto 76px !important;align-content:center;row-gap:14px !important}
   nav.nav-map-grid > .nav-banner{align-self:center}
+  nav.nav-map-grid > .pq-barra{height:76px;border-radius:24px}
+  .pq-campo{padding-left:22px;border-radius:24px}
+  .pq-campo label{font-size:15px}
+  .pq-ir{padding:0 26px;border-radius:17px;font-size:19px}
   /* páginas sem a pesquisa (Marketplace, início): o logótipo fica a meio da altura */
   nav.nav-map-grid:not(:has(> .pq-barra)) > .nav-banner{grid-row:1/-1}
 }
 
-/* banner: a intro em vídeo (banner-casa.vN.js) */
+/* Banner: a intro em vídeo (banner-casa.vN.js), sem caixa: ocupa a altura toda do cabeçalho e passa por
+   trás da conta, até à borda direita. O vídeo claro tem fundo branco e é multiplicado pelo céu (.bn::before). */
 @media (min-width:1280px){
-  nav.nav-map-grid > #navAdBanner.nav-ad{background:#16213a;border:1px solid rgba(255,255,255,.14);border-radius:12px}
+  nav.nav-map-grid > #navAdBanner.nav-ad:not(.has-adsense){position:absolute;grid-area:auto;top:0;right:0;left:calc(var(--cb-col) + 44px);width:auto;height:100% !important;background:none;border:0;border-radius:0}
+  #navAdBanner:not(.has-adsense) ~ .nav-right{position:absolute;grid-area:auto !important;top:14px;right:14px;z-index:2;align-items:flex-end !important;min-width:0 !important;padding:0 !important}
+  nav.nav-map-grid > .nav-right :is(.btn-login,.lang-btn,.theme-toggle){height:44px !important;font-size:17px !important}
+  nav.nav-map-grid > .nav-right .theme-toggle{width:44px !important}
+  nav.nav-map-grid > .nav-right .lang-btn{padding:0 11px 0 9px !important}
+  nav.nav-map-grid > .nav-right .nav-right-bottom{gap:6px !important}
 }
-.bn{position:relative;width:100%;height:100%;overflow:hidden;border-radius:inherit;background:#16213a;isolation:isolate}
-.bn picture{display:contents}
-/* O vídeo tem a proporção do banner num ecrã de 1920 e a casa à direita: enche-o em altura e nunca é
-   cortado em cima nem em baixo. Num banner mais estreito encolhe, num mais largo encosta-se à direita; as
-   margens desfazem-se no fundo, que é da mesma cor. */
-.bn-img{position:absolute;top:50%;right:max(-7cqw,calc((100cqw - 930px) * .3));height:min(100%,30cqw);width:auto;max-width:none;aspect-ratio:1860/396;transform:translateY(-50%);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 95%,transparent)}
+.bn{--bn-h:min(var(--nav-h),25cqw);position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;background:var(--cb-fundo)}   /* fundo opaco: sem ele, o branco do vídeo via-se fora do céu */
+/* o céu: um arco atrás da casa, com uma orla mais clara */
+.bn::before{content:"";position:absolute;right:calc(var(--bn-h) * -1.65);top:calc(100% - var(--bn-h) * 3.1 + var(--bn-h) * 1.6);width:calc(var(--bn-h) * 5.2);aspect-ratio:1;border-radius:50%;background:linear-gradient(#cfe0fb,#e3edfe 22%,#eef4ff 42%);box-shadow:0 0 0 16px rgba(219,232,253,.45)}
+/* a casa assenta em baixo, à direita; nunca é cortada em cima nem dos lados */
+.bn-cena{position:absolute;bottom:0;right:max(0px,calc((100cqw - 860px) * .35));height:var(--bn-h);aspect-ratio:1860/396;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,transparent 22%,#000 42%,#000 94%,transparent);mask:linear-gradient(90deg,transparent 22%,#000 42%,#000 94%,transparent)}
+.bn-foto,.bn-video{position:absolute;inset:0;width:100%;height:100%}
 .bn-video{opacity:0;transition:opacity .3s}
 .bn.a-correr .bn-video{opacity:1}
-.bn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,33,58,.94),rgba(22,33,58,.7) 26%,rgba(22,33,58,0) 44%);pointer-events:none}
-.bn-txt{position:absolute;z-index:1;left:20px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:42%;color:#fff}
-.bn-txt strong{font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
-.bn-txt span{min-height:2.6em;margin-top:4px;font-size:16px;font-weight:500;line-height:1.3;color:#dbe4f0}
-.bn-fases{display:flex;gap:3px;height:4px;margin-top:6px}
-.bn-fases i{flex:1 1 0;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
-.bn-fases b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
-.bn-abre{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer}
-.bn-abre:focus-visible{outline:3px solid #93c5fd;outline-offset:-3px}
-.bn-pausa{position:absolute;z-index:3;right:8px;bottom:8px;display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:rgba(15,23,42,.62);color:#fff;cursor:pointer;transition:background-color .15s}
-.bn-pausa:hover{background:rgba(15,23,42,.85)}
+@media (min-width:1280px){
+  .bn-foto{background:url(/intro-banner-claro.v1.webp) 0 0/100% 100%}
+  [data-theme="dark"] .bn-foto{background-image:url(/intro-banner.v2.webp)}
+}
+[data-theme="dark"] .bn{background:linear-gradient(90deg,var(--nav),#16213a 34%)}
+[data-theme="dark"] .bn::before{content:none}
+[data-theme="dark"] .bn-cena{mix-blend-mode:normal}
+.bn-txt{position:absolute;z-index:1;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding-left:30px;color:var(--cb-tinta)}
+.bn-txt::before{content:"";position:absolute;left:0;top:34px;bottom:24px;width:1px;background:var(--cb-linha)}
+.bn-txt strong{font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.bn-txt > span{max-width:195px;margin-top:6px;font-size:17px;font-weight:500;line-height:1.35;color:var(--cb-tinta2);text-wrap:balance}
+/* o que se está a construir agora (a atividade só onde há espaço antes da casa) */
+.bn-fase{display:block;height:20px;margin-top:10px;font-size:15px;line-height:20px;color:var(--cb-tinta2);white-space:nowrap}
+.bn-fase b{color:var(--cb-tinta);font-weight:700}
+.bn-fase span{display:none}
+.bn-fases{display:flex;gap:3px;width:180px;height:4px;margin-top:5px;transition:opacity .3s}
+.bn-txt.no-fim .bn-fases{opacity:0}
+.bn-fases i{flex:1 1 0;border-radius:2px;background:var(--cb-linha);overflow:hidden}
+.bn-fases b{display:block;height:100%;background:#2563eb;transform:scaleX(0);transform-origin:0 50%}
+[data-theme="dark"] .bn-fases b{background:#fff}
+@container (max-width:999px){
+  .bn-txt strong:is(:lang(en),:lang(fr),:lang(de)){font-size:25px}
+  .bn-txt strong:lang(es){font-size:28px}
+}
+@container (min-width:1000px){
+  .bn-txt{padding-left:34px}
+  .bn-txt strong{font-size:40px}
+  .bn-txt strong:is(:lang(en),:lang(fr),:lang(de)){font-size:34px}
+  .bn-txt > span{max-width:340px;font-size:20px}
+  .bn-fase{font-size:16px}
+  .bn-fase span{display:inline}
+  .bn-fases{width:300px}
+}
+.bn-abre{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.bn-abre:focus-visible{outline:3px solid #2563eb;outline-offset:-4px}
+.bn-pausa{position:absolute;z-index:3;right:18px;bottom:12px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--cb-linha);border-radius:50%;background:var(--cb-botao);color:var(--cb-tinta);box-shadow:var(--cb-sombra);cursor:pointer;transition:border-color .15s}
+.bn-pausa:hover{border-color:#2563eb}
 .bn-pausa svg{width:20px;height:20px}
-.bn-pausa:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
-/* banner estreito (ecrãs até ~1600): o texto em cima à esquerda, onde o vídeo é só céu, a casa em baixo
-   à direita e o andamento na borda de baixo. Assim nada fica por cima da casa. */
-@container (max-width:655px){
-  .bn-img{top:auto;bottom:0;right:-13cqw;height:min(100%,35cqw);transform:none;-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}
-  .bn-txt{right:0;width:auto;padding-top:14px;justify-content:flex-start}
-  .bn-txt strong{max-width:44cqw}
-  .bn-txt span{max-width:31cqw}
-  .bn-txt.no-fim span{display:none}
-  .bn-fases{position:absolute;left:-20px;right:0;bottom:0;margin:0}
-  .bn-pausa{bottom:12px}
-}
-@container (max-width:500px){.bn-txt strong{font-size:24px}}
-@container (max-width:400px){
-  .bn-txt{left:16px;width:46%}
-  .bn-txt strong{font-size:21px}
-  .bn-txt span{font-size:15px}
-}
-@container (min-width:620px){
-  .bn-txt{left:28px;width:36%}
-  .bn-txt strong{font-size:32px}
-  .bn-txt span{font-size:18px}
-}
+.bn-pausa:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 
 /* o sítio é obrigatório: o quadro do início (computador) e o aviso dos campos */
 .onde{display:none}

@@ -1,12 +1,14 @@
 /* Banner do cabeçalho: a intro 3D (a casa a ser construída) em ciclo, à velocidade 1
    (pedido do dono, 01/01/2027). É um vídeo mudo gravado da própria intro
    (scripts/gerar-banner.js): ao lado do mapa, a cena 3D a correr sempre gastava a
-   placa gráfica e a bateria. Os nomes das fases e das atividades são HTML, por isso
-   seguem a língua do site.
+   placa gráfica e a bateria. A frase está sempre à vista; por baixo, em letra pequena, a
+   fase e a atividade do momento, em HTML para seguirem a língua do site.
+   Há um vídeo de dia, em fundo branco, e um ao anoitecer, para o modo escuro; a imagem
+   parada de cada um está no CSS (.bn-foto).
    Só se carrega a partir de 1280px e depois do load (ver o #bannerCasa no index.html).
    Servido com cache de 1 ano: ao editar, mudar o número no nome do ficheiro e no
    index.html. As durações e as frações são as do INTRO_FASES (testes/copias.test.js). */
-const BANNER_VIDEO = '/intro-banner.v2.mp4';
+const BANNER_VIDEO = { claro: '/intro-banner-claro.v1.mp4', escuro: '/intro-banner.v2.mp4' };
 // [nome da fase, segundos, [[atividade, fração da fase em que entra], …]]
 const BANNER_FASES = [
   ['introProjeto', 2.4, [['topografia', 0], ['arquitetura_projetos', 0.3], ['engenharia_civil', 0.64]]],
@@ -24,11 +26,19 @@ const BANNER_FASES = [
   const casa = document.getElementById('bannerCasa');
   if (!casa || casa.dataset.pronto) return;
   casa.dataset.pronto = '1';
-  const txt = document.getElementById('bnTxt'), nome = txt.firstElementChild, ativ = nome.nextElementSibling;
+  const txt = document.getElementById('bnTxt');
   const FIM = BANNER_FASES.length - 1, INI = BANNER_FASES.map((_, i) => BANNER_FASES.slice(0, i).reduce((s, f) => s + f[1], 0));
   const rede = navigator.connection || {};
   const parado = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || rede.saveData || /2g|3g/.test(rede.effectiveType || '');
 
+  // sem movimento, ou ligação lenta (como a intro): fica a casa pronta, com a frase
+  if (parado) return;
+
+  const fase = document.createElement('div');
+  fase.className = 'bn-fase';
+  fase.setAttribute('aria-hidden', 'true');
+  fase.innerHTML = '<b></b> <span></span>';
+  const [nome, ativ] = fase.children;
   let posto = '';
   function escreve(i, q) {
     const f = BANNER_FASES[i], a = f[2].filter(x => x[1] <= q).pop(), sc = (translations[currentLang] || translations.pt).sectors || {};
@@ -36,26 +46,35 @@ const BANNER_FASES = [
     if (estado === posto) return;
     posto = estado;
     txt.classList.toggle('no-fim', i === FIM);
-    nome.textContent = t(f[0]);
-    ativ.textContent = a ? sc[a[0]] || a[0] : t('introSub');
+    nome.textContent = a ? t(f[0]) : '';   // com a casa pronta não há nada a dizer
+    ativ.textContent = a ? sc[a[0]] || a[0] : '';
   }
-  // sem movimento, ou ligação lenta (como a intro): a casa pronta, com a frase final
-  if (parado) { escreve(FIM, 1); new MutationObserver(() => escreve(FIM, 1)).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); return; }
 
   const barra = document.createElement('div');
   barra.className = 'bn-fases';
   barra.setAttribute('aria-hidden', 'true');
   barra.innerHTML = BANNER_FASES.slice(0, FIM).map(f => '<i style="flex-grow:' + f[1] + '"><b></b></i>').join('');
-  txt.appendChild(barra);
+  txt.append(fase, barra);
   const enche = barra.querySelectorAll('b');
 
   const v = document.createElement('video');
-  v.className = 'bn-img bn-video';
+  v.className = 'bn-video';
   v.muted = v.loop = v.playsInline = true;
   v.preload = 'auto';
   v.tabIndex = -1;
   v.setAttribute('aria-hidden', 'true');
-  v.src = BANNER_VIDEO;
+  // ao mudar de tema troca-se o vídeo no mesmo instante da obra
+  let tema = '';
+  function veste() {
+    const quer = document.documentElement.getAttribute('data-theme') === 'dark' ? 'escuro' : 'claro';
+    if (quer === tema) return;
+    const s = v.currentTime;
+    tema = quer;
+    casa.classList.remove('a-correr');
+    v.src = BANNER_VIDEO[tema];
+    if (s) v.addEventListener('loadedmetadata', () => { v.currentTime = s; }, { once: true });
+  }
+  veste();
 
   function mostra() {
     const s = v.currentTime;
@@ -79,12 +98,12 @@ const BANNER_FASES = [
   };
   bt.onclick = () => { querParado = !querParado; mostraBt(); decide(); };
   mostraBt();
-  v.addEventListener('playing', () => casa.classList.add('a-correr'), { once: true });
-  casa.insertBefore(v, txt);
+  v.addEventListener('playing', () => casa.classList.add('a-correr'));
+  document.getElementById('bnCena').appendChild(v);
   casa.appendChild(bt);
   document.addEventListener('visibilitychange', decide);
   if (window.IntersectionObserver) new IntersectionObserver(e => { aVista = e[e.length - 1].isIntersecting; decide(); }).observe(casa);
-  // a classe hx-intro (intro aberta) e a língua mudam no <html>
-  new MutationObserver(() => { decide(); mostraBt(); mostra(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'lang'] });
+  // a classe hx-intro (intro aberta), a língua e o tema mudam no <html>
+  new MutationObserver(() => { veste(); decide(); mostraBt(); mostra(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'lang', 'data-theme'] });
   decide();
 })();
