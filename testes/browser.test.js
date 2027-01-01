@@ -20,6 +20,11 @@ async function visita(f, { largura = 390, conta, pessoa } = {}) {
   if (conta) assert.ok((await c.request.post(a.web + '/api/auth/login', { data: { email: conta + '@teste.example', password: a.SENHA } })).ok());
   try { await f(p, c); assert.deepEqual(erros, []); } finally { await c.close(); }
 }
+// Sem placa gráfica, a intro 3D demora a arrancar e segura o `load` da página: espera-se só por ela, até 30 s
+async function abreIntro(p) {
+  await p.goto(a.web + '/?intro=1', { waitUntil: 'commit' });
+  await p.locator('#introCasa.pronta').waitFor({ timeout: 30000 });
+}
 const falhaApi = r => r.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"Erro interno do servidor"}' });
 
 test('1. procurar por local e abrir uma ficha', () => visita(async p => {
@@ -124,12 +129,12 @@ test('8. a intro 3D aparece sempre que se abre a página inicial, e salta-se', (
   await p.goto(a.web + '/?company=101');
   assert.equal(await p.evaluate(naIntro), false, 'link direto: sem intro');
   await p.evaluate(() => { localStorage.clear(); });
-  await p.goto(a.web);
+  await p.goto(a.web, { timeout: 30000 });
   assert.equal(await p.evaluate(naIntro), true, '1.ª visita: com intro');
   await p.click('#introSaltar');
   await p.locator('#introCasa').waitFor({ state: 'hidden' });
   await p.locator('#smLocal').waitFor();
-  await p.goto(a.web);
+  await p.goto(a.web, { timeout: 30000 });
   assert.equal(await p.evaluate(naIntro), true, '2.ª visita: com intro');
   await p.click('#introSaltar');
   await p.evaluate(() => sessionStorage.setItem('hivex_sem_intro', '1'));
@@ -140,8 +145,7 @@ test('8. a intro 3D aparece sempre que se abre a página inicial, e salta-se', (
 }, { pessoa: true }));
 
 test('10. na intro 3D, cada atividade acende-se à sua vez, com a etiqueta na casa', { timeout: 60000 }, () => visita(async p => {
-  await p.goto(a.web + '/?intro=1');
-  await p.locator('#introCasa.pronta').waitFor({ timeout: 30000 });
+  await abreIntro(p);
   const mal = await p.evaluate(() => {
     const { ini, ver, total } = hxIntro.agora, r = [], e = document.querySelector('.intro-etiqueta');
     INTRO_FASES.slice(0, -1).forEach((f, i) => Object.entries(f.prof).forEach(([k, ponto]) => {
@@ -157,8 +161,7 @@ test('10. na intro 3D, cada atividade acende-se à sua vez, com a etiqueta na ca
   assert.deepEqual(mal, []);
 }, { largura: 390 }));
 for (const largura of [1100, 1440, 1920]) test(`11. na intro 3D, os nomes das fases são grandes e cabem (${largura} px)`, { timeout: 60000 }, () => visita(async p => {
-  await p.goto(a.web + '/?intro=1');
-  await p.locator('#introCasa.pronta').waitFor({ timeout: 30000 });
+  await abreIntro(p);
   const nomes = await p.evaluate(() => [...document.querySelectorAll('.intro-nome')].map(n => {
     const q = n.getBoundingClientRect();
     return { nome: n.textContent, letra: parseFloat(getComputedStyle(n).fontSize), cabe: q.left >= 0 && q.right <= innerWidth && q.bottom <= innerHeight && n.scrollWidth <= n.clientWidth + 1 };
@@ -169,8 +172,7 @@ for (const largura of [1100, 1440, 1920]) test(`11. na intro 3D, os nomes das fa
 for (const largura of [390, 1440]) test(`9. na intro 3D, clicar num profissional abre a pesquisa dele (${largura} px)`, { timeout: 60000 }, () => visita(async p => {
   const pedidos = [];
   p.on('request', r => { const u = new URL(r.url()); if (u.pathname.endsWith('/companies/pesquisa')) pedidos.push(u.searchParams.get('areas')); });
-  await p.goto(a.web + '/?intro=1');
-  await p.locator('#introCasa.pronta').waitFor({ timeout: 30000 });
+  await abreIntro(p);
   await p.locator('#introCasa').getByRole('button', { name: 'Instalações', exact: true }).click();
   await p.locator('.intro-prof', { hasText: 'Eletricistas' }).click({ timeout: 30000 });
   await p.locator('#introCasa').waitFor({ state: 'hidden' });
