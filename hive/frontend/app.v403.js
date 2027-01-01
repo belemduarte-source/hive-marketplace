@@ -12272,7 +12272,7 @@ async function routeToCompany(id) {
     // o percurso inteiro à vista, por baixo da caixa
     try {
       const alto = ri ? ri.getBoundingClientRect().bottom - map.getContainer().getBoundingClientRect().top : 0;
-      map.fitBounds(latlngs, { padding: { top: Math.max(60, alto + 60), bottom: 60, left: 60, right: 60 }, maxZoom: 15 });
+      map.fitBounds(latlngs, { padding: { top: Math.max(90, alto + 90), bottom: 60, left: 60, right: 60 }, maxZoom: 15 });
     } catch (_) {}
     // modo GPS: guarda o destino (para "Iniciar GPS") e as indicações, e
     // liga o seguimento em tempo real da posição do utilizador
