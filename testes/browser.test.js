@@ -123,6 +123,28 @@ test('3e. no computador: ordenar e filtrar chegam ao servidor, e o telefone abre
   await ate(async () => !ultimo.tel || await p.getAttribute('#ccChips [data-f="tel"]', 'aria-pressed') === 'false', 'tirar o filtro');
 }, { largura: 1440 }));
 
+test('3f. no computador: enquanto uma pesquisa nova não chega, não ficam à vista os números da anterior', () => visita(async (p, c) => {
+  const estado = () => p.evaluate(() => [searchPane.classList.contains('a-trocar'), colSub.textContent]);
+  const pinta = () => p.waitForFunction(() => !searchPane.classList.contains('a-trocar'));
+  await p.goto(a.web); await pinta();
+  let solta; const preso = new Promise(r => { solta = r; });
+  await c.route('**/api/companies/pesquisa**', async r => { await preso; await r.continue(); });
+  await p.fill('#searchUnified', 'pintores'); await p.press('#searchUnified', 'Enter');
+  await p.waitForFunction(() => searchPane.classList.contains('a-trocar'));
+  assert.match((await estado())[1], /carregar/i);
+  solta(); await pinta();
+  // se falhar, há aviso com botão, e tentar de novo resolve
+  await c.unroute('**/api/companies/pesquisa**');
+  await c.route('**/api/companies/pesquisa**', falhaApi);
+  await p.click('#ccChips [data-f="tel"]');
+  await p.locator('#erroCarga button').waitFor();
+  assert.equal((await estado())[0], true);
+  await c.unroute('**/api/companies/pesquisa**');
+  await p.click('#erroCarga button');
+  await pinta();
+  await p.locator('#erroCarga').waitFor({ state: 'hidden' });
+}, { largura: 1440 }));
+
 test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telemóvel não se descarrega', async () => {
   await visita(async p => {
     await p.goto(a.web);

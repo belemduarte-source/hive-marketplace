@@ -205,7 +205,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v396.css"/>
+  <link rel="stylesheet" href="app.v397.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -705,7 +705,7 @@
 <div class="filter-backdrop" id="filterBackdrop" onclick="closeMobileFilter()"></div>
 
 <!-- MAIN -->
-<div class="main" id="searchPane">
+<div class="main a-trocar" id="searchPane">
   <div class="filter-loading" id="filterLoading"><div class="filter-spinner"></div></div>
 
   <!-- FILTER SIDEBAR -->
@@ -857,6 +857,9 @@
 
     </div><!-- /filters-layer2 -->
 
+    <!-- à espera de uma pesquisa: o lugar dos cartões (.a-trocar) -->
+    <div class="col-esq" aria-hidden="true"><div class="hxc-esq"></div><div class="hxc-esq"></div><div class="hxc-esq"></div><div class="hxc-esq"></div></div>
+
     <!-- EMPRESAS DESTACADAS — na coluna esquerda, por cima das Próximas (pedido
          do dono, 19/12/2026: uma só coluna à esquerda com ~40% e o mapa à
          direita com ~60%; antes era uma coluna à direita do mapa). Só as
@@ -875,7 +878,7 @@
          Lista as empresas na zona visível do mapa, sem repetir as destacadas
          que já estão por cima. Só no computador. -->
     <div class="nearby-panel" id="nearbyPanel">
-      <div class="nearby-panel-body" id="nearbyList"><div class="hxc-esq"></div><div class="hxc-esq"></div><div class="hxc-esq"></div></div>
+      <div class="nearby-panel-body" id="nearbyList"></div>
     </div>
 
     <!-- Fim da coluna: convite a destacar, a intro 3D e as páginas legais -->
@@ -1944,7 +1947,7 @@
      vetoriais OpenFreeMap sem chave, clustering nativo e 3D) entra nesta fila
      pelo <head>, e só nos computadores (ver hx-sem-mapa). -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v396.js"></script>
+<script defer src="app.v397.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->

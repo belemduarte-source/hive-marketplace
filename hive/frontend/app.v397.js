@@ -6047,7 +6047,8 @@ function _colTitulo() {
     : _ccTemGps() ? String(t('colPertoSi')).replace('{s}', s) : s;
   const naLista = document.getElementById('searchPane').classList.contains('vista-lista');
   let n = null, txt = '';
-  if (naLista) { n = _res ? _res.total : null; if (n != null) txt = _ccNum(n, 0) + ' ' + t(n === 1 ? 'resultCompany' : 'resultCompanies'); }
+  if (_colEspera) ;   // ainda são os números da pergunta anterior
+  else if (naLista) { n = _res ? _res.total : null; if (n != null) txt = _ccNum(n, 0) + ' ' + t(n === 1 ? 'resultCompany' : 'resultCompanies'); }
   else if (_vista && _vista.perto) {
     n = _vista.total != null ? _vista.total : _vista.perto.L.total;
     txt = _vista.total == null && n ? t('colLonge') : n === 1 ? t('colZona1') : String(t('colZona')).replace('{n}', _ccNum(n, 0));
@@ -10031,12 +10032,22 @@ applyFilters.now = function() { clearTimeout(_afTimer); return _runApplyFilters(
 let _resVez = 0;    // só a resposta do último pedido conta
 let _res = null;    // a pesquisa atual: { total, itens, mais() }
 let _vista = null;  // o que se vê no mapa: { total, perto, destacadas }
+// À espera das empresas de uma pergunta nova: até chegarem, a coluna mostra
+// cartões vazios e "A carregar…", nunca as empresas nem a contagem da anterior.
+var _colEspera = true, _colPergunta = '';
+function _colTrocar(sim) {
+  _colEspera = sim;
+  document.getElementById('searchPane').classList.toggle('a-trocar', sim);
+}
 async function _runApplyFilters() {
   const vez = ++_resVez;
   if (!_semMapa()) {
     _colVoltar = true;
     document.getElementById('searchPane').classList.add('a-pesquisar');
+    const pergunta = JSON.stringify(_srvParams());
+    if (pergunta !== _colPergunta) { _colPergunta = pergunta; _colTrocar(true); }
     try { _colTitulo(); } catch (_) {}
+    if (_colEspera) _colAoTopo();
     // 1.ª pesquisa deste browser: agora sim, pede a localização (se não disse onde)
     try {
       if (_pesqAtiva() && !localStorage.getItem('hivex_bemvindo_visto')) {
@@ -10054,7 +10065,7 @@ async function _runApplyFilters() {
     console.error('Pesquisa falhou:', e && e.message, (e && e.body) || '');
     const msg = (!e || !e.status) ? t('errCarga') : t('errCargaCod').replace('{c}', e.status);
     // com resultados no ecrã, ficam; sem nada, a faixa com "Tentar novamente"
-    if (_res) showToast(msg); else _erroCarga(msg);
+    if (_res && !(_colEspera && !_semMapa())) showToast(msg); else _erroCarga(msg);
   }
 }
 
@@ -10092,6 +10103,8 @@ async function _correrComMapa(vez) {
   const [L] = await Promise.all([_srvLista(_srvParams(), _LIST_PAGE), _atualizarVista()]);
   if (vez !== _resVez) return;
   _res = L;
+  // na coluna do mapa quem acaba a espera é o _atualizarVista (o mapa ainda se pode estar a mexer)
+  if (!map || document.getElementById('searchPane').classList.contains('vista-lista')) _colTrocar(false);
   _pintarContagens();
 }
 
@@ -10153,8 +10166,9 @@ async function _atualizarVista() {
   }
   // Com a ficha aberta o mapa aproxima-se da empresa e a lista ficava só
   // com ela ("1 · 0,0 km"): mantém-se a de antes; o closeDetail refresca-a.
-  if (_vista && document.body.classList.contains('dp-aberto')) return;
+  if (_vista && document.body.classList.contains('dp-aberto')) { if (_colEspera) { _colTrocar(false); _colTitulo(); } return; }
   _vista = { total: perto.naVista ? perto.L.total + perto.acima : null, perto, destacadas };
+  _colTrocar(false);
   try { renderNearbyPanel(); } catch (e) { console.warn('painel:', e.message); }
   _colAoTopo();
   _updateViewCount();
@@ -10706,7 +10720,7 @@ function _nearbyLabelDist(c) {
 function _scheduleNearbyRefresh() {
   clearTimeout(_nearbyMoveT);
   _nearbyMoveT = setTimeout(() => {
-    _atualizarVista().catch(e => console.warn('vista:', e && e.message));
+    _atualizarVista().catch(e => { console.warn('vista:', e && e.message); if (_colEspera) _erroCarga(t('errCarga')); });
   }, 250);
 }
 // Empresa dentro da zona visível (bb de _nearbyViewBounds; trata o antimeridiano)

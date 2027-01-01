@@ -4524,14 +4524,10 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   .hxc-topo{min-height:30px}
   .hxc-acoes{grid-column:3;grid-row:2/4;margin:6px 0 0}
   .hxc-fav{margin-right:-8px}
-  /* Comparar sobe para a linha do nome, entre a distância e o coração */
-  .hxc-topo{padding-right:170px;position:relative}
-  .hxc-topo > :is(.hxc-km,.hxc-fav){position:absolute;top:0}
-  .hxc-topo > .hxc-fav{right:0}
-  .hxc-topo > .hxc-km{right:152px}
+  /* Comparar sobe para a linha do nome, entre a distância e o coração: o coração guarda-lhe o lugar */
+  .hxc-topo > .hxc-fav{margin-left:114px}
   .cc-cmp{position:absolute;top:9px;right:50px}
-  :lang(de) .hxc-topo{padding-right:190px}
-  :lang(de) .hxc-topo > .hxc-km{right:172px}
+  :lang(de) .hxc-topo > .hxc-fav{margin-left:134px}
   /* o pedido fica sempre encostado à direita, haja ou não telefone */
   .hxc-bts{flex-direction:row-reverse}
   .hxc-bts .bt{padding:0 14px}
@@ -4563,6 +4559,7 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 [data-theme="dark"] .cc-tel{background:rgba(96,165,250,.16)}
 [data-theme="dark"] .cc-tel-num{color:#dbeafe}
 /* a carregar: o lugar dos cartões */
+.col-esq{display:none}
 .hxc-esq{height:132px;border:1px solid var(--border);border-radius:var(--rad-md);background:linear-gradient(var(--border),var(--border)) 14px 14px/76px 76px no-repeat,linear-gradient(var(--border),var(--border)) 106px 18px/46% 14px no-repeat,linear-gradient(var(--border),var(--border)) 106px 46px/30% 12px no-repeat,var(--surface)}
 
 /* ── computador ── */
@@ -4612,6 +4609,8 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   #nearbyList,#featList{display:grid;gap:10px;padding:12px 16px 0;overflow:visible;transition:opacity .15s}
   #nearbyList{padding-bottom:16px}
   .a-pesquisar :is(#nearbyList,#featList,#searchListView){opacity:.5}
+  #searchPane.a-trocar:not(.vista-lista) :is(#nearbyList,#featList,#colVazia){display:none}
+  #searchPane.a-trocar:not(.vista-lista) .col-esq{display:grid;gap:10px;padding:12px 16px 16px}
   /* um só pedido para várias empresas, no meio da lista */
   .col-rfq{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 16px;border-radius:var(--rad-md);background:var(--primary-light)}
   .col-rfq p{margin:0;font-size:16px;font-weight:600;line-height:1.4;color:#1e3a8a;text-wrap:balance}
