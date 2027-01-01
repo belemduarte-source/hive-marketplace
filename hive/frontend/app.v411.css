@@ -4835,8 +4835,8 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   nav.nav-map-grid:not(:has(> .pq-barra)) > .nav-banner{grid-row:1/-1}
 }
 
-/* Banner: a intro em vídeo (banner-casa.vN.js), sem caixa: ocupa a altura toda do cabeçalho e passa por
-   trás da conta, até à borda direita. O vídeo claro tem fundo branco e é multiplicado pelo céu (.bn::before). */
+/* Banner: a casa (imagem do dono, recortada), sem caixa: ocupa a altura toda do cabeçalho e passa por
+   trás da conta, até à borda direita. */
 @media (min-width:1280px){
   nav.nav-map-grid > #navAdBanner.nav-ad:not(.has-adsense){position:absolute;grid-area:auto;top:0;right:0;left:calc(var(--cb-col) + 44px);width:auto;height:100% !important;background:none;border:0;border-radius:0}
   #navAdBanner:not(.has-adsense) ~ .nav-right{position:absolute;grid-area:auto !important;top:14px;right:14px;z-index:2;align-items:flex-end !important;min-width:0 !important;padding:0 !important}
@@ -4845,53 +4845,33 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
   nav.nav-map-grid > .nav-right .lang-btn{padding:0 11px 0 9px !important}
   nav.nav-map-grid > .nav-right .nav-right-bottom{gap:6px !important}
 }
-.bn{--bn-h:min(var(--nav-h),25cqw);position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;background:var(--cb-fundo)}   /* fundo opaco: sem ele, o branco do vídeo via-se fora do céu */
+.bn{--bn-h:min(var(--nav-h),25cqw);--bn-casa:min(calc(var(--nav-h) * .89),21.8cqw);position:relative;width:100%;height:100%;overflow:hidden;background:var(--cb-fundo)}
 /* o céu: um arco atrás da casa, com uma orla mais clara */
 .bn::before{content:"";position:absolute;right:calc(var(--bn-h) * -1.65);top:calc(100% - var(--bn-h) * 3.1 + var(--bn-h) * 1.6);width:calc(var(--bn-h) * 5.2);aspect-ratio:1;border-radius:50%;background:linear-gradient(#cfe0fb,#e3edfe 22%,#eef4ff 42%);box-shadow:0 0 0 16px rgba(219,232,253,.45)}
 /* a casa assenta em baixo, à direita; nunca é cortada em cima nem dos lados */
-.bn-cena{position:absolute;bottom:0;right:max(0px,calc((100cqw - 860px) * .35));height:var(--bn-h);aspect-ratio:1860/396;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,transparent 22%,#000 42%,#000 94%,transparent);mask:linear-gradient(90deg,transparent 22%,#000 42%,#000 94%,transparent)}
-.bn-foto,.bn-video{position:absolute;inset:0;width:100%;height:100%}
-.bn-video{opacity:0;transition:opacity .3s}
-.bn.a-correr .bn-video{opacity:1}
+.bn-casa{position:absolute;bottom:0;right:clamp(6px,calc((100cqw - 860px) * .3),130px);height:var(--bn-casa);aspect-ratio:1356/386}
 @media (min-width:1280px){
-  .bn-foto{background:url(/intro-banner-claro.v1.webp) 0 0/100% 100%}
-  [data-theme="dark"] .bn-foto{background-image:url(/intro-banner.v2.webp)}
+  .bn-casa{background:url(/banner-casa.v1.webp) 0 0/100% 100%}
 }
 [data-theme="dark"] .bn{background:linear-gradient(90deg,var(--nav),#16213a 34%)}
 [data-theme="dark"] .bn::before{content:none}
-[data-theme="dark"] .bn-cena{mix-blend-mode:normal}
+[data-theme="dark"] .bn-casa{filter:brightness(.84)}
 .bn-txt{position:absolute;z-index:1;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding-left:30px;color:var(--cb-tinta)}
 .bn-txt::before{content:"";position:absolute;left:0;top:34px;bottom:24px;width:1px;background:var(--cb-linha)}
-.bn-txt strong{font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
-.bn-txt > span{max-width:195px;margin-top:6px;font-size:17px;font-weight:500;line-height:1.35;color:var(--cb-tinta2);text-wrap:balance}
-/* o que se está a construir agora (a atividade só onde há espaço antes da casa) */
-.bn-fase{display:block;height:20px;margin-top:10px;font-size:15px;line-height:20px;color:var(--cb-tinta2);white-space:nowrap}
-.bn-fase b{color:var(--cb-tinta);font-weight:700}
-.bn-fase span{display:none}
-.bn-fases{display:flex;gap:3px;width:180px;height:4px;margin-top:5px;transition:opacity .3s}
-.bn-txt.no-fim .bn-fases{opacity:0}
-.bn-fases i{flex:1 1 0;border-radius:2px;background:var(--cb-linha);overflow:hidden}
-.bn-fases b{display:block;height:100%;background:#2563eb;transform:scaleX(0);transform-origin:0 50%}
-[data-theme="dark"] .bn-fases b{background:#fff}
+.bn-txt strong{max-width:226px;font-size:34px;font-weight:700;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.bn-txt > span{max-width:195px;margin-top:8px;font-size:17px;font-weight:500;line-height:1.35;color:var(--cb-tinta2);text-wrap:balance}
 @container (max-width:999px){
-  .bn-txt strong:is(:lang(en),:lang(fr),:lang(de)){font-size:25px}
-  .bn-txt strong:lang(es){font-size:28px}
+  .bn-txt strong:is(:lang(en),:lang(es),:lang(de)){font-size:30px}
+  .bn-txt strong:lang(fr){font-size:28px}
 }
 @container (min-width:1000px){
   .bn-txt{padding-left:34px}
-  .bn-txt strong{font-size:40px}
+  .bn-txt strong{max-width:none;font-size:40px;white-space:nowrap}
   .bn-txt strong:is(:lang(en),:lang(fr),:lang(de)){font-size:34px}
   .bn-txt > span{max-width:340px;font-size:20px}
-  .bn-fase{font-size:16px}
-  .bn-fase span{display:inline}
-  .bn-fases{width:300px}
 }
 .bn-abre{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
 .bn-abre:focus-visible{outline:3px solid #2563eb;outline-offset:-4px}
-.bn-pausa{position:absolute;z-index:3;right:18px;bottom:12px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--cb-linha);border-radius:50%;background:var(--cb-botao);color:var(--cb-tinta);box-shadow:var(--cb-sombra);cursor:pointer;transition:border-color .15s}
-.bn-pausa:hover{border-color:#2563eb}
-.bn-pausa svg{width:20px;height:20px}
-.bn-pausa:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 
 /* o sítio é obrigatório: o quadro do início (computador) e o aviso dos campos */
 .onde{display:none}

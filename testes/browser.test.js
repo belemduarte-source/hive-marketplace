@@ -449,12 +449,10 @@ test('3l. o site da empresa abre ao lado da ficha; se não se deixa mostrar, há
   assert.equal(pedidos, antes);
 });
 
-test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telemóvel não se descarrega', async () => {
+test('3d. o banner mostra a casa inteira, sem tapar nada; no telemóvel não se descarrega', async () => {
   await visita(async p => {
     await p.goto(a.web);
-    await p.locator('#bannerCasa video').waitFor({ state: 'attached' });
-    assert.deepEqual(await p.evaluate(() => { const v = document.querySelector('#bannerCasa video'); return [v.loop, v.muted, v.playbackRate, v.defaultPlaybackRate]; }), [true, true, 1, 1]);
-    // em qualquer largura o vídeo cabe no banner em altura (a casa nunca é cortada) e enche-o pelo menos a meio;
+    // em qualquer largura a casa cabe inteira no banner (nunca é cortada) e enche-o pelo menos a meio;
     // no cabeçalho nada se tapa nem sai da altura dele, mesmo com uma letra mais larga do que a Inter (aqui não
     // há Inter: vem de fora), em que o menu passa para baixo do logótipo
     for (const width of [1280, 1440, 1600, 1920, 2560]) {
@@ -462,16 +460,9 @@ test('3d. o banner mostra a intro em ciclo, à velocidade 1, e para-se; no telem
       await p.waitForFunction(() => +getComputedStyle(document.documentElement).getPropertyValue('--z') === __zoomFor(innerWidth, devicePixelRatio));   // o zoom da página acerta-se um instante depois
       const [nav, marca, menu, pesq, frase, conta] = await p.evaluate(() => ['nav.nav-map-grid', '.hx-brand', '.px-menu', '#pqBarra', '#bnTxt strong', '.nav-right'].map(q => document.querySelector(q).getBoundingClientRect().toJSON()));
       assert.ok((menu.left >= marca.right || menu.top >= marca.bottom) && menu.bottom <= pesq.top && marca.top >= nav.top && pesq.bottom <= nav.bottom && pesq.right < frase.left && frase.right <= conta.left, width + ' px: ' + JSON.stringify({ nav, marca, menu, pesq, frase, conta }));
-      const [cabe, parte] = await p.evaluate(() => { const v = document.querySelector('#bannerCasa video').getBoundingClientRect(), q = document.getElementById('bannerCasa').getBoundingClientRect(); return [v.top >= q.top - 1 && v.bottom <= q.bottom + 1, v.height / q.height]; });
-      assert.ok(cabe && parte > 0.6, width + ' px: ' + parte);
+      const [cabe, parte, imagem] = await p.evaluate(() => { const c = document.querySelector('.bn-casa'), v = c.getBoundingClientRect(), q = document.getElementById('bannerCasa').getBoundingClientRect(); return [v.top >= q.top - 1 && v.bottom <= q.bottom + 1 && v.left >= q.left && v.right <= q.right + 1, v.height / q.height, /\/banner-casa\.v\d+\.webp/.test(getComputedStyle(c).backgroundImage)]; });
+      assert.ok(cabe && parte > 0.6 && imagem, width + ' px: ' + parte);
     }
-    await p.click('.bn-pausa');
-    assert.deepEqual(await p.evaluate(() => [document.querySelector('#bannerCasa video').paused, document.querySelector('.bn-pausa').getAttribute('aria-label') === t('introContinuar')]), [true, true]);
-    // o modo escuro tem o seu vídeo, e ao trocar de tema troca-se de vídeo
-    const video = () => p.evaluate(() => new URL(document.querySelector('#bannerCasa video').src).pathname);
-    assert.match(await video(), /^\/intro-banner-claro\./);
-    await p.click('#themeToggle');
-    await ate(async () => /^\/intro-banner\.v/.test(await video()), 'o vídeo do modo escuro');
   }, { largura: 1440 });
   await visita(async p => {
     const pedidos = [];

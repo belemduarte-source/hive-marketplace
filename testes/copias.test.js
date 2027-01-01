@@ -67,14 +67,7 @@ test('a intro 3D só usa ficheiros, atividades e textos que existem', () => {
   }
 });
 
-test('o banner segue os tempos e as atividades da intro 3D', () => {
-  const le = (nome, abre) => corre(pedaco('\n' + fs.readFileSync(path.join(FRONT, html.match(new RegExp(nome + '\\.v\\d+\\.js'))[0]), 'utf8'), 'const ' + abre + ' = [', '\n];'), abre);
-  const intro = le('intro-casa', 'INTRO_FASES').map(f => [f.nome, f.dur, Object.entries(f.prof).map(([k, p]) => [k, p[3]])]);
-  assert.equal(JSON.stringify(le('banner-casa', 'BANNER_FASES')), JSON.stringify(intro.map((f, i) => i === intro.length - 1 ? [f[0], f[1], []] : f)));
-  // os vídeos (banner-casa.vN.js) e as imagens paradas (CSS) de cada tema existem e são da mesma versão
-  const js = fs.readFileSync(path.join(FRONT, html.match(/banner-casa\.v\d+\.js/)[0]), 'utf8'), css = fs.readFileSync(path.join(FRONT, html.match(/app\.v\d+\.css/)[0]), 'utf8');
-  const de = (txt, ext) => [...txt.matchAll(new RegExp('/(intro-banner[\\w-]*\\.v\\d+)\\.' + ext, 'g'))].map(m => m[1]).sort();
-  assert.equal(de(js, 'mp4').length, 2);
-  assert.deepEqual(de(css, 'webp'), de(js, 'mp4'));
-  for (const f of de(js, 'mp4')) for (const ext of ['mp4', 'webp']) assert.ok(fs.existsSync(path.join(FRONT, f + '.' + ext)), f + '.' + ext);
+test('a casa do banner existe', () => {
+  const css = fs.readFileSync(path.join(FRONT, html.match(/app\.v\d+\.css/)[0]), 'utf8');
+  assert.ok(fs.existsSync(path.join(FRONT, css.match(/banner-casa\.v\d+\.webp/)[0])));
 });
