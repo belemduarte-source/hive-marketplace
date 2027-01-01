@@ -17,7 +17,10 @@
    jardim é y=0. Este ficheiro tem cache de 1 ano: ao mudá-lo, mudar o número no
    nome e nas referências (index.html). */
 
-// Fases: duração em segundos e, por profissional, [x, y, z, q]: o ponto da casa que a
+// Velocidade da obra: 2 = cada segundo no ecrã são dois das durações em baixo (pedido do
+// dono, 2027-01-01). A família, a água e o fumo têm relógio próprio (`seg`), ao ritmo normal.
+const INTRO_RITMO = 2;
+// Fases: duração em segundos (a dividir por INTRO_RITMO) e, por profissional, [x, y, z, q]: o ponto da casa que a
 // etiqueta indica e a fração da fase em que chega a vez dele. Enquanto é a vez dele, as
 // peças que ele fez (ver `zona`) acendem-se. As chaves são as atividades de
 // SECTOR_HIERARCHY (testes/copias.test.js confirma).
@@ -1417,7 +1420,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
         poePainel(faseDe(salto.para)); if (salto.q === 1) salto = null;
       } else if (rodando) {
         const i = faseDe(tempo), preso = painel.querySelector('.intro-prof:hover, .intro-prof:focus-visible') && i !== FIM;
-        tempo = Math.min(TOTAL, tempo + dt); if (preso) tempo = Math.min(tempo, em(i, 0.999));
+        tempo = Math.min(TOTAL, tempo + dt * INTRO_RITMO); if (preso) tempo = Math.min(tempo, em(i, 0.999));
         if (paraEm != null && tempo >= paraEm) { tempo = paraEm; rodando = false; mostraPausa(); }
         poePainel(faseDe(tempo));
       }
