@@ -5471,7 +5471,7 @@ function showTab(name) {
             // Abrir o mapa É a ação explícita: pede a localização e voa para
             // lá (pedido do dono; antes só auto-centrava quem já tinha dado
             // permissão e um bloco por IP mandava o mapa p/ a cidade do ISP).
-            setTimeout(_askLocationOnMapOpen, 300);
+            setTimeout(() => _introDepois(_askLocationOnMapOpen), 300);
           }
         }
       }
@@ -16696,6 +16696,8 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (_swRefreshing || !_hadController) return;
     _swRefreshing = true;
+    // quem já fechou a intro não a volta a ver só porque o site se atualizou
+    try { if (!document.documentElement.classList.contains('hx-intro')) sessionStorage.setItem('hivex_sem_intro', '1'); } catch (_) {}
     window.location.reload();
   });
   window.addEventListener('load', () => {

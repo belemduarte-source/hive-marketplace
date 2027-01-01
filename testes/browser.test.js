@@ -120,7 +120,7 @@ test('5. abrir o Marketplace e comparar propostas pelo total com IVA', () => vis
 }, { largura: 1440, conta: 'cliente' }));
 
 const naIntro = () => document.documentElement.classList.contains('hx-intro');
-test('8. a intro 3D aparece só na 1.ª visita à página inicial, e salta-se', () => visita(async (p, c) => {
+test('8. a intro 3D aparece sempre que se abre a página inicial, e salta-se', () => visita(async (p, c) => {
   await p.goto(a.web + '/?company=101');
   assert.equal(await p.evaluate(naIntro), false, 'link direto: sem intro');
   await p.evaluate(() => { localStorage.clear(); });
@@ -129,8 +129,14 @@ test('8. a intro 3D aparece só na 1.ª visita à página inicial, e salta-se', 
   await p.click('#introSaltar');
   await p.locator('#introCasa').waitFor({ state: 'hidden' });
   await p.locator('#smLocal').waitFor();
+  await p.goto(a.web);
+  assert.equal(await p.evaluate(naIntro), true, '2.ª visita: com intro');
+  await p.click('#introSaltar');
+  await p.evaluate(() => sessionStorage.setItem('hivex_sem_intro', '1'));
   await p.reload();
-  assert.equal(await p.evaluate(naIntro), false, '2.ª visita: sem intro');
+  assert.equal(await p.evaluate(naIntro), false, 'o site recarregou-se sozinho: sem intro');
+  await p.reload();
+  assert.equal(await p.evaluate(naIntro), true, 'a exceção só vale uma vez');
 }, { pessoa: true }));
 
 for (const largura of [390, 1440]) test(`9. na intro 3D, clicar num profissional abre a pesquisa dele (${largura} px)`, { timeout: 60000 }, () => visita(async p => {

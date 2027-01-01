@@ -59,20 +59,20 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <script>/* Telemóveis e tablets (até 1024px no arranque): sem mapa — pesquisa por filtros e lista por distância (pedido do dono, 2026-10-30). Decidido antes de pintar para o mapa nunca aparecer. */try{if(window.innerWidth<=1024)document.documentElement.classList.add('hx-sem-mapa')}catch(e){}</script>
-  <script>/* Intro 3D (a casa a ser construída): decide-se antes de pintar, para o site não piscar por baixo. Só na 1.ª visita de uma pessoa à página inicial: nunca em links diretos (qualquer parâmetro que não seja de campanha), a quem já cá esteve, a robôs e testes, com as animações reduzidas, em poupança de dados ou rede lenta. ?intro=1 mostra-a sempre. _introPedir descarrega os dois ficheiros (só aqui se escrevem os nomes); _introSair fecha e avisa a app com 'hx-intro-fim' (detail = atividade escolhida). */(function(){
+  <script>/* Intro 3D (a casa a ser construída): decide-se antes de pintar, para o site não piscar por baixo. Sempre que uma pessoa abre a página inicial, mesmo que já cá tenha estado (pedido do dono, 2027-01-01): nunca em links diretos (qualquer parâmetro que não seja de campanha), a robôs e testes, com as animações reduzidas, em poupança de dados ou rede lenta. ?intro=1 mostra-a mesmo nesses casos. 'hivex_sem_intro' é posto pela app quando o site se recarrega sozinho (versão nova), para não a repetir. _introPedir descarrega os dois ficheiros (só aqui se escrevem os nomes); _introSair fecha e avisa a app com 'hx-intro-fim' (detail = atividade escolhida). */(function(){
     var d=document.documentElement,pedido=null;
-    window._introPedir=function(){return pedido||(pedido=Promise.all(['three-intro.v1.js','intro-casa.v1.js'].map(function(f){return new Promise(function(r,x){var s=document.createElement('script');s.src='/'+f;s.async=false;s.onload=r;s.onerror=x;document.head.appendChild(s)})})).catch(function(e){pedido=null;throw e}))};
+    window._introPedir=function(){return pedido||(pedido=Promise.all(['three-intro.v1.js','intro-casa.v2.js'].map(function(f){return new Promise(function(r,x){var s=document.createElement('script');s.src='/'+f;s.async=false;s.onload=r;s.onerror=x;document.head.appendChild(s)})})).catch(function(e){pedido=null;throw e}))};
     window._introSair=function(k){if(!d.classList.contains('hx-intro'))return;var e=document.getElementById('introCasa');d.classList.remove('hx-intro');if(e){e.classList.add('a-sair');setTimeout(function(){e.classList.remove('a-sair')},400)}window.dispatchEvent(new CustomEvent('hx-intro-fim',{detail:k||''}))};
     try{
-      var q=new URLSearchParams(location.search),L=localStorage,c=navigator.connection||{};
+      var q=new URLSearchParams(location.search),c=navigator.connection||{};
+      if(sessionStorage.getItem('hivex_sem_intro')){sessionStorage.removeItem('hivex_sem_intro');return}
       if(q.get('intro')!=='1'){
         if(location.pathname!=='/'||location.hash||window.__hxConcurso||window.__hxProva)return;
         var direto=false;q.forEach(function(v,n){if(!/^(utm_\w+|gclid|fbclid|gad_\w+|gbraid|wbraid|msclkid)$/.test(n))direto=true});
-        if(direto||['hivex_intro_vista','hivex_seen','hivex_bemvindo_visto','hivex_vid','hive_user'].some(function(n){return L.getItem(n)}))return;
+        if(direto)return;
         if(navigator.webdriver||/bot|crawl|spider|slurp|google|bingpreview|lighthouse/i.test(navigator.userAgent))return;
         if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/^(slow-)?[23]g$/.test(c.effectiveType||'')||navigator.deviceMemory<2)return;
       }
-      L.setItem('hivex_intro_vista','1');
       d.classList.add('hx-intro');window._introPedir().catch(function(){window._introSair()});
     }catch(e){}
   })()</script>
@@ -287,7 +287,7 @@
 })();
 </script>
 
-<!-- ── INTRO 3D — a casa a ser construída (1.ª visita). Aqui só o fundo, a marca
+<!-- ── INTRO 3D — a casa a ser construída. Aqui só o fundo, a marca
      e o "Saltar", para pintar logo; a cena e os textos vêm do intro-casa.vN.js.
      Se não arrancar em 6 segundos, sai e mostra o site. -->
 <div id="introCasa" class="intro" role="dialog" aria-modal="true" aria-label="A casa a ser construída">
@@ -2141,6 +2141,7 @@
     try {
       var data = a && a.notification && a.notification.data;
       if (data && data.companyId && typeof openDetail === 'function') {
+        if (window._introSair) window._introSair();   // quem toca numa notificação quer a empresa, não a intro
         if (typeof showTab === 'function') showTab('search');
         setTimeout(function () { openDetail(Number(data.companyId)); }, 400);
       }

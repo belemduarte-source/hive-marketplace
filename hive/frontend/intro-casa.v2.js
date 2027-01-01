@@ -1,6 +1,6 @@
 /* ══ INTRO 3D — a casa a ser construída, da planta às chaves ══════════════════
-   Só a 1.ª visita a vê (decide-se no <head> do index.html) ou quem a pede no
-   menu (openIntro, no app.vNNN.js). Precisa do three-intro.v1.js, que se gera
+   Aparece sempre que se abre a página inicial (decide-se no <head> do
+   index.html) e a quem a pede no menu (openIntro, no app.vNNN.js). Precisa do three-intro.v1.js, que se gera
    com hive/scripts/gerar-three.js.
 
    Não há modelos nem imagens: a casa são peças (caixas e copas de árvore) com
