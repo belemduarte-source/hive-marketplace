@@ -100,6 +100,7 @@ test('3c. no computador: os dois campos, as áreas e o × de cada um', () => vis
   await p.locator('#sectorFilters .ar-area').first().waitFor();
   await p.fill('#fiOque', 'pintor'); await p.fill('#fiOnde', 'Porto'); await p.press('#fiOnde', 'Enter');
   await ate(async () => ultimo && ultimo.areas === 'pintores' && Math.abs(ultimo.clat - 41.15) < 0.1, 'o serviço e o lugar chegarem ao servidor');
+  await p.waitForFunction(() => _verLista);
   assert.deepEqual(await campos(), ['Pintores', 'Porto', true]);
   await p.fill('#searchOnde', 'Lisboa'); await p.click('#btnSearch');
   await ate(async () => ultimo.areas === 'pintores' && Math.abs(ultimo.clat - 38.72) < 0.1, 'mudar só o lugar, com o mesmo serviço');
@@ -180,7 +181,7 @@ test('3g. no computador: filtros numa fila, nomes curtos nos pins e o mapa abre 
   const filtros = () => p.evaluate(() => [...document.querySelectorAll('#ccChips .cc-cel:not(#ccChipOrdem), #ccChips .cc-tipo')].filter(e => e.offsetWidth).map(e => [e.querySelector('span').textContent, Math.round(e.offsetTop)]));
   await p.fill('#fiOque', 'pintor'); await p.fill('#fiOnde', 'Porto'); await p.press('#fiOnde', 'Enter');
   await p.waitForFunction(() => document.querySelector('#ccChipServ span').textContent === 'Pintores');
-  await p.waitForFunction(() => _ccLugar && _ccLugar.nome === 'Porto' && !/a-(trocar|pesquisar)/.test(searchPane.className));
+  await p.waitForFunction(() => _verLista && _ccLugar && _ccLugar.nome === 'Porto' && !/a-(trocar|pesquisar)/.test(searchPane.className));
   const fila = await filtros();   // desligado, lê-se o nome do filtro
   assert.deepEqual(fila.map(x => x[0]), ['Pintores', 'Distância', 'Telefone', 'Email', 'Site']);
   assert.equal(new Set(fila.map(x => x[1])).size, 1);
@@ -433,7 +434,7 @@ test('3p. nunca acabar em zero: o botão passa a ser a saída mais curta que dá
   await p.click('#sectorFilters [data-k="pintores"]');
   // as pinturas mais perto de Lisboa estão em Faro, a mais de 100 km
   await ate(async () => JSON.stringify(await diz()) === JSON.stringify(['Ver 3 empresas mais longe', 'Até 5 km não há nenhuma.']), 'a saída pela distância');
-  assert.equal(await p.textContent('#sectorFilters [data-k="pintores"] small'), '0');
+  await ate(async () => await p.textContent('#sectorFilters [data-k="pintores"] small') === '0', 'o número da atividade acompanhar a distância');
   assert.match(await p.getAttribute('#sectorFilters [data-k="pintores"]', 'class'), /zero/);
   await p.click('#fiVer');
   await p.locator('#nearbyList .hxc').first().waitFor();
