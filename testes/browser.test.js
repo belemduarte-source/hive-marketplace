@@ -470,6 +470,9 @@ test('5b. pedir orçamento: um só formulário, com o serviço e o sítio já pr
     assert.deepEqual(await p.evaluate(() => [rfqCity.value, rfqServTxt.textContent, rfqMaisL.hidden, rfqSectorL.hidden]), ['Porto', 'Pintores', true, true]);
     await p.click('#rfqEnvia');
     assert.deepEqual([await erros(p), await p.evaluate(() => document.activeElement.id)], [['rfqDescErro', 'rfqNameErro', 'rfqEmailErro'], 'rfqDesc'], 'o que falta, junto de cada campo');
+    // o cursor vai para a descrição, mas não sai de um campo onde a pessoa já carregou
+    const cursor = id => p.evaluate(async i => { closeRfqModal(); openRfqModal('pintores'); if (i) document.getElementById(i).focus(); await new Promise(f => setTimeout(f, 300)); return document.activeElement.id; }, id);
+    assert.deepEqual([await cursor(''), await cursor('rfqName')], ['rfqDesc', 'rfqName']);
     await escreve(p); await p.click('#rfqEnvia');
     await p.locator('#rfqOk').waitFor();
     assert.match(await p.textContent('#rfqOk'), /Pinturas do Porto/);

@@ -13482,7 +13482,7 @@ function _orcAbre(c, setor) {
   _orcEl('rfqConcurso').hidden = !!c;
   _ev('pedido_abrir');
   _orcEl('rfqOverlay').classList.add('open');
-  setTimeout(() => _orcEl('rfqDesc').focus(), 150);
+  setTimeout(() => { if (!_orcEl('rfqForm').contains(document.activeElement)) _orcEl('rfqDesc').focus(); }, 150);   // quem já carregou num campo fica nele
 }
 // O serviço: lê-se numa linha; a lista só aparece a quem o quer mudar ou ainda não o disse
 function _orcServ(lista) {
@@ -14040,7 +14040,7 @@ function _topmostOpenModal() {
   return modals.length ? modals[modals.length - 1] : null;
 }
 function _focusFirstIn(modal) {
-  if (!modal) return;
+  if (!modal || modal.contains(document.activeElement)) return;   // quem já lá está dentro fica onde está
   const focusable = modal.querySelectorAll(FOCUSABLE);
   for (const el of focusable) {
     if (el.offsetParent !== null) { el.focus(); return; }
