@@ -4403,6 +4403,18 @@ body .mk-mob-bar > span{flex:1;min-width:0;text-align:left;white-space:nowrap;ov
 .intro-linhas g{animation:introSurge .2s ease .35s both}
 .intro-etiqueta{position:absolute;z-index:2;left:0;top:0;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 12px;border-radius:8px;background:#fff;color:#0f172a;font-size:18px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 6px 20px rgba(2,6,23,.35);animation:introSurge .25s ease both}
 .intro-etiqueta[hidden]{display:none}
+/* o sítio para onde o globo desce: um ponto como o dos traços e o nome por cima */
+.intro-sitio{position:absolute;z-index:2;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none}
+.intro-sitio[hidden]{display:none}
+.intro-sitio i{position:absolute;left:-13px;top:-13px;box-sizing:border-box;width:26px;height:26px;border:4px solid #fb923c;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(10,16,32,.45)}
+.intro-sitio b{position:absolute;left:0;bottom:30px;box-sizing:border-box;width:max-content;max-width:min(calc(100vw / var(--z,1) - 24px),340px);transform:translateX(-50%);padding:8px 16px;border-radius:8px;background:#fff;color:#0f172a;font-size:22px;font-weight:700;line-height:1.25;text-align:center;text-wrap:balance;box-shadow:0 4px 18px rgba(4,8,20,.4)}
+/* enquanto se vê o globo, só ele: a lista e as fases entram com a casa */
+.intro-painel,.intro-barra{transition:opacity .45s ease}
+.intro::before,.intro::after{transition:opacity .45s ease}
+.intro.no-globo :is(.intro-painel,.intro-barra,.intro-linhas,.intro-etiqueta){visibility:hidden;opacity:0}
+.intro.no-globo::before,.intro.no-globo::after{opacity:0}
+.intro.no-globo .intro-marca{text-shadow:0 0 14px rgba(8,14,30,.9),0 0 3px rgba(8,14,30,.55)}   /* também se lê por cima das nuvens */
+.intro.no-globo :is(.intro-saltar,.intro-pausa,.intro-lingua){background:rgba(15,23,42,.78)}
 .intro-ico{flex-shrink:0;width:24px;height:24px;stroke-width:2}
 .intro-etiqueta .intro-ico{color:#c2410c}
 .intro-marca{position:absolute;z-index:2;top:max(20px,env(safe-area-inset-top));left:28px;height:46px;display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700}

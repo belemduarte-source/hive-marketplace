@@ -9,6 +9,9 @@
    peça nasce em linhas brancas sobre azul, como na planta, e depois ganha o
    material.
 
+   Antes da casa vem o globo: aproxima-se, passa pelas nuvens e chega ao sítio de
+   quem está a ver (ver GLOBO). As imagens fazem-se com hive/scripts/gerar-globo.js.
+
    As pessoas (trabalhadores, família e cão) também são calculadas: cada uma tem
    um guião de passos [hora, sítio, para onde olha, o que faz] e o corpo dobra-se
    a partir de onde estão as mãos e os pés. Ver GENTE e GUIÃO.
@@ -1309,7 +1312,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       // ── câmara: cabe na zona livre (fora do painel) e roda devagar no fim ──
       const [az, el, lg, al, tx0, ty, tz] = vista(t), tx = medida.alto ? tx0 + 0.6 : tx0, A0 = (az + desvio.az) * Math.PI / 180, E0 = (el + desvio.el) * Math.PI / 180;
       const k = medida.h / (2 * Math.tan(cam.fov * Math.PI / 360)), L = medida.livre, aperto = medida.alto ? 0.95 : 1;   // ao alto, o terreno pode sair dos lados; a casa não
-      const d = Math.max(lg * aperto * k / L.w, al * k / L.h);
+      const d = Math.max(lg * aperto * k / L.w, al * k / L.h) * desvio.longe;   // `longe`: a descer do globo
       alvo.set(tx, ty, tz); cam.position.set(tx + d * Math.sin(A0) * Math.cos(E0), ty + d * Math.sin(E0), tz + d * Math.cos(A0) * Math.cos(E0));
       cam.near = Math.max(1, d - 45); cam.far = d + 75;
       cam.setViewOffset(medida.w, medida.h, medida.w / 2 - (L.x + L.w / 2), medida.h / 2 - (L.y + L.h / 2), medida.w, medida.h);
@@ -1319,15 +1322,91 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     const medida = { w: 1, h: 1, alto: false, livre: { x: 0, y: 0, w: 1, h: 1 } };
     let densidade = Math.min(window.devicePixelRatio || 1, semPlaca ? 0.8 : leve ? 1.6 : 2), cadaSombra = 1, nq = 0, cantos = semPlaca ? null : contacto(T, r, leve);
     const poeTamanho = () => { const { w, h } = medida, e = Math.min(densidade, leve ? 0.8 : 1); r.setPixelRatio(densidade); r.setSize(w, h, false); if (cantos) { cantos.mede(w * e, h * e); comum.uCont.value = cantos.tex; } comum.uTela.value = [1 / (w * densidade), 1 / (h * densidade), cantos ? 1 : 0]; };
+    let globo = null;
     return {
       estado,
+      globo: {
+        cria(imagens) { if (!globo) globo = criaGlobo(T, r, imagens); },
+        desenha: (v, onde) => globo.desenha(v, onde, medida),
+        fecha() { if (globo) globo.fecha(); globo = null; },
+      },
       desenha() { if (cadaSombra > 1 && nq++ % cadaSombra === 0) r.shadowMap.needsUpdate = true; if (cantos) cantos.desenha(cena, cam); r.render(cena, cam); },
       mede(w, h, alto, livre) { Object.assign(medida, { w, h, alto, livre }); cam.aspect = w / h; poeTamanho(); },
       // aparelho lento: primeiro sem sombras de contacto, depois menos resolução e, no fim, sombras de 3 em 3 fotogramas
       alivia() { if (cantos) { cantos.fecha(); cantos = null; poeTamanho(); return true; } if (densidade <= 0.8) { r.shadowMap.autoUpdate = false; cadaSombra = 3; return false; } densidade = Math.max(0.8, densidade * 0.72); poeTamanho(); return true; },
       // ponto da casa → píxeis do ecrã da intro
       projeta(p3) { const q = alvo.set(...p3).project(cam); return [(q.x * 0.5 + 0.5) * medida.w, (0.5 - q.y * 0.5) * medida.h]; },
-      fecha() { lotes.forEach(l => { l.geometry.dispose(); l.dispose(); }); if (cantos) cantos.fecha(); amb.dispose(); r.dispose(); r.forceContextLoss(); },
+      fecha() { this.globo.fecha(); lotes.forEach(l => { l.geometry.dispose(); l.dispose(); }); if (cantos) cantos.fecha(); amb.dispose(); r.dispose(); r.forceContextLoss(); },
+    };
+  }
+
+  // ── GLOBO: o princípio da intro (pedido do dono, 2027-01-02) ─────────────────
+  // A Terra roda até ao sítio de quem está a ver, a câmara desce, passa pelas nuvens e, por
+  // baixo delas, já está a planta da casa. É tudo um plano do tamanho do ecrã: cada ponto
+  // pergunta que bocado da Terra, ou que nuvem, tem à frente. Tempos em segundos reais;
+  // alturas em raios da Terra.
+  const VOO = { roda: 1.9, desce: 0.9, dura: 3.4, casa: 3.45, fim: 4.9 }, ALTO = 2.55, BAIXO = 0.006, BRANCO = 0.032;
+  const IBERIA = [-12, 35, 4, 45];   // o que a fotografia de perto mostra (oeste, sul, este, norte): ver gerar-globo.js
+  // Nuvens, da mais alta para a mais baixa: [altura, ponto da imagem "ceu" que fica por cima do sítio]. São abertas
+  // entre nuvens, para se ver sempre o sítio, menos na 4.ª, que tapa tudo quando a Terra dá lugar à casa.
+  const CAMADAS = [[0.1, 0.234, 0.047], [0.07, 0.875, 0.516], [0.048, 0.406, 0.672], [0.033, 0.7, 0.328], [0.0215, 0.219, 0.844], [0.014, 0.766, 0.813], [0.0088, 0.234, 0.047]];
+  const altitude = (v) => ALTO * Math.pow(BAIXO / ALTO, suave((v - VOO.desce) / VOO.dura));
+  const CEU = (() => { let a = VOO.desce, b = VOO.fim; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (altitude(m) > BRANCO) a = m; else b = m; } return b; })();   // a hora em que só se vê nuvem: aí a Terra dá lugar à casa
+
+  function criaGlobo(T, r, imagens) {
+    const tex = imagens.map((im, i) => { const x = new T.CanvasTexture(im); x.wrapS = i === 2 ? 1001 : 1000; x.wrapT = i === 3 ? 1000 : 1001; x.anisotropy = 4; r.initTexture(x); return x; });   // 1000 = repete, 1001 = para na beira
+    const u = { tTerra: { value: tex[0] }, tNuvens: { value: tex[1] }, tPerto: { value: tex[2] }, tCeu: { value: tex[3] }, uC: { value: [0, 0] }, uF: { value: 1 }, uA: { value: ALTO }, uM: { value: [1, 0, 0, 0, 1, 0, 0, 0, 1] }, uBranco: { value: 0 }, uChao: { value: 1 } };
+    const mat = new T.ShaderMaterial({
+      transparent: true, premultipliedAlpha: true, depthTest: false, depthWrite: false, uniforms: u,
+      vertexShader: 'void main() { gl_Position = vec4(position.xy * 2., 0., 1.); }',
+      fragmentShader: `uniform sampler2D tTerra, tNuvens, tPerto, tCeu; uniform vec2 uC; uniform float uF, uA, uBranco, uChao; uniform mat3 uM;
+        const vec3 SOL = vec3(-.52, .46, .72);
+        float acaso(vec2 q) { return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
+        void main() {
+          vec2 p = (gl_FragCoord.xy - uC) / uF; vec4 cor = vec4(0.);
+          if (uChao > .5) {
+            // o raio deste ponto do ecrã até à esfera; fora dela, o sítio onde passa mais perto
+            vec3 d = normalize(vec3(p, -1.)); float D = 1. + uA, b = D * d.z, perto = sqrt(max(D * D - b * b, 0.)), h = max(b * b - uA * (2. + uA), 0.);
+            vec3 N = normalize(vec3(0., 0., D) + d * (-b - sqrt(h))), g = uM * N;
+            float lat = asin(clamp(g.z, -1., 1.)), lon = atan(g.y, g.x), cheio = clamp((1. - perto) / max(fwidth(perto), 1e-6) + .5, 0., 1.);
+            vec2 uv = vec2(lon / 6.2831853 + .5, lat / 3.1415927 + .5); float volta = fract(uv.x + .5) - .5; if (fwidth(uv.x) > .5) uv.x = volta;   // a costura do mapa, no meio do Pacífico
+
+            vec2 q = (vec2(lon, lat) * 57.29578 - vec2(${IBERIA[0]}., ${IBERIA[1]}.)) / vec2(${IBERIA[2] - IBERIA[0]}., ${IBERIA[3] - IBERIA[1]}.), beira = smoothstep(0., .14, q) * smoothstep(0., .14, 1. - q);
+            vec3 c = mix(texture2D(tTerra, uv).rgb, texture2D(tPerto, clamp(q, 0., 1.)).rgb, beira.x * beira.y * smoothstep(2.4, 1.2, uA));
+            float mar = smoothstep(.02, .14, c.b - max(c.r, c.g * .92));
+            c = pow(c, vec3(.8)) * 1.12; c = mix(c, c * .7 + vec3(.02, .1, .26), mar * .7);
+            float ha = smoothstep(.1, .55, uA), nuvem = texture2D(tNuvens, uv).r * ha, sombra = texture2D(tNuvens, uv + vec2(-.0028, .0028)).r * ha;
+            c *= 1. - .42 * sombra; c = mix(c, vec3(.96, .975, 1.), nuvem * .93);
+            float s = dot(N, normalize(SOL)), dia = smoothstep(-.16, .5, s), frente = -dot(N, d), ar = pow(1. - clamp(frente, 0., 1.), 2.6);
+            c *= mix(vec3(.05, .08, .17), vec3(1.05), dia); c = mix(c, vec3(.42, .68, 1.) * (.12 + .95 * dia), ar * .8);
+            c = mix(c, vec3(.5, .68, .93), .16 * smoothstep(.5, .05, uA));   // mais perto, o ar entre a câmara e o chão
+            float aura = exp(-max(perto - 1., 0.) * 11.) * smoothstep(-.75, .8, dot(normalize(p + 1e-5), normalize(SOL.xy)));
+            vec2 cel = floor(gl_FragCoord.xy / 3.); float e = acaso(cel), estrela = step(.9985, e) * (.25 + .75 * acaso(cel + 9.)) * .8;
+            cor = mix(vec4(vec3(.3, .58, 1.) * aura * .95 + estrela, aura * .45), vec4(c, 1.), cheio);
+          }
+          // as nuvens por onde se passa, da mais perto para a mais longe
+          vec4 ceu = vec4(0.);
+          ${CAMADAS.map(([c, x, y], i) => `{ float k = (uA - ${c}) / ${c}; if (k > 0. && k < 5.) { vec2 q = mat2(${Math.cos(i * 1.9).toFixed(4)}, ${Math.sin(i * 1.9).toFixed(4)}, ${(-Math.sin(i * 1.9)).toFixed(4)}, ${Math.cos(i * 1.9).toFixed(4)}) * p * k * .6 + vec2(${x}, ${y});
+            vec2 n = textureGrad(tCeu, q, dFdx(p) * k * .6, dFdy(p) * k * .6).rg; float a = smoothstep(.05, .97, n.r) * smoothstep(0., .5, k) * smoothstep(5., 1.6, k) * (1. - ceu.a); ceu += vec4(mix(vec3(.4, .51, .72), vec3(1.), smoothstep(.2, .92, n.g)) * a, a); } }`).join(' ')}
+          cor = ceu + cor * (1. - ceu.a);
+          gl_FragColor = mix(cor, vec4(.86, .91, .97, 1.), uBranco);
+        }`,
+    });
+    const plano = new T.Mesh(new T.PlaneGeometry(1, 1), mat), cena = new T.Scene(), cam = new T.PerspectiveCamera(); plano.frustumCulled = false; cena.add(plano);
+    return {
+      // v: segundos de voo; onde: [latitude, longitude]; devolve onde está o sítio no ecrã e quanto se vê
+      desenha(v, onde, m) {
+        const gira = suave(v / VOO.roda), R = Math.PI / 180, fi = (18 + (onde[0] - 18) * gira) * R, la = (onde[1] - 64 * (1 - gira)) * R, a = altitude(v), pr = r.getPixelRatio();
+        const n = [Math.cos(fi) * Math.cos(la), Math.cos(fi) * Math.sin(la), Math.sin(fi)], e = [-Math.sin(la), Math.cos(la), 0], c = [-Math.sin(fi) * Math.cos(la), -Math.sin(fi) * Math.sin(la), Math.cos(fi)];
+        // o globo fica ao meio do ecrã; a casa, ao meio do espaço livre ao lado da lista
+        const q = entre(v, CEU - 0.7, CEU), x = m.w / 2 + (m.livre.x + m.livre.w / 2 - m.w / 2) * q, y = m.h / 2 + (m.livre.y + m.livre.h / 2 - m.h / 2) * q, foco = (m.alto ? 0.43 * m.w : 0.37 * Math.min(m.h, m.w)) * Math.sqrt((1 + ALTO) * (1 + ALTO) - 1);
+        u.uM.value = [...e, ...c, ...n]; u.uC.value = [x * pr, (m.h - y) * pr]; u.uF.value = foco * pr; u.uA.value = a; u.uChao.value = v < CEU ? 1 : 0;
+        u.uBranco.value = Math.exp(-Math.pow(Math.log(a / BRANCO) / (v < CEU ? 0.55 : 0.4), 2));
+        r.autoClear = v < CEU; r.render(cena, cam); r.autoClear = true;
+        const f = onde[0] * R, l = onde[1] * R, s = [Math.cos(f) * Math.cos(l), Math.cos(f) * Math.sin(l), Math.sin(f)], por = (k) => s[0] * k[0] + s[1] * k[1] + s[2] * k[2], z = por(n), k = foco / (1 + a - z);
+        return { x: x + por(e) * k, y: y - por(c) * k, v: v < CEU ? entre(z, 0.45, 0.75) * (1 - entre(u.uBranco.value, 0.05, 0.5)) : 0 };
+      },
+      fecha() { tex.forEach(x => x.dispose()); mat.dispose(); plano.geometry.dispose(); },
     };
   }
 
@@ -1343,21 +1422,21 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     const el = (tag, classe, html) => { const e = document.createElement(tag); e.className = classe; if (html) e.innerHTML = html; return e; };
     // os ícones das atividades são os do site (SECTOR_ICONS, biblioteca lucide); se ela não chegou, fica só o nome
     const icone = (k) => { try { const n = SECTOR_ICONS[k].replace(/(^|-)([a-z0-9])/g, (_, a, b) => b.toUpperCase()), e = lucide.createElement(lucide[n] || lucide.icons[n]); e.setAttribute('aria-hidden', 'true'); e.classList.add('intro-ico'); return e; } catch (_) { return ''; } };
-    const canvas = el('canvas', 'intro-tela'), noite = el('div', 'intro-noite'), linhas = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), etiqueta = el('div', 'intro-etiqueta'), painel = el('div', 'intro-painel'), barra = el('div', 'intro-barra'), pausa = el('button', 'intro-pausa', PAUSA);
+    const canvas = el('canvas', 'intro-tela'), noite = el('div', 'intro-noite'), linhas = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), etiqueta = el('div', 'intro-etiqueta'), marco = el('div', 'intro-sitio', '<b></b><i></i>'), painel = el('div', 'intro-painel'), barra = el('div', 'intro-barra'), pausa = el('button', 'intro-pausa', PAUSA);
     canvas.setAttribute('aria-hidden', 'true'); linhas.setAttribute('class', 'intro-linhas'); linhas.setAttribute('aria-hidden', 'true'); linhas.innerHTML = '<path class="sombra" pathLength="1"/><path pathLength="1"/><g><circle r="13"/><circle r="6"/></g>'; etiqueta.setAttribute('aria-hidden', 'true'); pausa.type = 'button';
     barra.setAttribute('role', 'group');
     let cena;
     try { cena = criaCena(T, canvas, window.matchMedia('(pointer:coarse)').matches || window.innerWidth <= 1024); }
     catch (e) { console.warn('[intro]', e && e.message); window._introSair(); return false; }
 
-    let tempo = 0, seg = 0, antes = 0, rodando = true, vivo = true, faseVista = -1, paraEm = null, salto = null, ponteiro = [0, 0], desvio = { az: 0, el: 0 }, profs = [], naEtiqueta = null, larguraEt = 0, alturaEt = 0, daqui = [0, 0], lentos = 0, medidos = 0, presos = 0;
+    let tempo = 0, seg = 0, antes = 0, rodando = true, vivo = true, faseVista = -1, paraEm = null, salto = null, ponteiro = [0, 0], desvio = { az: 0, el: 0, longe: 1 }, profs = [], naEtiqueta = null, larguraEt = 0, alturaEt = 0, daqui = [0, 0], lentos = 0, medidos = 0, presos = 0;
     const saltar = document.getElementById('introSaltar'), lingua = document.getElementById('introLingua');
     INTRO_FASES.slice(0, FIM).forEach((f, i) => {
       const b = el('button', 'intro-fase', '<span class="intro-trilho"><i></i></span><span class="intro-nome"></span>'); b.type = 'button';
       b.onclick = () => irFase(i); barra.append(b);
     });
     const enche = [...barra.querySelectorAll('i')];
-    raiz.prepend(noite, canvas, linhas, etiqueta); raiz.append(painel, barra); saltar.before(pausa);
+    raiz.prepend(noite, canvas, linhas, etiqueta, marco); raiz.append(painel, barra); saltar.before(pausa);
 
     function poePainel(i) {
       if (i === faseVista) return; faseVista = i;
@@ -1421,19 +1500,39 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     }
     function mostraPausa() { pausa.innerHTML = rodando ? PAUSA : TOCA; pausa.setAttribute('aria-label', t(rodando ? 'introPausa' : 'introContinuar')); }
     // Uma fase escolhida na barra corre até ao fim e fica parada, para dar tempo de ler
-    function irFase(i) { salto = { de: tempo, para: em(i, 0.02), q: 0 }; paraEm = em(i, 0.97); rodando = true; mostraPausa(); }
+    function irFase(i) { voo = VOO.fim; salto = { de: tempo, para: em(i, 0.02), q: 0 }; paraEm = em(i, 0.97); rodando = true; mostraPausa(); }
     pausa.onclick = () => { rodando = !rodando; if (rodando) paraEm = null; mostraPausa(); };
+
+    // ── O voo do globo. Desce-se ao sítio já conhecido e nunca se pede a localização aqui: a do
+    // aparelho, se já foi autorizada; senão a terra ou o país que a pessoa disse; senão Portugal.
+    let voo = VOO.fim, alvo = { pais: 'pt', lat: 39.5, lng: -8 }; const onde = [0, 0];
+    const poeAlvo = (a) => { alvo = a; marco.firstChild.textContent = a.nome || (a.pais ? _paisNome(a.pais) : t('introAqui')); };
+    function aoGlobo(v) {
+      cena.globo.cria(window._introGlobo); marco.hidden = false; voo = v;
+      const o = _ondeLe(), pais = _COUNTRY_VIEWS[o.pais];
+      poeAlvo(Number.isFinite(o.lat) && Number.isFinite(o.lng) ? { nome: o.label, lat: o.lat, lng: o.lng } : pais ? { pais: o.pais, lat: pais[0], lng: pais[1] } : alvo);
+      onde[0] = alvo.lat; onde[1] = alvo.lng;
+    }
+    async function aoSitio() {
+      try {
+        if ((await navigator.permissions.query({ name: 'geolocation' })).state !== 'granted') return;
+        const c = (await _localizarUma(600000)).coords, a = alvo, perto = a.nome && Math.hypot(c.latitude - a.lat, (c.longitude - a.lng) * Math.cos(a.lat * Math.PI / 180)) < 0.14;   // uns 15 km: é a terra que já se conhece
+        if (vivo && voo < 1.1) poeAlvo({ nome: perto ? a.nome : '', lat: c.latitude, lng: c.longitude });
+      } catch (_) { /* fica o sítio que já se sabia */ }
+    }
 
     const faseDe = (x) => { let i = FIM; while (i && x < INI[i]) i--; return i; };
     function quadro(agora) {
       if (!vivo) return;
-      const dt = Math.min(0.05, (agora - antes) / 1000 || 0), bruto = agora - antes; antes = agora; if (rodando) seg += dt;
+      const dt = Math.min(0.05, (agora - antes) / 1000 || 0), bruto = agora - antes; antes = agora; 
+      if (voo < VOO.fim && rodando) voo = Math.min(VOO.fim, voo + Math.min(0.25, Math.max(0, bruto) / 1000));   // segundos reais, também num aparelho lento
+      const naTerra = voo < VOO.casa; if (rodando && voo >= CEU) seg += dt;
       // aparelho lento: baixa a resolução até a animação correr bem
-      if (bruto > 0 && bruto < 400 && seg > 0.4) { medidos++; if (bruto > 30) lentos++; if (bruto > 55) presos++; if (presos >= 5) { cena.alivia(); medidos = lentos = presos = 0; } else if (medidos >= 24) { if (lentos > 12) cena.alivia(); medidos = lentos = presos = 0; } }
+      if (bruto > 0 && bruto < 400 && seg > 0.4 && voo >= VOO.fim) { medidos++; if (bruto > 30) lentos++; if (bruto > 55) presos++; if (presos >= 5) { cena.alivia(); medidos = lentos = presos = 0; } else if (medidos >= 24) { if (lentos > 12) cena.alivia(); medidos = lentos = presos = 0; } }
       if (salto) {
         salto.q = Math.min(1, salto.q + dt / 0.9); tempo = salto.de + (salto.para - salto.de) * suave(salto.q);
         poePainel(faseDe(salto.para)); if (salto.q === 1) salto = null;
-      } else if (rodando) {
+      } else if (rodando && !naTerra) {
         const i = faseDe(tempo), preso = painel.querySelector('.intro-prof:hover, .intro-prof:focus-visible') && i !== FIM;
         tempo = Math.min(TOTAL, tempo + dt * INTRO_RITMO); if (preso) tempo = Math.min(tempo, em(i, 0.999));
         if (paraEm != null && tempo >= paraEm) { tempo = paraEm; rodando = false; mostraPausa(); }
@@ -1445,14 +1544,27 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     function desenhaInstante() {
       const fim = entre(tempo, em(FIM, 0.5), TOTAL);
       desvio.az += (ponteiro[0] * 5 + fim * 7 * Math.sin(seg * 0.22) - desvio.az) * 0.06; desvio.el += (ponteiro[1] * 2 - desvio.el) * 0.06;
-      const vez = aVez(); noite.style.opacity = cena.estado(tempo, seg, desvio, vez).toFixed(3); cena.desenha(); poeTraco(vez.p);
+      const vez = aVez(), ar = voo < VOO.fim;
+      raiz.classList.toggle('no-globo', voo < VOO.casa - 0.2);
+      if (!ar || voo >= CEU) {
+        desvio.longe = 1 + 2.2 * (1 - trava((voo - CEU) / (VOO.fim - CEU)));
+        noite.style.opacity = cena.estado(tempo, seg, desvio, vez).toFixed(3); cena.desenha();
+      }
+      if (ar) {
+        onde[0] += (alvo.lat - onde[0]) * 0.12; onde[1] += (((alvo.lng - onde[1] + 540) % 360 + 360) % 360 - 180) * 0.12;
+        const q = cena.globo.desenha(voo, onde); marco.style.translate = `${q.x.toFixed(1)}px ${q.y.toFixed(1)}px`; 
+        // o nome não sai do ecrã nem passa por cima dos botões
+        const b = marco.firstChild, meia = b.offsetWidth / 2 + 12; b.style.left = (Math.max(meia, Math.min(raiz.clientWidth - meia, q.x)) - q.x).toFixed(1) + 'px';
+        marco.style.opacity = (q.v * entre(q.y - b.offsetHeight, 84, 124)).toFixed(2);
+      } else if (!marco.hidden) { marco.hidden = true; cena.globo.fecha(); }
+      poeTraco(vez.p);
       enche.forEach((e, i) => { e.style.transform = 'scaleX(' + lim((tempo - INI[i]) / INTRO_FASES[i].dur).toFixed(3) + ')'; });
     }
     const mexe = (e) => { if (e.pointerType === 'mouse') ponteiro = [e.clientX / window.innerWidth * 2 - 1, e.clientY / window.innerHeight * 2 - 1]; };
     const tecla = (e) => {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); window._introSair(); return; }
       if (e.key !== 'Tab') return;
-      const b = [...raiz.querySelectorAll('button, select')].filter(x => x.offsetParent !== null), i = b.indexOf(document.activeElement);
+      const b = [...raiz.querySelectorAll('button, select')].filter(x => x.offsetParent !== null && getComputedStyle(x).visibility !== 'hidden'), i = b.indexOf(document.activeElement);
       if (i < 0 || (e.shiftKey ? i === 0 : i === b.length - 1)) { e.preventDefault(); b[e.shiftKey ? b.length - 1 : 0].focus(); }
     };
     canvas.addEventListener('webglcontextlost', () => { if (vivo) window._introSair(); });
@@ -1460,7 +1572,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     window.addEventListener('hx-intro-fim', () => {
       vigia.disconnect(); window.removeEventListener('pointermove', mexe); window.removeEventListener('resize', mede); document.removeEventListener('keydown', tecla, true);
       // espera pelo fim do esbatimento do ecrã (ver _introSair)
-      setTimeout(() => { vivo = false; cena.fecha(); [canvas, noite, linhas, etiqueta, painel, barra, pausa].forEach(x => x.remove()); raiz.classList.remove('pronta', 'no-fim'); window.hxIntro.agora = null; }, 420);
+      setTimeout(() => { vivo = false; cena.fecha(); [canvas, noite, linhas, etiqueta, marco, painel, barra, pausa].forEach(x => x.remove()); raiz.classList.remove('pronta', 'no-fim', 'no-globo'); window.hxIntro.agora = null; }, 420);
     }, { once: true });
 
     // Os textos todos, na língua do site. Mudá-la (no #introLingua) não recomeça a obra.
@@ -1468,14 +1580,28 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       saltar.textContent = t('introSaltar'); raiz.setAttribute('aria-label', t('introAria')); barra.setAttribute('aria-label', t('introFases')); mostraPausa();
       if (lingua) { lingua.value = currentLang; lingua.previousElementSibling.textContent = currentLang.toUpperCase(); }
       [...barra.children].forEach((b, i) => { const n = t(INTRO_FASES[i].nome); b.lastChild.textContent = n; b.setAttribute('aria-label', n); });
+      poeAlvo(alvo);
       const i = Math.max(0, faseVista); faseVista = -1; naEtiqueta = null; poePainel(i); mede(); desenhaInstante();
     }
     const vigia = new MutationObserver(escreve); vigia.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     escreve();
-    raiz.classList.add('pronta'); raiz.tabIndex = -1; raiz.focus({ preventScroll: true });
-    requestAnimationFrame((x) => { antes = x; quadro(x); });
-    // para os testes e para afinar: mostrar um instante exato, parado (`mais` = segundos depois do fim)
-    window.hxIntro.agora = { ver(s, mais = 0) { rodando = false; salto = null; tempo = lim(s, 0, TOTAL); seg = s + mais; mostraPausa(); poePainel(faseDe(tempo)); desenhaInstante(); }, total: TOTAL, ini: INI };
+    // para os testes e para afinar: mostrar um instante exato, parado (`mais` = segundos depois do fim; `globo` = segundos de voo)
+    window.hxIntro.agora = {
+      ver(s, mais = 0) { rodando = false; salto = null; voo = VOO.fim; tempo = lim(s, 0, TOTAL); seg = s + mais; mostraPausa(); poePainel(faseDe(tempo)); desenhaInstante(); }, total: TOTAL, ini: INI,
+      globo(v) { aoGlobo(v); rodando = false; salto = null; seg = Math.max(0, v - CEU); tempo = Math.max(0, v - VOO.casa) * INTRO_RITMO; mostraPausa(); poePainel(0); desenhaInstante(); return { ...alvo, nome: marco.firstChild.textContent }; }, voo: { ...VOO, ceu: CEU },
+      get estado() { return { voo, tempo, alvo }; },
+    };
+    function comeca() {
+      if (!vivo || !document.documentElement.classList.contains('hx-intro')) return;
+      if (chegaram()) { aoGlobo(0); aoSitio(); desenhaInstante(); }   // sem as imagens, ou com as animações reduzidas, começa logo na casa
+      raiz.classList.add('pronta'); raiz.tabIndex = -1; raiz.focus({ preventScroll: true });
+      requestAnimationFrame((x) => { antes = x; quadro(x); });
+    }
+    // Espera um pouco pelas imagens do globo. Quem acabou de abrir a página tem 6 s até a intro desistir (index.html)
+    const imagens = window._introGlobo || [], chegaram = () => imagens.length > 0 && imagens.every(m => m.complete && m.naturalWidth), agora = performance.now();
+    const espera = !imagens.length || chegaram() ? 0 : window._introPressa ? lim(5000 - agora, 0, 1500) : 3000;
+    if (!espera) comeca();
+    else Promise.race([Promise.all(imagens.map(m => m.decode())), new Promise((sim) => setTimeout(sim, espera))]).then(comeca, comeca);
     return true;
   }
   window.hxIntro = { abrir, agora: null };

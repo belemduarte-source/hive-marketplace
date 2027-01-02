@@ -59,9 +59,9 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <script>/* Telemóveis e tablets (até 1024px no arranque): sem mapa — pesquisa por filtros e lista por distância (pedido do dono, 2026-10-30). Decidido antes de pintar para o mapa nunca aparecer. */try{if(window.innerWidth<=1024)document.documentElement.classList.add('hx-sem-mapa')}catch(e){}</script>
-  <script>/* Intro 3D (a casa a ser construída): decide-se antes de pintar, para o site não piscar por baixo. Sempre que uma pessoa abre a página inicial, mesmo que já cá tenha estado (pedido do dono, 2027-01-01): nunca em links diretos (qualquer parâmetro que não seja de campanha), a robôs e testes, com as animações reduzidas, em poupança de dados ou rede lenta. ?intro=1 mostra-a mesmo nesses casos. 'hivex_sem_intro' é posto pela app quando o site se recarrega sozinho (versão nova), para não a repetir. _introPedir descarrega os dois ficheiros (só aqui se escrevem os nomes); _introSair fecha e avisa a app com 'hx-intro-fim' (detail = atividade escolhida). */(function(){
+  <script>/* Intro 3D (a casa a ser construída): decide-se antes de pintar, para o site não piscar por baixo. Sempre que uma pessoa abre a página inicial, mesmo que já cá tenha estado (pedido do dono, 2027-01-01): nunca em links diretos (qualquer parâmetro que não seja de campanha), a robôs e testes, com as animações reduzidas, em poupança de dados ou rede lenta. ?intro=1 mostra-a mesmo nesses casos. 'hivex_sem_intro' é posto pela app quando o site se recarrega sozinho (versão nova), para não a repetir. _introPedir descarrega os dois ficheiros e as imagens do globo (só aqui se escrevem os nomes); se as imagens não chegarem a tempo, começa logo na casa. _introSair fecha e avisa a app com 'hx-intro-fim' (detail = atividade escolhida). */(function(){
     var d=document.documentElement,pedido=null;
-    window._introPedir=function(){return pedido||(pedido=Promise.all(['three-intro.v2.js','intro-casa.v10.js'].map(function(f){return new Promise(function(r,x){var s=document.createElement('script');s.src='/'+f;s.async=false;s.onload=r;s.onerror=x;document.head.appendChild(s)})})).catch(function(e){pedido=null;throw e}))};
+    window._introPedir=function(){if(!window._introGlobo)window._introGlobo=matchMedia('(prefers-reduced-motion: reduce)').matches?[]:['terra','nuvens','iberia','ceu'].map(function(n,i){var m=new Image();m.fetchPriority='low';m.src='/globo/'+n+(i<3&&window.innerWidth>1024?'-g':'')+'.v1.webp';return m});return pedido||(pedido=Promise.all(['three-intro.v2.js','intro-casa.v11.js'].map(function(f){return new Promise(function(r,x){var s=document.createElement('script');s.src='/'+f;s.async=false;s.onload=r;s.onerror=x;document.head.appendChild(s)})})).catch(function(e){pedido=null;throw e}))};
     window._introSair=function(k){if(!d.classList.contains('hx-intro'))return;var e=document.getElementById('introCasa');d.classList.remove('hx-intro');if(e){e.classList.add('a-sair');setTimeout(function(){e.classList.remove('a-sair')},400)}window.dispatchEvent(new CustomEvent('hx-intro-fim',{detail:k||''}))};
     try{
       var q=new URLSearchParams(location.search),c=navigator.connection||{};
@@ -199,7 +199,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v421.css"/>
+  <link rel="stylesheet" href="app.v422.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -289,7 +289,7 @@
   <div class="intro-acoes"><label class="intro-lingua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/></svg><span aria-hidden="true">PT</span><select id="introLingua" aria-label="Idioma / Language" onchange="_introLingua(this.value)"><option value="pt">Português</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option></select></label><button type="button" class="intro-saltar" id="introSaltar" onclick="_introSair()">Saltar</button></div>
 </div>
 <script>/* A língua da intro: antes de a app chegar só se guarda a escolha (o bundle lê o hive_lang ao arrancar); depois é o setLanguage, que muda o site todo. */function _introLingua(l){var d=document.documentElement;if(l){if(typeof setLanguage==='function')return setLanguage(l);try{localStorage.setItem('hive_lang',l)}catch(_){}d.lang=l}var s=document.getElementById('introLingua');s.value=d.lang||'pt';s.previousElementSibling.textContent=s.value.toUpperCase();document.getElementById('introSaltar').textContent={en:'Skip',fr:'Passer',de:'Überspringen'}[d.lang]||'Saltar'}
-(function(){if(!document.documentElement.classList.contains('hx-intro'))return;var e=document.getElementById('introCasa');_introLingua();setTimeout(function(){if(!e.classList.contains('pronta'))window._introSair()},6000)})()</script>
+(function(){if(!document.documentElement.classList.contains('hx-intro'))return;var e=document.getElementById('introCasa');_introLingua();window._introPressa=1;setTimeout(function(){window._introPressa=0;if(!e.classList.contains('pronta'))window._introSair()},6000)})()</script>
 
 <noscript>
   <div style="position:fixed;inset:0;background:#0f172a;color:#fff;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:'Segoe UI',system-ui,sans-serif">
@@ -1934,7 +1934,7 @@
 <!-- defer preserva a ordem (lucide → app) mas deixa o HTML pintar sem esperar
      pela execução dos scripts. -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v421.js"></script>
+<script defer src="app.v422.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->

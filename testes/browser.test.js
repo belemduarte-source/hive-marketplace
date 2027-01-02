@@ -929,6 +929,46 @@ test('8. a intro 3D aparece sempre que se abre a página inicial, e salta-se', (
   assert.equal(await p.evaluate(naIntro), true, 'a exceção só vale uma vez');
 }, { pessoa: true }));
 
+// A intro começa no globo, desce ao sítio de quem está a ver e, por baixo das nuvens, já está a planta da casa.
+// A localização nunca se pede aqui: usa-se o que já se sabe e, sem nada, desce-se a Portugal.
+const noGlobo = (p, v) => p.evaluate(v => { const r = hxIntro.agora.globo(v), q = document.querySelector('.intro-sitio').getBoundingClientRect(); return { nome: r.nome, lat: r.lat, lng: r.lng, x: q.x / innerWidth, y: q.y / innerHeight, ve: +document.querySelector('.intro-sitio').style.opacity }; }, v);
+const espiaGps = p => p.addInitScript(() => { window.pedidos = 0; for (const k of ['watchPosition', 'getCurrentPosition']) { const f = Geolocation.prototype[k]; Geolocation.prototype[k] = function (...a) { window.pedidos++; return f.apply(this, a); }; } });
+test('8c. a intro começa no globo, desce ao sítio de quem está a ver e segue para a casa', { timeout: 90000 }, () => visita(async p => {
+  await espiaGps(p); await abreIntro(p);
+  const ini = await p.evaluate(() => ({ globo: introCasa.classList.contains('no-globo'), voo: hxIntro.agora.estado.voo < hxIntro.agora.voo.casa, tempo: hxIntro.agora.estado.tempo, lista: getComputedStyle(document.querySelector('.intro-painel')).visibility, saltar: introSaltar.getBoundingClientRect().width > 0 }));
+  assert.deepEqual(ini, { globo: true, voo: true, tempo: 0, lista: 'hidden', saltar: true });
+  await p.waitForFunction(() => hxIntro.agora.estado.tempo > 0 && !introCasa.classList.contains('no-globo'), null, { timeout: 30000 });
+  await p.waitForFunction(() => document.querySelector('.intro-sitio').hidden, null, { timeout: 30000 });
+  assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.intro-painel')).visibility), 'visible');
+  // sem nada sabido, Portugal; antes das nuvens o sítio está ao meio do ecrã
+  const q = await noGlobo(p, 2);
+  assert.deepEqual([q.nome, q.ve], ['Portugal', 1]);
+  assert.ok(Math.abs(q.x - 0.5) < 0.02 && Math.abs(q.y - 0.5) < 0.02, JSON.stringify(q));
+  await p.evaluate(() => setLanguage('de'));
+  assert.equal(await p.evaluate(() => window.pedidos), 0, 'pediu a localização');
+}));
+test('8d. o globo desce à terra dita noutra visita ou, já autorizada, à localização do aparelho', { timeout: 90000 }, () => visita(async (p, c) => {
+  await espiaGps(p); await abreIntro(p);
+  let q = await noGlobo(p, 2);
+  assert.deepEqual([q.nome, q.lat], ['Porto', 41.15]);
+  assert.equal(await p.evaluate(() => window.pedidos), 0, 'pediu a localização');
+  await c.grantPermissions(['geolocation'], { origin: a.web });
+  for (const [latitude, longitude, nome] of [[41.16, -8.62, 'Porto'], [32.65, -16.91, 'A sua localização']]) {
+    await c.setGeolocation({ latitude, longitude, accuracy: 20 });
+    await abreIntro(p);
+    // no CI, sem placa gráfica, a localização pode chegar já com a descida a meio: aí fica o que se sabia
+    const r = await p.waitForFunction(() => { const e = hxIntro.agora.estado; return (window.pedidos && e.alvo.lat !== 41.15 || e.voo > 1.2) && e.alvo; }, null, { timeout: 30000 }).then(h => h.jsonValue());
+    if (r.lat !== 41.15) assert.deepEqual([r.lat, await p.textContent('.intro-sitio b')], [latitude, nome]);
+    assert.ok(await p.evaluate(() => window.pedidos) > 0);
+  }
+}, { onde: PORTO }));
+test('8e. sem as imagens do globo, a intro começa logo na casa', { timeout: 60000 }, () => visita(async p => {
+  await p.route('**/globo/**', r => r.abort());
+  await abreIntro(p);
+  assert.deepEqual(await p.evaluate(() => [introCasa.classList.contains('no-globo'), getComputedStyle(document.querySelector('.intro-painel')).visibility]), [false, 'visible']);
+  await p.waitForFunction(() => hxIntro.agora.estado.tempo > 0);
+}));
+
 // O dono viu a intro parar e recomeçar sozinha: a página recarregava-se por causa de uma versão que já tinha
 test('8b. uma versão nova do site não recomeça a página de quem a acabou de abrir, e espera pelo fim da intro', { timeout: 60000 }, () => visita(async p => {
   const le = f => fs.readFileSync(path.join(FRONT, f), 'utf8'), app = le('index.html').match(/app\.v\d+\.js/)[0];
