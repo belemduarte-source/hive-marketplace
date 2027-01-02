@@ -170,6 +170,12 @@ test('3q. no telemóvel: o mapa é a pedido, e do pin vai-se ao cartão e à fic
   const cartao = p.locator('#smMapaBaixo .hxc');
   assert.match(await cartao.textContent(), /Canalizações do Norte/);
   assert.equal(await p.locator('#detailPanel.open').count(), 0);
+  // Direções abre o Google Maps com a empresa como destino, e o mapa fica como estava
+  const [maps] = await Promise.all([p.context().waitForEvent('page'), cartao.getByText('Direções').click()]);
+  const destino = await p.evaluate(() => { const c = companies.find(x => x.id === 104); return c.lat + ',' + c.lng; });
+  assert.equal(await cartao.locator('.cc-rota').getAttribute('href'), 'https://www.google.com/maps/dir/?api=1&destination=' + destino + '&travelmode=driving');
+  await maps.close();
+  assert.deepEqual([await p.locator('#detailPanel.open').count(), await cartao.count()], [0, 1]);
   await cartao.locator('.hxc-nome').click();
   await p.locator('#detailPanel.open').getByText('Canalizações do Norte, Lda').first().waitFor();
   await p.goBack();

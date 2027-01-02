@@ -642,7 +642,7 @@ const translations = {
     tnVatIncl:'IVA incluído',
     tnVatPlus:'Acresce IVA',
     // ── UI coverage additions (view toggle, modals, detail, register, account) ──
-    viewMap:"Mapa", viewList:"Lista", mapaMais:"Aproximar", mapaMenos:"Afastar", miniMais:"e mais {n}", miniAproxima:"Clique para aproximar", resultCompany:"empresa", resultCompanies:"empresas",
+    viewMap:"Mapa", viewList:"Lista", mapaMais:"Aproximar", mapaDirecoes:'Direções', mapaMenos:"Afastar", miniMais:"e mais {n}", miniAproxima:"Clique para aproximar", resultCompany:"empresa", resultCompanies:"empresas",
     profileTitle:"O Meu Perfil",
     contactTitle:"Enviar Mensagem", contactSub:"A sua mensagem será entregue directamente à empresa",
     contactMsgLabel:"Mensagem", contactMsgPh:"Olá! Gostaria de solicitar informações sobre os vossos serviços...",
@@ -1686,7 +1686,7 @@ const translations = {
     tnVatIncl:'VAT included',
     tnVatPlus:'Plus VAT',
     // ── UI coverage additions ──
-    viewMap:"Map", viewList:"List", mapaMais:"Zoom in", mapaMenos:"Zoom out", miniMais:"and {n} more", miniAproxima:"Click to zoom in", resultCompany:"company", resultCompanies:"companies",
+    viewMap:"Map", viewList:"List", mapaMais:"Zoom in", mapaDirecoes:'Directions', mapaMenos:"Zoom out", miniMais:"and {n} more", miniAproxima:"Click to zoom in", resultCompany:"company", resultCompanies:"companies",
     profileTitle:"My Profile",
     contactTitle:"Send Message", contactSub:"Your message will be delivered directly to the company",
     contactMsgLabel:"Message", contactMsgPh:"Hello! I'd like to request information about your services...",
@@ -2720,7 +2720,7 @@ const translations = {
     tnVatIncl:'TVA incluse',
     tnVatPlus:'TVA en sus',
     // ── UI coverage additions ──
-    viewMap:"Carte", viewList:"Liste", mapaMais:"Zoom avant", mapaMenos:"Zoom arrière", miniMais:"et {n} de plus", miniAproxima:"Cliquez pour zoomer", resultCompany:"entreprise", resultCompanies:"entreprises",
+    viewMap:"Carte", viewList:"Liste", mapaMais:"Zoom avant", mapaDirecoes:'Itinéraire', mapaMenos:"Zoom arrière", miniMais:"et {n} de plus", miniAproxima:"Cliquez pour zoomer", resultCompany:"entreprise", resultCompanies:"entreprises",
     profileTitle:"Mon profil",
     contactTitle:"Envoyer un message", contactSub:"Votre message sera transmis directement à l'entreprise",
     contactMsgLabel:"Message", contactMsgPh:"Bonjour ! Je souhaiterais obtenir des informations sur vos services...",
@@ -3758,7 +3758,7 @@ const translations = {
     tnVatIncl:'IVA incluido',
     tnVatPlus:'Más IVA',
     // ── UI coverage additions ──
-    viewMap:"Mapa", viewList:"Lista", mapaMais:"Acercar", mapaMenos:"Alejar", miniMais:"y {n} más", miniAproxima:"Haga clic para acercar", resultCompany:"empresa", resultCompanies:"empresas",
+    viewMap:"Mapa", viewList:"Lista", mapaMais:"Acercar", mapaDirecoes:'Cómo llegar', mapaMenos:"Alejar", miniMais:"y {n} más", miniAproxima:"Haga clic para acercar", resultCompany:"empresa", resultCompanies:"empresas",
     profileTitle:"Mi perfil",
     contactTitle:"Enviar mensaje", contactSub:"Tu mensaje se entregará directamente a la empresa",
     contactMsgLabel:"Mensaje", contactMsgPh:"¡Hola! Me gustaría solicitar información sobre vuestros servicios...",
@@ -4788,7 +4788,7 @@ const translations = {
     tnVatIncl:'inkl. MwSt.',
     tnVatPlus:'zzgl. MwSt.',
     // ── UI coverage additions ──
-    viewMap:"Karte", viewList:"Liste", mapaMais:"Vergrößern", mapaMenos:"Verkleinern", miniMais:"und {n} weitere", miniAproxima:"Zum Vergrößern klicken", resultCompany:"Unternehmen", resultCompanies:"Unternehmen",
+    viewMap:"Karte", viewList:"Liste", mapaMais:"Vergrößern", mapaDirecoes:'Route', mapaMenos:"Verkleinern", miniMais:"und {n} weitere", miniAproxima:"Zum Vergrößern klicken", resultCompany:"Unternehmen", resultCompanies:"Unternehmen",
     profileTitle:"Mein Profil",
     contactTitle:"Nachricht senden", contactSub:"Ihre Nachricht wird direkt an das Unternehmen übermittelt",
     contactMsgLabel:"Nachricht", contactMsgPh:"Hallo! Ich hätte gerne Informationen zu Ihren Leistungen...",
@@ -12510,11 +12510,13 @@ function openNativeNav() {
   const d = _routeDest || (typeof selectedId !== 'undefined' && selectedId != null
     ? companies.find(x => x.id === selectedId) : null);
   if (!d || d.lat == null) return;
-  const o = _routeUserLatLng();
-  const url = 'https://www.google.com/maps/dir/?api=1'
+  window.open(_navUrl(d, _routeUserLatLng()), '_blank', 'noopener');
+}
+// Sem origem, o Google Maps parte de onde o aparelho estiver
+function _navUrl(d, o) {
+  return 'https://www.google.com/maps/dir/?api=1'
     + (o ? '&origin=' + o[0] + ',' + o[1] : '')
-    + '&destination=' + d.lat + ',' + d.lng + '&travelmode=driving';
-  window.open(url, '_blank', 'noopener');
+    + '&destination=' + Number(d.lat) + ',' + Number(d.lng) + '&travelmode=driving';
 }
 window.openNativeNav = openNativeNav;
 
@@ -21055,6 +21057,9 @@ function _smMapaCartao(id) {
     x.setAttribute('aria-label', t('closeBtn'));
     x.onclick = e => { e.stopPropagation(); _smMapaCartao(null); };
     el.querySelector('.hxc-fav').replaceWith(x);   // guardar faz-se na ficha
+    // uma ligação, e não window.open: no telemóvel e na app abre logo o Google Maps (pedido do dono)
+    el.querySelector('.hxc-bts').insertAdjacentHTML('beforeend', '<a class="bt bt-sec cc-rota" href="' + escHtml(_navUrl(c)) + '" target="_blank" rel="noopener" onclick="_ev(\x27rota\x27)">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 22 2l-9 19-2-8z"/></svg><span>' + escHtml(t('mapaDirecoes')) + '</span><span class="so-leitor"> — ' + escHtml(c.name) + '</span></a>');
     box.appendChild(el);
   } else if (_smNoMapa && _smRes && !_smRes.total) {
     box.innerHTML = '<div class="sm-mapa-nada"><p>' + escHtml(_saidaNota(_saida) || t('smVazioSub')) + '</p>' +
