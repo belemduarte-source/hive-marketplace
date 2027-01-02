@@ -125,6 +125,22 @@ test('3c. no computador: os dois campos, as áreas e o × de cada um', () => vis
   assert.deepEqual(await p.evaluate(() => [_keywordFilter, activeSectors.size]), ['', 0]);
 }, { largura: 1440 }));
 
+test('3r. no telemóvel: cada área ocupa a largura toda, e escolher a última mostra o painel desde o princípio', () => visita(async p => {
+  await p.goto(a.web);
+  await p.locator('#smAreas .ar-area').first().waitFor();
+  const m = await p.evaluate(() => [...document.querySelectorAll('#smAreas .ar-area')].map(x => { const r = x.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+  assert.equal(m.length, 8);
+  for (const [l, h] of m) assert.ok(l >= 350 && h >= 170, 'área com ' + l + ' × ' + h);
+  const ultima = p.locator('#smAreas .ar-area').last();
+  await ultima.click();
+  // à vista: por baixo do cabeçalho e por cima do botão "Ver N empresas"
+  const aVista = s => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= smApp.getBoundingClientRect().top && r.bottom <= document.querySelector('#smFiltros .sm-rodape').getBoundingClientRect().top + 1; }, s);
+  assert.ok(await aVista('#smAreas [data-volta]')); assert.ok(await aVista('#smAreas .ar-cab'));
+  await p.click('#smAreas [data-volta]');
+  await ultima.waitFor();
+  assert.ok(await aVista('#smAreas .ar-area:last-child'), 'ao voltar, a área de onde se saiu está à vista');
+}));
+
 // O MapLibre vem da internet: um de faz de conta com o que o site lhe pede (os pins são mesmo os do site)
 const mapaFalso = p => p.evaluate(() => {
   const nada = { get: (o, k) => k in o ? o[k] : () => {} };
@@ -197,8 +213,8 @@ test('3q. no telemóvel: o mapa é a pedido, e do pin vai-se ao cartão e à fic
 }, { onde: PORTO }));
 
 test('3e. no computador: ordenar e filtrar chegam ao servidor, e o telefone abre no cartão', () => visita(async p => {
-  let ultimo = null;
-  p.on('request', r => { const u = new URL(r.url()); if (u.pathname.endsWith('/companies/pesquisa') && !u.searchParams.has('dest')) ultimo = Object.fromEntries(u.searchParams); });
+  let ultimo = null; const kms = [];
+  p.on('request', r => { const u = new URL(r.url()); if (u.pathname.endsWith('/companies/pesquisa') && !u.searchParams.has('dest')) { ultimo = Object.fromEntries(u.searchParams); kms.push(ultimo.km); } });
   await p.goto(a.web);
   await p.locator('#sectorFilters .ar-area img').first().waitFor();
   await p.fill('#fiOque', 'pintor'); await p.press('#fiOque', 'Enter');   // já se sabe onde: mostra logo as empresas
@@ -223,7 +239,7 @@ test('3e. no computador: ordenar e filtrar chegam ao servidor, e o telefone abre
   await p.locator('#ccChipRaio').waitFor();
   await p.click('#ccChipRaio');
   await p.keyboard.press('End'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('Enter');
-  await ate(async () => ultimo.km === '100', 'a distância chegar ao servidor');
+  await ate(async () => kms.includes('100'), 'a distância chegar ao servidor');   // sem nenhuma até 100 km, segue-se logo o pedido que procura a saída
   assert.deepEqual(await p.evaluate(() => [document.querySelector('#ccChipRaio span').textContent, document.getElementById('ccMenu').hidden, document.activeElement.id]), ['100 km', true, 'ccChipRaio']);
 }, { largura: 1440, onde: PAIS }));
 

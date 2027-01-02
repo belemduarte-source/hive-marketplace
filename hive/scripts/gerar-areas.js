@@ -2,7 +2,8 @@
 /*
  * gerar-areas.js — tira os retratos das 8 áreas ("Estrutura", "Instalações"…) à
  * casa da intro 3D: cada área é a mesma casa na fase certa da obra, com a câmara
- * perto. Saem em hive/frontend/areas/<área>.vN.webp.
+ * perto. Saem em hive/frontend/areas/<área>.vN.webp e, para os cartões grandes do
+ * telemóvel, em <área>-g.vN.webp. O que já existe não é refeito: sobe-se a VERSAO.
  *
  * Correr quando o intro-casa.vN.js mudar muito. As imagens têm cache de 1 ano no
  * browser: subir VERSAO aqui e em AREAS_IMG, no app.vNNN.js.
@@ -16,7 +17,7 @@ const { createRequire } = require('module');
 const { chromium } = createRequire(path.resolve(__dirname, '..', '..', 'testes', 'package.json'))('playwright-core');
 const sharp = createRequire(path.resolve(__dirname, '..', 'package.json'))('sharp');
 
-const VERSAO = 1, W = 400, H = 200;
+const VERSAO = 1, TAMANHOS = [['', 400, 200], ['-g', 1000, 500]];
 // área: [segundo da intro, câmara: rotação, altura, largura e altura que cabem, e o ponto para onde olha (x, y, z)]
 const VISTAS = {
   estrutura_fundacao: [6.9, 35, 16, 12, 6, -4.5, 2.2, 1],
@@ -62,9 +63,13 @@ for (const [a, b] of [['= vista(t), tx =', '= window.__cam || vista(t), tx ='], 
         window.hxIntro.agora.ver(Math.min(t, fim), Math.max(0, t - fim));
         requestAnimationFrame(() => r());
       }), [t, cam]);
-      const f = path.join(sai, `${area}.v${VERSAO}.webp`);
-      await sharp(await p.screenshot()).resize(W, H).webp({ quality: 74, effort: 6 }).toFile(f);
-      console.log(`✔ areas/${path.basename(f)}: ${(fs.statSync(f).size / 1024).toFixed(1)} KB`);
+      const foto = await p.screenshot();
+      for (const [sufixo, w, h] of TAMANHOS) {
+        const f = path.join(sai, `${area}${sufixo}.v${VERSAO}.webp`);
+        if (fs.existsSync(f)) continue;
+        await sharp(foto).resize(w, h).webp({ quality: 74, effort: 6 }).toFile(f);
+        console.log(`✔ areas/${path.basename(f)}: ${(fs.statSync(f).size / 1024).toFixed(1)} KB`);
+      }
     }
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

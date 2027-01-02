@@ -9159,7 +9159,10 @@ function renderSectorFilters() {
   if (!box) return;
   const tr = translations[currentLang] || translations.pt, sg = tr.sectorGroups || {}, sc = tr.sectors || {};
   const areas = Object.keys(SECTOR_HIERARCHY), g = SECTOR_HIERARCHY[_areaAberta] ? _areaAberta : '';
-  const nome = g => escHtml(sg[g] || SECTOR_HIERARCHY[g].label), foto = x => '<img src="/areas/' + x + '.v' + AREAS_IMG + '.webp" alt="" width="400" height="200" decoding="async"/>';
+  const nome = g => escHtml(sg[g] || SECTOR_HIERARCHY[g].label), foto = (x, larg) => '<img src="/areas/' + x + '.v' + AREAS_IMG + '.webp"' +
+    // no telemóvel cada área ocupa a largura toda: aí o browser escolhe a fotografia grande
+    (sm ? ' srcset="/areas/' + x + '.v' + AREAS_IMG + '.webp 400w, /areas/' + x + '-g.v' + AREAS_IMG + '.webp 1000w" sizes="' + (larg || '(max-width:599px) 92vw, (max-height:500px) 47vw, 24vw') + '" loading="lazy"' : '') +
+    ' alt="" width="400" height="200" decoding="async"/>';
   const form = !sm && !_servAberto();   // o passo dos filtros; senão, o filtro "Serviço" dos resultados
   let h = '';
   if (!sm || !g) {
@@ -9173,7 +9176,7 @@ function renderSectorFilters() {
     const subs = g ? _smSubsDe(g) : AREAS_COMUNS, aqui = subs.filter(k => activeSectors.has(k)).length, fora = [...activeSectors].filter(k => !subs.includes(k));
     const linha = (k, txt, on) => '<button type="button" class="ar-serv' + (on ? ' on' : '') + '" data-k="' + k + '" role="checkbox" aria-checked="' + on + '" onclick="areaServico(\x27' + k + '\x27)"><span>' + escHtml(txt) + '</span>' + (k === '*' ? '' : '<small></small>') + '</button>';
     h += (sm ? '<button type="button" class="ar-volta" data-volta onclick="areaAbre(\x27\x27)">' + _SETA_ESQ + '<span>' + escHtml(t('smTodas')) + '</span></button>' : '') +
-      '<section class="ar-sub" style="--i:' + areas.indexOf(g) + '" aria-labelledby="arSubT"><div class="ar-cab">' + (g ? foto(g) : '') + '<div><h2 class="ar-tit" id="arSubT">' + (g ? nome(g) : escHtml(t('fiTrabalho'))) + '</h2><p>' + escHtml(!aqui ? t(g ? 'arVarias' : 'fiTrabalhoSub') : aqui === 1 ? t('arN1') : _tnFmt(t('arN'), { n: aqui })) + '</p></div>' +
+      '<section class="ar-sub" style="--i:' + areas.indexOf(g) + '" aria-labelledby="arSubT"><div class="ar-cab">' + (g ? foto(g, '92px') : '') + '<div><h2 class="ar-tit" id="arSubT">' + (g ? nome(g) : escHtml(t('fiTrabalho'))) + '</h2><p>' + escHtml(!aqui ? t(g ? 'arVarias' : 'fiTrabalhoSub') : aqui === 1 ? t('arN1') : _tnFmt(t('arN'), { n: aqui })) + '</p></div>' +
       (aqui && g ? '<button type="button" class="ar-limpa" data-k="-" onclick="areaServico(\x27-\x27)">' + escHtml(t('compareClear')) + '</button>' : '') + '</div>' +
       '<div class="ar-corpo"><div class="ar-lista">' + subs.map(k => linha(k, sc[k] || k, activeSectors.has(k))).join('') +
       (g && subs.length > 1 ? linha('*', _tnFmt(t('arTudo'), { x: sg[g] || SECTOR_HIERARCHY[g].label }), aqui === subs.length) : '') + '</div>' +
@@ -9213,6 +9216,10 @@ function areaAbre(g) {
   const box = document.getElementById(sm ? 'smAreas' : 'sectorFilters');
   const b = box && sm && box.querySelector(g ? '[data-volta]' : '[data-g="' + antes + '"]');
   if (b) b.focus({ preventScroll: true });
+  if (b && g) {   // quem escolheu uma área lá em baixo vê o painel desde o princípio
+    const app = document.getElementById('smApp'), d = box.getBoundingClientRect().top - app.getBoundingClientRect().top;
+    if (d < 0) app.scrollTop += d - 8;
+  } else if (b) b.scrollIntoView({ block: 'nearest' });   // e, ao voltar, a área de onde saiu
   const sub = !sm && !(_naLista() && !_verLista) && box && box.querySelector('.ar-sub');   // nos filtros da Lista o painel está ao lado
   if (sub) sub.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
