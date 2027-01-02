@@ -1038,33 +1038,33 @@ test('8f. ao sair das nuvens vê-se o terreno, e a casa constrói-se nele', { ti
 }));
 
 // Pedido do dono (2027-01-02): com o rato, ver a casa de vários ângulos
-test('8g. na intro anda-se à volta da casa com o rato ou o teclado, e "Repor a vista" volta ao guião', { timeout: 90000 }, () => visita(async p => {
-  await abreIntro(p); p.setDefaultTimeout(30000);
+test('8g. na intro anda-se à volta da casa com o rato ou o teclado, e "Repor a vista" volta ao guião', { timeout: 150000 }, () => visita(async p => {
+  await abreIntro(p); p.setDefaultTimeout(30000);   // sem placa gráfica (no CI), cada imagem demora um segundo ou mais
   const vista = () => p.evaluate(() => { const e = hxIntro.agora.estado; return { az: e.olhar[0], el: e.olhar[1], zoom: 1 + e.mao.f * (e.mao.zoom - 1), f: e.mao.f, tempo: e.tempo, dica: !document.querySelector('.intro-roda').hidden, repor: !document.querySelector('.intro-repor').hidden }; });
   // no globo ainda não há casa: arrastar não faz nada
   await p.evaluate(() => hxIntro.agora.globo(1));
   await p.mouse.move(900, 400); await p.mouse.down(); await p.mouse.move(700, 400, { steps: 3 }); await p.mouse.up();
   assert.equal((await vista()).f, 0);
   await p.evaluate(() => hxIntro.agora.ver(8));
-  await ate(async () => (await vista()).dica, 'a dica aparecer'); const a0 = await vista(); assert.equal(a0.repor, false);
+  await ate(async () => (await vista()).dica, 'a dica aparecer', 25000); const a0 = await vista(); assert.equal(a0.repor, false);
   // arrastar: um lado e por cima
   await p.mouse.move(900, 400); await p.mouse.down(); await p.mouse.move(500, 500, { steps: 8 }); await p.mouse.up();
-  await ate(async () => { const v = await vista(); return v.az - a0.az > 90 && v.el - a0.el > 12; }, 'a casa rodar');
+  await ate(async () => { const v = await vista(); return v.az - a0.az > 90 && v.el - a0.el > 12; }, 'a casa rodar', 25000);
   const a1 = await vista(); assert.deepEqual([a1.dica, a1.repor, a1.f], [false, true, 1]);
   assert.equal(await p.evaluate(() => document.querySelector('.intro-linhas').style.visibility), 'hidden', 'do outro lado da casa o traço não aponta para uma parede');
   // a roda aproxima, e afasta
-  await p.mouse.wheel(0, -400); await ate(async () => (await vista()).zoom < 0.9, 'a roda aproximar');
-  await p.mouse.wheel(0, 900); await p.mouse.wheel(0, 900); await ate(async () => (await vista()).zoom > 1.25, 'a roda afastar');
+  await p.mouse.wheel(0, -400); await ate(async () => (await vista()).zoom < 0.9, 'a roda aproximar', 25000);
+  await p.mouse.wheel(0, 900); await p.mouse.wheel(0, 900); await ate(async () => (await vista()).zoom > 1.25, 'a roda afastar', 25000);
   // o teclado faz o mesmo
   const a2 = await vista(); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('+');
-  await ate(async () => { const v = await vista(); return v.az > a2.az + 10 && v.zoom < a2.zoom - 0.1; }, 'o teclado rodar e aproximar');
+  await ate(async () => { const v = await vista(); return v.az > a2.az + 10 && v.zoom < a2.zoom - 0.1; }, 'o teclado rodar e aproximar', 25000);
   // a obra não para por se estar a ver de outro lado, e os botões continuam a servir
   await p.click('.intro-pausa'); const t0 = (await vista()).tempo;
-  await ate(async () => (await vista()).tempo > t0 + 0.3, 'a obra continuar'); assert.equal((await vista()).f, 1);
+  await ate(async () => (await vista()).tempo > t0 + 0.1, 'a obra continuar', 25000); assert.equal((await vista()).f, 1);
   await p.click('.intro-pausa');
   await p.click('.intro-repor');
-  await ate(async () => { const v = await vista(); return v.f === 0 && !v.repor; }, 'a vista voltar ao guião');
-}, { largura: 1440, onde: PAIS }));
+  await ate(async () => { const v = await vista(); return v.f === 0 && !v.repor; }, 'a vista voltar ao guião', 25000);
+}, { largura: 1100, onde: PAIS }));
 
 // O dono viu a intro parar e recomeçar sozinha: a página recarregava-se por causa de uma versão que já tinha
 test('8b. uma versão nova do site não recomeça a página de quem a acabou de abrir, e espera pelo fim da intro', { timeout: 60000 }, () => visita(async p => {

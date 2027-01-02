@@ -1701,15 +1701,18 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     const gira = (x, y) => { quer.az -= x; quer.el = lim(quer.el + y, 7, 88.5); };
     const aproxima = (k, px, py) => { quer.zoom = lim(quer.zoom * k, 0.3, 1.5); quer.rato = [px, py]; };
     const solta = () => { if (!mao.f) return; larga = true; mao.az = quer.az = mao.az - 360 * Math.round((mao.az - cena.olhar[3]) / 360); };   // pelo lado mais curto
-    // um passo: a câmara vai atrás do que se pediu, com suavidade
+    // um passo: a câmara vai atrás do que se pediu, com suavidade. Conta o tempo que passou, e não as
+    // imagens: num aparelho lento chega ao sítio ao mesmo tempo
+    let deu = performance.now();
     function aoDar() {
+      const x = performance.now(), s = (x - deu) / 1000, anda = (v) => 1 - Math.exp(-v * s); deu = x;
       if (mao.f && !larga) {
-        mao.az += (quer.az - mao.az) * 0.22; mao.el += (quer.el - mao.el) * 0.22;
-        const de = mao.zoom, para = Math.abs(quer.zoom - de) < 0.001 ? quer.zoom : de + (quer.zoom - de) * 0.16;
+        mao.az += (quer.az - mao.az) * anda(15); mao.el += (quer.el - mao.el) * anda(15);
+        const de = mao.zoom, para = Math.abs(quer.zoom - de) < 0.001 ? quer.zoom : de + (quer.zoom - de) * anda(10.5);
         if (para < de) { const d = cena.aoPonteiro(...quer.rato), q = 1 - para / de; mao.x = lim(mao.x + d[0] * q, -12, 12); mao.y = lim(mao.y + d[1] * q, -3, 5); mao.z = lim(mao.z + d[2] * q, -8, 8); }
         else if (para > de) { const q = de < 1 ? Math.max(0, (1 - para) / (1 - de)) : 0; for (const k of 'xyz') mao[k] *= q; }   // ao afastar, a casa volta ao meio
         mao.zoom = para;
-      } else if (larga) { mao.f = mao.f < 0.004 ? 0 : mao.f * 0.88; if (!mao.f) larga = false; }
+      } else if (larga) { mao.f = mao.f < 0.004 ? 0 : mao.f * (1 - anda(7.7)); if (!mao.f) larga = false; }
       repor.hidden = !mao.f || larga; roda.hidden = rodou || !naObra() || faseVista < 1;
     }
     repor.onclick = () => { solta(); if (document.activeElement === repor) raiz.focus({ preventScroll: true }); };
