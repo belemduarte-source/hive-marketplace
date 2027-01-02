@@ -323,14 +323,68 @@ test('3e. no computador: ordenar e filtrar chegam ao servidor, e o telefone abre
   assert.match(await p.locator('.cc-tel:not([hidden]) .cc-tel-num').first().textContent(), /\d{3}/);
   await p.click('#ccChips [data-f="tel"]');
   await ate(async () => await p.evaluate(() => !searchPane.classList.contains('a-trocar') && !_ccFiltros.tel && document.querySelector('#ccChips [data-f="tel"]').getAttribute('aria-pressed') === 'false'), 'tirar o filtro');   // sem pedido novo: a resposta já cá estava
-  // a distância: aparece quando se diz de onde, escolhe-se num círculo, e o teclado chega lá
+  // a distância é uma barra, sempre à vista: anda também com o teclado, e o × tira-a
   await p.fill('#searchOnde', 'Lisboa'); await p.press('#searchOnde', 'Enter');
-  await p.locator('#ccChipRaio').waitFor();
-  await p.click('#ccChipRaio');
-  await p.keyboard.press('End'); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('Enter');
+  await p.waitForFunction(() => _ccLugar && _ccLugar.nome === 'Lisboa');
+  await p.focus('#ccRaioBarra');
+  await p.keyboard.press('End'); for (let i = 0; i < 4; i++) await p.keyboard.press('ArrowLeft');
   await ate(async () => kms.includes('100'), 'a distância chegar ao servidor');   // sem nenhuma até 100 km, segue-se logo o pedido que procura a saída
-  assert.deepEqual(await p.evaluate(() => [document.querySelector('#ccChipRaio span').textContent, document.getElementById('ccMenu').hidden, document.activeElement.id]), ['100 km', true, 'ccChipRaio']);
+  const barra = () => p.evaluate(() => [ccRaioVal.textContent, ccRaioBarra.getAttribute('aria-valuetext'), document.querySelector('#ccRaio .cc-x').hidden, document.getElementById('ccMenu').hidden]);
+  assert.deepEqual(await barra(), ['100 km', '100 km', false, true]);
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'ccRaioBarra', 'o foco fica na barra');
+  await p.click('#ccRaio .cc-x');
+  await ate(async () => (await barra())[0] === 'Qualquer' && (await barra())[2], 'o × tirar a distância');
 }, { largura: 1440, onde: PAIS }));
+
+// Pedido do dono (2027-01-02): ajustar o raio em direto, junto das empresas, também sem sítio dito
+test('3v. no computador: a distância ajusta-se a arrastar, e as empresas mudam logo; sem sítio, pergunta-se de onde', () => visita(async p => {
+  const kms = []; p.on('request', r => { const u = new URL(r.url()); if (u.pathname.endsWith('/companies/pesquisa')) kms.push(u.searchParams.get('km')); });
+  await p.goto(a.web); await verEmpresas(p);
+  await p.locator('#searchPane.vista-lista .hxc').first().waitFor();
+  const ponto = async k => { const r = await p.locator('#ccRaioBarra').boundingBox(); return [r.x + 14 + (r.width - 28) * k / 14, r.y + r.height / 2]; };
+  const arrasta = async (de, ate) => { await p.mouse.move(...await ponto(de)); await p.mouse.down(); await p.mouse.move(...await ponto(ate), { steps: 6 }); };
+  const estado = () => p.evaluate(() => [ccRaioVal.textContent, ccMenu_.hidden, +colSub.textContent.replace(/\D/g, '')]);
+  await p.evaluate(() => { window.ccMenu_ = document.getElementById('ccMenu'); });
+  // sem sítio: ao largar, pergunta-se de onde; a distância conta assim que se diz a terra
+  const todas = (await estado())[2];
+  await arrasta(14, 4); assert.deepEqual((await estado()).slice(0, 2), ['25 km', true], 'a pergunta só aparece ao largar');
+  await p.mouse.up();
+  await p.locator('#ccMenu [data-v="terra"]').waitFor();
+  assert.match(await p.textContent('#ccMenu p'), /25 km.*onde/);
+  await p.click('#ccMenu [data-v="terra"]');
+  await p.keyboard.type('Porto'); await p.keyboard.press('Enter');
+  await ate(async () => kms.includes('25') && (await estado())[0] === '25 km' && (await estado())[2] < todas, 'a distância contar a partir do Porto');
+  // com sítio: as empresas mudam enquanto se arrasta, sem cartões vazios; e o "voltar" desfaz o arrasto de uma vez
+  await p.waitForFunction(() => !/a-(trocar|pesquisar)/.test(searchPane.className));
+  const antes = (await estado())[2], passos = await p.evaluate(() => { window.vazia = 0; new MutationObserver(() => { if (searchPane.classList.contains('a-trocar')) vazia++; }).observe(searchPane, { attributes: true, attributeFilter: ['class'] }); return history.length; });
+  await arrasta(4, 0);
+  await ate(async () => kms.includes('5'), 'o pedido sair antes de largar');
+  await p.mouse.move(...await ponto(11), { steps: 6 });
+  await p.waitForFunction(n => ccRaioVal.textContent === '150 km' && +colSub.textContent.replace(/\D/g, '') > n, antes);   // ainda sem largar
+  await p.mouse.up(); await p.waitForFunction(() => !/a-pesquisar/.test(searchPane.className));
+  assert.deepEqual(await p.evaluate(n => [vazia, history.length - n], passos), [0, 1]);
+  await p.goBack();
+  await ate(async () => (await estado())[0] === '25 km' && (await estado())[2] === antes, 'o "voltar" repor a distância de antes');
+}, { largura: 1440, onde: PAIS }));
+
+// Pedido do dono (2027-01-02): o texto e os botões dos filtros, maiores; crescem com a janela
+test('3w. no computador: nos filtros a letra e os botões são grandes, e crescem com a janela', async () => {
+  const mede = async (largura, mapa) => { let m; await visita(async p => {
+    await p.setViewportSize({ width: largura, height: largura / 2 }); await p.goto(a.web); await p.locator('#sectorFilters .ar-serv').first().waitFor();
+    if (mapa) await abreMapa(p);
+    m = await p.evaluate(() => {
+      const um = s => { const e = [...document.querySelectorAll(s)].find(e => e.offsetWidth); return [Math.round(parseFloat(getComputedStyle(e).fontSize)), e.offsetHeight]; };
+      const cortado = [...document.querySelectorAll('#searchPane :is(.fi-op,.ar-area,.ar-serv,.fi-ver,.fi-campo)')].filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim().slice(0, 30));
+      return { op: um('.fi-op'), serv: um('.ar-serv'), ver: um('#fiVer'), campo: um('#fiOque')[0], area: um('.ar-area')[0], cortado };
+    });
+  }, { largura, onde: PAIS }); return m; };
+  for (const mapa of [false, true]) {
+    const a1 = await mede(1440, mapa), a2 = await mede(2560, mapa), e = JSON.stringify([mapa, a1, a2]);
+    assert.ok(a1.op[0] >= 20 && a1.op[1] >= 66 && a1.serv[0] >= 20 && a1.serv[1] >= 52 && a1.ver[0] >= 23 && a1.ver[1] >= 56 && a1.campo >= 22 && a1.area >= 19, e);
+    assert.ok(a2.op[0] > a1.op[0] && a2.serv[0] > a1.serv[0] && a2.ver[1] > a1.ver[1], e);
+    assert.deepEqual([a1.cortado, a2.cortado], [[], []]);
+  }
+});
 
 test('3f. no computador: enquanto uma pesquisa nova não chega, não ficam à vista os números da anterior', () => visita(async (p, c) => {
   const estado = () => p.evaluate(() => [searchPane.classList.contains('a-trocar'), colSub.textContent]);
@@ -363,8 +417,9 @@ test('3g. no computador: filtros numa fila, nomes curtos nos pins e o mapa abre 
   await p.waitForFunction(() => document.querySelector('#ccChipServ span').textContent === 'Pintores');
   await p.waitForFunction(() => _verLista && _ccLugar && _ccLugar.nome === 'Porto' && !/a-(trocar|pesquisar)/.test(searchPane.className));
   const fila = await filtros();   // desligado, lê-se o nome do filtro
-  assert.deepEqual(fila.map(x => x[0]), ['Pintores', 'Distância', 'Telefone', 'Email', 'Site']);
+  assert.deepEqual(fila.map(x => x[0]), ['Pintores', 'Telefone', 'Email', 'Site']);
   assert.equal(new Set(fila.map(x => x[1])).size, 1);
+  assert.ok(await p.evaluate(() => Math.abs(document.getElementById('ccRaio').offsetTop - document.getElementById('ccChipServ').offsetTop) < 4 && ccRaioBarra.offsetWidth > 120), 'a barra da distância fica na mesma fila');
   assert.deepEqual(await p.evaluate(() => ['Sanipintos Comércio e Montagem de Instalações Sanitárias LDA', 'Farcimar - Soluções em Pré-Fabricados de Betão, S.A.', 'Hexagen, SA', 'Scaledrop - Unipessoal, Lda.'].map(name => _hxNomeCurto({ name, country: 'pt' }))),
     ['Sanipintos Comércio…', 'Farcimar', 'Hexagen', 'Scaledrop']);
   const voos = await p.evaluate(async () => {
@@ -981,6 +1036,35 @@ test('8f. ao sair das nuvens vê-se o terreno, e a casa constrói-se nele', { ti
   const chega = await terreno('globo', 'casa'), obra = await terreno('ver', 7), fim = await terreno('ver', 24);
   assert.ok(chega > 0.6, 'à saída das nuvens: ' + chega); assert.ok(obra > 0.5, 'durante a obra: ' + obra); assert.ok(fim > 0.5, 'no exterior: ' + fim);
 }));
+
+// Pedido do dono (2027-01-02): com o rato, ver a casa de vários ângulos
+test('8g. na intro anda-se à volta da casa com o rato ou o teclado, e "Repor a vista" volta ao guião', { timeout: 90000 }, () => visita(async p => {
+  await abreIntro(p); p.setDefaultTimeout(30000);
+  const vista = () => p.evaluate(() => { const e = hxIntro.agora.estado; return { az: e.olhar[0], el: e.olhar[1], zoom: 1 + e.mao.f * (e.mao.zoom - 1), f: e.mao.f, tempo: e.tempo, dica: !document.querySelector('.intro-roda').hidden, repor: !document.querySelector('.intro-repor').hidden }; });
+  // no globo ainda não há casa: arrastar não faz nada
+  await p.evaluate(() => hxIntro.agora.globo(1));
+  await p.mouse.move(900, 400); await p.mouse.down(); await p.mouse.move(700, 400, { steps: 3 }); await p.mouse.up();
+  assert.equal((await vista()).f, 0);
+  await p.evaluate(() => hxIntro.agora.ver(8));
+  await ate(async () => (await vista()).dica, 'a dica aparecer'); const a0 = await vista(); assert.equal(a0.repor, false);
+  // arrastar: um lado e por cima
+  await p.mouse.move(900, 400); await p.mouse.down(); await p.mouse.move(500, 500, { steps: 8 }); await p.mouse.up();
+  await ate(async () => { const v = await vista(); return v.az - a0.az > 90 && v.el - a0.el > 12; }, 'a casa rodar');
+  const a1 = await vista(); assert.deepEqual([a1.dica, a1.repor, a1.f], [false, true, 1]);
+  assert.equal(await p.evaluate(() => document.querySelector('.intro-linhas').style.visibility), 'hidden', 'do outro lado da casa o traço não aponta para uma parede');
+  // a roda aproxima, e afasta
+  await p.mouse.wheel(0, -400); await ate(async () => (await vista()).zoom < 0.9, 'a roda aproximar');
+  await p.mouse.wheel(0, 900); await p.mouse.wheel(0, 900); await ate(async () => (await vista()).zoom > 1.25, 'a roda afastar');
+  // o teclado faz o mesmo
+  const a2 = await vista(); await p.keyboard.press('ArrowLeft'); await p.keyboard.press('+');
+  await ate(async () => { const v = await vista(); return v.az > a2.az + 10 && v.zoom < a2.zoom - 0.1; }, 'o teclado rodar e aproximar');
+  // a obra não para por se estar a ver de outro lado, e os botões continuam a servir
+  await p.click('.intro-pausa'); const t0 = (await vista()).tempo;
+  await ate(async () => (await vista()).tempo > t0 + 0.3, 'a obra continuar'); assert.equal((await vista()).f, 1);
+  await p.click('.intro-pausa');
+  await p.click('.intro-repor');
+  await ate(async () => { const v = await vista(); return v.f === 0 && !v.repor; }, 'a vista voltar ao guião');
+}, { largura: 1440, onde: PAIS }));
 
 // O dono viu a intro parar e recomeçar sozinha: a página recarregava-se por causa de uma versão que já tinha
 test('8b. uma versão nova do site não recomeça a página de quem a acabou de abrir, e espera pelo fim da intro', { timeout: 60000 }, () => visita(async p => {

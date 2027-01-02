@@ -985,7 +985,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
             diffuseColor.rgb = mix(c, c * .2 + vec3(.006, .017, .055), uTerra.y);
             campoA = 1. - smoothstep(mix(52., 150., uTerra.x), mix(108., 214., uTerra.x), length(m * vec2(.94, 1.)));`;
 
-  const comum = { uLuz: { value: 0 }, uRaioX: { value: 0 }, uTempo: { value: 0 }, uZona: { value: [0, 0, 0, 0] }, uCont: { value: null }, uTela: { value: [1, 1, 0] }, uTerra: { value: [0, 0, 0] }, uCampo: { value: null }, uLuzC: { value: 1 } };   // uZona: [atividade, força, a anterior, força]
+  const comum = { uLuz: { value: 0 }, uRaioX: { value: 0 }, uTempo: { value: 0 }, uZona: { value: [0, 0, 0, 0] }, uCont: { value: null }, uTela: { value: [1, 1, 0] }, uTerra: { value: [0, 0, 0] }, uCampo: { value: null }, uLuzC: { value: 1 }, uFrente: { value: [0, 1, 0] } };   // uZona: [atividade, força, a anterior, força]
   // `recorta`: aparece por grão e tem folhas soltas; só para pessoas, carro e folhagem,
   // porque um material com recortes obriga a pintar também o que está tapado.
   function veste(mat, opacidade, recorta, noCampo) {
@@ -993,11 +993,14 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       Object.assign(s.uniforms, comum);
       s.vertexShader = s.vertexShader
         .replace('#include <common>', `#include <common>
-          attribute vec4 aFixo; attribute float aFant;
+          attribute vec4 aFixo; attribute float aFant; uniform vec3 uFrente;
           varying vec3 vLoc, vMeia, vNl, vMun; varying vec4 vFixo; varying float vFant;`)
         .replace('#include <begin_vertex>', `#include <begin_vertex>
           vec3 esc = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
           vLoc = position * esc; vMeia = esc * .5; vNl = abs(normal); vFixo = aFixo; vFant = aFant;
+          // as árvores e as casas que ficariam entre a câmara e a casa encolhem até desaparecer
+          vec2 sitio = instanceMatrix[3].xz;
+          if (uFrente.z > 0. && (abs(sitio.x) > 13.2 || abs(sitio.y) > 9.2)) transformed *= 1. - uFrente.z * smoothstep(0., 3., dot(sitio, uFrente.xy)) * (1. - smoothstep(15., 19., abs(sitio.x * uFrente.y - sitio.y * uFrente.x)));
           vMun = (modelMatrix * instanceMatrix * vec4(position, 1.)).xyz;`);
       s.fragmentShader = s.fragmentShader
         .replace('#include <common>', `#include <common>
@@ -1420,21 +1423,31 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       comum.uTerra.value = [lim((desvio.longe - 1) / 1.1), desenho * 0.66, limpa]; comum.uLuzC.value = 1.5 - 0.75 * noite; folha.material.uniforms.uF.value = desenho; folha.visible = desenho > 0.01;
 
       // ── câmara: cabe na zona livre (fora do painel) e roda devagar no fim ──
-      const [az, el, lg, al, tx0, ty, tz] = vista(t), tx = medida.alto ? tx0 + 0.6 : tx0, A0 = (az + desvio.az) * Math.PI / 180, E0 = (el + desvio.el) * Math.PI / 180;
+      // Quem pega na casa com o rato (`mao`) manda na câmara; `f` é quanto manda: 1 enquanto a tem, e volta a 0 ao repor a vista
+      const [az, el, lg, al, tx0, ty0, tz0] = vista(t), tx = (medida.alto ? tx0 + 0.6 : tx0) + mao.f * mao.x, ty = ty0 + mao.f * mao.y, tz = tz0 + mao.f * mao.z;
+      const solta = 1 - mao.f, azD = az + desvio.az, elD = el + desvio.el; olhar[3] = azD; olhar[0] = azD * solta + mao.az * mao.f; olhar[1] = elD * solta + mao.el * mao.f;
+      const A0 = olhar[0] * Math.PI / 180, E0 = olhar[1] * Math.PI / 180;
+      comum.uFrente.value = [Math.sin(A0), Math.cos(A0), mao.f * (1 - entre(olhar[1], 34, 46))];
       const k = medida.h / (2 * Math.tan(cam.fov * Math.PI / 360)), L = medida.livre, aperto = medida.alto ? 0.95 : 1;   // ao alto, o terreno pode sair dos lados; a casa não
-      const d = Math.max(lg * aperto * k / L.w, al * k / L.h) * desvio.longe;   // `longe`: a descer do globo
+      const d = Math.max(lg * aperto * k / L.w, al * k / L.h) * desvio.longe * (1 + mao.f * (mao.zoom - 1));   // `longe`: a descer do globo
       alvo.set(tx, ty, tz); cam.position.set(tx + d * Math.sin(A0) * Math.cos(E0), ty + d * Math.sin(E0), tz + d * Math.cos(A0) * Math.cos(E0));
-      cam.near = Math.max(1, Math.min(d - 45, d * 0.42)); cam.far = d + 190;
+      cam.near = Math.max(1, mao.f ? d * 0.16 : Math.min(d - 45, d * 0.42)); cam.far = d + 190; olhar[2] = d;
       cam.setViewOffset(medida.w, medida.h, medida.w / 2 - (L.x + L.w / 2), medida.h / 2 - (L.y + L.h / 2), medida.w, medida.h);
       cam.lookAt(alvo); cam.updateMatrixWorld();
       return noite;
     }
+    const olhar = [0, 0, 1, 0], mao = { f: 0, az: 0, el: 0, zoom: 1, x: 0, y: 0, z: 0 };   // rotação, altura e distância da câmara, e a rotação que o guião pede; e o que a pessoa lhe fez
     const medida = { w: 1, h: 1, alto: false, livre: { x: 0, y: 0, w: 1, h: 1 } };
     let densidade = Math.min(window.devicePixelRatio || 1, semPlaca ? 0.8 : leve ? 1.6 : 2), cadaSombra = 1, nq = 0, cantos = semPlaca ? null : contacto(T, r, leve);
     const poeTamanho = () => { const { w, h } = medida, e = Math.min(densidade, leve ? 0.8 : 1); r.setPixelRatio(densidade); r.setSize(w, h, false); if (cantos) { cantos.mede(w * e, h * e); comum.uCont.value = cantos.tex; } comum.uTela.value = [1 / (w * densidade), 1 / (h * densidade), cantos ? 1 : 0]; };
     let globo = null;
     return {
-      estado,
+      estado, olhar, mao,
+      // quanto é que o ponteiro está para o lado e para cima do centro da vista, em metros, no plano da casa
+      aoPonteiro(px, py) {
+        const L = medida.livre, m = 2 * Math.tan(cam.fov * Math.PI / 360) * olhar[2] / medida.h, u = (px - L.x - L.w / 2) * m, v = (L.y + L.h / 2 - py) * m, A = olhar[0] * Math.PI / 180, E = olhar[1] * Math.PI / 180;
+        return [u * Math.cos(A) - v * Math.sin(E) * Math.sin(A), v * Math.cos(E), -u * Math.sin(A) - v * Math.sin(E) * Math.cos(A)];
+      },
       globo: {
         cria(imagens) { if (!globo) globo = criaGlobo(T, r, imagens); },
         desenha: (v, onde) => globo.desenha(v, onde, medida),
@@ -1525,6 +1538,9 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
   const PAUSA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
   const TOCA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.3-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg>';
 
+  const RODA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 7.5C15.6 4.2 14 2 12 2 9.2 2 7 6.5 7 12s2.2 10 5 10l1-.2M15.2 13.7l3.8 1.9-1.9 3.8M19 15.6c-1.8.9-4.3 1.4-7 1.4-5.5 0-10-2.2-10-5s4.5-5 10-5c4.8 0 8.9 1.7 9.8 4"/></svg>';
+  const REPOR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v5h5M4.6 10a8 8 0 1 1-.4 4.5"/></svg>';
+
   function abrir() {
     const T = window.THREE; raiz = document.getElementById('introCasa');
     if (!T || !raiz || raiz.querySelector('canvas')) return false;
@@ -1532,7 +1548,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     const el = (tag, classe, html) => { const e = document.createElement(tag); e.className = classe; if (html) e.innerHTML = html; return e; };
     // os ícones das atividades são os do site (SECTOR_ICONS, biblioteca lucide); se ela não chegou, fica só o nome
     const icone = (k) => { try { const n = SECTOR_ICONS[k].replace(/(^|-)([a-z0-9])/g, (_, a, b) => b.toUpperCase()), e = lucide.createElement(lucide[n] || lucide.icons[n]); e.setAttribute('aria-hidden', 'true'); e.classList.add('intro-ico'); return e; } catch (_) { return ''; } };
-    const canvas = el('canvas', 'intro-tela'), noite = el('div', 'intro-noite'), linhas = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), etiqueta = el('div', 'intro-etiqueta'), marco = el('div', 'intro-sitio', '<b></b><i></i>'), painel = el('div', 'intro-painel'), barra = el('div', 'intro-barra'), pausa = el('button', 'intro-pausa', PAUSA);
+    const canvas = el('canvas', 'intro-tela'), noite = el('div', 'intro-noite'), linhas = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), etiqueta = el('div', 'intro-etiqueta'), marco = el('div', 'intro-sitio', '<b></b><i></i>'), roda = el('div', 'intro-roda', RODA + '<span></span>'), repor = el('button', 'intro-repor', REPOR + '<span></span>'), painel = el('div', 'intro-painel'), barra = el('div', 'intro-barra'), pausa = el('button', 'intro-pausa', PAUSA);
     canvas.setAttribute('aria-hidden', 'true'); linhas.setAttribute('class', 'intro-linhas'); linhas.setAttribute('aria-hidden', 'true'); linhas.innerHTML = '<path class="sombra" pathLength="1"/><path pathLength="1"/><g><circle r="13"/><circle r="6"/></g>'; etiqueta.setAttribute('aria-hidden', 'true'); pausa.type = 'button';
     barra.setAttribute('role', 'group');
     let cena;
@@ -1546,7 +1562,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       b.onclick = () => irFase(i); barra.append(b);
     });
     const enche = [...barra.querySelectorAll('i')];
-    raiz.prepend(noite, canvas, linhas, etiqueta, marco); raiz.append(painel, barra); saltar.before(pausa);
+    raiz.prepend(noite, canvas, linhas, etiqueta, marco); raiz.append(painel, repor, barra, roda); saltar.before(pausa); repor.type = 'button'; repor.hidden = roda.hidden = true;
 
     function poePainel(i) {
       if (i === faseVista) return; faseVista = i;
@@ -1589,6 +1605,8 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       }
       if (!p) return;
       const [px, b] = cena.projeta(p.ponto), a = lim(px, 16, raiz.clientWidth - 16), n = (v) => v.toFixed(1); let d;
+      // à mão, o ponto pode ficar fora do ecrã (de muito perto) ou atrás da casa (do outro lado): aí não há traço
+      const o = cena.olhar, lado = Math.abs(((o[0] - o[3]) % 360 + 540) % 360 - 180), fora = cena.mao.f > 0 && ((lado > 80 && o[1] < 65) || Math.abs(px - a) > 1 || b < 60 || b > raiz.clientHeight - 60); linhas.style.visibility = etiqueta.style.visibility = fora ? 'hidden' : '';
       if (alto) {
         const x = lim(a, 12 + larguraEt / 2, raiz.clientWidth - 12 - larguraEt / 2), y = Math.max(b - 54, 78 + alturaEt);
         etiqueta.style.translate = `${n(x - larguraEt / 2)}px ${n(y - alturaEt)}px`;
@@ -1603,7 +1621,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       const w = raiz.clientWidth, h = raiz.clientHeight, alto = w < h * 1.1; if (!w || !h) return;
       raiz.classList.toggle('ao-alto', alto);
       // os nomes das fases são grandes: se não couberem numa linha, passam a duas de quatro
-      barra.classList.remove('dupla'); barra.classList.toggle('dupla', barra.scrollWidth > barra.clientWidth + 1); painel.style.setProperty('--barra', barra.offsetHeight + 'px');
+      barra.classList.remove('dupla'); barra.classList.toggle('dupla', barra.scrollWidth > barra.clientWidth + 1); raiz.style.setProperty('--barra', barra.offsetHeight + 'px');
       const topo = alto ? 64 : 40, base = alto ? 296 : barra.offsetHeight + 40, lado = alto ? 0 : painel.offsetLeft + painel.offsetWidth + 10;
       cena.mede(w, h, alto, alto ? { x: 10, y: topo, w: w - 20, h: Math.max(150, h - topo - base) } : { x: lado, y: topo, w: w - lado - 30, h: h - topo - base });
       naEtiqueta = null;   // a lista mudou de sítio: o traço volta a medir-se
@@ -1653,6 +1671,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     }
     function desenhaInstante() {
       const fim = entre(tempo, em(FIM, 0.5), TOTAL);
+      aoDar();
       desvio.az += (ponteiro[0] * 5 + fim * 7 * Math.sin(seg * 0.22) - desvio.az) * 0.06; desvio.el += (ponteiro[1] * 2 - desvio.el) * 0.06;
       const vez = aVez(), ar = voo < VOO.fim;
       raiz.classList.toggle('no-globo', voo < VOO.casa - 0.2);
@@ -1670,9 +1689,50 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       poeTraco(vez.p);
       enche.forEach((e, i) => { e.style.transform = 'scaleX(' + lim((tempo - INI[i]) / INTRO_FASES[i].dur).toFixed(3) + ')'; });
     }
+    // ── Andar à volta da casa (pedido do dono, 2027-01-02): arrastar roda, a roda do rato aproxima do
+    // sítio onde está o ponteiro, as setas e o + e o − fazem o mesmo, e "Repor a vista" devolve a
+    // câmara ao guião. A obra não para. Funciona também com o dedo.
+    const quer = { az: 0, el: 0, zoom: 1, rato: [0, 0] }, mao = cena.mao; let pegou = null, larga = false, rodou = false;
+    const pega = () => {
+      if (mao.f < 1 || larga) { [mao.az, mao.el] = cena.olhar; if (!mao.f) { mao.zoom = quer.zoom = 1; mao.x = mao.y = mao.z = 0; } else { const f = mao.f; mao.zoom = 1 + f * (mao.zoom - 1); quer.zoom = mao.zoom; for (const k of 'xyz') mao[k] *= f; } quer.az = mao.az; quer.el = mao.el; }
+      mao.f = 1; larga = false; rodou = true;
+    };
+    const naObra = () => voo >= VOO.casa;
+    const gira = (x, y) => { quer.az -= x; quer.el = lim(quer.el + y, 7, 88.5); };
+    const aproxima = (k, px, py) => { quer.zoom = lim(quer.zoom * k, 0.3, 1.5); quer.rato = [px, py]; };
+    const solta = () => { if (!mao.f) return; larga = true; mao.az = quer.az = mao.az - 360 * Math.round((mao.az - cena.olhar[3]) / 360); };   // pelo lado mais curto
+    // um passo: a câmara vai atrás do que se pediu, com suavidade
+    function aoDar() {
+      if (mao.f && !larga) {
+        mao.az += (quer.az - mao.az) * 0.22; mao.el += (quer.el - mao.el) * 0.22;
+        const de = mao.zoom, para = Math.abs(quer.zoom - de) < 0.001 ? quer.zoom : de + (quer.zoom - de) * 0.16;
+        if (para < de) { const d = cena.aoPonteiro(...quer.rato), q = 1 - para / de; mao.x = lim(mao.x + d[0] * q, -12, 12); mao.y = lim(mao.y + d[1] * q, -3, 5); mao.z = lim(mao.z + d[2] * q, -8, 8); }
+        else if (para > de) { const q = de < 1 ? Math.max(0, (1 - para) / (1 - de)) : 0; for (const k of 'xyz') mao[k] *= q; }   // ao afastar, a casa volta ao meio
+        mao.zoom = para;
+      } else if (larga) { mao.f = mao.f < 0.004 ? 0 : mao.f * 0.88; if (!mao.f) larga = false; }
+      repor.hidden = !mao.f || larga; roda.hidden = rodou || !naObra() || faseVista < 1;
+    }
+    repor.onclick = () => { solta(); if (document.activeElement === repor) raiz.focus({ preventScroll: true }); };
+    const fora = (e) => e.target.closest('button, label, select');
+    const agarra = (e) => { if (e.button || fora(e) || !naObra() || pegou) return; pega(); pegou = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { raiz.setPointerCapture(e.pointerId); } catch (_) {} raiz.classList.add('a-rodar'); };
+    const arrasta = (e) => { if (!pegou || e.pointerId !== pegou.id) return; gira((e.clientX - pegou.x) * 0.28, (e.clientY - pegou.y) * 0.2); pegou.x = e.clientX; pegou.y = e.clientY; };
+    const deixa = (e) => { if (pegou && e.pointerId === pegou.id) { pegou = null; raiz.classList.remove('a-rodar'); } };
+    const rodinha = (e) => {
+      e.preventDefault(); if (!naObra()) return; pega();
+      const r = raiz.getBoundingClientRect(), z = r.width / raiz.clientWidth || 1;
+      aproxima(Math.exp(lim(e.deltaY * (e.deltaMode ? 30 : 1) * (e.ctrlKey ? 5 : 1), -160, 160) * 0.0016), (e.clientX - r.left) / z, (e.clientY - r.top) / z);
+    };
+    raiz.addEventListener('pointerdown', agarra); raiz.addEventListener('pointermove', arrasta); raiz.addEventListener('pointerup', deixa); raiz.addEventListener('pointercancel', deixa); raiz.addEventListener('wheel', rodinha, { passive: false });
+
     const mexe = (e) => { if (e.pointerType === 'mouse') ponteiro = [e.clientX / window.innerWidth * 2 - 1, e.clientY / window.innerHeight * 2 - 1]; };
     const tecla = (e) => {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); window._introSair(); return; }
+      const passo = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 8], ArrowDown: [0, -8], '+': 0.8, '=': 0.8, '-': 1.25 }[e.key];
+      if (passo && naObra() && !e.ctrlKey && !e.metaKey && e.target.tagName !== 'SELECT') {
+        e.preventDefault(); pega();
+        if (passo.length) gira(...passo); else { const r = raiz.getBoundingClientRect(), z = r.width / raiz.clientWidth || 1, q = cena.projeta([0, 2, 0]); aproxima(passo, q[0], q[1]); }
+        return;
+      }
       if (e.key !== 'Tab') return;
       const b = [...raiz.querySelectorAll('button, select')].filter(x => x.offsetParent !== null && getComputedStyle(x).visibility !== 'hidden'), i = b.indexOf(document.activeElement);
       if (i < 0 || (e.shiftKey ? i === 0 : i === b.length - 1)) { e.preventDefault(); b[e.shiftKey ? b.length - 1 : 0].focus(); }
@@ -1680,13 +1740,15 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     canvas.addEventListener('webglcontextlost', () => { if (vivo) window._introSair(); });
     window.addEventListener('pointermove', mexe); window.addEventListener('resize', mede); document.addEventListener('keydown', tecla, true);
     window.addEventListener('hx-intro-fim', () => {
+      raiz.removeEventListener('pointerdown', agarra); raiz.removeEventListener('pointermove', arrasta); raiz.removeEventListener('pointerup', deixa); raiz.removeEventListener('pointercancel', deixa); raiz.removeEventListener('wheel', rodinha);
       vigia.disconnect(); window.removeEventListener('pointermove', mexe); window.removeEventListener('resize', mede); document.removeEventListener('keydown', tecla, true);
       // espera pelo fim do esbatimento do ecrã (ver _introSair)
-      setTimeout(() => { vivo = false; cena.fecha(); [canvas, noite, linhas, etiqueta, marco, painel, barra, pausa].forEach(x => x.remove()); raiz.classList.remove('pronta', 'no-fim', 'no-globo'); window.hxIntro.agora = null; }, 420);
+      setTimeout(() => { vivo = false; cena.fecha(); [canvas, noite, linhas, etiqueta, marco, painel, barra, pausa, roda, repor].forEach(x => x.remove()); raiz.classList.remove('pronta', 'no-fim', 'no-globo', 'a-rodar'); window.hxIntro.agora = null; }, 420);
     }, { once: true });
 
     // Os textos todos, na língua do site. Mudá-la (no #introLingua) não recomeça a obra.
     function escreve() {
+      roda.lastChild.textContent = t('introRodar'); repor.lastChild.textContent = t('introRepor');
       saltar.textContent = t('introSaltar'); raiz.setAttribute('aria-label', t('introAria')); barra.setAttribute('aria-label', t('introFases')); mostraPausa();
       if (lingua) { lingua.value = currentLang; lingua.previousElementSibling.textContent = currentLang.toUpperCase(); }
       [...barra.children].forEach((b, i) => { const n = t(INTRO_FASES[i].nome); b.lastChild.textContent = n; b.setAttribute('aria-label', n); });
@@ -1699,7 +1761,9 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     window.hxIntro.agora = {
       ver(s, mais = 0) { rodando = false; salto = null; voo = VOO.fim; tempo = lim(s, 0, TOTAL); seg = s + mais; mostraPausa(); poePainel(faseDe(tempo)); desenhaInstante(); }, total: TOTAL, ini: INI,
       globo(v) { aoGlobo(v); rodando = false; salto = null; seg = Math.max(0, v - CEU); tempo = Math.max(0, v - VOO.casa) * INTRO_RITMO; mostraPausa(); poePainel(0); desenhaInstante(); return { ...alvo, nome: marco.firstChild.textContent }; }, voo: { ...VOO, ceu: CEU },
-      get estado() { return { voo, tempo, alvo }; },
+      // ver a casa de um ângulo exato (graus à volta, graus de altura, aproximação)
+      olha(az, el, zoom = 1) { pega(); Object.assign(mao, { az, el, zoom, x: 0, y: 0, z: 0 }); Object.assign(quer, { az, el, zoom }); desenhaInstante(); },
+      get estado() { return { voo, tempo, alvo, olhar: cena.olhar.slice(0, 2), mao: { ...mao } }; },
     };
     function comeca() {
       if (!vivo || !document.documentElement.classList.contains('hx-intro')) return;

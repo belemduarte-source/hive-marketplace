@@ -61,7 +61,7 @@
   <script>/* Telemóveis e tablets (até 1024px no arranque): sem mapa — pesquisa por filtros e lista por distância (pedido do dono, 2026-10-30). Decidido antes de pintar para o mapa nunca aparecer. */try{if(window.innerWidth<=1024)document.documentElement.classList.add('hx-sem-mapa')}catch(e){}</script>
   <script>/* Intro 3D (a casa a ser construída): decide-se antes de pintar, para o site não piscar por baixo. Sempre que uma pessoa abre a página inicial, mesmo que já cá tenha estado (pedido do dono, 2027-01-01): nunca em links diretos (qualquer parâmetro que não seja de campanha), a robôs e testes, com as animações reduzidas, em poupança de dados ou rede lenta. ?intro=1 mostra-a mesmo nesses casos. 'hivex_sem_intro' é posto pela app quando o site se recarrega sozinho (versão nova), para não a repetir. _introPedir descarrega os dois ficheiros e as imagens do globo (só aqui se escrevem os nomes); se as imagens não chegarem a tempo, começa logo na casa. _introSair fecha e avisa a app com 'hx-intro-fim' (detail = atividade escolhida). */(function(){
     var d=document.documentElement,pedido=null;
-    window._introPedir=function(){if(!window._introGlobo)window._introGlobo=matchMedia('(prefers-reduced-motion: reduce)').matches?[]:['terra','nuvens','iberia','ceu'].map(function(n,i){var m=new Image();m.fetchPriority='low';m.src='/globo/'+n+(i<3&&window.innerWidth>1024?'-g':'')+'.v1.webp';return m});return pedido||(pedido=Promise.all(['three-intro.v2.js','intro-casa.v12.js'].map(function(f){return new Promise(function(r,x){var s=document.createElement('script');s.src='/'+f;s.async=false;s.onload=r;s.onerror=x;document.head.appendChild(s)})})).catch(function(e){pedido=null;throw e}))};
+    window._introPedir=function(){if(!window._introGlobo)window._introGlobo=matchMedia('(prefers-reduced-motion: reduce)').matches?[]:['terra','nuvens','iberia','ceu'].map(function(n,i){var m=new Image();m.fetchPriority='low';m.src='/globo/'+n+(i<3&&window.innerWidth>1024?'-g':'')+'.v1.webp';return m});return pedido||(pedido=Promise.all(['three-intro.v2.js','intro-casa.v13.js'].map(function(f){return new Promise(function(r,x){var s=document.createElement('script');s.src='/'+f;s.async=false;s.onload=r;s.onerror=x;document.head.appendChild(s)})})).catch(function(e){pedido=null;throw e}))};
     window._introSair=function(k){if(!d.classList.contains('hx-intro'))return;var e=document.getElementById('introCasa');d.classList.remove('hx-intro');if(e){e.classList.add('a-sair');setTimeout(function(){e.classList.remove('a-sair')},400)}window.dispatchEvent(new CustomEvent('hx-intro-fim',{detail:k||''}))};
     try{
       var q=new URLSearchParams(location.search),c=navigator.connection||{};
@@ -199,7 +199,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v422.css"/>
+  <link rel="stylesheet" href="app.v423.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -767,17 +767,17 @@
       </div>
       <div class="col-l1">
         <div class="col-cab" id="colCab"><h2 id="colTitulo" data-i18n="colEmpresas">Empresas</h2><p id="colSub"></p></div>
+        <button type="button" class="cc-cel f-ord" id="ccChipOrdem" aria-haspopup="menu" aria-expanded="false" onclick="ccMenu('ordem')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg></i><small data-i18n="ordenar">Ordenar</small><span>Mais completas</span></button>
       </div>
       </div>
       <div class="cc-barra" id="ccChips" role="group" aria-label="Filtros" data-i18n-aria="filterTitle">
         <div class="cc-par"><button type="button" class="cc-cel f-serv" id="ccChipServ" aria-controls="sectorFilters" aria-expanded="false" onclick="ccChipServ(event)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></i><small data-i18n="ccServ">Serviço</small><span></span></button><button type="button" class="cc-x f-serv" onclick="pqTira('oque')" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-        <div class="cc-par"><button type="button" class="cc-cel f-raio" id="ccChipRaio" aria-haspopup="menu" aria-expanded="false" onclick="ccMenu('raio')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></i><small data-i18n="ccDistancia">Distância</small><span></span></button><button type="button" class="cc-x f-raio" onclick="ccTiraRaio()" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="cc-tipos" role="group" aria-label="Mostrar" data-i18n-aria="ccMostrar">
           <button type="button" class="cc-tipo f-cont" data-f="tel" data-i18n-aria="ccComTel" aria-pressed="false" onclick="ccFiltra('tel')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i18n="ccTel">Telefone</span></button>
           <button type="button" class="cc-tipo f-cont" data-f="email" data-i18n-aria="ccComEmail" aria-pressed="false" onclick="ccFiltra('email')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span data-i18n="ccEmail">Email</span></button>
           <button type="button" class="cc-tipo f-cont" data-f="site" data-i18n-aria="ccComSite" aria-pressed="false" onclick="ccFiltra('site')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span data-i18n="ccSite">Site</span></button>
         </div>
-        <button type="button" class="cc-cel f-ord" id="ccChipOrdem" aria-haspopup="menu" aria-expanded="false" onclick="ccMenu('ordem')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg></i><small data-i18n="ordenar">Ordenar</small><span>Mais completas</span></button>
+        <div class="cc-raio f-raio" id="ccRaio"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></i><label for="ccRaioBarra" data-i18n="ccDistancia">Distância</label><input type="range" id="ccRaioBarra" min="0" max="14" step="1" value="14"/><output id="ccRaioVal" for="ccRaioBarra"></output><button type="button" class="cc-x f-raio" onclick="ccTiraRaio()" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       </div>
       <div class="cc-menu" id="ccMenu" role="menu" hidden></div>
     </div>
@@ -1934,7 +1934,7 @@
 <!-- defer preserva a ordem (lucide → app) mas deixa o HTML pintar sem esperar
      pela execução dos scripts. -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v422.js"></script>
+<script defer src="app.v423.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->

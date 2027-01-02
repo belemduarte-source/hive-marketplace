@@ -864,7 +864,7 @@ const translations = {
     helpMissionTitle:'Missão', helpMissionDesc:'Simplificar e democratizar o acesso a serviços profissionais de qualidade, criando um ecossistema transparente onde empresas e profissionais podem crescer juntos, sem intermediários desnecessários.',
     helpVisionTitle:'Visão', helpVisionDesc:'Ser a plataforma de referência em Portugal para ligar empresas e profissionais, promovendo crescimento económico e criando oportunidades para todos.',
     navLogin:'Entrar / Registar', navHelp:'Ajuda',
-    introAqui:'A sua localização', introProjeto:'Projeto', introFundacoes:'Fundações', introEstrutura:'Estrutura', introCobertura:'Cobertura', introInstalacoes:'Instalações', introJanelas:'Janelas', introAcabamentos:'Acabamentos', introExterior:'Exterior', introFim:'Da planta às chaves', introSub:'Encontre na Hivex quem faz cada parte da sua obra.', introCta:'Encontrar profissionais', introSaltar:'Saltar', introPausa:'Parar a animação', introContinuar:'Continuar a animação', introFases:'Fases da obra', introAria:'A casa a ser construída', introRever:'Ver a casa a ser construída',
+    introAqui:'A sua localização', introRodar:'Arraste para ver a casa de todos os lados', introRepor:'Repor a vista', ccRaioOnde:'Até {x}, a partir de onde?', ccRaioTerra:'Escrever a localidade', introProjeto:'Projeto', introFundacoes:'Fundações', introEstrutura:'Estrutura', introCobertura:'Cobertura', introInstalacoes:'Instalações', introJanelas:'Janelas', introAcabamentos:'Acabamentos', introExterior:'Exterior', introFim:'Da planta às chaves', introSub:'Encontre na Hivex quem faz cada parte da sua obra.', introCta:'Encontrar profissionais', introSaltar:'Saltar', introPausa:'Parar a animação', introContinuar:'Continuar a animação', introFases:'Fases da obra', introAria:'A casa a ser construída', introRever:'Ver a casa a ser construída',
     welcomeExplore:'Explorar o mapa', authOneDoorSub:"Entre ou crie conta em segundos — sem palavras-passe.", authSendCode:"Receber código por email", authSendNote:"Enviamos um código de 6 dígitos. Se ainda não tem conta, é criada na hora.", authUsePassword:"Prefiro entrar com palavra-passe", authUseCode:"Entrar com código por email", authCodeSentTo:"Enviámos um código de 6 dígitos para", authNoCode:"Não recebeu? Veja o spam ou", authResend:"reenviar", authChangeEmail:"mudar email", authNameAsk:"Conta criada! Como gostaria de ser tratado?", authContinue:"Continuar", authOwnerHint:"Tem uma empresa?", authOwnerCta:"Registe-a ou reclame a sua ficha →", authEmailInvalid:"Indique um email válido.", authCodeResent:"Enviámos um novo código.", claimTargetLbl:"Enviaremos o código para", claimGuestNote:"Não precisa de criar conta: ao confirmar o código, entra na Hivex com este email e a ficha fica sua.", claimNoEmailMsg:"Esta ficha não tem email público. Escreva-nos para geral.hivex@gmail.com e tratamos do pedido.", claimNoAccess:"Não tem acesso a este email? Escreva-nos para <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"A sua empresa na Hivex", cfIntro:"Muitas empresas já estão no mapa. Procure a sua — se já existir, basta reclamá-la, sem preencher nada.", cfPh:"Nome ou NIF da empresa", cfNotFound:"Não encontro a minha empresa — registar nova →", cfNoResults:"Nenhuma empresa encontrada com esse nome.", cfClaimBtn:"É a minha — reclamar", cfAlreadyOwned:"Já tem gestor", cfEdit:"Editar a minha ficha", regDupClaim:"Esta empresa já está na Hivex — reclame a ficha existente.", welcomeOwnerCta:"Apareça no mapa — registe ou reclame a sua ficha →", listShowMore:'Mostrar mais empresas', listShownOf:'{a} de {b}', aboutTitle:'Sobre', aboutAutoNote:'Resumo automático, com base nos dados públicos da empresa.', claimIncomplete:'Esta ficha está incompleta. É a sua empresa? Reclame-a e acrescente descrição, logótipo e fotos.', contactReviewNote:'Cerca de uma semana depois, poderemos enviar-lhe um único email a pedir que avalie esta empresa.', reviewLoginNeeded:'Inicie sessão para escrever uma avaliação.', welcomeTrustEu:"Pedir orçamentos é grátis",
     themeToDark:'Escuro', themeToLight:'Claro', themeModeDark:'Modo escuro', themeModeLight:'Modo claro',
     navFavourites:'Favoritos', navFaq:'FAQ', navPrivacy:'Privacidade', avatarLogout:'Terminar Sessão', avatarFaqHelp:'FAQ & Ajuda',
@@ -1909,7 +1909,7 @@ const translations = {
     helpMissionTitle:'Mission', helpMissionDesc:'To simplify and democratise access to quality professional services, creating a transparent ecosystem where companies and professionals can grow together, without unnecessary intermediaries.',
     helpVisionTitle:'Vision', helpVisionDesc:'To be the reference platform in Portugal for connecting companies and professionals, promoting economic growth and creating opportunities for all.',
     navLogin:'Login / Sign up', navHelp:'Help',
-    introAqui:'Your location', introProjeto:'Design', introFundacoes:'Foundations', introEstrutura:'Structure', introCobertura:'Roof', introInstalacoes:'Installations', introJanelas:'Windows', introAcabamentos:'Finishes', introExterior:'Outdoors', introFim:'From the plans to the keys', introSub:'Find the right people on Hivex for every part of your build.', introCta:'Find professionals', introSaltar:'Skip', introPausa:'Pause the animation', introContinuar:'Resume the animation', introFases:'Building stages', introAria:'A house being built', introRever:'Watch the house being built',
+    introAqui:'Your location', introRodar:'Drag to look around the house', introRepor:'Reset the view', ccRaioOnde:'Within {x} of where?', ccRaioTerra:'Type a town', introProjeto:'Design', introFundacoes:'Foundations', introEstrutura:'Structure', introCobertura:'Roof', introInstalacoes:'Installations', introJanelas:'Windows', introAcabamentos:'Finishes', introExterior:'Outdoors', introFim:'From the plans to the keys', introSub:'Find the right people on Hivex for every part of your build.', introCta:'Find professionals', introSaltar:'Skip', introPausa:'Pause the animation', introContinuar:'Resume the animation', introFases:'Building stages', introAria:'A house being built', introRever:'Watch the house being built',
     welcomeExplore:'Explore the map', authOneDoorSub:"Sign in or create an account in seconds — no passwords.", authSendCode:"Email me a code", authSendNote:"We'll send a 6-digit code. If you don't have an account yet, it's created on the spot.", authUsePassword:"I'd rather sign in with a password", authUseCode:"Sign in with an email code", authCodeSentTo:"We sent a 6-digit code to", authNoCode:"Didn't get it? Check spam or", authResend:"resend", authChangeEmail:"change email", authNameAsk:"Account created! What should we call you?", authContinue:"Continue", authOwnerHint:"Own a business?", authOwnerCta:"Register it or claim your listing →", authEmailInvalid:"Enter a valid email.", authCodeResent:"We sent you a new code.", claimTargetLbl:"We'll send the code to", claimGuestNote:"No account needed: once you confirm the code, you're signed in to Hivex with this email and the listing is yours.", claimNoEmailMsg:"This listing has no public email. Write to geral.hivex@gmail.com and we will handle it.", claimNoAccess:"No access to this email? Write to <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Your business on Hivex", cfIntro:"Many businesses are already on the map. Search for yours — if it's there, just claim it, no forms.", cfPh:"Business name or tax ID (NIF)", cfNotFound:"I can't find my business — register a new one →", cfNoResults:"No business found with that name.", cfClaimBtn:"It's mine — claim it", cfAlreadyOwned:"Already managed", cfEdit:"Edit my listing", regDupClaim:"This business is already on Hivex — claim the existing listing.", welcomeOwnerCta:"Get on the map — register or claim your listing →", listShowMore:'Show more companies', listShownOf:'{a} of {b}', aboutTitle:'About', aboutAutoNote:"Automatic summary based on the company's public data.", claimIncomplete:'This listing is incomplete. Is it your business? Claim it and add a description, logo and photos.', contactReviewNote:'About a week later, we may send you a single email asking you to review this company.', reviewLoginNeeded:'Log in to write a review.', welcomeTrustEu:"Requesting quotes is free",
     themeToDark:'Dark', themeToLight:'Light', themeModeDark:'Dark mode', themeModeLight:'Light mode',
     navFavourites:'Favourites', navFaq:'FAQ', navPrivacy:'Privacy', avatarLogout:'Sign out', avatarFaqHelp:'FAQ & Help',
@@ -2946,7 +2946,7 @@ const translations = {
     helpMissionTitle:'Mission', helpMissionDesc:"Simplifier et démocratiser l'accès à des services professionnels de qualité, en créant un écosystème transparent où entreprises et professionnels peuvent grandir ensemble, sans intermédiaires inutiles.",
     helpVisionTitle:'Vision', helpVisionDesc:'Être la plateforme de référence au Portugal pour connecter entreprises et professionnels, en favorisant la croissance économique et en créant des opportunités pour tous.',
     navLogin:'Connexion / Inscription', navHelp:'Aide',
-    introAqui:'Votre position', introProjeto:'Projet', introFundacoes:'Fondations', introEstrutura:'Structure', introCobertura:'Toiture', introInstalacoes:'Installations', introJanelas:'Fenêtres', introAcabamentos:'Finitions', introExterior:'Extérieur', introFim:'Du plan à la remise des clés', introSub:'Trouvez sur Hivex les bons professionnels pour chaque étape de vos travaux.', introCta:'Trouver des professionnels', introSaltar:'Passer', introPausa:'Mettre l’animation en pause', introContinuar:'Reprendre l’animation', introFases:'Étapes du chantier', introAria:'Une maison en construction', introRever:'Voir la maison se construire',
+    introAqui:'Votre position', introRodar:'Faites glisser pour tourner autour de la maison', introRepor:'Rétablir la vue', ccRaioOnde:'Jusqu’à {x}, à partir d’où ?', ccRaioTerra:'Saisir une localité', introProjeto:'Projet', introFundacoes:'Fondations', introEstrutura:'Structure', introCobertura:'Toiture', introInstalacoes:'Installations', introJanelas:'Fenêtres', introAcabamentos:'Finitions', introExterior:'Extérieur', introFim:'Du plan à la remise des clés', introSub:'Trouvez sur Hivex les bons professionnels pour chaque étape de vos travaux.', introCta:'Trouver des professionnels', introSaltar:'Passer', introPausa:'Mettre l’animation en pause', introContinuar:'Reprendre l’animation', introFases:'Étapes du chantier', introAria:'Une maison en construction', introRever:'Voir la maison se construire',
     welcomeExplore:'Explorer la carte', authOneDoorSub:"Connectez-vous ou créez un compte en quelques secondes — sans mot de passe.", authSendCode:"Recevoir un code par e-mail", authSendNote:"Nous envoyons un code à 6 chiffres. Si vous n'avez pas encore de compte, il est créé aussitôt.", authUsePassword:"Je préfère me connecter avec un mot de passe", authUseCode:"Se connecter avec un code par e-mail", authCodeSentTo:"Nous avons envoyé un code à 6 chiffres à", authNoCode:"Rien reçu ? Vérifiez les spams ou", authResend:"renvoyer", authChangeEmail:"changer d'e-mail", authNameAsk:"Compte créé ! Comment souhaitez-vous être appelé ?", authContinue:"Continuer", authOwnerHint:"Vous avez une entreprise ?", authOwnerCta:"Inscrivez-la ou revendiquez votre fiche →", authEmailInvalid:"Indiquez un e-mail valide.", authCodeResent:"Nous vous avons envoyé un nouveau code.", claimTargetLbl:"Nous enverrons le code à", claimGuestNote:"Pas besoin de créer de compte : en confirmant le code, vous êtes connecté à Hivex avec cet e-mail et la fiche est à vous.", claimNoEmailMsg:"Cette fiche n'a pas d'e-mail public. Écrivez-nous à geral.hivex@gmail.com et nous nous en occupons.", claimNoAccess:"Pas d'accès à cet e-mail ? Écrivez-nous à <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Votre entreprise sur Hivex", cfIntro:"Beaucoup d'entreprises sont déjà sur la carte. Cherchez la vôtre — si elle existe, il suffit de la revendiquer.", cfPh:"Nom ou NIF de l'entreprise", cfNotFound:"Je ne trouve pas mon entreprise — en inscrire une nouvelle →", cfNoResults:"Aucune entreprise trouvée avec ce nom.", cfClaimBtn:"C'est la mienne — revendiquer", cfAlreadyOwned:"Déjà gérée", cfEdit:"Modifier ma fiche", regDupClaim:"Cette entreprise est déjà sur Hivex — revendiquez la fiche existante.", welcomeOwnerCta:"Apparaissez sur la carte — inscrivez ou revendiquez votre fiche →", listShowMore:"Afficher plus d'entreprises", listShownOf:'{a} sur {b}', aboutTitle:'À propos', aboutAutoNote:"Résumé automatique basé sur les données publiques de l'entreprise.", claimIncomplete:"Cette fiche est incomplète. C'est votre entreprise ? Revendiquez-la et ajoutez une description, un logo et des photos.", contactReviewNote:"Environ une semaine plus tard, nous pourrons vous envoyer un seul e-mail pour vous demander d'évaluer cette entreprise.", reviewLoginNeeded:'Connectez-vous pour écrire un avis.', welcomeTrustEu:"Demander un devis est gratuit",
     themeToDark:'Sombre', themeToLight:'Clair', themeModeDark:'Mode sombre', themeModeLight:'Mode clair',
     navFavourites:'Favoris', navFaq:'FAQ', navPrivacy:'Confidentialité', avatarLogout:'Se déconnecter', avatarFaqHelp:'FAQ & Aide',
@@ -3980,7 +3980,7 @@ const translations = {
     helpMissionTitle:'Misión', helpMissionDesc:'Simplificar y democratizar el acceso a servicios profesionales de calidad, creando un ecosistema transparente donde empresas y profesionales puedan crecer juntos.',
     helpVisionTitle:'Visión', helpVisionDesc:'Ser la plataforma de referencia en Portugal para conectar empresas y profesionales, fomentando el crecimiento económico y creando oportunidades para todos.',
     navLogin:'Entrar / Registrarse', navHelp:'Ayuda',
-    introAqui:'Su ubicación', introProjeto:'Proyecto', introFundacoes:'Cimientos', introEstrutura:'Estructura', introCobertura:'Cubierta', introInstalacoes:'Instalaciones', introJanelas:'Ventanas', introAcabamentos:'Acabados', introExterior:'Exterior', introFim:'Del plano a las llaves', introSub:'Encuentre en Hivex a quien hace cada parte de su obra.', introCta:'Encontrar profesionales', introSaltar:'Saltar', introPausa:'Pausar la animación', introContinuar:'Continuar la animación', introFases:'Fases de la obra', introAria:'La casa en construcción', introRever:'Ver cómo se construye la casa',
+    introAqui:'Su ubicación', introRodar:'Arrastre para ver la casa por todos los lados', introRepor:'Restablecer la vista', ccRaioOnde:'Hasta {x}, ¿desde dónde?', ccRaioTerra:'Escribir una localidad', introProjeto:'Proyecto', introFundacoes:'Cimientos', introEstrutura:'Estructura', introCobertura:'Cubierta', introInstalacoes:'Instalaciones', introJanelas:'Ventanas', introAcabamentos:'Acabados', introExterior:'Exterior', introFim:'Del plano a las llaves', introSub:'Encuentre en Hivex a quien hace cada parte de su obra.', introCta:'Encontrar profesionales', introSaltar:'Saltar', introPausa:'Pausar la animación', introContinuar:'Continuar la animación', introFases:'Fases de la obra', introAria:'La casa en construcción', introRever:'Ver cómo se construye la casa',
     welcomeExplore:'Explorar el mapa', authOneDoorSub:"Entre o cree una cuenta en segundos — sin contraseñas.", authSendCode:"Recibir código por email", authSendNote:"Enviamos un código de 6 dígitos. Si aún no tiene cuenta, se crea al momento.", authUsePassword:"Prefiero entrar con contraseña", authUseCode:"Entrar con código por email", authCodeSentTo:"Enviamos un código de 6 dígitos a", authNoCode:"¿No lo recibió? Mire el spam o", authResend:"reenviar", authChangeEmail:"cambiar email", authNameAsk:"¡Cuenta creada! ¿Cómo quiere que le llamemos?", authContinue:"Continuar", authOwnerHint:"¿Tiene una empresa?", authOwnerCta:"Regístrela o reclame su ficha →", authEmailInvalid:"Indique un email válido.", authCodeResent:"Le enviamos un código nuevo.", claimTargetLbl:"Enviaremos el código a", claimGuestNote:"No necesita crear cuenta: al confirmar el código, entra en Hivex con este email y la ficha es suya.", claimNoEmailMsg:"Esta ficha no tiene email público. Escríbanos a geral.hivex@gmail.com y lo gestionamos.", claimNoAccess:"¿No tiene acceso a este email? Escríbanos a <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Su empresa en Hivex", cfIntro:"Muchas empresas ya están en el mapa. Busque la suya — si existe, basta con reclamarla.", cfPh:"Nombre o NIF de la empresa", cfNotFound:"No encuentro mi empresa — registrar una nueva →", cfNoResults:"No se encontró ninguna empresa con ese nombre.", cfClaimBtn:"Es la mía — reclamar", cfAlreadyOwned:"Ya tiene gestor", cfEdit:"Editar mi ficha", regDupClaim:"Esta empresa ya está en Hivex — reclame la ficha existente.", welcomeOwnerCta:"Aparezca en el mapa — registre o reclame su ficha →", listShowMore:'Mostrar más empresas', listShownOf:'{a} de {b}', aboutTitle:'Acerca de', aboutAutoNote:'Resumen automático basado en los datos públicos de la empresa.', claimIncomplete:'Esta ficha está incompleta. ¿Es su empresa? Reclámela y añada descripción, logotipo y fotos.', contactReviewNote:'Aproximadamente una semana después, podremos enviarle un único correo para pedirle que valore esta empresa.', reviewLoginNeeded:'Inicie sesión para escribir una reseña.', welcomeTrustEu:"Pedir presupuestos es gratis",
     themeToDark:'Oscuro', themeToLight:'Claro', themeModeDark:'Modo oscuro', themeModeLight:'Modo claro',
     navFavourites:'Favoritos', navFaq:'FAQ', navPrivacy:'Privacidad', avatarLogout:'Cerrar sesión', avatarFaqHelp:'FAQ y Ayuda',
@@ -5010,7 +5010,7 @@ const translations = {
     helpMissionTitle:'Mission', helpMissionDesc:'Den Zugang zu hochwertigen Fachleistungen vereinfachen und demokratisieren – ein transparentes Ökosystem schaffen, in dem Unternehmen und Fachleute gemeinsam wachsen können, ohne unnötige Zwischenhändler.',
     helpVisionTitle:'Vision', helpVisionDesc:'Die führende Plattform in Portugal zur Vernetzung von Unternehmen und Fachleuten werden, Wirtschaftswachstum fördern und Chancen für alle schaffen.',
     navLogin:'Anmelden / Registrieren', navHelp:'Hilfe',
-    introAqui:'Ihr Standort', introProjeto:'Planung', introFundacoes:'Fundament', introEstrutura:'Rohbau', introCobertura:'Dach', introInstalacoes:'Haustechnik', introJanelas:'Fenster', introAcabamentos:'Ausbau', introExterior:'Außenanlagen', introFim:'Vom Plan bis zum Schlüssel', introSub:'Finden Sie auf Hivex die richtigen Fachleute für jeden Teil Ihres Bauprojekts.', introCta:'Fachleute finden', introSaltar:'Überspringen', introPausa:'Animation anhalten', introContinuar:'Animation fortsetzen', introFases:'Bauphasen', introAria:'Ein Haus entsteht', introRever:'Dem Haus beim Entstehen zusehen',
+    introAqui:'Ihr Standort', introRodar:'Ziehen, um das Haus von allen Seiten zu sehen', introRepor:'Ansicht zurücksetzen', ccRaioOnde:'Bis {x}: von wo aus?', ccRaioTerra:'Ort eingeben', introProjeto:'Planung', introFundacoes:'Fundament', introEstrutura:'Rohbau', introCobertura:'Dach', introInstalacoes:'Haustechnik', introJanelas:'Fenster', introAcabamentos:'Ausbau', introExterior:'Außenanlagen', introFim:'Vom Plan bis zum Schlüssel', introSub:'Finden Sie auf Hivex die richtigen Fachleute für jeden Teil Ihres Bauprojekts.', introCta:'Fachleute finden', introSaltar:'Überspringen', introPausa:'Animation anhalten', introContinuar:'Animation fortsetzen', introFases:'Bauphasen', introAria:'Ein Haus entsteht', introRever:'Dem Haus beim Entstehen zusehen',
     welcomeExplore:'Karte erkunden', authOneDoorSub:"In Sekunden anmelden oder registrieren — ohne Passwort.", authSendCode:"Code per E-Mail erhalten", authSendNote:"Wir senden einen 6-stelligen Code. Ohne Konto wird es sofort angelegt.", authUsePassword:"Lieber mit Passwort anmelden", authUseCode:"Mit E-Mail-Code anmelden", authCodeSentTo:"Wir haben einen 6-stelligen Code gesendet an", authNoCode:"Nichts erhalten? Spam prüfen oder", authResend:"erneut senden", authChangeEmail:"E-Mail ändern", authNameAsk:"Konto erstellt! Wie dürfen wir Sie nennen?", authContinue:"Weiter", authOwnerHint:"Haben Sie ein Unternehmen?", authOwnerCta:"Registrieren oder Eintrag übernehmen →", authEmailInvalid:"Bitte eine gültige E-Mail angeben.", authCodeResent:"Wir haben Ihnen einen neuen Code gesendet.", claimTargetLbl:"Wir senden den Code an", claimGuestNote:"Kein Konto nötig: Nach Bestätigung des Codes sind Sie mit dieser E-Mail bei Hivex angemeldet und der Eintrag gehört Ihnen.", claimNoEmailMsg:"Dieser Eintrag hat keine öffentliche E-Mail. Schreiben Sie an geral.hivex@gmail.com, wir kümmern uns darum.", claimNoAccess:"Kein Zugriff auf diese E-Mail? Schreiben Sie an <a href=\"mailto:geral.hivex@gmail.com\">geral.hivex@gmail.com</a>.", cfTitle:"Ihr Unternehmen auf Hivex", cfIntro:"Viele Unternehmen sind bereits auf der Karte. Suchen Sie Ihres — wenn es existiert, einfach übernehmen.", cfPh:"Firmenname oder Steuernummer (NIF)", cfNotFound:"Ich finde mein Unternehmen nicht — neu registrieren →", cfNoResults:"Kein Unternehmen mit diesem Namen gefunden.", cfClaimBtn:"Das ist meins — übernehmen", cfAlreadyOwned:"Bereits verwaltet", cfEdit:"Meinen Eintrag bearbeiten", regDupClaim:"Dieses Unternehmen ist bereits auf Hivex — übernehmen Sie den bestehenden Eintrag.", welcomeOwnerCta:"Auf die Karte kommen — Eintrag registrieren oder übernehmen →", listShowMore:'Mehr Unternehmen anzeigen', listShownOf:'{a} von {b}', aboutTitle:'Über uns', aboutAutoNote:'Automatische Zusammenfassung auf Basis öffentlicher Unternehmensdaten.', claimIncomplete:'Dieser Eintrag ist unvollständig. Ist das Ihr Unternehmen? Beanspruchen Sie ihn und ergänzen Sie Beschreibung, Logo und Fotos.', contactReviewNote:'Etwa eine Woche später senden wir Ihnen eventuell eine einzige E-Mail mit der Bitte, dieses Unternehmen zu bewerten.', reviewLoginNeeded:'Melden Sie sich an, um eine Bewertung zu schreiben.', welcomeTrustEu:"Angebote anfragen ist kostenlos",
     themeToDark:'Dunkel', themeToLight:'Hell', themeModeDark:'Dunkelmodus', themeModeLight:'Heller Modus',
     navFavourites:'Favoriten', navFaq:'FAQ', navPrivacy:'Datenschutz', avatarLogout:'Abmelden', avatarFaqHelp:'FAQ & Hilfe',
@@ -5845,8 +5845,8 @@ function _pqHistoria() {
   if (location.pathname === '/marketplace') return;
   const f = _pqFoto(), antes = _pqHist, nova = antes && (antes.v || f.v) && !_pqRepoe && _pqChave(antes) !== _pqChave(f);
   // o serviço e a terra da mesma pesquisa chegam um a seguir ao outro: contam como uma
-  // e as atividades escolhidas de seguida no mesmo painel são uma só escolha
-  const junta = nova && antes.v === f.v && (Date.now() - _pqHistQ < 1000 || (_areaAberta && _pqHistLote));
+  // e as atividades escolhidas de seguida no mesmo painel são uma só escolha, tal como um arrasto da distância
+  const junta = nova && antes.v === f.v && (_raioVivo ? _raioVivo === 2 : Date.now() - _pqHistQ < 1000 || (_areaAberta && _pqHistLote));
   if (nova) _pqHistLote = !!_areaAberta;
   if (nova && !junta) _pqHistQ = Date.now();
   _pqHist = f;
@@ -6136,7 +6136,7 @@ function _nomeLarga() {
   if (tinha && !_semMapa() && !_temOnde()) { _pesqRepoeRaio(); _ondeRepoe(); }
 }
 // O campo "Onde?" de que se está a tratar: o dos filtros ou, nos resultados, o do cabeçalho
-function _ondeFoca() { document.getElementById(_verLista ? 'searchOnde' : 'fiOnde').focus(); }
+function _ondeFoca() { const i = document.getElementById(_verLista ? 'searchOnde' : 'fiOnde'); i.focus(); i.select(); }   // o que lá está (um país) troca-se ao escrever
 
 // ── Os filtros do 1.º passo (computador) ─────────────────────────────────────
 // O estado é o mesmo dos resultados: aqui só se pinta. As áreas são do renderSectorFilters.
@@ -8927,7 +8927,9 @@ function sliderToKm(sliderVal) {
   if (s >= 100) return 500;
   if (s <= 0) return 5;
   // Log scale anchored so the midpoint (50) is exactly 50 km: 5 * 100^(s/100).
-  return Math.round(5 * Math.pow(100, s / 100));
+  // Números redondos: 75 e 150 km, não 76 e 151
+  const km = 5 * Math.pow(100, s / 100), passo = km > 95 ? 10 : km > 62 ? 5 : 1;
+  return Math.round(km / passo) * passo;
 }
 
 function getRadiusKm() {
@@ -10234,7 +10236,7 @@ function _pesqRepoeRaio() {
 var _pesqRaioP = null;   // a decisão em curso
 function _pesqRaioDoLugar() { return _pesqRaioP = _pesqRaioDecide(); }
 async function _pesqRaioDecide() {
-  if (_semMapa() || getRadiusKm() < 99999) return;
+  if (_semMapa() || getRadiusKm() < 99999 || _raioQuer != null) return;
   const vez = _pesqVez, lugar = _ccLugar;
   if (!lugar || _keywordFilter) return;   // um nome procura-se em todo o país
   // quase sempre são os 25 km: pede-se logo isso, que é o que a seguir se vai mostrar
@@ -10462,12 +10464,19 @@ async function _runApplyFilters() {
   const vez = ++_resVez;
   _saida = null;
   if (!_semMapa()) {
+    // a distância que se pediu antes de dizer de onde
+    if (_raioQuer != null && _ccSabeOnde()) { const sv = _raioQuer; _raioQuer = _pesqRaioAntes = null; _pesqPoeRaio(sv); }
     _colVoltar = true;
     _ondeGuarda();
     document.getElementById('searchPane').classList.add('a-pesquisar');
     const pergunta = JSON.stringify([_verLista, _srvParams()]);
-    if (pergunta !== _colPergunta) { _colPergunta = pergunta; _vistaNova = _verLista && _pesqAtiva() && !(_pqRepoe && _pqRepoe.v); _colTrocar(true); }
+    if (pergunta !== _colPergunta) {
+      _colPergunta = pergunta;
+      // a arrastar a distância ficam os cartões, esbatidos, até chegarem os novos
+      if (_raioVivo) _vistaNova = false; else { _vistaNova = _verLista && _pesqAtiva() && !(_pqRepoe && _pqRepoe.v); _colTrocar(true); }
+    }
     _pqHistoria();
+    if (_raioVivo) _raioVivo = 2;
     try { _colTitulo(); } catch (_) {}
     if (_colEspera) _colAoTopo();
   }
@@ -10799,6 +10808,7 @@ function clearAllFilters(semAviso, comSitio) {
   _chk('ratingAny', true); _chk('sortAll', true);
   for (const k in _ccFiltros) _ccFiltros[k] = false;
   const _rs = document.getElementById('radiusSlider'); if (_rs) _rs.value = 100;   // "Todo o país"
+  _raioQuer = null;
   const _ir = document.getElementById('ignoreRadius');
   if (_ir && _ir.checked) { _ir.checked = false; toggleIgnoreRadius(); }
   updateRadius(100);
@@ -10834,8 +10844,6 @@ async function _vistaMuda(lista) {
   const mudou = _naLista() !== lista;
   if (lista) { try { _fichaSai(); } catch (_) {} }   // quem pede a lista quer vê-la, não a ficha
   sp.classList.toggle('vista-lista', lista);
-  // Ordenar: na Lista a seguir aos filtros; no Mapa a coluna é estreita e fica ao lado do título
-  document.querySelector(lista ? '#ccChips' : '#colCima .col-l1').appendChild(document.getElementById('ccChipOrdem'));
   if (!lista && !map) {
     try { _mapaCria(); } catch (e) { console.error('Map init failed:', e); map = null; _vistaMuda(true); return falhou(); }
   }
@@ -11699,7 +11707,8 @@ const _CC_ICOS = {
   gerida: '<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 11-5.7M15.5 19l2 2 4-4.5"/>',
 };
 var _ccMenuDe = '';   // 'raio' | 'ordem' | ''
-const _ccBotao = (k) => document.getElementById({ raio: 'ccChipRaio', ordem: 'ccChipOrdem' }[k]);
+var _raioVivo = 0, _raioQuer = null;   // a arrastar a distância (2 = já se pediu alguma coisa); a que espera pelo sítio
+const _ccBotao = (k) => document.getElementById({ raio: 'ccRaio', ordem: 'ccChipOrdem' }[k]);
 // [valor, texto, escolhido, desenho]
 function _ccOpcoes(k) {
   if (k === 'ordem') return Object.keys(_CC_ORDENS).filter(o => (o !== 'perto' || _ccSabeOnde()) && (o !== 'nota' || !document.documentElement.classList.contains('hx-no-reviews'))).map(o => [o, t(_CC_ORDENS[o]), o === _ccOrdem(), _CC_ICO(_CC_ICOS[o])]);
@@ -11710,8 +11719,9 @@ function _ccOpcoes(k) {
 }
 function _ccMenuPinta() {
   const m = document.getElementById('ccMenu'), k = _ccMenuDe;
-  m.className = 'cc-menu ' + (k === 'raio' ? 'raios f-raio' : 'f-ord');
-  m.innerHTML = _ccOpcoes(k).map(([v, txt, on, ico]) => '<button type="button" role="menuitemradio" aria-checked="' + !!on + '" data-v="' + v + '">' + ico + '<span>' + escHtml(txt) + '</span></button>').join('');
+  m.className = 'cc-menu ' + (k === 'raio' ? 'f-raio' : 'f-ord');
+  m.innerHTML = k === 'raio' ? '<p>' + escHtml(_tnFmt(t('ccRaioOnde'), { x: sliderToKm(_raioQuer) + ' km' })) + '</p>' + [['gps', t('smPerto'), _CC_ICO('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>')], ['terra', t('ccRaioTerra'), _CC_ICO('<path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>')]].map(([v, txt, ico]) => '<button type="button" role="menuitem" data-v="' + v + '">' + ico + '<span>' + escHtml(txt) + '</span></button>').join('')
+    : _ccOpcoes(k).map(([v, txt, on, ico]) => '<button type="button" role="menuitemradio" aria-checked="' + !!on + '" data-v="' + v + '">' + ico + '<span>' + escHtml(txt) + '</span></button>').join('');
 }
 // Por baixo do seu campo, sem sair do cabeçalho
 function _ccMenuPoe() {
@@ -11727,17 +11737,18 @@ function ccMenu(k) {
   if (_ccMenuDe === k) { _ccFechaMenu(true); return; }
   _ccFechaPops();
   _ccMenuDe = k;
-  m.setAttribute('aria-label', b.querySelector('small').textContent);
+  m.setAttribute('aria-label', b.querySelector('small, label').textContent);
   _ccMenuPinta();
   m.hidden = false;
   _ccMenuPoe();
   _ccChipsSync();
-  (m.querySelector('[aria-checked="true"]') || m.firstElementChild).focus({ preventScroll: true });
+  (m.querySelector('[aria-checked="true"]') || m.querySelector('button')).focus({ preventScroll: true });
 }
 function _ccFechaMenu(foco) {
   if (!_ccMenuDe) return;
-  const b = _ccBotao(_ccMenuDe);
+  const k = _ccMenuDe, b = k === 'raio' ? document.getElementById('ccRaioBarra') : _ccBotao(k);
   _ccMenuDe = '';
+  if (k === 'raio') _raioQuer = null;   // não se disse de onde
   document.getElementById('ccMenu').hidden = true;
   _ccChipsSync();
   if (foco && b) b.focus({ preventScroll: true });
@@ -11750,9 +11761,11 @@ function _ccFechaMenu(foco) {
   m.addEventListener('click', (e) => {
     const b = e.target.closest('button'), k = _ccMenuDe;
     if (!b || !k) return;
-    const v = b.dataset.v;
-    _ccFechaMenu(true);
-    if (k === 'ordem') ccOrdena(v); else _expandRadiusTo(Number(v));
+    const v = b.dataset.v, quer = _raioQuer;
+    _ccFechaMenu(k === 'ordem');
+    if (k === 'ordem') { ccOrdena(v); return; }
+    _raioQuer = quer; _ccRaioPinta();   // fica à espera do sítio
+    if (v === 'gps') pqPerto(); else _ondeFoca();
   });
   m.addEventListener('keydown', (e) => {
     const bs = [...m.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
@@ -11806,11 +11819,61 @@ function _ccAreaDe() {   // com atividades de várias áreas, a que tem mais
 // O × da distância
 function ccTiraRaio() {
   _ccFechaPops();
+  _raioQuer = null;
   _expandRadiusTo(100);
-  const b = document.getElementById('ccChipRaio');
-  if (b && !b.hidden) b.focus({ preventScroll: true });
+  document.getElementById('ccRaioBarra').focus({ preventScroll: true });
 }
 window.ccTiraRaio = ccTiraRaio;
+// ── A distância, em direto (pedido do dono, 02/01/2027) ──────────────────────
+// Uma barra junto dos resultados: enquanto se arrasta, o círculo do mapa, a contagem e as
+// empresas acompanham. Sem se saber de onde, ao largar pergunta-se; a distância fica
+// guardada (_raioQuer) e conta assim que houver sítio.
+const _RAIO_PASSOS = [0, 15, 24, 30, 35, 39, 45, 50, 54, 59, 65, 74, 80, 89, 100];   // 5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100, 150, 200, 300 km e qualquer
+let _raioTimer = null;
+function _ccRaioPinta() {
+  const r = document.getElementById('ccRaioBarra'), sl = document.getElementById('radiusSlider');
+  if (!r || !sl) return;
+  const sv = _raioQuer != null ? _raioQuer : parseInt(sl.value, 10), todo = sv >= 100, txt = todo ? t('ccQualquer') : sliderToKm(sv) + ' km';
+  const i = _RAIO_PASSOS.reduce((m, v, k) => Math.abs(v - sv) < Math.abs(_RAIO_PASSOS[m] - sv) ? k : m, 0);
+  if (Number(r.value) !== i) r.value = i;
+  r.style.setProperty('--p', i / (_RAIO_PASSOS.length - 1));
+  r.setAttribute('aria-valuetext', txt);
+  document.getElementById('ccRaioVal').textContent = txt;
+  const caixa = document.getElementById('ccRaio'), x = caixa.querySelector('.cc-x');
+  caixa.classList.toggle('cc-on', !todo);
+  x.hidden = todo; x.setAttribute('aria-label', _tnFmt(t('pqRetirar'), { x: txt }));
+}
+// No Mapa, a vista acompanha o círculo
+function _raioEnquadra() {
+  const km = getRadiusKm();
+  if (_naLista() || !map || km > 99998 || document.body.classList.contains('dp-aberto')) return;
+  const q = map.getSize(), meio = Math.min(q.x, q.y) / 2 - 40, [lat, lng] = _ccRef();
+  if (meio > 0) map.flyTo([lat, lng], Math.log2(156543.03 * Math.cos(lat * Math.PI / 180) * meio / (km * 1000)), { duration: .35 });
+}
+function _raioAgora(fim) {
+  clearTimeout(_raioTimer); _raioTimer = null;
+  _raioVivo = _raioVivo || 1;
+  _raioEnquadra();
+  applyFilters.now();
+  if (fim) _raioVivo = 0;
+}
+(function () {
+  const r = document.getElementById('ccRaioBarra');
+  if (!r) return;
+  r.addEventListener('input', () => {
+    const sv = _RAIO_PASSOS[r.value];
+    if (_ccMenuDe !== 'raio') _ccFechaPops();
+    if (!_ccSabeOnde()) { _raioQuer = sv < 100 ? sv : null; _ccRaioPinta(); return; }
+    _pesqRaioAntes = null;   // distância escolhida pela pessoa: a pesquisa já não a repõe
+    _pesqPoeRaio(sv);
+    if (!_raioTimer) _raioTimer = setTimeout(_raioAgora, 120);
+  });
+  r.addEventListener('change', () => {
+    if (_ccSabeOnde()) { _raioAgora(true); return; }
+    if (_raioQuer == null) { _ccFechaMenu(); return; }
+    if (_ccMenuDe === 'raio') _ccMenuPinta(); else ccMenu('raio');
+  });
+})();
 function _ccChipsSync() {
   const bar = document.getElementById('ccChips');
   if (!bar) return;
@@ -11827,9 +11890,7 @@ function _ccChipsSync() {
     if (x && x.classList.contains('cc-x')) { x.hidden = !on; x.setAttribute('aria-label', _tnFmt(t('pqRetirar'), { x: txt })); }
   };
   const sl = document.getElementById('radiusSlider'), todo = !sl || parseInt(sl.value, 10) >= 100;
-  cel('ccChipRaio', sliderToKm(sl ? sl.value : 50) + ' km', !todo, _ccMenuDe === 'raio');
-  // sem saber de onde, a distância não quer dizer nada
-  document.getElementById('ccChipRaio').hidden = todo && !_ccSabeOnde();
+  _ccRaioPinta();
   const q = activeSectors.size;
   cel('ccChipServ', q > 1 ? _tnFmt(t('ccServN'), { n: q })  : _pesqServicoTxt(), q, !!side && _servAberto());
   // o desenho da área escolhida (só uma); senão, a chave
