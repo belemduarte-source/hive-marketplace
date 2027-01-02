@@ -141,6 +141,30 @@ test('3r. no telemóvel: cada área ocupa a largura toda, e escolher a última m
   assert.ok(await aVista('#smAreas .ar-area:last-child'), 'ao voltar, a área de onde se saiu está à vista');
 }));
 
+// Contraste (1 a 21) entre a letra e o fundo, entre o cartão e a página, e dos contornos do que se carrega
+const contrastes = p => p.evaluate(() => {
+  const cor = s => { const m = s.match(/[\d.]+/g).map(Number); return m.length < 4 ? [...m, 1] : m; };
+  const fundo = e => { for (; e; e = e.parentElement) { const c = cor(getComputedStyle(e).backgroundColor); if (c[3] === 1) return c; } return [255, 255, 255]; };
+  const luz = c => c.slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+  const k = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const q = s => document.querySelector('#smResultados ' + s), letra = s => k(cor(getComputedStyle(q(s)).color), fundo(q(s))), linha = s => k(cor(getComputedStyle(q(s)).borderTopColor), fundo(q(s).parentElement));
+  return { nome: letra('.hxc-nome'), faz: letra('.hxc-serv'), terra: letra('.hxc-loc'), orcamento: letra('.cc-orc'), ordem: letra('.sm-res-n span'),
+    botao: k(fundo(q('.cc-orc')), fundo(q('.hxc'))), cartao: k(fundo(q('.hxc')), fundo(q('.hxc').parentElement)), contorno: linha('.hxc'), ligar: linha('.cc-ligar'), filtro: linha('.sm-filtros button.sm-chip') };
+});
+test('3s. no telemóvel: a lista lê-se bem, no tema claro e no escuro', () => visita(async p => {
+  await p.goto(a.web);
+  await p.waitForFunction(() => /\b2\b/.test(smVer.textContent));
+  await p.click('#smVer');
+  await p.locator('#smLista .cc-ligar').first().waitFor();
+  const minimo = { nome: 12, faz: 7, terra: 7, orcamento: 4.5, ordem: 7, botao: 2.5, cartao: 1.25, contorno: 1.9, ligar: 3, filtro: 3 };
+  for (const tema of ['claro', 'escuro']) {
+    if (tema === 'escuro') await p.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+    await p.waitForTimeout(300);   // as cores mudam com uma transição
+    const c = await contrastes(p);
+    for (const k in minimo) assert.ok(c[k] >= minimo[k], `tema ${tema}, ${k}: ${c[k].toFixed(2)} (mínimo ${minimo[k]})`);
+  }
+}, { onde: PORTO }));
+
 // O MapLibre vem da internet: um de faz de conta com o que o site lhe pede (os pins são mesmo os do site)
 const mapaFalso = p => p.evaluate(() => {
   const nada = { get: (o, k) => k in o ? o[k] : () => {} };
