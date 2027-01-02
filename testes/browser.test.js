@@ -89,6 +89,10 @@ test('3b. no telemóvel: área, serviço e, na lista, a distância', () => visit
   // sem sítio, a distância não quer dizer nada e não se mostra
   await p.click('#smXonde'); await p.click('.sm-titulo');
   await p.locator('#smDistancia').waitFor({ state: 'hidden' });
+  await p.waitForFunction(() => smVer.textContent === 'Ver 1 empresa');
+  await p.click('#smVer');
+  await p.locator('#smLista .hxc').waitFor();
+  assert.equal(await p.locator('#smLista .hxc-km').count(), 0, 'sem sítio não há km nos cartões');
 }, { onde: PORTO }));
 
 // No computador a lista segue o mapa, que nos testes não existe (sem internet): vê-se o que vai ao servidor
@@ -120,6 +124,71 @@ test('3c. no computador: os dois campos, as áreas e o × de cada um', () => vis
   assert.deepEqual(await campos(), ['', 'Lisboa', true]);   // o sítio já dito volta
   assert.deepEqual(await p.evaluate(() => [_keywordFilter, activeSectors.size]), ['', 0]);
 }, { largura: 1440 }));
+
+// O MapLibre vem da internet: um de faz de conta com o que o site lhe pede (os pins são mesmo os do site)
+const mapaFalso = p => p.evaluate(() => {
+  const nada = { get: (o, k) => k in o ? o[k] : () => {} };
+  class Marker {
+    constructor(o) { this.el = o.element; }
+    setLngLat() { return this; } setOffset() { return this; } getElement() { return this.el; } remove() { this.el.remove(); return this; }
+    addTo(m) { m.getContainer().appendChild(this.el); return this; }
+  }
+  class Mapa {
+    constructor(o) {
+      const el = document.getElementById(o.container), ev = {}, fonte = { dados: { features: [] }, setData(d) { this.dados = d; } };
+      const eu = new Proxy({
+        getContainer: () => el, getZoom: () => 10, isMoving: () => false, loaded: () => true, getStyle: () => ({ layers: [] }), getLayer: () => true, getSource: () => fonte,
+        on: (e, f) => { (ev[e] = ev[e] || []).push(f); }, project: () => ({ x: 200, y: 200 }), querySourceFeatures: () => fonte.dados.features,
+        getBounds: () => ({ getWest: () => -9, getEast: () => -8, getSouth: () => 41, getNorth: () => 41.5 }),
+        fitBounds: b => { window.enquadrou = (window.enquadrou || 0) + 1; }, dragRotate: new Proxy({}, nada), touchZoomRotate: new Proxy({}, nada), touchPitch: new Proxy({}, nada),
+      }, nada);
+      return eu;
+    }
+  }
+  window.maplibregl = { Map: Mapa, Marker, AttributionControl: class {}, NavigationControl: class {}, setRTLTextPlugin() {} };
+});
+test('3q. no telemóvel: o mapa é a pedido, e do pin vai-se ao cartão e à ficha', () => visita(async p => {
+  let pedidos = 0;
+  p.on('request', r => { if (/maplibre|openfreemap/.test(r.url())) pedidos++; });
+  const onde = () => p.evaluate(() => [_smTela, _smNoMapa, !!map, document.getElementById('smTroca').textContent]);
+  await p.goto(a.web);
+  await p.waitForFunction(() => /\b2\b/.test(smVer.textContent));
+  assert.equal(pedidos, 0, 'o mapa não vem com a página');
+  // sem ligação ao mapa: diz-se, e fica-se na lista
+  await p.click('#smVerMapa');
+  await ate(async () => JSON.stringify(await onde()) === JSON.stringify(['resultados', false, false, 'Mapa']), 'ficar na lista');
+  assert.ok(pedidos > 0); assert.match(await p.textContent('#toast'), /Mapa indisponível/);
+  assert.equal(await p.locator('#smLista .hxc').count(), 2);
+  await mapaFalso(p);
+  await p.click('#smTroca');
+  await p.waitForFunction(() => document.querySelectorAll('#smMapaTela .hx-mk').length === 2);
+  assert.deepEqual(await onde(), ['resultados', true, true, 'Lista']);
+  assert.equal(await p.textContent('#smPilL'), 'Porto · 2 empresas');
+  assert.equal(await p.locator('#smLista').isVisible(), false);
+  // o pin abre um cartão em baixo, e o cartão a ficha; voltar atrás deixa tudo como estava
+  await p.evaluate(() => markerMap[104]._m.getElement().click());
+  const cartao = p.locator('#smMapaBaixo .hxc');
+  assert.match(await cartao.textContent(), /Canalizações do Norte/);
+  assert.equal(await p.locator('#detailPanel.open').count(), 0);
+  await cartao.locator('.hxc-nome').click();
+  await p.locator('#detailPanel.open').getByText('Canalizações do Norte, Lda').first().waitFor();
+  await p.goBack();
+  await p.waitForFunction(() => !detailPanel.classList.contains('open'));
+  assert.deepEqual([await onde(), await cartao.count()], [['resultados', true, true, 'Lista'], 1]);
+  await p.click('.sm-mapa-x');
+  assert.equal(await cartao.count(), 0);
+  // um filtro no mapa: menos empresas, e o mapa não foge de onde se estava a ver
+  const antes = await p.evaluate(() => enquadrou);
+  await a.sql(`UPDATE companies SET website = 'https://x.example' WHERE id = 105`); await a.sql(`UPDATE companies SET website = NULL WHERE id = 104`);
+  await p.click('.sm-filtros [data-x="site"]');
+  await p.waitForFunction(() => document.querySelectorAll('#smMapaTela .hx-mk').length === 1 && /1 empresa/.test(smPilL.textContent));
+  assert.equal(await p.evaluate(() => enquadrou), antes);
+  // a lista tem a mesma pesquisa; daí, o "voltar" do telemóvel vai aos filtros
+  await p.click('#smTroca');
+  await p.waitForFunction(() => !map && document.querySelectorAll('#smLista .hxc').length === 1);
+  assert.deepEqual(await onde(), ['resultados', false, false, 'Mapa']);
+  await ate(async () => { if ((await onde())[0] === 'resultados') await p.goBack(); return (await onde())[0] === 'filtros'; }, 'voltar aos filtros');
+}, { onde: PORTO }));
 
 test('3e. no computador: ordenar e filtrar chegam ao servidor, e o telefone abre no cartão', () => visita(async p => {
   let ultimo = null;

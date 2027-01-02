@@ -5666,3 +5666,65 @@ html[lang^="pt"] .mn-linguas [data-lg="pt"],html[lang^="en"] .mn-linguas [data-l
   [data-theme="dark"] .g-zona > i{background:#3b5bdb}
 }
 @media (max-width:1024px){.col-grupo{display:none}}
+
+/* ══ Mapa no telemóvel e no tablet (pedido do dono, 02/01/2027) ═══════════
+   Nos filtros, um botão ao lado do "Ver N empresas"; nos resultados, o
+   #smTroca passa da lista ao mapa e volta. No mapa ficam a pesquisa, os filtros
+   por cima dele e, em baixo, o cartão da empresa em que se tocou. */
+.sm-rodape-b{display:flex;gap:10px}
+.sm-rodape-b .sm-ver{flex:1 1 auto;width:auto;min-width:0}
+.sm-mapa-bt{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:78px;min-height:54px;padding:4px;border:1.5px solid #94a3b8;border-radius:var(--rad-sm);background:var(--surface);color:var(--text);font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;cursor:pointer}
+.sm-mapa-bt svg{width:24px;height:24px;color:var(--primary)}
+.sm-troca{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;min-width:148px;min-height:56px;margin:0 auto 14px;padding:0 24px;border:0;border-radius:12px;background:#0f172a;color:#fff;font-family:inherit;font-size:20px;font-weight:600;line-height:1.2;box-shadow:0 4px 16px rgba(15,23,42,.35);cursor:pointer}
+.sm-troca svg{width:24px;height:24px}
+:is(.sm-mapa-bt,.sm-troca):focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+[data-theme="dark"] .sm-mapa-bt{border-color:#5b6b86}
+[data-theme="dark"] .sm-mapa-bt svg{color:#93c5fd}
+[data-theme="dark"] .sm-troca{background:#f1f5f9;color:#0f172a}
+.sm-mapa{display:none}
+.sm-no-mapa:has(#tab-search:not([style*="none"])) .mk-mob-bar{display:none}   /* só aqui: as outras páginas continuam a tê-la */
+.sm-no-mapa #smApp{overflow:hidden}
+.sm-no-mapa #smResultados:not([hidden]){position:relative;display:flex;flex-direction:column;height:100%;max-width:none;padding:0}
+.sm-no-mapa #smResultados > :is(.sm-res-n,.sm-lista,.sm-fim){display:none}
+.sm-no-mapa .sm-res-topo{position:relative;flex:none;margin:0;box-shadow:0 1px 4px rgba(15,23,42,.14)}
+/* os filtros ficam por cima do mapa, e entre eles o dedo mexe no mapa */
+.sm-no-mapa .sm-filtros{position:relative;z-index:4;flex:none;margin:0 0 -72px;padding:10px 16px 12px;pointer-events:none}
+.sm-no-mapa .sm-filtros > *{pointer-events:auto}
+.sm-no-mapa .sm-filtros .sm-chip{box-shadow:0 2px 6px rgba(15,23,42,.18)}
+.sm-no-mapa .sm-mapa{position:relative;display:block;flex:1 1 auto;min-height:0;background:#f1f4f8}
+[data-theme="dark"] .sm-mapa{background:#172033}
+#smMapaTela{position:absolute;inset:0}
+.sm-no-mapa .sm-troca{position:absolute;left:50%;bottom:calc(38px + var(--sm-baixo,0px) + env(safe-area-inset-bottom));margin:0;transform:translateX(-50%)}
+.sm-mapa :is(.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left){bottom:calc(var(--sm-baixo,0px) + env(safe-area-inset-bottom))}
+.sm-mapa .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{margin:0 12px 38px 0;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 8px rgba(15,23,42,.18)}
+.sm-mapa .maplibregl-ctrl-group button{width:50px !important;height:50px !important}
+.sm-mapa .btn-my-location{display:flex;align-items:center;justify-content:center;color:var(--text)}
+.sm-mapa .btn-my-location svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sm-mapa .btn-my-location.geo-active{color:#2563eb}
+[data-theme="dark"] .sm-mapa .btn-my-location.geo-active{color:#60a5fa}
+.sm-mapa .btn-my-location.locating svg{animation:spin 1s linear infinite}
+.sm-mapa .maplibregl-ctrl-attrib{max-width:calc(100vw - 20px);font-size:11px !important;white-space:nowrap}
+.sm-mapa .hx-c1{--w:42px}
+.sm-mapa .hx-c2{--w:48px}
+.sm-mapa .hx-c3{--w:56px}
+.sm-mapa .hx-c4{--w:66px}
+.sm-mapa .hx-mk:has(.geo-ponto){pointer-events:none}
+.sm-mapa.a-abrir::after{content:"";position:absolute;left:50%;top:42%;width:44px;height:44px;margin:-22px;border:4px solid #cbd5e1;border-top-color:var(--primary);border-radius:50%;animation:spin 1s linear infinite}
+.sm-mapa-baixo{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);z-index:3;max-width:560px;margin:0 auto;padding:0 12px 12px}
+.sm-mapa-baixo:empty{display:none}
+.sm-mapa-baixo .cc-cmp{display:none}
+.sm-mapa-baixo .hxc{box-shadow:0 4px 18px rgba(15,23,42,.28)}
+.hxc-fav.sm-mapa-x{display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--text-secondary);cursor:pointer}
+.sm-mapa-nada{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--border);border-radius:var(--rad-md);background:var(--surface);box-shadow:0 4px 18px rgba(15,23,42,.28);text-align:center}
+.sm-mapa-nada p{margin:0;font-size:18px;font-weight:600;line-height:1.35;color:var(--text);text-wrap:balance}
+.sm-mapa-nada .sm-btn{min-height:52px;font-size:18px;font-weight:600}
+/* num ecrã baixo, com um cartão aberto, os filtros dão o lugar à empresa em que se tocou */
+@media (max-height:700px){.sm-no-mapa #smResultados:has(.sm-mapa-baixo .hxc) .sm-filtros > *{visibility:hidden}}
+/* telemóvel deitado: o cartão à esquerda, o botão e os comandos à direita */
+@media (max-height:500px){
+  .sm-no-mapa .sm-troca{left:auto;right:76px;bottom:38px;transform:none}
+  .sm-mapa .maplibregl-ctrl-bottom-right{bottom:0}
+  .sm-mapa .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{margin-bottom:12px}
+  .sm-mapa-baixo{right:auto;width:min(440px,100% - 250px);margin:0}
+}
+@media (prefers-reduced-motion:reduce){.sm-mapa.a-abrir::after{animation-duration:3s}}

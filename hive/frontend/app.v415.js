@@ -8185,7 +8185,7 @@ class HxMap {
     if (s > n) return this;
     const pad = (opts && opts.padding) ? (Array.isArray(opts.padding) ? opts.padding[0] : opts.padding) : 40;   // número ou { top, right, bottom, left }
     this._ml.fitBounds([[w, s], [e, n]], { padding: pad,
-      maxZoom: (opts && opts.maxZoom != null) ? this._z(opts.maxZoom) : undefined, duration: 800 });
+      maxZoom: (opts && opts.maxZoom != null) ? this._z(opts.maxZoom) : undefined, duration: opts && opts.duration != null ? opts.duration * 1000 : 800 });
     return this;
   }
   on(evts, fn) { String(evts).split(/\s+/).forEach(ev => this._ml.on(ev, fn)); return this; }
@@ -8326,7 +8326,8 @@ class HxCircle {
   }
 }
 
-// Telemóveis e tablets (≤1024px no arranque, .hx-sem-mapa) não têm mapa. No computador
+// Telemóveis e tablets (≤1024px no arranque, .hx-sem-mapa) abrem sem mapa; lá, `map` só
+// existe enquanto o mapa está no ecrã (_smPoeMapa). No computador
 // começa-se na Lista e o mapa (~280 KB, mais os desenhos) só se descarrega quando
 // alguém o pede: até lá `map` é null, e o resto da app trata esse caso.
 const _MAPA_LIB = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl';
@@ -8348,14 +8349,14 @@ window._mapaLib = _mapaLib;
 // keeps orange reserved for primary CTAs (credibility pass).
 if (!_semMapa()) radiusCircle = new HxCircle(PORTUGAL_CENTER, { radius: 600000 });
 // Com o #map já à vista: assim nasce com o tamanho certo
-function _mapaCria() {
+function _mapaCria(caixa) {
   // Texto árabe/hebraico nos rótulos mundiais precisa de shaping RTL (os tiles
   // raster traziam-no pré-renderizado). Lazy: só carrega se aparecer texto RTL.
   try {
     maplibregl.setRTLTextPlugin('https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-rtl-text@0.2.3/mapbox-gl-rtl-text.min.js', true);
   } catch (_) {}
   const _ml = new maplibregl.Map({
-    container: 'map',
+    container: caixa || 'map',
     style: HX_STYLE,
     center: [PORTUGAL_CENTER[1], PORTUGAL_CENTER[0]],
     zoom: 7 - _Z_OFF,
@@ -8668,6 +8669,7 @@ function _hxEnsureSources() {
 // Edifícios 3D: o fundo não os traz — junta-se a camada "building-3d"
 // (render_height/render_min_height do esquema OpenMapTiles).
 function _hxEnsure3D() {
+  if (_semMapa()) return;
   const ml = map._ml;
   try {
     if (ml.getLayer('building-3d') || !ml.getSource('openmaptiles')) return;
@@ -8693,7 +8695,7 @@ function _hxEnsure3D() {
 // Inclinação automática da câmara: zoom (Leaflet) ≥16 → pitch 55°; <15.3 → 0°.
 let _hx3dOn = false, _hxPitchBusy = false;
 function _hxAuto3d() {
-  if (!map) return;
+  if (!map || _semMapa()) return;   // no telemóvel o mapa é sempre plano
   const ml = map._ml, lz = ml.getZoom() + _Z_OFF;
   if (lz >= 16 && !_hx3dOn) { _hx3dOn = true; _hxPitchBusy = true; ml.easeTo({ pitch: 55, duration: 700 }); }
   else if (lz < 15.3 && _hx3dOn && ml.getPitch() > 0) { _hx3dOn = false; _hxPitchBusy = true; ml.easeTo({ pitch: 0, duration: 600 }); }
@@ -8908,6 +8910,7 @@ function addCompanyMarker(c) {
   // When the mobile results-sheet is open, a pin tap highlights that company's
   // card in the list instead of opening the full detail; otherwise open detail.
   m.on('click', () => {
+    if (_semMapa()) { _smMapaCartao(c.id); return; }   // no telemóvel, primeiro o cartão
     if (_resultsSheetOpen && _highlightSheetCard(c.id)) return;
     openDetail(c.id);
   });
@@ -10501,7 +10504,7 @@ async function _correrSemMapa(vez) {
   _smPedido = p;
   _smAtualizar(L);
   _contaAreas();
-  if (!L.total) _saidaPede(p, () => { _smAtualizarBotao(); if (_smTela === 'resultados') _smPreencherLista(); });
+  if (!L.total) _saidaPede(p, () => { _smAtualizarBotao(); if (_smTela === 'resultados') _smPreencherLista(); if (_smNoMapa) _smMapaCartao(null); });
 }
 
 async function _correrComMapa(vez) {
@@ -10586,6 +10589,7 @@ function _destNaZona(bb) {
 }
 // Os pins e grupos da zona, as "Próximas" e as destacadas (computador)
 async function _atualizarVista() {
+  if (_semMapa()) return _smMapaPins();
   const vez = ++_vistaVez;
   if (!map || _naLista()) return;
   const f = _srvParams(), filtros = _soFiltros(f);
@@ -12610,7 +12614,7 @@ async function openDetail(id) {
   // Guarantee this company's pin is on the map right away (deep links / home
   // cards land here before any area filter is active — see _runApplyFilters).
   try {
-    if (map && !markerMap[id]) {
+    if (map && !_semMapa() && !markerMap[id]) {
       addCompanyMarker(c);   // covers markers not built yet (deep-link races)
       applyFilters.now();
     }
@@ -12641,7 +12645,7 @@ async function openDetail(id) {
   // lateral) não substitui a vista de partida. cmc: uma pesquisa de local, o
   // "localizar" ou um país trocam o currentMapCenter — aí fechar não desfaz.
   try {
-    if (map && !_naLista() && !document.getElementById('detailPanel').classList.contains('open')) {
+    if (map && !_semMapa() && !_naLista() && !document.getElementById('detailPanel').classList.contains('open')) {
       const ml = map._ml, ce = ml.getCenter();
       window._vistaAntesFicha = { center: [ce.lng, ce.lat], zoom: ml.getZoom(), pitch: ml.getPitch(), bearing: ml.getBearing(), cmc: currentMapCenter, mexeu: false };
     }
@@ -12650,7 +12654,7 @@ async function openDetail(id) {
   document.body.classList.add('dp-aberto');
   _dpColuna();
   const _dpLat = parseFloat(c.lat), _dpLng = parseFloat(c.lng);
-  if (map && Number.isFinite(_dpLat) && Number.isFinite(_dpLng)) {
+  if (map && !_semMapa() && Number.isFinite(_dpLat) && Number.isFinite(_dpLng)) {   // no telemóvel a ficha tapa o mapa
     // na Lista o mapa está escondido e não tem tamanho: não se pode voar, só pôr
     try {
       map.invalidateSize(false);
@@ -13016,7 +13020,7 @@ function closeDetail() {
   const _v = window._vistaAntesFicha;
   window._vistaAntesFicha = null;
   try {
-    if (map && map.getSize().x > 0) {
+    if (map && !_semMapa() && map.getSize().x > 0) {
       if (_v && !_v.mexeu && _v.cmc === currentMapCenter) {
         // o mapa nem chegou a mexer: nada a repor, e a lista fica no sítio onde estava
         const ce = map._ml.getCenter();
@@ -14872,6 +14876,10 @@ function _geoCleanup(gen) {
   return true; // current — caller should process result
 }
 
+const _GEO_PONTO = `<div class="geo-ponto" style="position:relative;width:28px;height:28px">
+          <div style="position:absolute;inset:0;background:rgba(37,99,235,.22);border-radius:50%;animation:pulse 2s infinite"></div>
+          <div style="position:absolute;inset:6px;background:#2563eb;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 10px rgba(37,99,235,.7)"></div>
+        </div>`;
 function detectUserLocation(auto = false) {
   if (!navigator.geolocation) {
     if (!auto) showToast(t('toastGeoNotSupported'));
@@ -14929,10 +14937,7 @@ function detectUserLocation(auto = false) {
       else {
         if (userLocationMarker) userLocationMarker.remove();
         userLocationMarker = new HxMarker([lat, lng], {
-          html: `<div style="position:relative;width:28px;height:28px">
-          <div style="position:absolute;inset:0;background:rgba(37,99,235,.22);border-radius:50%;animation:pulse 2s infinite"></div>
-          <div style="position:absolute;inset:6px;background:#2563eb;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 10px rgba(37,99,235,.7)"></div>
-        </div>`,
+          html: _GEO_PONTO,
           anchor: 'center', zIndex: 1000, popupAlways: true,
         }).addTo(map)
           .bindPopup(() => `<strong>${escHtml(t('geoAqui'))}</strong><br><small style="color:#6b7280">${escHtml(_tnFmt(t('geoErro'), { n: _geoErroTxt(_geoPos.erro) }))}</small>`);
@@ -20494,8 +20499,9 @@ function _smGps(modo) {
   if (modo === 'auto' && _smOnde && _smOnde.fonte === 'local') return;
   if (!navigator.geolocation) { if (modo === 'toque') showToast(t('toastGeoNotSupported')); return; }
   const gen = ++_smGpsGen;
-  const fim = () => { const b = document.getElementById('smPerto'); if (b) b.classList.remove('a-procurar'); };
-  if (modo === 'toque') { const b = document.getElementById('smPerto'); if (b) b.classList.add('a-procurar'); }
+  const sinal = sim => [['smPerto', 'a-procurar'], ['btnMyLocation', 'locating']].forEach(([id, k]) => { const b = document.getElementById(id); if (b) b.classList.toggle(k, sim); });
+  const fim = () => sinal(false);
+  if (modo === 'toque') { sinal(true); _smMapaQ = ''; }   // quem toca quer o mapa ali, mesmo que já lá tenha estado
   if (_smGpsPara) _smGpsPara();
   let dada = null;
   try {
@@ -20505,6 +20511,7 @@ function _smGps(modo) {
       const { latitude: lat, longitude: lng, accuracy: erro } = pos.coords;
       if (erro > GPS_VAGA) { if (modo === 'toque') showToast(t('toastLocVaga')); return; }
       if (dada && calculateDistance(dada.lat, dada.lng, lat, lng) < .15) return;
+      if (modo === 'perguntar' && (_smOnde && _smOnde.fonte === 'local' || _geoMexeu)) return;   // entretanto disse uma terra, ou já anda a ver o mapa
       if (modo === 'toque' && !dada && erro > GPS_SERVE) showToast(_tnFmt(t('toastLocAprox'), { n: Math.round(erro / 1000) }));
       const nomeAntes = dada && _smOnde ? _smOnde.label : '';   // ao afinar, o nome não pisca
       dada = { lat, lng };
@@ -20742,6 +20749,7 @@ function _smAtualizar(L) {
   _smAtualizarBotao();
   _smCampos();
   if (_smTela === 'resultados') _smPreencherLista();
+  _smMapaAtualiza();
   try { const al = document.getElementById('ariaLive'); if (al) al.textContent = L.total + ' ' + t('resultsCount'); } catch (_) {}
   _contarCatalogo();
 }
@@ -20759,8 +20767,9 @@ function _smCabecalho() {
   const n = _smRes ? _smRes.total : 0;
   const poe = (id, x) => { const el = document.getElementById(id); if (el) el.textContent = x; };
   poe('smPilS', _pqTxtOque() || t('smTodas'));
-  poe('smPilL', _smOndeTxt() || t('smTodoPais'));
-  poe('smResN', !_smRes ? '' : n === 1 ? t('smEmpresas1') : _tnFmt(t('smEmpresasN'), { n: n.toLocaleString(_tnLocale()) }));
+  const quantas = !_smRes ? '' : n === 1 ? t('smEmpresas1') : _tnFmt(t('smEmpresasN'), { n: n.toLocaleString(_tnLocale()) });
+  poe('smPilL', [_smOndeTxt() || t('smTodoPais'), _smNoMapa && quantas].filter(Boolean).join(' · '));   // no mapa não há outra linha para o dizer
+  poe('smResN', quantas);
   poe('smResOrdem', _smOnde && n ? _tnFmt(t('smResOrdem'), { l: _smLocalCurto() }) : '');
 }
 function _smPreencherLista() {
@@ -20778,11 +20787,14 @@ function _smPreencherLista() {
   }
   _smAcrescentar(box);
 }
+// Sem um sítio dito não há distância: os km contados do centro do país só enganavam
+function _smKmDe(c) {
+  return _smOnde ? _smKm(calculateDistance(currentMapCenter[0], currentMapCenter[1], parseFloat(c.lat), parseFloat(c.lng))) || '' : '';
+}
 function _smAcrescentar(box, antesDe) {
   const L = _smRes, ini = _smMostradas, fim = L.itens.length;
   const frag = document.createDocumentFragment();
-  const [rl, rg] = currentMapCenter;
-  _appendListCards(frag, L.itens, ini, fim, (c) => _smKm(calculateDistance(rl, rg, parseFloat(c.lat), parseFloat(c.lng))) || '');
+  _appendListCards(frag, L.itens, ini, fim, _smKmDe);
   _smMostradas = fim;
   if (antesDe) box.insertBefore(frag, antesDe);
   else {
@@ -20839,7 +20851,8 @@ function _smRenderFiltros() {
       '<p class="sr-only" id="smOndeAtual" aria-live="polite"></p></div>' +
     '<div class="areas" id="smAreas"></div>' +
     '<p class="sm-dono">' + escHtml(t('authOwnerHint')) + ' <button type="button" class="auth-link" onclick="startCompanyFlow()">' + escHtml(t('smDonoCta')) + '</button></p>' +
-    '<div class="sm-rodape"><p class="sm-nota" id="smNota" role="status"></p><button type="button" class="sm-ver" id="smVer" onclick="_smVerResultados()"></button></div>');
+    '<div class="sm-rodape"><p class="sm-nota" id="smNota" role="status"></p><div class="sm-rodape-b"><button type="button" class="sm-ver" id="smVer" onclick="_smVerResultados()"></button>' +
+    '<button type="button" class="sm-mapa-bt" id="smVerMapa" onpointerdown="_mapaLib()" onclick="_smVerResultados(true)">' + _SM_ICO_MAPA + '<span>' + escHtml(t('viewMap')) + '</span></button></div></div>');
   _smSujo = { oque: false, onde: false };
   renderSectorFilters();
   _smAtualizarOnde();
@@ -20858,27 +20871,34 @@ function _smRenderResultados() {
     '<div class="sm-lista" id="smLista"></div>' +
     '<div class="sm-fim" id="smFim" hidden><p>' + escHtml(t('smFimTitulo')) + '</p>' +
     '<button type="button" class="sm-btn" onclick="_smPedirOrcamentos()"><i data-lucide="file-text"></i>' + escHtml(t('smFimRfq')) + '</button>' +
-    '<button type="button" class="tn-rfq-link" onclick="openTenderWizard()">' + escHtml(t('tnRfqLink')) + '</button></div>';
+    '<button type="button" class="tn-rfq-link" onclick="openTenderWizard()">' + escHtml(t('tnRfqLink')) + '</button></div>' +
+    '<button type="button" class="sm-troca" id="smTroca" onpointerdown="_mapaLib()" onclick="_smNoMapa?_smVerLista():_smVerMapa()"></button>';
+  if (_smMapaCx) { el.appendChild(_smMapaCx); _smMapaCartao(_smCartaoId); }   // mudou a língua: o mapa é o mesmo
+  _smTrocaPinta();
   if (_smTela === 'resultados') _smPreencherLista();
   refreshLucide();
 }
-function _smMostrar(tela) {
+function _smMostrar(tela, mapa) {
+  const veio = _smTela, rola = _smRola;
+  _smPoeMapa(tela === 'resultados' && !!mapa);
   _smTela = tela;
   const f = document.getElementById('smFiltros'), r = document.getElementById('smResultados');
   if (f) f.hidden = tela !== 'filtros';
   if (r) r.hidden = tela !== 'resultados';
   const app = document.getElementById('smApp');
   if (app) app.scrollTop = 0;
-  if (tela === 'resultados') _smPreencherLista();
-  else { _smAtualizarBotao(); _smCampos(); }
+  if (tela === 'resultados') {
+    if (veio === tela && _smRes && _smMostradas) { _smCabecalho(); if (app && !mapa) app.scrollTop = rola; }   // do mapa para a lista, e ao contrário: está onde estava
+    else _smPreencherLista();
+  } else { _smAtualizarBotao(); _smCampos(); }
 }
-function _smVerResultados() {
+function _smVerResultados(mapa) {
   if (window._cargaFalhou) { retryLoadCompanies(); return; }
   _ev('lista');
   _saidaFaz();   // "Ver 7 empresas até 100 km"
   if (_smVelho || _smEspera.oque || _smEspera.onde) _smRes = null;   // o que acabou de escolher ainda vem a caminho
-  if (_smTela !== 'resultados') { try { history.pushState({ sm: 'resultados' }, ''); } catch (_) {} }
-  _smMostrar('resultados');
+  if (_smTela !== 'resultados') { try { history.pushState({ sm: 'resultados', smMapa: mapa ? 1 : 0 }, ''); } catch (_) {} }
+  _smMostrar('resultados', mapa);
 }
 function _smVerFiltros() {
   if (!_smPronto) return;
@@ -20887,7 +20907,7 @@ function _smVerFiltros() {
   // A entrada dos resultados limpa → voltar atrás (o "voltar" do telemóvel
   // fica coerente). Se a ficha de uma empresa empurrou entradas por cima
   // (fechar no ✕ empurra uma), voltar atrás reabria-a: empurra os filtros.
-  if (st.sm === 'resultados' && !('company' in st)) { try { history.back(); } catch (_) {} }
+  if (st.sm === 'resultados' && !('company' in st)) { try { history.go(st.smDe === 'lista' ? -2 : -1); } catch (_) {} }
   else if (st.sm === 'resultados') { try { history.pushState({ sm: 'filtros' }, ''); } catch (_) {} }
 }
 // Cada entrada do histórico leva o ecrã em que foi criada (a ficha de uma
@@ -20897,7 +20917,7 @@ function _smVerFiltros() {
   // no computador leva a pesquisa em curso (_pqHistoria)
   const comPesq = st => !_semMapa() && _pqHist && (st == null || typeof st === 'object') && !(st && st.pq) ? Object.assign({}, st, { pq: _pqHist }) : st;
   history.pushState = function (st, ...resto) {
-    if (_semMapa() && (st == null || typeof st === 'object') && !(st && 'sm' in st)) st = Object.assign({}, st || {}, { sm: _smTela });
+    if (_semMapa() && (st == null || typeof st === 'object') && !(st && 'sm' in st)) st = Object.assign({}, st || {}, { sm: _smTela, smMapa: _smNoMapa ? 1 : 0 });
     return push0(comPesq(st), ...resto);
   };
   history.replaceState = function (st, ...resto) { return troca0(comPesq(st), ...resto); };
@@ -20905,9 +20925,153 @@ function _smVerFiltros() {
 window.addEventListener('popstate', (e) => {
   if (!_semMapa()) return;
   const sm = e.state && e.state.sm;
-  const tela = sm === 'resultados' ? 'resultados' : 'filtros';
-  if (tela !== _smTela) _smMostrar(tela);
+  const tela = sm === 'resultados' ? 'resultados' : 'filtros', mapa = tela === 'resultados' && !!e.state.smMapa;
+  if (tela !== _smTela || mapa !== _smNoMapa) _smMostrar(tela, mapa);
 });
+
+// ── Mapa no telemóvel e no tablet (pedido do dono, 02/01/2027) ──
+// A lista e o mapa são duas vistas do mesmo ecrã de resultados, com a mesma pesquisa e os
+// mesmos filtros; passa-se de uma à outra no #smTroca. O mapa só se descarrega quando alguém
+// o pede. O motor é o do computador (_mapaCria), e o `map` global só existe enquanto o mapa
+// está no ecrã: fora dele, tudo continua a ver `null`.
+var _smNoMapa = false, _smMapaCx = null, _smMapaObj = null, _smMapaQ = '', _smMapaVez = 0, _smCartaoId = null, _smAqui = null, _smRola = 0;
+var _SM_ICO_MAPA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></svg>';
+var _SM_ICO_LISTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>';
+function _smTrocaPinta() {
+  const b = document.getElementById('smTroca');
+  if (b) b.innerHTML = (_smNoMapa ? _SM_ICO_LISTA : _SM_ICO_MAPA) + '<span>' + escHtml(t(_smNoMapa ? 'viewList' : 'viewMap')) + '</span>';
+}
+function _smVerMapa() {
+  if (_smTela !== 'resultados') { _smVerResultados(true); return; }
+  try { history.pushState({ sm: 'resultados', smMapa: 1, smDe: 'lista' }, ''); } catch (_) {}
+  _smMostrar('resultados', true);
+}
+function _smVerLista() {
+  const st = history.state || {};
+  _smMostrar('resultados', false);
+  try {
+    if (st.smDe === 'lista' && !('company' in st)) history.back();
+    else history.replaceState(Object.assign({}, st, { sm: 'resultados', smMapa: 0, smDe: null }), '');
+  } catch (_) {}
+}
+function _smPoeMapa(sim) {
+  if (sim === _smNoMapa) return;
+  if (sim) _smRola = _smTela === 'resultados' ? document.getElementById('smApp').scrollTop : 0;
+  _smNoMapa = sim;
+  document.documentElement.classList.toggle('sm-no-mapa', sim);
+  _smTrocaPinta();
+  if (sim) _smMapaAbre(); else { _smMapaCartao(null); map = null; }
+}
+async function _smMapaAbre() {
+  if (!_smMapaCx) {
+    _smMapaCx = document.createElement('div');
+    _smMapaCx.className = 'sm-mapa';
+    _smMapaCx.innerHTML = '<div id="smMapaTela" role="region"></div><div class="sm-mapa-baixo" id="smMapaBaixo" aria-live="polite"></div>';
+    document.getElementById('smResultados').appendChild(_smMapaCx);
+  }
+  document.getElementById('smMapaTela').setAttribute('aria-label', t('viewMap'));
+  if (!_smMapaObj) {
+    _smMapaCx.classList.add('a-abrir');
+    const veio = await _mapaLib();
+    if (!_smNoMapa) return;   // entretanto voltou à lista
+    if (veio && !_smMapaObj) {
+      try {
+        radiusCircle = new HxCircle(currentMapCenter, { radius: 25000 });
+        _mapaCria('smMapaTela');
+        _smMapaObj = map;
+        // um dedo anda, dois aproximam: nada de rodar nem de inclinar sem querer
+        map._ml.dragRotate.disable(); map._ml.touchZoomRotate.disableRotation(); map._ml.touchPitch.disable();
+        map._ml.on('click', () => _smMapaCartao(null));
+      } catch (e) { console.error('mapa:', e); map = null; }
+    }
+    _smMapaCx.classList.remove('a-abrir');
+    if (!_smMapaObj) { showToast(t('toastMapUnavailable')); _smVerLista(); return; }
+  }
+  map = _smMapaObj;
+  map.invalidateSize();
+  _hxPinta();   // a língua ou o tema podem ter mudado entretanto
+  _smMapaAtualiza();
+  // quem abre o mapa quer ver-se nele, como no computador; quem já disse onde, não
+  if (!_smOnde && !_keywordFilter) _smGps('perguntar');
+}
+// Resposta nova, ou acabado de abrir. O mapa só muda de sítio quando a pesquisa muda de sítio
+function _smMapaAtualiza() {
+  if (!_smNoMapa || !map || !_smRes || !_smPedido) return;
+  const p = _smPedido, q = JSON.stringify([p.clat, p.clng, p.km, p.pais, p.q, p.areas]), nova = q !== _smMapaQ;
+  _smMapaAqui();
+  if (nova) { _smMapaQ = q; _smMapaEnquadra(); }
+  if (nova || !_smRes.total || _smCartaoId == null) _smMapaCartao(null);
+  _smMapaPins();
+}
+function _smMapaEnquadra() {
+  const L = _smRes, p = _smPedido, cos = Math.cos(currentMapCenter[0] * Math.PI / 180), [la, lo] = currentMapCenter;
+  radiusCircle.setLatLng(currentMapCenter);
+  radiusCircle.setRadius((p.km || 1) * 1000).setStyle(p.km ? { opacity: 1, fillOpacity: .08 } : { opacity: 0, fillOpacity: 0 });
+  // em cima há os filtros (e um pin sobe do seu ponto), em baixo o botão Lista; num ecrã baixo, o que couber
+  const f = Math.max(0, Math.min(1, (map.getSize().y - 140) / 330)), folga = (top, bottom, lados) => ({ top: top * f, bottom: bottom * f, left: lados, right: lados });
+  const o = { padding: folga(150, 130, 56), maxZoom: 14, duration: map._smJa ? .8 : 0 }, largo = { ...o, padding: folga(84, 128, 16) };
+  map._smJa = true;
+  // poucas: veem-se todas; senão a distância pedida, ou o país
+  const as = L.total && (L.itens.length >= L.total || p.q) ? L.itens.filter(c => Number.isFinite(+c.lat) && Number.isFinite(+c.lng)) : [];
+  const pais = _COUNTRY_VIEWS[p.pais === 'gb' ? 'uk' : p.pais];
+  if (as.length) map.fitBounds(_smOnde && p.km ? [...as, currentMapCenter] : as, o);
+  else if (p.km) map.fitBounds([[la - p.km / 111, lo - p.km / 111 / cos], [la + p.km / 111, lo + p.km / 111 / cos]], largo);
+  else if (p.pais === 'pt') map.fitBounds([[36.95, -9.5], [42.15, -6.2]], largo);
+  else if (pais) map.setView([pais[0], pais[1]], pais[2] + Math.min(0, Math.log2(map.getSize().x / 700)));
+  else map.setView(currentMapCenter, 7);
+}
+async function _smMapaPins() {
+  if (!_smNoMapa || !map || !_smPedido) return;
+  const vez = ++_smMapaVez, z = Math.round(map.getZoom());
+  let m;
+  try { m = await _srv('mapa', { ..._soFiltros(_smPedido), bbox: _bboxVista(_nearbyViewBounds(), 90 / Math.pow(2, z)), z }); }
+  catch (_) { if (vez === _smMapaVez && _smNoMapa) showToast(t('errCarga')); return; }
+  if (vez !== _smMapaVez || !_smNoMapa || !map) return;
+  const pins = _juntar(m.itens), aberta = _smCartaoId != null && companies.find(c => c.id === _smCartaoId);
+  if (aberta && !pins.includes(aberta)) pins.push(aberta);
+  _hxGrupos = m.grupos;
+  updateMarkers(pins);
+  _hxApplyClusterData();
+}
+// O ponto azul, só quando se sabe mesmo onde a pessoa está
+function _smMapaAqui() {
+  const g = _smOnde && _smOnde.fonte === 'gps', b = document.getElementById('btnMyLocation');
+  if (b) b.classList.toggle('geo-active', !!g);
+  if (_smAqui) { _smAqui.remove(); _smAqui = null; }
+  if (g) _smAqui = new HxMarker([_smOnde.lat, _smOnde.lng], { html: _GEO_PONTO, anchor: 'center' }).addTo();
+}
+// Em baixo: o cartão da empresa em que se tocou ou, sem nenhuma empresa, a saída mais curta
+function _smMapaCartao(id) {
+  const box = document.getElementById('smMapaBaixo');
+  if (!box) return;
+  const c = id != null && companies.find(x => x.id === Number(id));
+  _smCartaoId = c ? c.id : null;
+  box.innerHTML = '';
+  if (c) {
+    const el = _cartaoEl(c, { km: _smKmDe(c) });
+    const x = document.createElement('button');
+    x.type = 'button'; x.className = 'hxc-fav sm-mapa-x';
+    x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+    x.setAttribute('aria-label', t('closeBtn'));
+    x.onclick = e => { e.stopPropagation(); _smMapaCartao(null); };
+    el.querySelector('.hxc-fav').replaceWith(x);   // guardar faz-se na ficha
+    box.appendChild(el);
+  } else if (_smNoMapa && _smRes && !_smRes.total) {
+    box.innerHTML = '<div class="sm-mapa-nada"><p>' + escHtml(_saidaNota(_saida) || t('smVazioSub')) + '</p>' +
+      (_saida ? '<button type="button" class="sm-btn" onclick="_saidaFaz()">' + escHtml(_saidaTxt(_saida)) + '</button>' : '') + '</div>';
+  }
+  document.getElementById('smResultados').style.setProperty('--sm-baixo', box.offsetHeight + 'px');
+  _hxMarcarPin(_smCartaoId);
+  // o cartão não pode tapar a empresa em que se tocou
+  if (c && map) {
+    const q = map._ml.project([+c.lng, +c.lat]), t = map.getSize(), baixo = t.y - box.offsetHeight - 140;
+    let dx = Math.min(0, q.x - 80) + Math.max(0, q.x - t.x + 110), dy = Math.max(0, q.y - Math.max(baixo, 70));
+    if (window.matchMedia('(max-height:500px)').matches) { dx = Math.min(0, q.x - box.offsetWidth - 70) + Math.max(0, q.x - t.x + 110); dy = q.y - t.y / 2; }   // telemóvel deitado: fica ao lado do cartão
+    if (dx || dy) map._ml.panBy([dx, dy], { duration: 300 });
+  }
+}
+_addCloseDetailHook(() => { if (_smNoMapa && _smCartaoId != null) _hxMarcarPin(_smCartaoId); });
+
 function _smRelang() {
   if (!_semMapa() || !_smPronto) return;
   _smRenderFiltros();
@@ -20959,7 +21123,7 @@ try {
 
 Object.assign(window, {
   _semMapa, _smGps, _smEscreve, _smSai, _smLimpa, _smEscolher, _smServicoSug, _smRaio, _smExtraMuda,
-  _smVerResultados, _smVerFiltros, _smPedirOrcamentos, _smRelang, detectUserLocation, _flyToPlace,
+  _smVerResultados, _smVerFiltros, _smVerMapa, _smVerLista, _mapaLib, _smPedirOrcamentos, _smRelang, detectUserLocation, _flyToPlace,
 });
 
 // ══ SAÚDE DO MARKETPLACE (painel de administração) ═══════════════════════════
