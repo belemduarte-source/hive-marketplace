@@ -16873,19 +16873,27 @@ window.toggleTheme = toggleTheme;
 document.addEventListener('DOMContentLoaded', _syncThemeToggle);
 
 // Register Service Worker for PWA.
-// Self-heal stale clients: when a newly-deployed SW takes control, reload the
-// page ONCE so open tabs pick up the fresh HTML/JS instead of serving an old
-// cached build indefinitely. The `refreshing` guard prevents reload loops, and
-// the initial-controller check avoids an extra reload on the first-ever visit.
+// Uma versão nova do site: a página vem sempre da rede (ver sw.js), por isso quem acabou de a
+// abrir já tem a versão nova, mesmo que o service worker só se atualize uns segundos depois.
+// Recarregá-la então só interrompia a pessoa (a intro parava e recomeçava). Recarrega-se só um
+// separador que ficou aberto com uma versão mais antiga, uma vez, e nunca a meio da intro.
 if ('serviceWorker' in navigator) {
   let _swRefreshing = false;
   const _hadController = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
+  const _versao = x => Number((/app\.v(\d+)\.js/.exec(x || '') || [])[1]) || 0;
+  const _minha = _versao(document.currentScript && document.currentScript.src);
+  navigator.serviceWorker.addEventListener('controllerchange', async () => {
     if (_swRefreshing || !_hadController) return;
+    try {
+      const r = await fetch('/', { cache: 'no-store' });
+      if (_swRefreshing || !r.ok || !_minha || _versao(await r.text()) <= _minha) return;
+    } catch (_) { return; }
     _swRefreshing = true;
-    // quem já fechou a intro não a volta a ver só porque o site se atualizou
-    try { if (!document.documentElement.classList.contains('hx-intro')) sessionStorage.setItem('hivex_sem_intro', '1'); } catch (_) {}
-    window.location.reload();
+    _introDepois(() => {
+      // quem já fechou a intro não a volta a ver só porque o site se atualizou
+      try { sessionStorage.setItem('hivex_sem_intro', '1'); } catch (_) {}
+      window.location.reload();
+    });
   });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then(reg => {

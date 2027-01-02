@@ -55,7 +55,8 @@ function correio() {
 
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
 // O site como no Vercel: ficheiros estáticos, /api encaminhado e o resto devolve o index.html
-function site(portaApi) {
+// `troca`: caminho → função que muda o ficheiro servido (uma versão nova do site, sem mexer nos ficheiros)
+function site(portaApi, troca) {
   return http.createServer((req, res) => {
     const p = decodeURIComponent(req.url.split('?')[0]);
     if (p.startsWith('/api/')) {
@@ -63,6 +64,7 @@ function site(portaApi) {
       r.on('error', () => { res.writeHead(502); res.end(); });
       return void req.pipe(r);
     }
+    if (troca[p]) { res.writeHead(200, { 'Content-Type': TIPOS[path.extname(p) || '.html'], 'Cache-Control': 'no-store' }); return void res.end(troca[p]()); }
     const f = path.join(FRONT, path.normalize(p));
     const existe = f.startsWith(FRONT) && path.extname(f) && fs.existsSync(f);
     if (!existe && path.extname(p)) { res.writeHead(404); return void res.end(); }
@@ -116,8 +118,8 @@ async function ambiente() {
   const url = u.toString(), db = new Pool({ connectionString: url, max: 3 });
   const c = correio(), portaSmtp = await ouvir(c.servidor);
   const livre = net.createServer(), portaApi = await ouvir(livre); await new Promise(r => livre.close(r));
-  const web = site(portaApi), portaSite = await ouvir(web);
-  const a = { db, url, correio: c, CRON, WH, SENHA, stripe: doBack('stripe'), web: `http://localhost:${portaSite}`, api: `http://127.0.0.1:${portaApi}/api` };
+  const troca = {}, web = site(portaApi, troca), portaSite = await ouvir(web);
+  const a = { db, url, troca, correio: c, CRON, WH, SENHA, stripe: doBack('stripe'), web: `http://localhost:${portaSite}`, api: `http://127.0.0.1:${portaApi}/api` };
   a.sql = async (q, p) => (await db.query(q, p)).rows;
   a.fecha = async () => {
     if (a.proc) await para(a.proc);

@@ -1,15 +1,16 @@
 // Percursos no site, no Google Chrome instalado. Sem internet: só o site e a API locais respondem.
 const { test, before, after } = require('node:test'), assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
-const { ambiente, ate } = require('./ambiente');
+const fs = require('fs'), path = require('path');
+const { ambiente, ate, FRONT } = require('./ambiente');
 let a, b;
 before(async () => { a = await ambiente(); b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-unsafe-swiftshader'] }); });   // a intro 3D sem placa gráfica, no CI
 after(async () => { if (b) await b.close(); if (a) await a.fecha(); });
 
 // Cada percurso num separador limpo; um erro de JavaScript na página faz o teste falhar
-async function visita(f, { largura = 390, conta, pessoa, onde } = {}) {
+async function visita(f, { largura = 390, conta, pessoa, onde, sw } = {}) {
   const movel = largura <= 1024;
-  const c = await b.newContext({ viewport: { width: largura, height: 844 }, isMobile: movel, hasTouch: movel, locale: 'pt-PT', serviceWorkers: 'block' });
+  const c = await b.newContext({ viewport: { width: largura, height: 844 }, isMobile: movel, hasTouch: movel, locale: 'pt-PT', serviceWorkers: sw ? 'allow' : 'block' });
   await c.route(u => u.origin !== a.web, r => r.abort());
   await c.addInitScript(() => { localStorage.setItem('hive_cookie_consent', 'rejected'); });
   // `onde`: o sítio dito numa visita anterior
@@ -864,6 +865,36 @@ test('8. a intro 3D aparece sempre que se abre a página inicial, e salta-se', (
   assert.equal(await p.evaluate(naIntro), true, 'a exceção só vale uma vez');
 }, { pessoa: true }));
 
+// O dono viu a intro parar e recomeçar sozinha: a página recarregava-se por causa de uma versão que já tinha
+test('8b. uma versão nova do site não recomeça a página de quem a acabou de abrir, e espera pelo fim da intro', { timeout: 60000 }, () => visita(async p => {
+  const le = f => fs.readFileSync(path.join(FRONT, f), 'utf8'), app = le('index.html').match(/app\.v\d+\.js/)[0];
+  const versao = v => { a.troca['/sw.js'] = () => le('sw.js').replace(/hive-v\d+/, v); };
+  const instalou = v => p.waitForFunction(async v => { const r = await navigator.serviceWorker.getRegistration(); return (await caches.keys()).join() === v && !r.installing && !r.waiting && r.active.state === 'activated'; }, v);
+  const marcada = () => p.evaluate(() => window.marca === 1);
+  try {
+    await p.goto(a.web);
+    await p.waitForFunction(() => navigator.serviceWorker.controller);
+    // volta ao site depois de uma publicação: a página já vem nova, por isso não se recarrega
+    versao('hive-nova1');
+    await p.goto(a.web);
+    await p.evaluate(() => { window.marca = 1; });
+    await instalou('hive-nova1');
+    await p.waitForTimeout(700);
+    assert.ok(await marcada(), 'a página recarregou-se sozinha');
+    // um separador aberto com a versão antiga recarrega-se, mas nunca a meio da intro
+    await p.evaluate(() => document.documentElement.classList.add('hx-intro'));
+    a.troca['/'] = a.troca['/index.html'] = () => le('index.html').replaceAll(app, 'app.v99999.js');
+    a.troca['/app.v99999.js'] = () => le(app);
+    versao('hive-nova2');
+    await p.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+    await instalou('hive-nova2');
+    await p.waitForTimeout(700);
+    assert.ok(await marcada(), 'recarregou-se a meio da intro');
+    await p.evaluate(() => _introSair());
+    await p.waitForFunction(() => window.marca !== 1 && document.querySelector('script[src="app.v99999.js"]') && window._introDepois);
+    assert.equal(await p.evaluate(naIntro), false, 'e não volta a mostrar a intro');
+  } finally { for (const k in a.troca) delete a.troca[k]; }
+}, { sw: true }));
 for (const largura of [360, 1440]) test(`12. na intro 3D escolhe-se a língua, e o site fica nela (${largura} px)`, { timeout: 90000 }, () => visita(async p => {
   await abreIntro(p);
   p.setDefaultTimeout(30000);   // sem placa gráfica (no CI), desenhar a cena prende a página vários segundos
