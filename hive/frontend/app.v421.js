@@ -168,7 +168,7 @@ const translations = {
     smVer1:'Ver 1 empresa',
     smVer0:'Nenhuma empresa com estes filtros',
     smACarregar:'A carregar empresas…',
-    smResOrdem:'Destacadas, depois as mais próximas de {l}',
+    smOrdPerto:'A partir de {l}', smOrdLocal:'Usa a localização deste aparelho', smOrdArea:'Arrumadas por tipo de trabalho', smOrdAreaC:'Por área', smOrdFicha:'Com mais contactos e informação', smOrdDest:'As empresas em destaque aparecem primeiro.', smVarios:'Pode escolher mais do que um.',
     smAte:'até {km} km',
     smDestacada:'Destacada',
     smVazio:'Nenhuma empresa com estes filtros.',
@@ -1212,7 +1212,7 @@ const translations = {
     smVer1:'See 1 company',
     smVer0:'No companies match these filters',
     smACarregar:'Loading companies…',
-    smResOrdem:'Featured, then the nearest to {l}',
+    smOrdPerto:'From {l}', smOrdLocal:'Uses this device’s location', smOrdArea:'Grouped by type of work', smOrdAreaC:'By type of work', smOrdFicha:'With more contacts and information', smOrdDest:'Featured companies come first.', smVarios:'You can choose more than one.',
     smAte:'up to {km} km',
     smDestacada:'Featured',
     smVazio:'No companies match these filters.',
@@ -2246,7 +2246,7 @@ const translations = {
     smVer1:'Voir 1 entreprise',
     smVer0:'Aucune entreprise avec ces filtres',
     smACarregar:'Chargement des entreprises…',
-    smResOrdem:'Mises en avant, puis les plus proches de {l}',
+    smOrdPerto:'À partir de {l}', smOrdLocal:'Utilise la position de cet appareil', smOrdArea:'Classées par type de travaux', smOrdAreaC:'Par domaine', smOrdFicha:'Avec plus de contacts et d’informations', smOrdDest:'Les entreprises mises en avant apparaissent en premier.', smVarios:'Vous pouvez en choisir plusieurs.',
     smAte:'jusqu’à {km} km',
     smDestacada:'Mise en avant',
     smVazio:'Aucune entreprise ne correspond à ces filtres.',
@@ -3284,7 +3284,7 @@ const translations = {
     smVer1:'Ver 1 empresa',
     smVer0:'Ninguna empresa con estos filtros',
     smACarregar:'Cargando empresas…',
-    smResOrdem:'Destacadas, después las más cercanas a {l}',
+    smOrdPerto:'Desde {l}', smOrdLocal:'Usa la ubicación de este dispositivo', smOrdArea:'Agrupadas por tipo de trabajo', smOrdAreaC:'Por área', smOrdFicha:'Con más contactos e información', smOrdDest:'Las empresas destacadas aparecen primero.', smVarios:'Puede elegir más de uno.',
     smAte:'hasta {km} km',
     smDestacada:'Destacada',
     smVazio:'Ninguna empresa con estos filtros.',
@@ -4314,7 +4314,7 @@ const translations = {
     smVer1:'1 Unternehmen ansehen',
     smVer0:'Keine Unternehmen mit diesen Filtern',
     smACarregar:'Unternehmen werden geladen…',
-    smResOrdem:'Hervorgehobene, dann die nächsten zu {l}',
+    smOrdPerto:'Ab {l}', smOrdLocal:'Nutzt den Standort dieses Geräts', smOrdArea:'Nach Art der Arbeit geordnet', smOrdAreaC:'Nach Bereich', smOrdFicha:'Mit mehr Kontaktdaten und Angaben', smOrdDest:'Hervorgehobene Unternehmen stehen zuerst.', smVarios:'Sie können mehrere wählen.',
     smAte:'bis {km} km',
     smDestacada:'Hervorgehoben',
     smVazio:'Keine Unternehmen mit diesen Filtern.',
@@ -6215,9 +6215,8 @@ function _saidaFaz(semPedir) {
   _saida = null;
   const f = _semMapa() ? _smExtra : _ccFiltros;
   if (s.semC) for (const k in f) f[k] = false;
-  if (s.semC) document.querySelectorAll('#smApp [data-x]').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', false); });
   if (s.sv != null) { _pesqRaioAntes = null; _pesqPoeRaio(s.sv); }
-  if (_semMapa()) { _smGuardar(); _smRes = null; }
+  if (_semMapa()) { _smGuardar(); _smRes = null; _smPintaRaio(); }
   if (!semPedir) applyFilters.now();
 }
 window._saidaFaz = _saidaFaz;
@@ -6232,7 +6231,7 @@ var _areasN = null, _areasVez = 0;
 function _contaAreas() {
   const sm = _semMapa();
   // só quando as atividades estão à vista
-  if (sm ? _smTela !== 'filtros' || !_areaAberta || !_smPedido : _verLista && !_servAberto()) return;
+  if (sm ? (_smTela !== 'filtros' && _smFolhaDe !== 'filtros') || !_areaAberta || !_smPedido : _verLista && !_servAberto()) return;
   const p = _soFiltros(sm ? _smPedido : _srvParams());
   delete p.areas;
   if (p.q) { _areasN = null; _arNumeros(); return; }   // pelo nome, as atividades não contam
@@ -9161,12 +9160,13 @@ function renderSectorFilters() {
   const areas = Object.keys(SECTOR_HIERARCHY), g = SECTOR_HIERARCHY[_areaAberta] ? _areaAberta : '';
   const nome = g => escHtml(sg[g] || SECTOR_HIERARCHY[g].label), foto = (x, larg) => '<img src="/areas/' + x + '.v' + AREAS_IMG + '.webp"' +
     // no telemóvel cada área ocupa a largura toda: aí o browser escolhe a fotografia grande
-    (sm ? ' srcset="/areas/' + x + '.v' + AREAS_IMG + '.webp 400w, /areas/' + x + '-g.v' + AREAS_IMG + '.webp 1000w" sizes="' + (larg || '(max-width:599px) 92vw, (max-height:500px) 47vw, 24vw') + '" loading="lazy"' : '') +
-    ' alt="" width="400" height="200" decoding="async"/>';
+    (sm ? ' srcset="/areas/' + x + '.v' + AREAS_IMG + '.webp 400w, /areas/' + x + '-g.v' + AREAS_IMG + '.webp 1000w" sizes="' + (larg || folha && '64px' || '(max-width:599px) 92vw, (max-height:500px) 47vw, 24vw') + '" loading="lazy"' : '') +
+    ' alt="" width="400" height="200" decoding="async"/>', folha = sm && _smFolhaDe;   // na folha dos filtros as áreas são linhas pequenas
+  const limpa = '<button type="button" class="ar-tudo" data-k="limpa" onclick="_smLimpaTudo()" hidden>' + escHtml(t('clearAll')) + '</button>';   // telemóvel: todos os filtros de uma vez (pedido do dono)
   const form = !sm && !_servAberto();   // o passo dos filtros; senão, o filtro "Serviço" dos resultados
   let h = '';
   if (!sm || !g) {
-    h = '<h2 class="ar-tit">' + escHtml(t(sm ? 'arEscolha' : 'fiArea')) + '</h2><div class="ar-grelha' + (g ? ' com-aberta' : '') + '">' + areas.map(x => {
+    h = (sm && !folha ? '<div class="ar-topo">' : '') + '<h2 class="ar-tit">' + escHtml(t(sm && !folha ? 'arEscolha' : 'fiArea')) + '</h2>' + (sm && !folha ? limpa + '</div>' : '') + '<div class="ar-grelha' + (g ? ' com-aberta' : '') + '">' + areas.map(x => {
       const q = _smSubsDe(x).filter(k => activeSectors.has(k)).length;
       return '<button type="button" class="ar-area' + (x === g || (sm && q) ? ' on' : '') + (q ? ' com' : '') + '" data-g="' + x + '"' + (sm ? '' : ' aria-expanded="' + (x === g) + '"') + ' onclick="areaAbre(\x27' + x + '\x27)">' + foto(x) + '<span>' + nome(x) + '</span>' + (q ? '<em>' + q + '</em>' : '') + '</button>';
     }).join('') + '</div>';
@@ -9175,7 +9175,7 @@ function renderSectorFilters() {
     // sem área aberta, nos filtros, ficam à mão os trabalhos mais comuns
     const subs = g ? _smSubsDe(g) : AREAS_COMUNS, aqui = subs.filter(k => activeSectors.has(k)).length, fora = [...activeSectors].filter(k => !subs.includes(k));
     const linha = (k, txt, on) => '<button type="button" class="ar-serv' + (on ? ' on' : '') + '" data-k="' + k + '" role="checkbox" aria-checked="' + on + '" onclick="areaServico(\x27' + k + '\x27)"><span>' + escHtml(txt) + '</span>' + (k === '*' ? '' : '<small></small>') + '</button>';
-    h += (sm ? '<button type="button" class="ar-volta" data-volta onclick="areaAbre(\x27\x27)">' + _SETA_ESQ + '<span>' + escHtml(t('smTodas')) + '</span></button>' : '') +
+    h += (sm ? (folha ? '' : '<div class="ar-topo">') + '<button type="button" class="ar-volta" data-volta onclick="areaAbre(\x27\x27)">' + _SETA_ESQ + '<span>' + escHtml(t('smTodas')) + '</span></button>' + (folha ? '' : limpa + '</div>') : '') +
       '<section class="ar-sub" style="--i:' + areas.indexOf(g) + '" aria-labelledby="arSubT"><div class="ar-cab">' + (g ? foto(g, '92px') : '') + '<div><h2 class="ar-tit" id="arSubT">' + (g ? nome(g) : escHtml(t('fiTrabalho'))) + '</h2><p>' + escHtml(!aqui ? t(g ? 'arVarias' : 'fiTrabalhoSub') : aqui === 1 ? t('arN1') : _tnFmt(t('arN'), { n: aqui })) + '</p></div>' +
       (aqui && g ? '<button type="button" class="ar-limpa" data-k="-" onclick="areaServico(\x27-\x27)">' + escHtml(t('compareClear')) + '</button>' : '') + '</div>' +
       '<div class="ar-corpo"><div class="ar-lista">' + subs.map(k => linha(k, sc[k] || k, activeSectors.has(k))).join('') +
@@ -9192,6 +9192,7 @@ function renderSectorFilters() {
   if (y && box.querySelector('.ar-corpo')) box.querySelector('.ar-corpo').scrollTop = y;
   _arNumeros();
   _arVerTxt();
+  if (sm) _smFiltrosPinta();
   if (f) { const b = [...box.querySelectorAll('button')].find(x => (f.k && x.dataset.k === f.k) || (f.g && x.dataset.g === f.g)); if (b) b.focus({ preventScroll: true }); }
 }
 // "Ver 24 empresas", nos filtros e no painel do filtro "Serviço"
@@ -9217,8 +9218,8 @@ function areaAbre(g) {
   const b = box && sm && box.querySelector(g ? '[data-volta]' : '[data-g="' + antes + '"]');
   if (b) b.focus({ preventScroll: true });
   if (b && g) {   // quem escolheu uma área lá em baixo vê o painel desde o princípio
-    const app = document.getElementById('smApp'), d = box.getBoundingClientRect().top - app.getBoundingClientRect().top;
-    if (d < 0) app.scrollTop += d - 8;
+    const folha = box.closest('.sm-folha-corpo'), app = folha || document.getElementById('smApp'), d = box.getBoundingClientRect().top - app.getBoundingClientRect().top;
+    if (d < 0 || folha) app.scrollTop += d - 8;
   } else if (b) b.scrollIntoView({ block: 'nearest' });   // e, ao voltar, a área de onde saiu
   const sub = !sm && !(_naLista() && !_verLista) && box && box.querySelector('.ar-sub');   // nos filtros da Lista o painel está ao lado
   if (sub) sub.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -10478,6 +10479,8 @@ async function _runApplyFilters() {
     document.getElementById('searchPane').classList.remove('a-pesquisar');
     console.error('Pesquisa falhou:', e && e.message, (e && e.body) || '');
     const msg = (!e || !e.status) ? t('errCarga') : t('errCargaCod').replace('{c}', e.status);
+    const sl = document.getElementById('smLista');
+    if (sl) sl.removeAttribute('aria-busy');
     // com resultados no ecrã, ficam; sem nada, a faixa com "Tentar novamente"
     if (_res && !(_colEspera && !_semMapa())) showToast(msg); else _erroCarga(msg);
   }
@@ -10488,8 +10491,9 @@ async function _correrSemMapa(vez) {
   if (!_smPronto) return;
   const p = _srvFiltros();
   for (const k in _smExtra) if (_smExtra[k]) p[k] = 1;
-  const [lat, lng] = currentMapCenter;
-  Object.assign(p, { clat: _r3(lat), clng: _r3(lng) });
+  const [lat, lng] = currentMapCenter, ordem = _smOrdem();
+  p.por = ordem === 'area' ? (_smOnde ? 'perto' : 'ficha') : ordem;
+  if (_smOnde) Object.assign(p, { clat: _r3(lat), clng: _r3(lng) });
   // Sem local escolhido não há "perto de": o raio só conta depois de haver
   // um ponto (GPS, localidade ou o aproximado pelo IP)
   if (_smOnde && _smSlider() < 100) Object.assign(p, { lat: _r3(lat), lng: _r3(lng), km: getRadiusKm() });
@@ -10505,8 +10509,10 @@ async function _correrSemMapa(vez) {
     const cc = onde ? onde.cc : 'pt';
     if (cc) p.pais = String(cc).toLowerCase();
   }
-  const L = await _srvLista(p, _SM_PAGINA);
+  const g = ordem === 'area' && _smGrupoDe();
+  const [L, G] = await Promise.all([_srvLista(p, _SM_PAGINA), g ? _srv('grupos', { ...p, g, n: window.innerWidth < 600 ? 3 : 4 }) : null]);
   if (vez !== _resVez) return;
+  if (G) L.grupos = G.map(x => ({ ...x, lidas: x.itens.length, itens: _juntar(x.itens) }));
   _res = L;
   _smPedido = p;
   _smAtualizar(L);
@@ -11685,6 +11691,7 @@ const _CC_ICOS = {
   perto: '<path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
   ficha: '<path d="m3 6 1.5 1.5L7.5 4.5M3 13l1.5 1.5 3-3M3 20l1.5 1.5 3-3M12 6h9M12 13h9M12 20h9"/>',
   nota: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/>',
+  area: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
   nome: '<path d="M4 11V6.5a2.5 2.5 0 0 1 5 0V11M4 8.5h5M4 14h5l-5 6h5M16 5v14M12.5 15.5 16 19l3.5-3.5"/>',
   tel: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
   email: '<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
@@ -14073,7 +14080,7 @@ document.addEventListener('keydown', function(e) {
     else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
   } else if (e.key === 'Escape') {
     // Close in priority order; each close-fn no-ops if already shut.
-    const closers = ['closeReportModal','closeRegSuccess','closePostRegister','closeForgotPassword','closeProfilePanel','closeLegal','closeContactModal','closeRfqModal','closeCompareModal','closeMyFavourites','closeAdminPanel','closeStatusModal','closeGeoHelp','closeEmail','closeRegister','closeLogin','closeHelp'];
+    const closers = ['_smFolhaFecha','closeReportModal','closeRegSuccess','closePostRegister','closeForgotPassword','closeProfilePanel','closeLegal','closeContactModal','closeRfqModal','closeCompareModal','closeMyFavourites','closeAdminPanel','closeStatusModal','closeGeoHelp','closeEmail','closeRegister','closeLogin','closeHelp'];
     for (const fn of closers) {
       if (typeof window[fn] === 'function') { try { window[fn](); } catch(_) {} }
     }
@@ -20740,9 +20747,10 @@ function _smPintaRaio() {
   const foco = b.contains(document.activeElement);
   b.innerHTML = _smHtmlRaios();
   if (foco && b.lastChild) b.lastChild.focus();
+  _smFiltrosPinta();
 }
 const _SM_CONTACTOS = [['tel', 'ccTel'], ['email', 'ccEmail'], ['site', 'ccSite']];
-const _smHtmlExtra = (k, r, f) => '<button type="button" class="sm-chip ' + f + (_smExtra[k] ? ' on' : '') + '" data-x="' + k + '" aria-pressed="' + _smExtra[k] + '" onclick="_smExtraMuda(\'' + k + '\')">' + _CC_ICO(_CC_ICOS[k]) + escHtml(t(r)) + '</button>';
+const _smHtmlExtra = (k, r, f) => '<button type="button" class="sm-chip ' + f + (_smExtra[k] ? ' on' : '') + '" data-x="' + k + '" aria-pressed="' + _smExtra[k] + '" onclick="_smExtraMuda(\'' + k + '\')">' + _CC_ICO(_CC_ICOS[k]) + _CC_ICO(_SM_ICO_SIM) + '<span>' + escHtml(t(r)) + '</span></button>';
 function _smRaio(sv) {
   _expandRadiusTo(sv);
   _smGuardar();
@@ -20750,8 +20758,146 @@ function _smRaio(sv) {
 }
 function _smExtraMuda(k) {
   _smExtra[k] = !_smExtra[k];
-  document.querySelectorAll('#smApp [data-x="' + k + '"]').forEach(b => { b.classList.toggle('on', _smExtra[k]); b.setAttribute('aria-pressed', _smExtra[k]); });
+  _smFiltrosPinta();
   applyFilters();
+}
+
+// ── "Filtros" e "Ordenar", junto dos resultados (pedido do dono, 02/01/2027) ──
+// O botão "Filtros" diz o que são os botões ao lado e abre-os todos numa folha, a mesma na
+// lista e no mapa. "Ordenar" usa outra folha igual. O "voltar" do telemóvel fecha-a.
+const _SM_ICO_SIM = '<path d="m5 12.5 4.5 4.5L19 7.5" stroke-width="3"/>';
+const _SM_ICO_FILTROS = '<path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h10M19 18h2"/><circle cx="15" cy="6" r="2.6"/><circle cx="9" cy="12" r="2.6"/><circle cx="16" cy="18" r="2.6"/>';
+const _SM_ICO_ORDEM = '<path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/>';
+var _smFolhaDe = '';     // 'filtros' | 'ordem' | ''
+var _smOrdemPed = '';    // perto | area | ficha | nota | nome ; vazio: a mais útil
+const _smAreaDe = k => Object.keys(SECTOR_HIERARCHY).find(g => _smSubsDe(g).includes(k));
+// Por área arruma-se pelas 8 áreas ou, com poucas atividades escolhidas (ou todas da mesma
+// área), por cada uma delas. Com uma só atividade não há nada que arrumar.
+function _smGrupoDe() {
+  const ks = [...activeSectors];
+  return !ks.length ? 'area' : ks.length === 1 ? '' : ks.length <= 8 || new Set(ks.map(_smAreaDe)).size === 1 ? 'atividade' : 'area';
+}
+// Sem sítio, as fichas mais completas primeiro, como no computador
+function _smOrdem() {
+  const o = _smOrdemPed;
+  return !o || (o === 'perto' && !_smOnde) || (o === 'area' && !_smGrupoDe()) ? (_smOnde ? 'perto' : 'ficha') : o;
+}
+const _smOrdemTxt = o => t(o === 'area' ? 'fiArea' : _CC_ORDENS[o]);
+function _smOrdena(k) {
+  _smOrdemPed = k;
+  _smFolhaFecha();
+  _smCabecalho();
+  document.getElementById('smApp').scrollTop = 0;
+  if (k === 'perto' && !_smOnde) { _smGps('toque'); return; }   // mais perto de quem? pergunta-se ao aparelho
+  document.getElementById('smLista').setAttribute('aria-busy', 'true');
+  applyFilters.now();
+}
+// Os botões, o número de filtros ligados e a folha mostram sempre o mesmo
+function _smFiltrosPinta() {
+  document.querySelectorAll('#smApp [data-x], #smFolha [data-x]').forEach(b => { const on = _smExtra[b.dataset.x]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const n = Object.values(_smExtra).filter(Boolean).length + (_smOnde && _smSlider() < 100 ? 1 : 0) + (activeSectors.size ? 1 : 0);
+  const b = document.getElementById('smFiltrosN'), l = document.getElementById('sfLimpa'), r = document.getElementById('sfRaios');
+  if (b) { b.textContent = n || ''; b.hidden = !n; }
+  document.querySelectorAll('#smFiltros .ar-tudo').forEach(x => { x.hidden = !(n || _smOnde || _keywordFilter); });
+  if (l) l.hidden = !n;
+  if (!r) return;
+  const [marcado] = _smRaioOps();
+  const h = !_smOnde ? '<button type="button" class="sf-op sf-larga" data-v="gps" onclick="_smGps(\x27toque\x27)">' + _CC_ICO('<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>') + '<span>' + escHtml(t('smPerto')) + '</span></button>'
+    : _ccOpcoes('raio').map(([v, txt, , ico]) => '<button type="button" class="sf-op' + (v === marcado ? ' on' : '') + '" role="radio" aria-checked="' + (v === marcado) + '" data-v="' + v + '" onclick="_smRaio(' + v + ')">' + ico + '<span>' + escHtml(v === 100 ? t('smTodoPais') : txt) + '</span></button>').join('');
+  if (r._html === h) return;
+  const f = r.contains(document.activeElement) ? document.activeElement.dataset.v : null;
+  r._html = h;
+  r.innerHTML = h;
+  const foco = f != null && (r.querySelector('[data-v="' + f + '"]') || r.firstChild);
+  if (foco) foco.focus({ preventScroll: true });
+}
+function _smFolha(qual) {
+  if (_smFolhaDe) return;
+  let f = document.getElementById('smFolha');
+  if (!f) {
+    f = document.createElement('div');
+    f.id = 'smFolha'; f.className = 'sm-folha';
+    f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.setAttribute('aria-labelledby', 'smFolhaT');
+    f.innerHTML = '<div class="sm-folha-c"><div class="sm-folha-t"><h2 id="smFolhaT"></h2><button type="button" class="sm-folha-x" onclick="_smFolhaFecha()">' + _CC_ICO('<path d="M18 6 6 18M6 6l12 12"/>') + '</button></div><div class="sm-folha-corpo"></div><div class="sm-folha-pe"></div></div>';
+    f.addEventListener('click', e => { if (e.target === f) _smFolhaFecha(); });
+    document.body.appendChild(f);
+    _modalObserver.observe(f, { attributes: true, attributeOldValue: true, attributeFilter: ['class'] });
+  }
+  _smFolhaDe = qual;
+  const corpo = f.querySelector('.sm-folha-corpo'), pe = f.querySelector('.sm-folha-pe');
+  document.getElementById('smFolhaT').textContent = t(qual === 'ordem' ? 'ordenar' : 'filterTitle');
+  f.querySelector('.sm-folha-x').setAttribute('aria-label', t('closeBtn'));
+  if (qual === 'ordem') {
+    const agora = _smOrdem(), nota = {
+      perto: _smOnde ? _tnFmt(t('smOrdPerto'), { l: _smLocalCurto() }) : t('smOrdLocal'), area: t('smOrdArea'), ficha: t('smOrdFicha'),
+    };
+    corpo.innerHTML = '<div class="so" role="radiogroup" aria-labelledby="smFolhaT">' + ['perto', 'area', 'ficha', 'nota', 'nome']
+      .filter(o => (o !== 'area' || _smGrupoDe()) && (o !== 'nota' || !document.documentElement.classList.contains('hx-no-reviews')))
+      .map(o => '<button type="button" class="so-op' + (o === agora ? ' on' : '') + '" role="radio" aria-checked="' + (o === agora) + '" data-o="' + o + '" onclick="_smOrdena(\x27' + o + '\x27)">' + _CC_ICO(_CC_ICOS[o]) +
+        '<span><b>' + escHtml(_smOrdemTxt(o)) + '</b>' + (nota[o] ? '<small>' + escHtml(nota[o]) + '</small>' : '') + '</span><i>' + _CC_ICO(_SM_ICO_SIM) + '</i></button>').join('') + '</div><p class="so-nota">' + escHtml(t('smOrdDest')) + '</p>';
+    pe.innerHTML = '';
+  } else {
+    const extra = (k, r, classe) => '<button type="button" class="sf-op ' + (classe || '') + '" data-x="' + k + '" aria-pressed="false" onclick="_smExtraMuda(\x27' + k + '\x27)">' + _CC_ICO(_CC_ICOS[k]) + '<span>' + escHtml(t(r)) + '</span><i>' + _CC_ICO(_SM_ICO_SIM) + '</i></button>';
+    corpo.innerHTML = '<section class="sf f-cont" role="group" aria-labelledby="sfT1"><h3 id="sfT1">' + escHtml(t('fiContacto')) + '</h3><p>' + escHtml(t('smVarios')) + '</p><div class="sf-ops">' + _SM_CONTACTOS.map(([k, r]) => extra(k, r)).join('') + '</div></section>' +
+      '<section class="sf f-raio" role="radiogroup" aria-labelledby="sfT2"><h3 id="sfT2">' + escHtml(t('ccDistancia')) + '</h3><div class="sf-ops" id="sfRaios"></div></section>' +
+      '<section class="sf f-alv"><div class="sf-ops">' + extra('gerida', 'tnBadgeClaimed', 'sf-larga') + '</div></section><section class="sf" id="sfAreas"></section>';
+    pe.innerHTML = '<button type="button" class="sm-btn sm-btn-sec" id="sfLimpa" onclick="_smFolhaLimpa()">' + escHtml(t('clearAll')) + '</button><button type="button" class="sm-ver" id="sfVer" onclick="_smFolhaVer()"></button>';
+    // as áreas são as mesmas do 1.º ecrã: mudam-se para aqui enquanto a folha está aberta
+    document.getElementById('sfAreas').appendChild(document.getElementById('smAreas'));
+    renderSectorFilters();
+    _contaAreas();
+    _smFiltrosPinta();
+    _smAtualizarBotao();
+  }
+  f.classList.add('open');
+  corpo.scrollTop = 0;
+  try { history.pushState(Object.assign({}, history.state || {}, { sm: _smTela, smMapa: _smNoMapa ? 1 : 0, smFolha: 1 }), ''); } catch (_) {}
+}
+function _smFolhaSai() {
+  if (!_smFolhaDe) return;
+  const areas = document.querySelector('#smFolha #smAreas');
+  _smFolhaDe = '';
+  document.getElementById('smFolha').classList.remove('open');
+  if (areas) { document.querySelector('#smFiltros .sm-dono').before(areas); renderSectorFilters(); }
+}
+function _smFolhaFecha() {
+  if (!_smFolhaDe) return;
+  _smFolhaSai();
+  if ((history.state || {}).smFolha) { try { history.back(); } catch (_) {} }
+}
+function _smFolhaVer() {
+  _saidaFaz();   // "Ver 7 empresas até 100 km"
+  _smFolhaFecha();
+  document.getElementById('smApp').scrollTop = 0;
+}
+// No 1.º ecrã: tudo como na primeira visita, também o sítio (como o "Limpar tudo" do computador)
+function _smLimpaTudo() {
+  _smFechaSug();
+  for (const q of ['oque', 'onde']) { _smLocN[q]++; _smSujo[q] = false; }
+  for (const k in _smExtra) _smExtra[k] = false;
+  _pesqNova('');
+  activeSectors.clear();
+  _keywordFilter = '';
+  _areaAberta = '';
+  _smGpsGen++;
+  _smOnde = null;
+  currentMapCenter = LISBON;
+  try { localStorage.removeItem(_ONDE_LS); } catch (_) {}
+  _pesqRaioAntes = null;
+  _pesqPoeRaio(35);
+  _smAtualizarOnde();
+  _smSetoresMudaram();
+  document.getElementById('smVer').focus({ preventScroll: true });   // o botão desapareceu: o teclado não fica perdido
+  document.getElementById('smApp').scrollTop = 0;   // vê-se tudo vazio
+}
+function _smFolhaLimpa() {
+  for (const k in _smExtra) _smExtra[k] = false;
+  activeSectors.clear();
+  _areaAberta = '';
+  _pesqRaioAntes = null;
+  _pesqPoeRaio(100);
+  _smPintaRaio();
+  _smSetoresMudaram();
 }
 
 // ── Contagem e lista ──
@@ -20771,12 +20917,15 @@ function _smAtualizar(L) {
   _contarCatalogo();
 }
 function _smAtualizarBotao() {
-  const b = document.getElementById('smVer');
-  if (!b) return;
   const carregado = !!_smRes, n = carregado ? _smRes.total : 0, s = carregado && !n ? _saida : null;
-  b.disabled = !carregado && !window._cargaFalhou;
-  b.textContent = !carregado && window._cargaFalhou ? t('retryBtn') : !carregado ? t('smACarregar') : _smVelho || _smEspera.oque || _smEspera.onde ? t('areaVer') : s ? _saidaTxt(s) : n === 0 ? t('smVer0') : n === 1 ? t('smVer1') : _tnFmt(t('smVerN'), { n: n.toLocaleString(_tnLocale()) });
-  b.classList.toggle('sm-ver-zero', carregado && n === 0 && !s);
+  const txt = !carregado && window._cargaFalhou ? t('retryBtn') : !carregado ? t('smACarregar') : _smVelho || _smEspera.oque || _smEspera.onde ? t('areaVer') : s ? _saidaTxt(s) : n === 0 ? t('smVer0') : n === 1 ? t('smVer1') : _tnFmt(t('smVerN'), { n: n.toLocaleString(_tnLocale()) });
+  for (const id of ['smVer', 'sfVer']) {
+    const b = document.getElementById(id);
+    if (!b) continue;
+    b.disabled = !carregado && !window._cargaFalhou;
+    b.textContent = txt;
+    b.classList.toggle('sm-ver-zero', carregado && n === 0 && !s);
+  }
   const nota = document.getElementById('smNota');
   if (nota) nota.textContent = carregado && !n ? _saidaNota(s) : '';
 }
@@ -20787,7 +20936,10 @@ function _smCabecalho() {
   const quantas = !_smRes ? '' : n === 1 ? t('smEmpresas1') : _tnFmt(t('smEmpresasN'), { n: n.toLocaleString(_tnLocale()) });
   poe('smPilL', [_smOndeTxt() || t('smTodoPais'), _smNoMapa && quantas].filter(Boolean).join(' · '));   // no mapa não há outra linha para o dizer
   poe('smResN', quantas);
-  poe('smResOrdem', _smOnde && n ? _tnFmt(t('smResOrdem'), { l: _smLocalCurto() }) : '');
+  poe('smOrdemTxt', _smOrdem() === 'area' ? t('smOrdAreaC') : _smOrdemTxt(_smOrdem()));
+  const o = document.getElementById('smOrdenar');
+  if (o) o.hidden = n < 2;
+  _smFiltrosPinta();
 }
 function _smPreencherLista() {
   const box = document.getElementById('smLista');
@@ -20795,6 +20947,7 @@ function _smPreencherLista() {
   _smCabecalho();
   _smMostradas = 0;
   box.innerHTML = '';
+  box.removeAttribute('aria-busy');
   const fimEl = document.getElementById('smFim');
   if (fimEl) fimEl.hidden = !(_smRes && _smRes.total);
   if (!_smRes || !_smRes.total) {
@@ -20802,7 +20955,36 @@ function _smPreencherLista() {
     else box.innerHTML = '<p class="sm-a-carregar">' + escHtml(t('smACarregar')) + '</p>';
     return;
   }
-  _smAcrescentar(box);
+  if (_smRes.grupos) _smGruposPoe(box); else _smAcrescentar(box);
+}
+// Por área: o nome e quantas há, as primeiras de cada uma e, no sítio, as que faltam
+function _smGruposPoe(box) {
+  const L = _smRes, p = _smPedido, sg = t('sectorGroups') || {}, sc = t('sectors') || {}, areas = Object.keys(SECTOR_HIERARCHY);
+  const lugar = areas.flatMap(g => [g, ..._smSubsDe(g)]);
+  for (const G of [...L.grupos].sort((a, b) => lugar.indexOf(a.g) - lugar.indexOf(b.g))) {
+    const area = areas.includes(G.g), subs = area ? _smSubsDe(G.g).filter(k => !activeSectors.size || activeSectors.has(k)) : [G.g];
+    const sec = document.createElement('section'), lista = document.createElement('div');
+    sec.className = 'sm-grupo'; sec.dataset.g = G.g;
+    sec.innerHTML = '<h2 class="sm-grupo-t f-serv">' + (area ? '<img src="/areas/' + G.g + '.v' + AREAS_IMG + '.webp" alt="" width="400" height="200" loading="lazy" decoding="async"/>' : '') +
+      '<span>' + escHtml(area ? sg[G.g] || SECTOR_HIERARCHY[G.g].label : _smNomeSub(G.g, sc)) + '<small>' + escHtml(_empN(G.total)) + '</small></span></h2>';
+    lista.className = 'sm-lista';
+    _appendListCards(lista, G.itens, 0, G.itens.length, _smKmDe);
+    if (G.itens.length < G.total) lista.appendChild(_moreButton(G.itens.length, G.total, async (btn) => {
+      const r = await _srv('pesquisa', { ...p, areas: subs.join(','), n: _SM_PAGINA, de: G.lidas });
+      if (L !== _smRes) return [G.total, G.total];
+      const ini = G.itens.length, temos = new Set(G.itens.map(c => c.id)), frag = document.createDocumentFragment();
+      G.lidas += r.itens.length;
+      G.itens.push(..._juntar(r.itens).filter(c => !temos.has(c.id)));
+      _appendListCards(frag, G.itens, ini, G.itens.length, _smKmDe);
+      lista.insertBefore(frag, btn);
+      refreshLucide();
+      return [r.itens.length ? G.itens.length : G.total, G.total];
+    }));
+    sec.appendChild(lista);
+    box.appendChild(sec);
+  }
+  _smMostradas = L.grupos.reduce((n, G) => n + G.itens.length, 0);
+  refreshLucide();
 }
 // Sem um sítio dito não há distância: os km contados do centro do país só enganavam
 function _smKmDe(c) {
@@ -20840,6 +21022,7 @@ function _smPedirOrcamentos() { openRfqModal([...activeSectors][0] || ''); }
 function _smRenderFiltros() {
   const el = document.getElementById('smFiltros');
   if (!el) return;
+  _smFolhaFecha();
   // O cabeçalho vem do index.html e pinta no 1.º paint (é o LCP nestes ecrãs):
   // fica o mesmo nó — um título refeito era um LCP novo, já depois do bundle.
   // Só o texto muda, se a língua for outra; o resto (da 1.ª vez, o esqueleto)
@@ -20882,9 +21065,10 @@ function _smRenderResultados() {
   el.innerHTML =
     '<div class="sm-res-topo"><button type="button" class="sm-pil" onclick="_smVerFiltros()"><i data-lucide="search"></i><span><span class="sr-only">' + escHtml(t('smMudar')) + ': </span><strong id="smPilS"></strong><small id="smPilL"></small></span></button>' +
     '<button type="button" class="sm-guardar" id="smGuardar" onclick="_smGuardarPesquisa(this)" title="' + escHtml(t('smGuardar')) + '" aria-label="' + escHtml(t('smGuardar')) + '"><i data-lucide="bell"></i><span>' + escHtml(t('smGuardarCurto')) + '</span></button></div>' +
-    '<div class="sm-filtros"><span id="smRaios" class="f-raio">' + _smHtmlRaios() + '</span>' +
-    _SM_CONTACTOS.map(([k, r]) => _smHtmlExtra(k, r, 'f-cont')).join('') + _smHtmlExtra('gerida', 'tnBadgeClaimed', 'f-alv') + '</div>' +
-    '<p class="sm-res-n"><strong id="smResN"></strong> <span id="smResOrdem"></span></p>' +
+    '<div class="sm-filtros" role="group" aria-label="' + escHtml(t('filterTitle')) + '"><button type="button" class="sm-filtrar" id="smFiltrar" aria-haspopup="dialog" onclick="_smFolha(\x27filtros\x27)">' + _CC_ICO(_SM_ICO_FILTROS) + '<span>' + escHtml(t('filterTitle')) + '</span><b id="smFiltrosN" hidden></b></button>' +
+    '<div class="sm-fila"><span id="smRaios" class="f-raio">' + _smHtmlRaios() + '</span>' +
+    [['tel', 'ccComTel'], ['email', 'ccComEmail'], ['site', 'ccComSite']].map(([k, r]) => _smHtmlExtra(k, r, 'f-cont')).join('') + _smHtmlExtra('gerida', 'tnBadgeClaimed', 'f-alv') + '</div></div>' +
+    '<div class="sm-res-n"><strong id="smResN"></strong><button type="button" class="sm-ordenar" id="smOrdenar" aria-haspopup="dialog" onclick="_smFolha(\x27ordem\x27)" hidden>' + _CC_ICO(_SM_ICO_ORDEM) + '<span><small>' + escHtml(t('ordenar')) + '</small><b id="smOrdemTxt"></b></span></button></div>' +
     '<div class="sm-lista" id="smLista"></div>' +
     '<div class="sm-fim" id="smFim" hidden><p>' + escHtml(t('smFimTitulo')) + '</p>' +
     '<button type="button" class="sm-btn" onclick="_smPedirOrcamentos()"><i data-lucide="file-text"></i>' + escHtml(t('smFimRfq')) + '</button>' +
@@ -20941,6 +21125,7 @@ function _smVerFiltros() {
 })();
 window.addEventListener('popstate', (e) => {
   if (!_semMapa()) return;
+  if (!(e.state && e.state.smFolha)) _smFolhaSai();
   const sm = e.state && e.state.sm;
   const tela = sm === 'resultados' ? 'resultados' : 'filtros', mapa = tela === 'resultados' && !!e.state.smMapa;
   if (tela !== _smTela || mapa !== _smNoMapa) _smMostrar(tela, mapa);
@@ -21125,7 +21310,7 @@ function _smIniciar() {
     tab.prepend(app);
   }
   _smRestaurar();
-  try { history.replaceState(Object.assign({}, history.state || {}, { sm: 'filtros' }), ''); } catch (_) {}
+  try { history.replaceState(Object.assign({}, history.state || {}, { sm: 'filtros', smFolha: 0 }), ''); } catch (_) {}
   _smPronto = true;
   _smRenderFiltros();
   _smRenderResultados();
@@ -21143,6 +21328,7 @@ try {
 
 Object.assign(window, {
   _semMapa, _smGps, _smEscreve, _smSai, _smLimpa, _smEscolher, _smServicoSug, _smRaio, _smExtraMuda,
+  _smFolha, _smFolhaFecha, _smFolhaVer, _smFolhaLimpa, _smLimpaTudo, _smOrdena,
   _smVerResultados, _smVerFiltros, _smVerMapa, _smVerLista, _mapaLib, _smPedirOrcamentos, _smRelang, detectUserLocation, _flyToPlace,
 });
 

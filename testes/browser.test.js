@@ -149,7 +149,7 @@ const contrastes = p => p.evaluate(() => {
   const luz = c => c.slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
   const k = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
   const q = s => document.querySelector('#smResultados ' + s), letra = s => k(cor(getComputedStyle(q(s)).color), fundo(q(s))), linha = s => k(cor(getComputedStyle(q(s)).borderTopColor), fundo(q(s).parentElement));
-  return { nome: letra('.hxc-nome'), faz: letra('.hxc-serv'), terra: letra('.hxc-loc'), orcamento: letra('.cc-orc'), ordem: letra('.sm-res-n span'),
+  return { nome: letra('.hxc-nome'), faz: letra('.hxc-serv'), terra: letra('.hxc-loc'), orcamento: letra('.cc-orc'), ordem: letra('.sm-ordenar small'),
     botao: k(fundo(q('.cc-orc')), fundo(q('.hxc'))), cartao: k(fundo(q('.hxc')), fundo(q('.hxc').parentElement)), contorno: linha('.hxc'), ligar: linha('.cc-ligar'), filtro: linha('.sm-filtros button.sm-chip') };
 });
 test('3s. no telemóvel: a lista lê-se bem, no tema claro e no escuro', () => visita(async p => {
@@ -165,6 +165,70 @@ test('3s. no telemóvel: a lista lê-se bem, no tema claro e no escuro', () => v
     for (const k in minimo) assert.ok(c[k] >= minimo[k], `tema ${tema}, ${k}: ${c[k].toFixed(2)} (mínimo ${minimo[k]})`);
   }
 }, { onde: PORTO }));
+
+test('3t. no telemóvel: os filtros abrem numa folha, na lista e no mapa, e a lista ordena-se por perto, por área ou por nome', () => visita(async p => {
+  const pedidos = [];
+  p.on('request', r => { const u = new URL(r.url()); if (/\/companies\/(pesquisa|grupos)$/.test(u.pathname)) pedidos.push(u); });
+  const aberta = () => p.evaluate(() => !!document.querySelector('#smFolha.open')), fechou = () => p.waitForFunction(() => !document.querySelector('#smFolha.open') && !(history.state || {}).smFolha);
+  await p.goto(a.web);
+  await p.waitForFunction(() => /\b2\b/.test(smVer.textContent));
+  await p.click('#smVer');
+  await p.locator('#smLista .hxc').first().waitFor();
+  assert.deepEqual(await p.evaluate(() => [smFiltrar.textContent, smOrdemTxt.textContent, [...document.querySelectorAll('.sm-fila [data-x]')].map(b => b.textContent)]),
+    ['Filtros1', 'Mais perto', ['Com telefone', 'Com email', 'Com site', 'Gerida pela empresa']]);
+  // por área: o nome da área, quantas há e as empresas dela
+  await p.click('#smOrdenar');
+  const ordens = await p.locator('.so-op b').allTextContents();
+  for (const x of ['Mais perto', 'Área de atividade', 'Mais completas', 'Nome A–Z']) assert.ok(ordens.includes(x), x);
+  await p.click('[data-o="area"]');
+  await p.waitForFunction(() => document.querySelectorAll('.sm-grupo').length === 2);
+  await fechou();
+  assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('.sm-grupo')].map(g => [g.dataset.g, g.querySelector('small').textContent, g.querySelectorAll('.hxc').length])), [['instalacoes', '1 empresa', 1], ['acabamentos', '1 empresa', 1]]);
+  assert.equal(await p.textContent('#smOrdemTxt'), 'Por área');
+  // por nome: a ordem vai ao servidor
+  await p.click('#smOrdenar'); await p.click('[data-o="nome"]');
+  await p.waitForFunction(() => !document.querySelector('.sm-grupo') && document.querySelectorAll('#smLista .hxc').length === 2);
+  assert.equal(pedidos.filter(u => u.pathname.endsWith('pesquisa')).at(-1).searchParams.get('por'), 'nome');
+  await fechou();
+  // o "voltar" do telemóvel fecha a folha e fica-se na lista
+  await p.click('#smFiltrar'); assert.ok(await aberta());
+  await p.goBack(); await fechou();
+  assert.equal(await p.evaluate(() => _smTela), 'resultados');
+  // vários filtros de uma vez, com o número de empresas sempre à vista
+  await p.click('#smFiltrar');
+  await p.click('#smFolha [data-x="tel"]');
+  await p.click('#smFolha [data-g="instalacoes"]'); await p.click('#smFolha [data-k="picheleiros"]'); await p.click('#smFolha [data-k="eletricistas"]');
+  await p.waitForFunction(() => /\b1\b/.test(sfVer.textContent));
+  await p.click('#sfVer'); await fechou();
+  await p.waitForFunction(() => document.querySelectorAll('#smLista .hxc').length === 1 && smFiltrosN.textContent === '3');
+  assert.equal(await p.evaluate(() => document.querySelector('.sm-fila [data-x="tel"]').getAttribute('aria-pressed')), 'true');
+  // no mapa é a mesma folha; "Limpar tudo" larga-os todos e o sítio fica
+  await mapaFalso(p);
+  await p.click('#smTroca');
+  await p.waitForFunction(() => document.querySelectorAll('#smMapaTela .hx-mk').length === 1);
+  await p.click('#smFiltrar'); await p.click('#sfLimpa');
+  await p.waitForFunction(() => smFiltrosN.hidden && sfLimpa.hidden && /\b7\b/.test(sfVer.textContent));
+  await p.click('#sfVer'); await fechou();
+  await p.waitForFunction(() => document.querySelectorAll('#smMapaTela .hx-mk').length === 2);   // as da zona que o mapa de faz de conta mostra
+  assert.deepEqual(await p.evaluate(() => [_smNoMapa, _smOnde.label, document.querySelectorAll('#smAreas').length, !!document.querySelector('#smFiltros #smAreas')]), [true, 'Porto', 1, true]);
+}, { onde: PORTO }));
+
+test('3u. no telemóvel: "Limpar tudo", junto das áreas, tira todos os filtros de uma vez', () => visita(async p => {
+  const quantas = n => p.waitForFunction(n => new RegExp('\\b' + n + '\\b').test(smVer.textContent), n), botao = p.locator('#smFiltros .ar-tudo');
+  await p.goto(a.web);
+  await quantas(7);
+  assert.equal(await botao.isVisible(), false, 'sem nada escolhido não aparece');
+  await p.fill('#smLocal', 'Porto'); await p.press('#smLocal', 'Enter');
+  await quantas(2);
+  await p.click('#smFiltros [data-x="tel"]');
+  await p.click('.ar-area[data-g="acabamentos"]'); await p.click('.ar-serv[data-k="pintores"]');
+  await quantas(1);
+  await botao.click();
+  await quantas(7);
+  assert.deepEqual(await p.evaluate(() => [smServico.value, smLocal.value, _smOnde, activeSectors.size, Object.values(_smExtra).some(Boolean), _areaAberta, localStorage.getItem('hivex_sm_onde'), document.querySelectorAll('#smFiltros .on').length, smApp.scrollTop]),
+    ['', '', null, 0, false, '', null, 0, 0]);
+  assert.equal(await botao.isVisible(), false);
+}));
 
 // O MapLibre vem da internet: um de faz de conta com o que o site lhe pede (os pins são mesmo os do site)
 const mapaFalso = p => p.evaluate(() => {

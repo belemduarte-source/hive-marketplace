@@ -290,6 +290,20 @@ test('16. pesquisa no servidor: filtros, texto sem acentos, mapa, contagens e te
   const fa = await pede('facetas?so=areas&pais=pt');
   assert.deepEqual(Object.keys(fa), ['setores']);
   for (const k of ['pintores', 'eletricistas']) assert.equal(fa.setores[k], (await pede('pesquisa?pais=pt&n=0&areas=' + k)).total, k);
+  // arrumadas por área ou por atividade: o total e as primeiras de cada grupo são os da pesquisa
+  const { AREAS } = require('../hive/backend/src/areas');
+  for (const q of ['pais=pt&por=ficha', 'clat=41.15&clng=-8.61&por=perto&lat=41.15&lng=-8.61&km=400', 'pais=pt&por=nome&tel=1']) {
+    for (const g of ['area', 'atividade']) {
+      const gs = await pede('grupos?n=2&g=' + g + '&' + q);
+      assert.ok(gs.length >= 2, g + ' ' + q);
+      for (const x of gs) {
+        const so = await pede('pesquisa?n=2&areas=' + (g === 'area' ? AREAS[x.g].join(',') : x.g) + '&' + q);
+        assert.deepEqual([x.total, x.itens.map(i => i.id), x.itens.map(i => i.km)], [so.total, so.itens.map(i => i.id), so.itens.map(i => i.km)], x.g + ' ' + q);
+      }
+    }
+  }
+  assert.deepEqual((await pede('grupos?g=atividade&pais=pt&areas=pintores')).map(x => [x.g, x.total]), [['pintores', (await pede('pesquisa?pais=pt&n=0&areas=pintores')).total]]);
+  assert.equal((await a.pede(null, 'GET', '/companies/grupos?g=x')).status, 400);
   // o que o catálogo sabe do texto
   const i = await pede('interpretar?q=' + encodeURIComponent('canalizações do norte') + '&t=porto|norte');
   assert.equal(i.terras.porto.pt.n, 2);

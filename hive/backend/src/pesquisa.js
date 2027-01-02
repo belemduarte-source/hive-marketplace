@@ -3,6 +3,7 @@
 // A normalização (sem acentos nem pontuação) é a função SQL hivex_norm, criada em
 // MIGRATIONS (app.js), e tem de dar o mesmo que norm() aqui e _pesqNorm no site.
 const pool = require('./db');
+const { AREA_DE } = require('./areas');
 
 const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -314,6 +315,32 @@ async function recomendar(q, COLS) {
   }));
 }
 
+// A lista arrumada por área (g=area) ou por atividade (g=atividade): quantas empresas há em
+// cada uma e as primeiras de cada, pela mesma ordem da pesquisa. Uma empresa que trabalha em
+// duas áreas aparece nas duas, como no filtro. Com atividades escolhidas, só contam essas.
+async function grupos(q, COLS) {
+  if (q.g !== 'area' && q.g !== 'atividade') return null;
+  const f = await montarOnde(q);
+  const so = lista(q.areas, 120, 60), pares = Object.entries(AREA_DE).filter(([s]) => !so.length || so.includes(s));
+  const s = f.p(pares.map(x => x[0])), g = f.p(pares.map(x => x[q.g === 'area' ? 1 : 0]));
+  const n = f.p(Math.round(num(q.n, 1, 12) ?? 3));
+  // primeiro só os ids: as colunas da empresa (o logótipo é grande) vão-se buscar às poucas que se mostram
+  const { rows } = await pool.query(
+    `WITH r AS MATERIALIZED (
+       SELECT * FROM (
+         SELECT id, x.g, COUNT(*) OVER (PARTITION BY x.g)::int AS total,
+                row_number() OVER (PARTITION BY x.g ORDER BY ${ordenar(q, f.dist)}) AS lugar
+           FROM companies, LATERAL (SELECT DISTINCT m.g FROM unnest(array_append(COALESCE(sectors, '{}'), sector)) u(s)
+             JOIN unnest(${s}::text[], ${g}::text[]) m(s, g) USING (s)) x
+          WHERE ${f.onde.join(' AND ')}) t
+        WHERE lugar <= ${n}::int)
+     SELECT r.g, r.total, e.* FROM r, LATERAL (SELECT ${COLS}${f.dist ? `, round((${f.dist})::numeric, 2)::float8 AS km` : ''} FROM companies WHERE companies.id = r.id) e
+      ORDER BY r.g, r.lugar`, f.params);
+  const out = new Map();
+  for (const { g, total, ...e } of rows) { if (!out.has(g)) out.set(g, { g, total, rows: [] }); out.get(g).rows.push(e); }
+  return [...out.values()];
+}
+
 // ── Rotas (montadas em routes/companies.js) ──
 // Só parâmetros conhecidos chegam à base: um parâmetro inventado fazia um endereço
 // novo, que a CDN não conhece, e com ele mais uma leitura.
@@ -321,6 +348,7 @@ const FILTRO = ['q', 'areas', 'tag', 'pais', 'aval', 'top', 'ver', 'novo', 'alva
 const ACEITES = {
   pesquisa: new Set([...FILTRO, 'clat', 'clng', 'por', 'destprimeiro', 'n', 'de', 'ids', 'nif']),
   mapa: new Set([...FILTRO, 'z']),
+  grupos: new Set([...FILTRO, 'clat', 'clng', 'por', 'destprimeiro', 'n', 'g']),
   facetas: new Set([...FILTRO, 'so']),
   interpretar: new Set(['q', 't']),
   terras: new Set(['p', 'areas', 'lat', 'lng']),
@@ -350,6 +378,10 @@ function montar(router, { COLS, compactRow }) {
   rota('mapa', CURTA, async (q) => {
     const m = await mapa(q, COLS);
     return m && { total: m.total, grupos: m.grupos, itens: m.rows.map(limpa) };
+  });
+  rota('grupos', CURTA, async (q) => {
+    const r = await grupos(q, COLS);
+    return r && r.map(({ g, total, rows }) => ({ g, total, itens: rows.map(limpa) }));
   });
   rota('facetas', LONGA, facetas);
   rota('interpretar', CURTA, interpretar);
