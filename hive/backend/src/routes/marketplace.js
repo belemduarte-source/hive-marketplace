@@ -381,8 +381,8 @@ async function _enviarPedido(id) {
         <table style="width:100%;border-collapse:collapse;margin:14px 0">
           <tr style="background:#f9fafb"><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb;width:32%">Cliente</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(r.client_name)}${r.client_phone ? ' · ' + esc(r.client_phone) : ''}</td></tr>
           <tr><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb">Local</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(r.city || '—')}</td></tr>
-          <tr style="background:#f9fafb"><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb">Prazo desejado</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(r.timeline || 'a definir')}</td></tr>
-          <tr><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb">Orçamento indicativo</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(r.budget_range || 'a definir')}</td></tr>
+${[['Prazo desejado', r.timeline], ['Orçamento indicativo', r.budget_range]].filter(x => x[1]).map(x => `
+          <tr><td style="padding:9px 13px;font-weight:700;border:1px solid #e5e7eb">${x[0]}</td><td style="padding:9px 13px;border:1px solid #e5e7eb">${esc(x[1])}</td></tr>`).join('')}
         </table>
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:14px 18px;margin-bottom:18px"><p style="margin:0;white-space:pre-wrap">${esc(r.description)}</p></div>
         ${reclamada ? `
@@ -447,6 +447,8 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
     if (pais === 'gb') pais = 'uk';
     const timeline = (b.timeline || '').slice(0, 40) || null;
     const budget = (b.budget_range || '').slice(0, 40) || null;
+    // a empresa a quem a pessoa já escreveu não recebe o mesmo pedido outra vez
+    const menos = /^\d{1,18}$/.test(String(b.menos || '')) ? String(b.menos) : null;
 
     if (!name) return res.status(400).json({ error: 'Indique o seu nome' });
     if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'Indique um email válido' });
@@ -519,10 +521,11 @@ router.post('/quote-requests', optionalAuth, async (req, res, next) => {
           AND c.lat BETWEEN $2::float8 - 1 AND $2::float8 + 1 AND c.lng IS NOT NULL
           AND ($4::text IS NULL OR lower(coalesce(c.country, 'pt')) = $4)
           AND (c.sector = ANY($1::text[]) OR c.sectors && $1::text[])
+          AND ($6::bigint IS NULL OR lower(trim(c.email)) IS DISTINCT FROM (SELECT lower(trim(e.email)) FROM companies e WHERE e.id = $6))
           AND NOT EXISTS (SELECT 1 FROM email_optouts o WHERE o.email = lower(trim(c.email)))
           AND ${SQL_CONVIDAVEL}
         ) p WHERE p.km <= $5 ORDER BY p.km, p.id LIMIT 40`,
-      [areas, lat, lng, pais, ilhas ? 50 : 100]
+      [areas, lat, lng, pais, ilhas ? 50 : 100, menos]
     );
     const vistos = new Set();
     const picked = [];

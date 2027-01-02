@@ -198,6 +198,13 @@ async function mapa(q, COLS) {
 async function facetas(q) {
   const f = await montarOnde(q);
   const onde = f.onde.join(' AND ');
+  // so=areas: só quantas há em cada atividade, contadas como o filtro as escolhe
+  if (q.so === 'areas') {
+    const { rows } = await pool.query(`SELECT x.s AS k, COUNT(*)::int AS n FROM companies,
+        LATERAL (SELECT DISTINCT unnest(array_append(COALESCE(sectors, '{}'), sector)) AS s) x
+       WHERE ${onde} GROUP BY 1`, f.params);
+    return { setores: Object.fromEntries(rows.filter(r => r.k).map(r => [r.k, r.n])) };
+  }
   const [setores, principais, tags, paises, extra] = await Promise.all([
     pool.query(`SELECT s AS k, COUNT(*)::int AS n FROM companies,
         LATERAL unnest(CASE WHEN cardinality(sectors) > 0 THEN sectors ELSE ARRAY[sector] END) s
@@ -314,7 +321,7 @@ const FILTRO = ['q', 'areas', 'tag', 'pais', 'aval', 'top', 'ver', 'novo', 'alva
 const ACEITES = {
   pesquisa: new Set([...FILTRO, 'clat', 'clng', 'por', 'destprimeiro', 'n', 'de', 'ids', 'nif']),
   mapa: new Set([...FILTRO, 'z']),
-  facetas: new Set(FILTRO),
+  facetas: new Set([...FILTRO, 'so']),
   interpretar: new Set(['q', 't']),
   terras: new Set(['p', 'areas', 'lat', 'lng']),
   recomendar: new Set(['areas', 'lat', 'lng', 'km']),

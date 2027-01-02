@@ -199,7 +199,7 @@
     "sameAs": []
   }
   </script>
-  <link rel="stylesheet" href="app.v412.css"/>
+  <link rel="stylesheet" href="app.v413.css"/>
   <!-- Vercel Web Analytics + Speed Insights (enable both in the Vercel project dashboard) -->
   
 
@@ -621,18 +621,18 @@
     <div class="sm-esq" aria-hidden="true">
       <div class="sm-pesq"><div class="sm-c"><b></b></div><div class="sm-c"><b></b></div></div>
       <div class="areas"><div class="ar-tit"><b></b></div><div class="ar-grelha"><span class="ar-area"><b></b></span><span class="ar-area"><b></b></span><span class="ar-area"><b></b></span><span class="ar-area"><b></b></span><span class="ar-area"><b></b></span><span class="ar-area"><b></b></span><span class="ar-area"><b></b></span><span class="ar-area"><b></b></span></div></div>
-      <div class="ini-ajuda"><b></b></div>
       <div class="sm-rodape"><span class="sm-ver"></span></div>
     </div>
   </section>
   <section id="smResultados" class="sm-tela" hidden></section>
 </div>
 
-<!-- PESQUISA (computador): "O que precisa?" + "Onde?" + botão, no cabeçalho.
-     Depois de pesquisar, os campos mostram o que está pedido (_pqSync) e é aí que
-     se muda. Nos telemóveis e tablets a pesquisa é o #smApp. -->
+<!-- PESQUISA (computador), no cabeçalho. No 1.º passo é só o título da página: os campos
+     estão nos filtros (#colInicio). Junto das empresas são os campos, que mostram o que
+     está pedido (_pqSync). Nos telemóveis e tablets a pesquisa é o #smApp. -->
 <div class="unified-bar">
   <div class="pq-barra" id="pqBarra" role="search">
+    <div class="pq-tit"><h1 data-i18n="smTitulo">Encontre profissionais perto de si</h1><p data-i18n="fiSub">Escreva por palavras suas ou escolha em baixo. Nada é obrigatório.</p></div>
     <div class="pq-campo pq-oque">
       <label for="searchUnified" data-i18n="pqOque">O que precisa?</label>
       <input id="searchUnified" type="text" data-i18n-ph="pqOquePh" placeholder="Serviço ou empresa" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="pqEscreve(this)" onfocus="_renderSearchSuggest(this.value)"/>
@@ -655,7 +655,6 @@
 <!-- MOBILE FILTER CHIP BAR — compact single row, opens bottom sheet on tap -->
 <div id="mobileSearchPanel">
   <div id="mspChipBar">
-    <button class="msp-chip msp-chip-recs" id="mspChipRecs" onclick="openRecs()"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg> Top 3</button>
     <button class="msp-chip" id="mspChipLocation" onclick="mspOpenSheet('location')">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
       <span id="mspChipLocationLabel">Localização</span>
@@ -718,20 +717,22 @@
     <!-- 1.º PASSO (computador, pedido do dono): só os filtros, todos opcionais; as
          empresas vêm depois, no "Ver N empresas" (html.hx-pesq, _verLista). No
          telemóvel é o #smFiltros. -->
-    <section class="ini" id="colInicio">
-      <h1 data-i18n="smTitulo">Encontre profissionais perto de si</h1>
-      <p class="ini-prova" data-i18n="fiSub">Preencha só o que quiser. Nada é obrigatório.</p>
+    <section class="fi-topo" id="colInicio" aria-label="Pesquisar" data-i18n-aria="btnSearch">
+      <div class="fi-campo fi-oque f-serv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <label for="fiOque" data-i18n="pqOque">O que precisa?</label>
+        <input id="fiOque" type="text" data-i18n-ph="fiOquePh" placeholder="Ex.: tenho uma fuga de água" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="pqEscreve(this)" onfocus="_renderSearchSuggest(this.value,this)"/>
+        <button type="button" class="pq-x" onclick="pqTira('oque')" data-i18n-aria="compareClear" aria-label="Limpar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="fi-campo fi-onde f-raio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <label for="fiOnde" data-i18n="smOnde">Onde?</label>
+        <input id="fiOnde" type="text" data-i18n-ph="pqOndePh" placeholder="Cidade ou vila" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" oninput="pqEscreve(this)" onfocus="_ondeSugerir(this.value,this)"/>
+        <button type="button" class="pq-x" onclick="pqTira('onde')" data-i18n-aria="compareClear" aria-label="Limpar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <button type="button" class="fi-op f-raio" id="fiPerto" aria-pressed="false" onclick="fiPerto()" data-i18n-title="smPerto" title="Perto de mim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="smPerto">Perto de mim</span></button>
     </section>
 
     <!-- Os mesmos filtros dos resultados (_filtrosPinta), cada um com a sua cor -->
     <section class="fi" id="colFiltros" aria-label="Filtros" data-i18n-aria="filterTitle">
-      <div class="fi-g fi-onde f-raio">
-        <label class="fi-t" for="fiOnde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="smOnde">Onde?</span></label>
-        <div class="fi-l">
-          <div class="fi-campo"><input id="fiOnde" type="text" data-i18n-ph="pqOndePh" placeholder="Cidade ou vila" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" oninput="pqEscreve(this)" onfocus="_ondeSugerir(this.value,this)"/><button type="button" class="pq-x" onclick="pqTira('onde')" data-i18n-aria="compareClear" aria-label="Limpar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-          <button type="button" class="fi-op" id="fiPerto" aria-pressed="false" onclick="fiPerto()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="smPerto">Perto de mim</span></button>
-        </div>
-      </div>
       <div class="fi-g fi-dist f-raio" role="group" aria-labelledby="fiRaioT">
         <p class="fi-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span id="fiRaioT" data-i18n="ccDistancia">Distância</span><small id="fiRaioSem" data-i18n="fiRaioSem" hidden>Diga primeiro a cidade</small></p>
         <div class="fi-l" id="fiRaios"></div>
@@ -748,10 +749,10 @@
 
     <!-- Sempre à vista no fundo -->
     <div class="fi-pe">
-      <button type="button" class="ini-ajuda" onclick="openRecs()"><span data-i18n="iniAjuda">Não sabe quem escolher? Responda a 3 perguntas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="fi-acoes">
+        <p class="fi-nota" id="fiNota" role="status"></p>
         <button type="button" class="col-limpa" id="fiLimpa" onclick="clearAllFilters(true)" data-i18n="clearAll" hidden>Limpar tudo</button>
-        <button type="button" class="bt bt-forte fi-ver" id="fiVer" onclick="filtrosVer()"><span data-i18n="areaVer">Ver empresas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="bt bt-forte fi-ver" id="fiVer" onclick="filtrosVer()" onpointerenter="_adianta(true)" onfocus="_adianta(true)"><span data-i18n="areaVer">Ver empresas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
 
@@ -1030,7 +1031,7 @@
   </div>
   <!-- Ações principais. No telemóvel ficam presas ao fundo do ecrã -->
   <div class="dp-quote-bar" id="dpQuoteBar">
-    <button type="button" class="bt bt-forte" id="btnRequestQuote" onclick="openContactModal(true)"><span data-i18n="ccPedirOrc">Pedir orçamento</span></button>
+    <button type="button" class="bt bt-forte" id="btnRequestQuote" onclick="pedirOrcamento(selectedId)"><span data-i18n="ccPedirOrc">Pedir orçamento</span></button>
     <button type="button" class="bt bt-sec qs-call" onclick="callCompany()" aria-controls="dpTel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i18n="dpCallTitle">Ligar</span></button>
   </div>
   <!-- número de telefone, aberto pelo botão Ligar (computador) -->
@@ -1038,18 +1039,11 @@
 
   <div class="dp-body">
     <div class="dp-atalhos" id="dpAtalhos">
-      <button type="button" id="dpMsgBtn" onclick="openContactModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6c0-1.100-.9-2-2-2H4c-1.100 0-2 .9-2 2v12c0 1.100.9 2 2 2h16c1.100 0 2-.9 2-2z"/><path d="m22 7-10 6L2 7"/></svg><span data-i18n="dpMsg">Mensagem</span></button>
       <button type="button" id="dpWaBtn" style="display:none" onclick="openWhatsAppContact()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.600 4.700 8.38 8.38 0 0 1-3.800-.9L3 21l1.900-5.700a8.38 8.38 0 0 1-.9-3.800 8.5 8.5 0 0 1 4.700-7.600 8.38 8.38 0 0 1 3.800-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg><span>WhatsApp</span></button>
       <button type="button" id="dpFavBtn" aria-pressed="false" onclick="dpToggleFav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"/></svg><span data-i18n="favGuardar">Guardar</span></button>
       <button type="button" onclick="shareCompany()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg><span data-i18n="dpShareTitle">Partilhar</span></button>
-      <div class="dp-more-wrap">
-        <button type="button" onclick="toggleDpMoreMenu(event)" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span data-i18n="dpMoreAcoes">Mais</span></button>
-        <div class="dp-more-menu" id="dpMoreMenu">
-          <button type="button" class="dp-more-item" id="dpEditBtn" style="display:none" onclick="toggleDpMoreMenu();openEditCompany()" data-i18n="dpEdit">Editar</button>
-          <button type="button" class="dp-more-item" onclick="toggleDpMoreMenu();toggleCompare(selectedId)" data-i18n="dpCompare">Comparar</button>
-          <button type="button" class="dp-more-item qs-report" onclick="toggleDpMoreMenu();openReportModal()" data-i18n="dpReportTitle">Reportar listagem</button>
-        </div>
-      </div>
+      <button type="button" id="dpCmpBtn" aria-pressed="false" onclick="toggleCompare(selectedId)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 8h14M5 8l-3 7a3.5 3.500 0 0 0 6 0L5 8ZM19 8l-3 7a3.500 3.500 0 0 0 6 0l-3-7ZM8 20h8"/></svg><span data-i18n="dpCompare">Comparar</span></button>
+      <button type="button" id="dpEditBtn" style="display:none" onclick="openEditCompany()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span data-i18n="dpEdit">Editar</span></button>
     </div>
     <p class="dp-nota" id="dpNoEmailHint" data-i18n="dpNoEmail" hidden></p>
 
@@ -1097,6 +1091,7 @@
 
     <!-- convite, ou o estado do pedido desta pessoa (_gfLinhaDaFicha) -->
     <div id="dpClaimRow" style="display:none"><button type="button" onclick="openClaimModal()" data-i18n="claimLink">É a sua empresa? Reclame esta ficha</button></div>
+    <div class="dp-fim"><button type="button" class="qs-report" onclick="openReportModal()" data-i18n="dpReportTitle">Reportar listagem</button></div>
   </div>
 </div>
 
@@ -1718,64 +1713,40 @@
   </div>
 </div>
 
-<!-- ── RFQ — pedido de orçamento estruturado multi-empresa ─────────────────── -->
+<!-- ── PEDIR ORÇAMENTO, a uma empresa ou às mais perto da obra: três perguntas (_orcAbre) ── -->
 <div class="overlay" id="rfqOverlay" onclick="if(event.target===this)closeRfqModal()" role="dialog" aria-modal="true" aria-labelledby="rfqTitle">
-  <div class="modal" style="width:620px">
-    <button class="modal-close" onclick="closeRfqModal()" aria-label="Fechar">×</button>
-    <h2 id="rfqTitle" class="legal-title" data-i18n="rfqTitle">Pedir orçamentos</h2>
-    <p style="font-size:16px;color:var(--text-secondary);line-height:1.55;margin-top:0" data-i18n="rfqIntro">Descreva o trabalho. Enviamos o pedido a um máximo de 10 empresas perto da obra, que respondem para o seu email.</p>
-    <div class="form-row">
-      <label for="rfqSector" data-i18n="rfqSector">Área de atividade <span class="req">*</span></label>
-      <select id="rfqSector" class="contact-input"></select>
-    </div>
-    <div class="form-row">
-      <label for="rfqDesc" data-i18n="rfqDesc">Descrição do trabalho <span class="req">*</span></label>
-      <textarea id="rfqDesc" class="contact-input" rows="4" maxlength="2000" data-i18n-ph="rfqDescPh" placeholder="Ex.: Remodelação completa de casa de banho (~4 m²): substituição de loiças, azulejos e canalização."></textarea>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div class="modal orc-modal">
+    <button type="button" class="modal-close" onclick="closeRfqModal()" aria-label="Fechar" data-i18n-aria="rfqOkClose">×</button>
+    <form id="rfqForm" onsubmit="submitRfq(event)" novalidate>
+      <h2 id="rfqTitle" class="legal-title">Pedir orçamentos</h2>
+      <p class="orc-para" id="rfqPara"></p>
       <div class="form-row">
-        <label for="rfqCity" data-i18n="rfqCity">Localidade <span class="req">*</span></label>
-        <input type="text" id="rfqCity" class="contact-input" placeholder="Ex.: Braga"/>
+        <label for="rfqDesc" data-i18n="pqOque">O que precisa?</label>
+        <p class="orc-serv" id="rfqServ"><strong id="rfqServTxt"></strong><button type="button" id="rfqServMuda" onclick="_orcServ(true);document.getElementById('rfqSector').focus()" data-i18n="orcMuda">Mudar</button></p>
+        <div class="orc-sel" id="rfqSectorL" hidden><select id="rfqSector" class="contact-input" aria-label="Área de atividade" data-i18n-aria="rfqSector" aria-describedby="rfqSectorErro"></select><p class="orc-erro" id="rfqSectorErro" role="alert" hidden></p></div>
+        <textarea id="rfqDesc" class="contact-input" rows="3" maxlength="2000" data-i18n-ph="orcOquePh" placeholder="Ex.: trocar a banheira por um duche e mudar os azulejos. São cerca de 4 m²." aria-describedby="rfqDescErro"></textarea>
+        <p class="orc-erro" id="rfqDescErro" role="alert" hidden></p>
       </div>
       <div class="form-row">
-        <label for="rfqTimeline" data-i18n="rfqTimeline">Prazo desejado</label>
-        <select id="rfqTimeline" class="contact-input">
-          <option value="Flexível" data-i18n="tlFlex">Flexível</option>
-          <option value="Urgente" data-i18n="tlUrgent">Urgente</option>
-          <option value="No próximo mês" data-i18n="tl1m">No próximo mês</option>
-          <option value="Nos próximos 3 meses" data-i18n="tl3m">Nos próximos 3 meses</option>
-        </select>
+        <label for="rfqCity" data-i18n="orcOnde">Onde é a obra?</label>
+        <input type="text" id="rfqCity" class="contact-input" autocomplete="address-level2" data-i18n-ph="pqOndePh" placeholder="Cidade ou vila" aria-describedby="rfqCityErro"/>
+        <p class="orc-erro" id="rfqCityErro" role="alert" hidden></p>
       </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div class="form-row">
-        <label for="rfqBudget" data-i18n="rfqBudget">Orçamento indicativo</label>
-        <select id="rfqBudget" class="contact-input">
-          <option value="" data-i18n="budNS">Ainda não sei</option>
-          <option value="Até 1.000 €">Até 1.000 €</option>
-          <option value="1.000–5.000 €">1.000–5.000 €</option>
-          <option value="5.000–20.000 €">5.000–20.000 €</option>
-          <option value="Mais de 20.000 €">Mais de 20.000 €</option>
-        </select>
-      </div>
-      <div class="form-row">
-        <label for="rfqPhone" data-i18n="rfqPhone">Telefone (opcional)</label>
-        <input type="tel" id="rfqPhone" class="contact-input" placeholder="9xx xxx xxx"/>
-      </div>
-    </div>
-    <div id="rfqGuestFields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div class="form-row">
-        <label for="rfqName" data-i18n="contactYourName">O seu nome <span class="req">*</span></label>
-        <input type="text" id="rfqName" class="contact-input" autocomplete="name"/>
-      </div>
-      <div class="form-row">
-        <label for="rfqEmail" data-i18n="rfqEmail">O seu email <span class="req">*</span></label>
-        <input type="email" id="rfqEmail" class="contact-input" autocomplete="email"/>
-      </div>
-    </div>
-    <input type="text" id="rfqWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;border:0;padding:0"/>
-    <button class="btn-submit" style="width:100%;font-size:19px;padding:15px;margin-top:6px" onclick="submitRfq(this)" data-i18n="rfqSend">Enviar pedido às empresas</button>
-    <button type="button" class="tn-rfq-link" onclick="closeRfqModal();openTenderWizard()" data-i18n="tnRfqLink">Tem um projeto ou caderno de encargos? Lance um concurso com anexos →</button>
+      <fieldset class="form-row orc-quem">
+        <legend data-i18n="orcContacto">Como o contactam?</legend>
+        <p class="orc-conta" id="rfqConta" hidden></p>
+        <div id="rfqGuestFields">
+          <div><label for="rfqName" data-i18n="orcNome">Nome</label><input type="text" id="rfqName" class="contact-input" autocomplete="name" maxlength="120" aria-describedby="rfqNameErro"/><p class="orc-erro" id="rfqNameErro" role="alert" hidden></p></div>
+          <div><label for="rfqEmail" data-i18n="orcEmail">Email</label><input type="email" id="rfqEmail" class="contact-input" autocomplete="email" maxlength="254" aria-describedby="rfqEmailErro"/><p class="orc-erro" id="rfqEmailErro" role="alert" hidden></p></div>
+        </div>
+        <div><label for="rfqPhone" data-i18n="rfqPhone">Telefone (opcional)</label><input type="tel" id="rfqPhone" class="contact-input" autocomplete="tel" maxlength="40"/></div>
+      </fieldset>
+      <label class="orc-mais" id="rfqMaisL" hidden><input type="checkbox" id="rfqMais"/><span><strong data-i18n="orcMais">Enviar também a outras empresas perto</strong><small data-i18n="orcMaisSub">Até 10 empresas da mesma atividade, para comparar preços.</small></span></label>
+      <input type="text" id="rfqWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;border:0;padding:0"/>
+      <button type="submit" class="btn-submit" id="rfqEnvia" data-i18n="ctEnviarPedido">Enviar pedido</button>
+      <p class="orc-notas" id="rfqNotas" data-i18n="contactReviewNote" hidden></p>
+      <button type="button" class="tn-rfq-link" id="rfqConcurso" onclick="closeRfqModal();openTenderWizard()" data-i18n="tnRfqLink">Tem um projeto ou caderno de encargos? Lance um concurso com anexos →</button>
+    </form>
   </div>
 </div>
 
@@ -1915,27 +1886,6 @@
 </div>
 
 <!-- ── FAVOURITES MODAL ─────────────────────────────────────────────── -->
-<!-- ── RECOMENDAÇÕES: TOP 3 POR ÁREA ──────────────────────────────────── -->
-<div class="overlay" id="recsOverlay" onclick="if(event.target===this)closeRecs()" role="dialog" aria-modal="true" aria-labelledby="recsTitle">
-  <div class="modal recs-modal">
-    <button type="button" class="modal-close" onclick="closeRecs()" aria-label="Fechar">×</button>
-    <h2 id="recsTitle" class="legal-title" data-i18n="recsTitle">Precisa de ajuda para encontrar as empresas certas?</h2>
-    <h3 data-i18n="recsLocationT">Localização</h3>
-    <div class="recs-loc-row">
-      <button type="button" class="bt bt-sec recs-btn-sec" onclick="recsUseGps()" data-i18n="recsUseGps">Usar a minha localização</button>
-      <input id="recsCity" class="contact-input" data-i18n-ph="recsCityPh" placeholder="ou escreva uma cidade…" data-i18n-aria="recsLocationT" aria-label="Localização" onkeydown="if(event.key==='Enter'){event.preventDefault();recsGeocodeCity()}" onchange="recsGeocodeCity()"/>
-    </div>
-    <div id="recsLocLabel" class="dp-nota"></div>
-    <label class="recs-radius" for="recsRadius"><span data-i18n="recsRadius">Raio</span><b id="recsRadiusVal">50 km</b></label>
-    <input type="range" id="recsRadius" min="5" max="200" step="5" value="50" oninput="document.getElementById('recsRadiusVal').textContent=this.value+' km';_recsOnRadius()"/>
-    <h3><span data-i18n="recsAreas">Áreas de atividade</span> <span id="recsSelCount"></span></h3>
-    <div id="recsChips" class="recs-chips"></div>
-    <div id="recsResults" class="recs-results" aria-live="polite"></div>
-    <div class="jan-pe"><div id="recsSummary" class="dp-nota" role="status"></div>
-      <button type="button" class="bt bt-forte recs-go" onclick="recsRun()" data-i18n="recsGo">Recomendar empresas</button></div>
-  </div>
-</div>
-
 <div class="overlay" id="favOverlay" onclick="if(event.target===this)closeMyFavourites()" role="dialog" aria-modal="true" aria-labelledby="favTitle">
   <div class="modal" style="width:620px;max-width:92vw">
     <button class="modal-close" onclick="closeMyFavourites()" aria-label="Fechar" style="position:absolute;top:14px;right:14px;background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer">×</button>
@@ -1984,7 +1934,7 @@
 <!-- defer preserva a ordem (lucide → app) mas deixa o HTML pintar sem esperar
      pela execução dos scripts. -->
 <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js" integrity="sha384-+BmuXGyhRt0m3keXGimGlGjRHSt5U+wqLV71/sdbtxPN7ep6z3rHVT6Wp7q3K240" crossorigin="anonymous"></script>
-<script defer src="app.v412.js"></script>
+<script defer src="app.v413.js"></script>
 
 <!-- AI ASSISTANT WIDGET — helps customers find companies. Hidden unless the
      backend reports assistantEnabled (AI_GATEWAY_API_KEY set). -->

@@ -63,6 +63,11 @@ test('4. pedido de orçamento chega às empresas certas e não se repete', async
   for (const id of [101, 102, 103]) assert.equal(a.correio.para(`empresa${id}@teste.example`).length, 1);
   ok(await pedido({ lat: null }), 422);
   assert.equal(ok(await pedido({ sector: 'piscinas' }), 201).notified, 0);
+  // a quem já se escreveu diretamente não chega outra vez; sem prazo nem orçamento, o email não fala neles
+  assert.deepEqual(ok(await pedido({ email: 'menos@cliente.example', menos: 101 }), 201).empresas.map(e => e.id).sort(), [102, 103]);
+  await ate(async () => [102, 103].every(id => a.correio.para(`empresa${id}@teste.example`).length === 2), 'os 2 emails saírem');
+  const txt = JSON.stringify(a.correio.para('empresa102@teste.example'));
+  assert.match(txt, /Trocar o quadro/); assert.doesNotMatch(txt, /a definir|Prazo desejado/);
 });
 
 test('5. emails de orçamento que falham são reenviados no dia seguinte, até 3 tentativas', async () => {
@@ -281,6 +286,10 @@ test('16. pesquisa no servidor: filtros, texto sem acentos, mapa, contagens e te
   assert.equal(f.total, todas.total);
   assert.equal(f.setores.pintores, 3);
   assert.equal(f.paises.de, 1);
+  // só por atividade, contadas como o filtro as escolhe
+  const fa = await pede('facetas?so=areas&pais=pt');
+  assert.deepEqual(Object.keys(fa), ['setores']);
+  for (const k of ['pintores', 'eletricistas']) assert.equal(fa.setores[k], (await pede('pesquisa?pais=pt&n=0&areas=' + k)).total, k);
   // o que o catálogo sabe do texto
   const i = await pede('interpretar?q=' + encodeURIComponent('canalizações do norte') + '&t=porto|norte');
   assert.equal(i.terras.porto.pt.n, 2);

@@ -80,12 +80,15 @@ test('3b. no telemóvel: área, serviço e, na lista, a distância', () => visit
   await p.click('.ar-area[data-g="instalacoes"]');
   await p.click('.ar-serv[data-k="picheleiros"]');
   await p.fill('#smLocal', 'Lisboa'); await p.press('#smLocal', 'Enter');
-  await p.waitForFunction(() => document.getElementById('smVer').classList.contains('sm-ver-zero'));   // a 25 km de Lisboa não há
+  await p.waitForFunction(() => smVer.textContent === 'Ver 1 empresa mais longe');   // a 25 km de Lisboa não há: o botão passa a ser a saída
+  assert.equal(await p.textContent('#smNota'), 'Até 25 km não há nenhuma.');
   await p.click('#smVer');
-  await p.selectOption('#smRaios select', '100');
   await p.locator('#smLista .slc-name', { hasText: 'Canalizações do Norte, Lda' }).waitFor();
   await p.click('.sm-pil');
   assert.deepEqual(await p.evaluate(() => [smServico.value, smLocal.value]), ['Picheleiros / Canalizadores', 'Lisboa']);
+  // sem sítio, a distância não quer dizer nada e não se mostra
+  await p.click('#smXonde'); await p.click('.sm-titulo');
+  await p.locator('#smDistancia').waitFor({ state: 'hidden' });
 }, { onde: PORTO }));
 
 // No computador a lista segue o mapa, que nos testes não existe (sem internet): vê-se o que vai ao servidor
@@ -95,7 +98,7 @@ test('3c. no computador: os dois campos, as áreas e o × de cada um', () => vis
   const campos = () => p.evaluate(() => [searchUnified.value, searchOnde.value, document.documentElement.classList.contains('hx-pesq')]);
   await p.goto(a.web);
   await p.locator('#sectorFilters .ar-area').first().waitFor();
-  await p.fill('#searchUnified', 'pintor'); await p.fill('#searchOnde', 'Porto'); await p.press('#searchOnde', 'Enter');
+  await p.fill('#fiOque', 'pintor'); await p.fill('#fiOnde', 'Porto'); await p.press('#fiOnde', 'Enter');
   await ate(async () => ultimo && ultimo.areas === 'pintores' && Math.abs(ultimo.clat - 41.15) < 0.1, 'o serviço e o lugar chegarem ao servidor');
   assert.deepEqual(await campos(), ['Pintores', 'Porto', true]);
   await p.fill('#searchOnde', 'Lisboa'); await p.click('#btnSearch');
@@ -122,7 +125,7 @@ test('3e. no computador: ordenar e filtrar chegam ao servidor, e o telefone abre
   p.on('request', r => { const u = new URL(r.url()); if (u.pathname.endsWith('/companies/pesquisa') && !u.searchParams.has('dest')) ultimo = Object.fromEntries(u.searchParams); });
   await p.goto(a.web);
   await p.locator('#sectorFilters .ar-area img').first().waitFor();
-  await p.fill('#searchUnified', 'pintor'); await p.press('#searchUnified', 'Enter');
+  await p.fill('#fiOque', 'pintor'); await p.press('#fiOque', 'Enter');   // já se sabe onde: mostra logo as empresas
   await ate(async () => ultimo && ultimo.areas === 'pintores', 'o serviço chegar ao servidor');
   await p.locator('#searchPane.vista-lista .hxc').first().waitFor();
   await p.click('#ccChipOrdem');
@@ -154,7 +157,7 @@ test('3f. no computador: enquanto uma pesquisa nova não chega, não ficam à vi
   await p.goto(a.web); await pinta();
   let solta; const preso = new Promise(r => { solta = r; });
   await c.route('**/api/companies/pesquisa**', async r => { await preso; await r.continue(); });
-  await p.fill('#searchUnified', 'pintores'); await p.press('#searchUnified', 'Enter');
+  await p.fill('#fiOque', 'pintores'); await p.press('#fiOque', 'Enter');
   await p.waitForFunction(() => searchPane.classList.contains('a-trocar'));
   assert.match((await estado())[1], /carregar/i);
   solta(); await pinta();
@@ -175,7 +178,7 @@ test('3g. no computador: filtros numa fila, nomes curtos nos pins e o mapa abre 
   await p.goto(a.web);
   await p.locator('#sectorFilters .ar-area').first().waitFor();
   const filtros = () => p.evaluate(() => [...document.querySelectorAll('#ccChips .cc-cel:not(#ccChipOrdem), #ccChips .cc-tipo')].filter(e => e.offsetWidth).map(e => [e.querySelector('span').textContent, Math.round(e.offsetTop)]));
-  await p.fill('#searchUnified', 'pintor'); await p.fill('#searchOnde', 'Porto'); await p.press('#searchOnde', 'Enter');
+  await p.fill('#fiOque', 'pintor'); await p.fill('#fiOnde', 'Porto'); await p.press('#fiOnde', 'Enter');
   await p.waitForFunction(() => document.querySelector('#ccChipServ span').textContent === 'Pintores');
   await p.waitForFunction(() => _ccLugar && _ccLugar.nome === 'Porto' && !/a-(trocar|pesquisar)/.test(searchPane.className));
   const fila = await filtros();   // desligado, lê-se o nome do filtro
@@ -225,6 +228,8 @@ test('3h. no computador: a ficha abre no lugar dos resultados, e volta-se a eles
   assert.equal((await p.textContent('.dp-volta')).trim(), 'Voltar');   // ainda se estava nos filtros
   await p.click('.dp-volta');
   assert.deepEqual([(await estado()).aberta, (await estado()).inerte], [false, false]);
+  await p.click('#fiVer');
+  await p.locator('#searchUnified').waitFor();
   await abre();
   await p.fill('#searchUnified', 'pintor'); await p.press('#searchUnified', 'Enter');
   await ate(async () => !(await estado()).aberta && !(await estado()).inerte, 'uma pesquisa nova mostrar os resultados');
@@ -328,12 +333,15 @@ test('3m. no início só os filtros, todos opcionais; as empresas vêm depois, c
     const pedidos = conta(p), ultimo = () => pedidos[pedidos.length - 1];
     const estado = () => p.evaluate(() => [colFiltros, document.querySelector('#sectorFilters .ar-sub'), colTopo].map(e => !!e && !!e.offsetWidth).concat([...document.querySelectorAll('#searchPane .hxc')].some(e => e.offsetWidth)));
     const FILTROS = [true, true, false, false], EMPRESAS = [false, false, true, true];
+    let pediuAreas = 0; p.on('request', r => { if (/facetas\?.*so=areas/.test(r.url())) pediuAreas++; });
     await p.addInitScript(() => { window.gps = 0; for (const k of ['getCurrentPosition', 'watchPosition']) navigator.geolocation[k] = () => { window.gps++; }; });
     await p.goto(a.web);
     await p.waitForFunction(() => /\d/.test(fiVer.textContent));
     await p.waitForTimeout(700);
     assert.deepEqual(await estado(), FILTROS);
-    assert.ok(pedidos.every(x => x.n === '0'), 'nos filtros só se pede quantas há: ' + JSON.stringify(pedidos));
+    assert.deepEqual([await p.isVisible('.pq-tit h1'), await p.isVisible('#searchUnified'), await p.isVisible('#btnSearch')], [true, false, false], 'uma só pesquisa: a dos filtros');
+    assert.ok(pedidos.every(x => x.n === '0' && x.pais === 'pt'), 'nos filtros só se pede quantas há, em Portugal: ' + JSON.stringify(pedidos));
+    assert.ok(pediuAreas > 0 && await p.evaluate(() => [...document.querySelectorAll('.ar-serv')].every(b => /^\d+$/.test(b.querySelector('small').textContent))), 'quantas empresas há em cada atividade');
     assert.equal(await p.evaluate(() => window.gps), 0, 'a localização só se pede a quem carrega no botão');
     // nada é obrigatório: sem preencher, vêem-se todas
     await verEmpresas(p);
@@ -352,7 +360,7 @@ test('3m. no início só os filtros, todos opcionais; as empresas vêm depois, c
     await p.click('#colFiltros [data-f="email"]'); await p.click('#colFiltros [data-f="tel"]');
     await p.click('#sectorFilters [data-k="picheleiros"]');   // um dos trabalhos mais comuns, sem abrir nenhuma área
     await p.waitForFunction(() => /\b1\b/.test(fiVer.textContent));
-    assert.deepEqual([ultimo().areas, ultimo().email, ultimo().tel, ultimo().km, ultimo().n], ['picheleiros', '1', '1', '50', '0']);
+    { const u = pedidos.filter(x => x.n === '0').pop(); assert.deepEqual([u.areas, u.email, u.tel, u.km], ['picheleiros', '1', '1', '50']); }   // a página das empresas pode já vir adiantada
     assert.deepEqual(await estado(), FILTROS);
     assert.equal(await p.evaluate(() => history.length), passos, 'preencher os filtros não enche o histórico');
     await verEmpresas(p);
@@ -371,8 +379,8 @@ test('3m. no início só os filtros, todos opcionais; as empresas vêm depois, c
     await p.click('#colLimpa');
     await ate(async () => JSON.stringify(await tudo()) === JSON.stringify(['', '', 99999, { tel: false, email: false, site: false }, false]), 'limpar tudo');
     assert.deepEqual(await estado(), FILTROS);
-    // só o nome de uma empresa, no cabeçalho, mostra-a logo
-    await p.fill('#searchUnified', 'pinturas do porto'); await p.press('#searchUnified', 'Enter');
+    // só o nome de uma empresa mostra-a logo
+    await p.fill('#fiOque', 'pinturas do porto'); await p.press('#fiOque', 'Enter');
     await p.locator('#searchPane .hxc').filter({ visible: true }).first().waitFor();
     assert.deepEqual(await estado(), EMPRESAS);
   }, { largura: 1440 });
@@ -382,12 +390,13 @@ test('3m. no início só os filtros, todos opcionais; as empresas vêm depois, c
     const pedidos = conta(p), ultimo = () => pedidos[pedidos.length - 1];
     await p.goto(a.web);
     await p.waitForFunction(() => /\d/.test(smVer.textContent));
-    assert.equal(await p.isDisabled('#smDistancia'), true);
+    assert.match(await p.textContent('#smVer'), new RegExp('\\b' + await p.evaluate(async () => (await (await fetch('/api/companies/pesquisa?pais=pt&n=0')).json()).total) + '\\b'));   // em Portugal, como no computador
+    assert.equal(await p.isVisible('#smDistancia'), false);
     await p.click('#smVer');
     await p.locator('#smLista .slc-name').first().waitFor();
     await p.click('.sm-pil');
     await p.fill('#smLocal', 'Porto'); await p.press('#smLocal', 'Enter');
-    await p.waitForFunction(() => !document.getElementById('smDistancia').disabled);
+    await p.locator('#smDistancia').waitFor();
     await p.selectOption('#smDistancia', '50'); await p.click('#smFiltros [data-x="email"]');
     await ate(async () => ultimo().km === '50' && ultimo().email === '1', 'a distância e o contacto chegarem ao servidor');
     await p.click('#smVer');
@@ -395,20 +404,109 @@ test('3m. no início só os filtros, todos opcionais; as empresas vêm depois, c
   });
 });
 
+test('3o. escrever os dois campos mais depressa do que a rede não perde nenhum', async () => {
+  const devagar = c => c.route('**/api/companies/**', async r => { await new Promise(ok => setTimeout(ok, 250)); await r.continue().catch(() => {}); });
+  await visita(async (p, c) => {
+    await p.goto(a.web); await p.waitForFunction(() => /\d/.test(smVer.textContent)); await devagar(c);
+    await p.fill('#smServico', 'pintor'); await p.fill('#smLocal', 'Porto'); await p.press('#smLocal', 'Enter');
+    assert.equal(await p.textContent('#smVer'), 'Ver empresas', 'enquanto não se sabe, não fica à vista o número de antes');
+    await p.waitForFunction(() => smVer.textContent === 'Ver 1 empresa');
+    assert.deepEqual(await p.evaluate(() => [smServico.value, smLocal.value, [...activeSectors].join()]), ['Pintores', 'Porto', 'pintores']);
+  });
+  await visita(async (p, c) => {
+    await p.goto(a.web); await p.waitForFunction(() => /\d/.test(fiVer.textContent)); await devagar(c);
+    // um problema contado por palavras; o Enter passa ao "Onde?", e daí às empresas
+    await p.fill('#fiOque', 'tenho uma fuga de água'); await p.press('#fiOque', 'Enter');
+    await p.waitForFunction(() => document.activeElement.id === 'fiOnde');
+    await p.fill('#fiOnde', 'Porto'); await p.press('#fiOnde', 'Enter');
+    await p.locator('#nearbyList .hxc').first().waitFor();
+    assert.deepEqual(await p.evaluate(() => [[...activeSectors].join(), _ccLugar.nome, getRadiusKm(), searchOnde.value]), ['picheleiros,canalizacao_saneamento', 'Porto', 25, 'Porto']);
+    assert.deepEqual(await p.locator('#nearbyList .cc-nome').allTextContents(), ['Canalizações do Norte, Lda']);
+  }, { largura: 1440 });
+});
+
+test('3p. nunca acabar em zero: o botão passa a ser a saída mais curta que dá empresas', () => visita(async p => {
+  const diz = () => p.evaluate(() => [fiVer.textContent.trim(), fiNota.textContent]);
+  await p.goto(a.web);
+  await p.waitForFunction(() => /\d/.test(fiVer.textContent));
+  await p.click('#fiRaios [data-v="0"]');
+  await p.click('#sectorFilters [data-k="pintores"]');
+  // as pinturas mais perto de Lisboa estão em Faro, a mais de 100 km
+  await ate(async () => JSON.stringify(await diz()) === JSON.stringify(['Ver 3 empresas mais longe', 'Até 5 km não há nenhuma.']), 'a saída pela distância');
+  assert.equal(await p.textContent('#sectorFilters [data-k="pintores"] small'), '0');
+  assert.match(await p.getAttribute('#sectorFilters [data-k="pintores"]', 'class'), /zero/);
+  await p.click('#fiVer');
+  await p.locator('#nearbyList .hxc').first().waitFor();
+  assert.deepEqual(await p.evaluate(() => [_res.total, getRadiusKm()]), [3, 99999]);
+  // junto das empresas é a mesma saída
+  await p.evaluate(() => _expandRadiusTo(0));
+  await p.click('#colVazia button:has-text("Ver 3 empresas mais longe")');
+  await p.locator('#nearbyList .hxc').first().waitFor();
+  // um contacto que nenhuma tem: larga-se esse filtro, e só esse
+  await a.sql(`UPDATE companies SET website = NULL WHERE sector = 'pintores'`);
+  await p.click('#ccChips [data-f="site"]');
+  await p.click('#colVazia button:has-text("sem esse filtro")');
+  await p.locator('#nearbyList .hxc').first().waitFor();
+  assert.deepEqual(await p.evaluate(() => [_ccFiltros.site, [...activeSectors].join(), _ccLugar.nome]), [false, 'pintores', 'Lisboa']);
+  // um texto que não se percebe: diz-se, e fica-se nos filtros
+  await p.click('#colLimpa');
+  await p.route(/photon|nominatim/, x => x.fulfill({ json: { features: [] } }));
+  await p.fill('#fiOque', 'xptozz qqq'); await p.click('.pq-tit h1');
+  await ate(async () => /xptozz qqq/.test((await diz())[1]), 'dizer que não se encontrou');
+  assert.deepEqual(await p.evaluate(() => [_verLista, document.getElementById('toast').classList.contains('show')]), [false, false]);
+}, { largura: 1440, onde: { label: 'Lisboa', lat: 38.72, lng: -9.14, fonte: 'local' } }));
+
+test('5b. pedir orçamento: um só formulário, com o serviço e o sítio já preenchidos', async () => {
+  const escreve = async p => { await p.fill('#rfqDesc', 'Pintar a sala e dois quartos, cerca de 60 m2'); await p.fill('#rfqName', 'Rita'); await p.fill('#rfqEmail', 'rita.orc@cliente.example'); };
+  const erros = p => p.evaluate(() => [...document.querySelectorAll('#rfqForm .orc-erro')].filter(e => !e.hidden).map(e => e.id));
+  await a.sql(`DELETE FROM email_optouts`);
+  // a várias empresas, no computador
+  await visita(async p => {
+    await p.goto(a.web);
+    await p.click('#sectorFilters [data-k="pintores"]');
+    await verEmpresas(p);
+    await p.evaluate(() => openRfqModal('pintores'));
+    assert.deepEqual(await p.evaluate(() => [rfqCity.value, rfqServTxt.textContent, rfqMaisL.hidden, rfqSectorL.hidden]), ['Porto', 'Pintores', true, true]);
+    await p.click('#rfqEnvia');
+    assert.deepEqual([await erros(p), await p.evaluate(() => document.activeElement.id)], [['rfqDescErro', 'rfqNameErro', 'rfqEmailErro'], 'rfqDesc'], 'o que falta, junto de cada campo');
+    await escreve(p); await p.click('#rfqEnvia');
+    await p.locator('#rfqOk').waitFor();
+    assert.match(await p.textContent('#rfqOk'), /Pinturas do Porto/);
+    const [q] = await a.sql(`SELECT city, lat::float, sector FROM quote_requests WHERE client_email = 'rita.orc@cliente.example'`);
+    assert.deepEqual([q.city, Math.round(q.lat * 100) / 100, q.sector], ['Porto', 41.15, 'pintores']);
+    await p.keyboard.press('Escape');
+    assert.equal(await p.evaluate(() => rfqOverlay.classList.contains('open')), false);
+  }, { largura: 1440, onde: PORTO });
+  // a uma empresa, no telemóvel; as outras só se a pessoa quiser, e a primeira não recebe duas vezes
+  await visita(async p => {
+    await p.goto(a.web + '/?company=105');
+    await p.locator('#detailPanel.open #btnRequestQuote').click();
+    assert.deepEqual(await p.evaluate(() => [rfqCity.value, rfqMais.checked, rfqMaisL.hidden, [...document.querySelectorAll('#dpAtalhos button')].filter(b => b.offsetWidth).map(b => b.textContent.trim()).join()]), ['Porto', false, false, 'Guardar,Partilhar,Comparar']);
+    await escreve(p); await p.fill('#rfqEmail', 'rita.uma@cliente.example'); await p.check('#rfqMais');
+    await p.click('#rfqEnvia');
+    await p.locator('#rfqOk').waitFor();
+    assert.match(await p.textContent('#rfqOk'), /Enviámos o seu pedido a Pinturas do Porto, Lda/);
+    const [m] = await a.sql(`SELECT company_id::int AS c, body FROM messages WHERE client_email = 'rita.uma@cliente.example'`);
+    assert.equal(m.c, 105); assert.match(m.body, /Serviço: Pintores\nLocal da obra: Porto\n\nPintar a sala/);
+    assert.deepEqual((await a.sql(`SELECT r.company_id::int AS c FROM quote_request_recipients r JOIN quote_requests q ON q.id = r.request_id WHERE q.client_email = 'rita.uma@cliente.example'`)).map(x => x.c), [106]);
+  }, { onde: PORTO });
+});
+
 test('3n. os botões Lista e Mapa são grandes e não tapam nada, em qualquer largura', async () => {
   for (const largura of [1100, 1440, 1920]) await visita(async p => {
     await p.goto(a.web);
     await p.waitForFunction(() => /\d/.test(fiVer.textContent));
     for (const passo of ['início', 'resultados', 'mapa']) {
-      if (passo === 'resultados') { await p.fill('#searchUnified', 'pintor'); await p.press('#searchUnified', 'Enter'); await p.waitForFunction(() => document.documentElement.classList.contains('hx-pesq')); }
+      if (passo === 'resultados') { await p.fill('#fiOque', 'pintor'); await p.press('#fiOque', 'Enter'); await p.waitForFunction(() => document.documentElement.classList.contains('hx-pesq')); }
       if (passo === 'mapa') await abreMapa(p);
       const r = await p.evaluate(() => {
         const z = parseFloat(getComputedStyle(document.body).zoom) || 1, q = e => e.getBoundingClientRect(), v = q(document.getElementById('viewToggleBar'));
         return { botoes: [btnViewList, btnViewMap].map(e => [q(e).width / z, q(e).height / z].map(Math.round)), dentro: v.right <= innerWidth && v.top >= 0,
-          tapa: [...document.querySelectorAll('.ini h1, .ini p, #colFiltros button, #colFiltros .fi-t, .col-cab h2, .col-cab p, #ccChips button, #colVolta, #colLimpa')].filter(e => e.offsetWidth).filter(e => { const g = document.createRange(); g.selectNodeContents(e); const x = g.getBoundingClientRect(); return x.right > v.left && x.left < v.right && x.bottom > v.top && x.top < v.bottom; }).map(e => e.id || e.textContent) };
+          junto: [...document.querySelectorAll('.fi-campo, #fiPerto')].every(e => !e.offsetWidth || q(e).right < v.left),
+          tapa: [...document.querySelectorAll('#colFiltros button, #colFiltros .fi-t, .col-cab h2, .col-cab p, #ccChips button, #colVolta, #colLimpa')].filter(e => e.offsetWidth).filter(e => { const g = document.createRange(); g.selectNodeContents(e); const x = g.getBoundingClientRect(); return x.right > v.left && x.left < v.right && x.bottom > v.top && x.top < v.bottom; }).map(e => e.id || e.textContent) };
       });
       assert.ok(r.botoes.every(([w, h]) => w >= 182 && h >= 70), largura + ' ' + passo + JSON.stringify(r));   // o dobro dos 91 × 35 de antes
-      assert.deepEqual([r.dentro, r.tapa], [true, []], largura + ' ' + passo);
+      assert.deepEqual([r.dentro, r.tapa, passo === 'mapa' || r.junto], [true, [], true], largura + ' ' + passo);
     }
   }, { largura, onde: PAIS });
 });
@@ -541,7 +639,7 @@ test('13. a minha localização: fica a mais certa, no computador e no telemóve
     await p.waitForFunction(() => _geoPos && _geoPos.erro === 20);
     const diz = () => p.evaluate(() => [searchOnde.value, _ccRef().map(n => n.toFixed(2)).join(), JSON.parse(localStorage.hivex_sm_onde).fonte]);
     assert.deepEqual(await diz(), ['Porto', '41.15,-8.61', 'local']);
-    await p.click('#btnLocate');
+    await p.click('#fiPerto');
     await ate(async () => JSON.stringify(await diz()) === JSON.stringify(['', '41.55,-8.43', 'gps']), 'passar a contar da localização');
   }, { largura: 1440, onde: PORTO });
   await visita(async (p, c) => {
@@ -556,7 +654,7 @@ test('13b. uma estimativa a dezenas de quilómetros não passa por localização
   await c.addInitScript(aparelho('prompt', LONGE));
   await p.goto(a.web);
   const antes = await p.evaluate(() => currentMapCenter.join());
-  await p.click('#btnLocate');
+  await p.click('#fiPerto');
   await p.waitForFunction(() => document.getElementById('toast').classList.contains('show') && document.getElementById('toast').textContent === t('toastLocVaga'), null, { timeout: 15000 });
   assert.deepEqual(await p.evaluate(() => [currentMapCenter.join(), _ccTemGps(), document.activeElement.id]), [antes, false, 'fiOnde']);
 }, { largura: 1440 }));
