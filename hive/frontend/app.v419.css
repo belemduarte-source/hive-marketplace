@@ -4337,9 +4337,9 @@ html.hx-mkt #tab-marketplace{display:block;flex:1 1 auto;min-height:0;overflow-y
 /* Cabeçalho claro (pedido do dono, 01/01/2027, com imagem): quase branco, letra
    escura, o menu ao lado do logótipo, a pesquisa num cartão redondo e o banner sem caixa até à borda.
    No modo escuro é o mesmo desenho em azul-escuro: só mudam estas cores. */
-nav.nav-map-grid{--cb-fundo:#fbfcff;--cb-tinta:#0f172a;--cb-tinta2:#475569;--cb-linha:#dbe3ef;--cb-menu:#1e293b;--cb-passa:#f1f5f9;--cb-on:#e5eefe;--cb-on-tinta:#1d4ed8;--cb-botao:#fff;--cb-sombra:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.07);
-  background:var(--cb-fundo) !important;border-bottom:1px solid var(--cb-linha);box-shadow:0 2px 10px rgba(15,23,42,.05) !important}
-[data-theme="dark"] nav.nav-map-grid{--cb-fundo:var(--nav);--cb-tinta:#fff;--cb-tinta2:#cbd5e1;--cb-linha:rgba(255,255,255,.16);--cb-menu:#fff;--cb-passa:rgba(255,255,255,.1);--cb-on:#2563eb;--cb-on-tinta:#fff;--cb-botao:#1b2947;--cb-sombra:none}
+nav.nav-map-grid{--cb-fundo:#fbfcff;--cb-tinta:#0f172a;--cb-tinta2:#475569;--cb-linha:#dbe3ef;--cb-menu:#1e293b;--cb-passa:#f1f5f9;--cb-on:#e5eefe;--cb-on-tinta:#1d4ed8;--cb-botao:#fff;--cb-sombra:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.07);--cb-fim:#1e3a8a;
+  background:var(--cb-fundo) !important;border-bottom:4px solid var(--cb-fim);box-shadow:0 2px 10px rgba(15,23,42,.05) !important}
+[data-theme="dark"] nav.nav-map-grid{--cb-fundo:var(--nav);--cb-tinta:#fff;--cb-tinta2:#cbd5e1;--cb-linha:rgba(255,255,255,.16);--cb-menu:#fff;--cb-passa:rgba(255,255,255,.1);--cb-on:#2563eb;--cb-on-tinta:#fff;--cb-botao:#1b2947;--cb-sombra:none;--cb-fim:#7e90b0}
 nav.nav-map-grid .hx-brand-name{color:var(--cb-tinta)}
 nav.nav-map-grid > .nav-right{background:none}
 nav.nav-map-grid > .nav-right :is(.btn-login,.lang-btn,.theme-toggle){background:var(--cb-botao) !important;color:var(--cb-tinta) !important;border:1px solid var(--cb-linha) !important;border-radius:999px !important;box-shadow:var(--cb-sombra) !important;font-weight:700 !important}

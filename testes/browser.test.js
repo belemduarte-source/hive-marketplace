@@ -712,6 +712,9 @@ test('3d. o banner mostra a casa inteira, sem tapar nada; no telemóvel não se 
       assert.ok((menu.left >= marca.right || menu.top >= marca.bottom) && menu.bottom <= pesq.top && marca.top >= nav.top && pesq.bottom <= nav.bottom && pesq.right < frase.left && frase.right <= conta.left, width + ' px: ' + JSON.stringify({ nav, marca, menu, pesq, frase, conta }));
       const [cabe, parte, imagem] = await p.evaluate(() => { const c = document.querySelector('.bn-casa'), v = c.getBoundingClientRect(), q = document.getElementById('bannerCasa').getBoundingClientRect(); return [v.top >= q.top - 1 && v.bottom <= q.bottom + 1 && v.left >= q.left && v.right <= q.right + 1, v.height / q.height, /\/banner-casa\.v\d+\.webp/.test(getComputedStyle(c).backgroundImage)]; });
       assert.ok(cabe && parte > 0.6 && imagem, width + ' px: ' + parte);
+      // uma linha bem visível separa o cabeçalho dos filtros e do mapa (pedido do dono)
+      const [linha, cor, encosta] = await p.evaluate(() => { const n = document.querySelector('nav.nav-map-grid'), e = getComputedStyle(n); return [parseFloat(e.borderBottomWidth), e.borderBottomColor, Math.abs(n.getBoundingClientRect().bottom - searchPane.getBoundingClientRect().top)]; });
+      assert.ok(linha >= 2 && cor === 'rgb(30, 58, 138)' && encosta < 2, width + ' px: ' + [linha, cor, encosta]);
     }
   }, { largura: 1440 });
   await visita(async p => {
