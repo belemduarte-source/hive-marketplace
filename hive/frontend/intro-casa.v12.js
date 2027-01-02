@@ -62,7 +62,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     solar: 0x14284f, agua: 0x2aa7c4, tecido: 0xd8d3c8, escuro: 0x3c4450, vidro: 0x9cc3dc, lajeta: 0xcfc9be,
     branco: 0xf4f2ee, inox: 0xb9bec4, preto: 0x1b1e23, nogueira: 0x6b4429, azul: 0x3d5a80, barro: 0xb4593a, mostarda: 0xd6a23e, salva: 0x8a9a78, luz: 0xffe2b0, calcada: 0x9a958c,
   };
-  const TEX = { liso: 0, madeira: 1, betao: 2, pedra: 3, relva: 4, agua: 5, terra: 6, solar: 7, calcada: 17, folha: 18, chama: 19, carga: 20, barro: 21, godo: 22, folhinha: 23, erva: 24, colete: 8, pintura: 9, vidroEscuro: 10, tijolo: 11, tecido: 12, fogo: 13, ecra: 14, cara: 15, lacado: 16 };
+  const TEX = { liso: 0, madeira: 1, betao: 2, pedra: 3, relva: 4, agua: 5, terra: 6, solar: 7, calcada: 17, folha: 18, chama: 19, carga: 20, barro: 21, godo: 22, folhinha: 23, erva: 24, campo: 25, colete: 8, pintura: 9, vidroEscuro: 10, tijolo: 11, tecido: 12, fogo: 13, ecra: 14, cara: 15, lacado: 16 };
   const G = -0.06;   // chão do terreno antes da relva
   const H_LAJE = [0.09, 0.19, 0.29, 0.54].map(q => em(E, q));   // hora a que a grua pousa cada laje
   const ABRE = em(X, 0.8), CHEGA = em(X, 0.9);                   // o portão da garagem abre e o carro chega
@@ -139,8 +139,8 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
     ]) fio(...v, 0xffffff, sobe + atraso, 0.75, 'sobe');
     zona('engenharia_civil');
 
-    // ── Terreno: sobe da folha, abre-se para a casa e para a piscina ──
-    const terra = { tex: TEX.terra, fd: 0.7 }, t0 = em(F, 0);
+    // ── Terreno: já lá está desde o princípio, debaixo da erva do campo (ver TERRENO); abre-se para a casa e para a piscina ──
+    const terra = { tex: TEX.terra, fd: 0 }, t0 = em(F, 0.02) - 0.6;
     for (const [x0, x1, z0, z1] of [[-13, 13, -9, -6.3], [-13, -7.3, -6.3, 1.3], [6.5, 13, -6.3, 1.3], [-13, 13, 1.3, 4.1], [-13, -9.6, 4.1, 7.5], [-1.4, 13, 4.1, 7.5], [-13, 13, 7.5, 9]]) {
       casa(x0, x1, -1.2, -0.06, z0, z1, COR.terra, t0, 0.55, 'sobe', terra);
     }
@@ -881,10 +881,114 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
   // ── MATERIAIS ────────────────────────────────────────────────────────────────
   // O material normal do Three.js com três acrescentos: textura por cálculo (sem
   // imagens), luz interior ao anoitecer e o estado "desenho" (linhas brancas).
-  const comum = { uLuz: { value: 0 }, uRaioX: { value: 0 }, uTempo: { value: 0 }, uZona: { value: [0, 0, 0, 0] }, uCont: { value: null }, uTela: { value: [1, 1, 0] } };   // uZona: [atividade, força, a anterior, força]
+  // ── TERRENO: o que se vê ao sair das nuvens (pedido do dono, 2027-01-02) ─────
+  // Campos, estrada, árvores e casas vizinhas à volta do lote, e a erva do próprio lote até a
+  // escavadora a tirar. O chão é um plano só: as cores vêm de um mapa pintado aqui (CAMPO
+  // metros de lado); a estrada, o passeio e o grão fazem-se no material. Não há árvores à
+  // frente, entre a câmara e a casa.
+  const CAMPO = 430;
+  const naEstrada = (x, z) => { const q = z - 0.0006 * x * x; return q > 8.2 && q < 19; };
+  // pouco = sem placa gráfica: só as árvores de perto, sem folhas soltas
+  function campo(leve, pouco) {
+    const copas = [], cubos = [], ramos = [], sombras = [], telhado = 0.5, ja = { t: -9, d: 0.1, modo: 'surge', fd: 0 };
+    const tom = (x, z, v) => v * (1 - 0.4 * lim((Math.hypot(x, z) - 20) / 55));
+    const cubo = (x, y, z, l, h, e, cor, o) => cubos.push({ c: [x, y, z], s: [l, h, e], cor, ...ja, n: cubos.length, tom: tom(x, z, 1), ...o });
+    const arvore = (x, z, l, cor, sai) => {
+      if (pouco && Math.hypot(x, z) > 42) return;
+      const k = copas.length, h = l * (0.85 + 0.3 * acaso(k + 2)), base = sai ? 0 : l * 0.32, o = { cor, tex: TEX.folha, ...ja, ...(sai ? { sai, saiD: 0.25 } : {}) };
+      copas.push({ c: [x, base + h * 0.5, z], s: [l, h, l], ...o, n: k, rot: [0, k * 1.3, 0], tom: tom(x, z, 0.75 + 0.4 * acaso(k + 5)) });
+      if (!leve && l > 2) for (const [a, b] of [[1, 0.1], [-0.7, 0.75], [-0.3, -0.9]]) copas.push({ c: [x + a * l * 0.3, base + h * (0.34 + 0.2 * acaso(k + a * 9)), z + b * l * 0.3], s: [l * 0.7, h * 0.66, l * 0.7], ...o, n: copas.length, rot: [0, k + a, 0], tom: tom(x, z, 0.65 + 0.4 * acaso(k + b * 7)) });
+      // as mais próximas têm folhas soltas à volta da copa
+      if (!pouco && Math.hypot(x, z) < (leve ? 30 : 50)) for (let i = 0, n = Math.round(l * h * (sai ? 16 : leve ? 6 : 11)); i < n; i++) {
+        const j = ramos.length, v = 1 - 1.7 * (i + 0.5) / n, a = i * 2.39996 + acaso(j), r = Math.sqrt(1 - v * v), q = [r * Math.cos(a), v, r * Math.sin(a)], f = 0.46 + 0.14 * acaso(j + 5), g = (sai ? 0.34 : 0.62) * (0.75 + 0.6 * acaso(j + 7));
+        const d = [q[0] + (acaso(j + 1) - 0.5) * 0.7, q[1] + 0.25, q[2] + (acaso(j + 2) - 0.5) * 0.7], m = Math.hypot(...d);
+        ramos.push({ c: [x + q[0] * l * f, base + h * 0.5 + q[1] * h * f, z + q[2] * l * f], s: [g, g, g], ...o, tex: TEX.folhinha, n: j, tom: tom(x, z, 0.72 + 0.5 * acaso(j + 4)), rot: [Math.atan2(d[2], d[1]), (acaso(j + 6) - 0.5) * 1.4, -Math.asin(lim(d[0] / m, -1, 1))] });
+      }
+      if (!sai) { cubo(x, base * 0.6, z, l * 0.1, base * 1.5, l * 0.1, COR.tronco); sombras.push([x, z, l, h + base]); }
+    };
+    // casas da vizinhança: corpo, telhado de duas águas e janelas que se acendem ao anoitecer
+    for (const [x, z, l, e, h, cor] of [[36, -3, 11, 8, 5.6, COR.reboco], [22, -40, 12, 8, 3.2, 0xe9dcc2], [-30, -46, 10, 8, 5.6, COR.reboco], [58, -22, 12, 9, 3.2, COR.reboco], [-62, -18, 11, 8, 3.2, 0xefe3d0], [44, 33, 12, 9, 5.6, COR.reboco], [-4, -66, 13, 8, 3.2, COR.reboco]]) {
+      cubo(x, h / 2, z, l, h, e, cor);
+      const sobe = e / 2 * Math.tan(telhado), ag = (e / 2 + 0.55) / Math.cos(telhado);
+      for (const q of [-1, 1]) cubo(x, h + sobe / 2 + 0.06, z + q * (e / 4 + 0.12), l + 0.9, 0.2, ag, 0xa9573a, { rot: [q * telhado, 0, 0], tex: TEX.barro });
+      for (let i = 0; i < 4; i++) cubo(x, h + sobe * (i + 0.5) / 4, z, l - 0.02, sobe / 4 + 0.01, e * (1 - (i + 0.8) / 4), cor);
+      cubo(x + l * 0.28, h + sobe + 0.2, z - 0.8, 0.7, 1.5, 0.7, cor);
+      for (let a = 1.5; a < h; a += 2.6) for (let i = 0; i < 3; i++) for (const q of [-1, 1]) cubo(x + (i - 1) * l * 0.3, a, z + q * e / 2, 1.2, 1.25, 0.08, 0x46505e, { brilho: (i + q + a * 3 | 0) % 3 ? 0 : 5, tex: TEX.lacado });
+      sombras.push([x, z, l, h + sobe, e]);
+    }
+    // olival em filas, atrás e à esquerda; árvores soltas à direita, atrás e nas beiras
+    for (let i = 0; i < 9; i++) for (let k = 0; k < 7; k++) { const x = -19 - i * 6.4 + 1.2 * acaso(i * 9 + k), z = -17 - k * 6.4 + 1.2 * acaso(i + k * 13); if (acaso(i * 31 + k * 7) > 0.2 && Math.hypot(x + 30, z + 46) > 10 && Math.hypot(x, z) < 72) arvore(x, z, 2.6 + 1.1 * acaso(i + k * 3), COR.oliveira); }
+    for (const [x, z, l] of [[17, -13, 4.6], [20.5, -17, 5.4], [16.5, -20, 3.8], [25.5, -12, 4], [27, 5, 3.6], [44, 6, 4.4], [46, -8, 5.2], [33, -16, 5.4], [38, -28, 4.8], [10, -24, 5], [3, -27, 4.2], [-5, -23, 4.6], [-12, -29, 3.9], [12, -35, 4.4], [31, -47, 5.6], [14, -52, 5], [-16, -58, 5.4], [50, -38, 5.8], [66, -8, 5], [-18, -4, 3.4], [-20, 4, 4.2], [-26, -8, 4.6], [-46, -4, 5.4], [-52, 4, 4.4], [-38, 3, 3.6], [-70, 2, 5.2], [56, 24, 5], [34, 24, 4.2], [60, 40, 5.4], [30, 44, 4.8]]) arvore(x, z, l, acaso(x * 3 + z) > 0.5 ? 0x4d6d35 : COR.sebe);
+    // mato no lote, que sai quando se começa a desenhar a planta
+    for (const [x, z, l] of [[-10.5, -6.6, 1.5], [-9.4, 0.4, 1], [-3.2, -3.1, 1.2], [3.6, 5.6, 1.3], [9.3, -6.4, 1.6], [10.6, 4.6, 1], [-4.6, 6.1, 0.9], [1.4, -7.4, 1.1]]) arvore(x, z, l, l > 1.1 ? COR.sebe : 0x7c8a48, em(P, 0.02 + 0.006 * (x + 13)));
+    return { copas, cubos, ramos, sombras };
+  }
+  // O mapa das cores: campos cercados de sebes, um caminho de terra e as sombras das árvores e das casas
+  function pintaCampo(T, sombras, leve, estrada) {
+    const n = leve && !estrada ? 1024 : 2048, tela = document.createElement('canvas'), g = tela.getContext('2d'), M = CAMPO / 2; tela.width = tela.height = n; g.scale(n / CAMPO, n / CAMPO); g.translate(M, M);
+    const TONS = ['#6b7d40', '#5b7338', '#82884a', '#a7965c', '#b9a66c', '#8b6f4e', '#50683a', '#98924f', '#75803f'];
+    let s = 1;
+    const parte = (x0, x1, z0, z1) => {
+      const w = x1 - x0, h = z1 - z0, k = s++;
+      if (w > 62 || h > 62 || (Math.min(w, h) > 34 && acaso(k) > 0.45)) { const q = 0.36 + 0.28 * acaso(k + 50); if (w > h) { parte(x0, x0 + w * q, z0, z1); parte(x0 + w * q, x1, z0, z1); } else { parte(x0, x1, z0, z0 + h * q); parte(x0, x1, z0 + h * q, z1); } return; }
+      g.fillStyle = TONS[Math.floor(acaso(k + 9) * TONS.length)]; g.fillRect(x0, z0, w, h);
+      if (acaso(k + 21) > 0.35) { g.fillStyle = `rgba(40,34,18,${0.1 + 0.14 * acaso(k + 3)})`; const e = 1.6 + 1.6 * acaso(k + 33), deitado = acaso(k + 44) > 0.5; for (let v = 0; v < (deitado ? h : w); v += e) deitado ? g.fillRect(x0, z0 + v, w, e * 0.42) : g.fillRect(x0 + v, z0, e * 0.42, h); }
+      // sebes: manchas seguidas ao longo das beiras
+      g.fillStyle = '#3f5629'; for (let v = 0; v < w + h; v += 1.1) { const b = acaso(k * 7 + v); if (b < 0.16) continue; const [a, c] = v < w ? [x0 + v, z0] : [x0, z0 + v - w]; g.beginPath(); g.arc(a + b * 0.5, c + b * 0.4, 0.6 + 0.75 * b, 0, 7); g.fill(); }
+    };
+    g.save(); g.rotate(-0.09); parte(-M * 1.2, M * 1.2, -M * 1.2, M * 1.2); g.restore();
+    // caminho de terra, e o prado onde fica o lote
+    g.strokeStyle = '#a58a62'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(-26, 17); g.bezierCurveTo(-34, 60, -12, 90, -40, M); g.moveTo(50, 9); g.bezierCurveTo(58, -40, 40, -80, 70, -M); g.stroke();
+    g.fillStyle = '#7d8745'; g.beginPath(); g.roundRect ? g.roundRect(-15.5, -11.5, 31, 21, 1) : g.rect(-15.5, -11.5, 31, 21); g.fill();
+    // o sol vem da frente e da direita: as sombras caem para trás e para a esquerda
+    for (const [x, z, l, h, e] of sombras) {
+      g.fillStyle = 'rgba(16,24,12,.3)';
+      if (e) { const a = -0.62 * h * 0.8, b = -0.81 * h * 0.8; g.beginPath(); g.moveTo(x + l / 2, z - e / 2); g.lineTo(x + l / 2 + a, z - e / 2 + b); g.lineTo(x - l / 2 + a, z - e / 2 + b); g.lineTo(x - l / 2 + a, z + e / 2 + b); g.lineTo(x - l / 2, z + e / 2); g.lineTo(x - l / 2, z - e / 2); g.fill(); g.fillStyle = 'rgba(16,24,12,.2)'; g.fillRect(x - l / 2 - 1, z - e / 2 - 1, l + 2, e + 2); }
+      else { g.strokeStyle = g.fillStyle; g.lineCap = 'round'; g.lineWidth = l * 0.92; g.beginPath(); g.moveTo(x - 0.16 * h, z - 0.21 * h); g.lineTo(x - 0.44 * h, z - 0.57 * h); g.stroke(); }
+    }
+    // ao longe, onde já não há árvores a sério, ficam pintadas
+    for (let i = 0; i < 420; i++) { const a = i * 2.39996, d = 82 + 132 * Math.sqrt(acaso(i + 600)), x = d * Math.cos(a), z = d * Math.sin(a), l = 1.8 + 2.2 * acaso(i + 700); if (naEstrada(x, z)) continue; g.fillStyle = 'rgba(16,24,12,.4)'; g.beginPath(); g.arc(x - l * 0.5, z - l * 0.65, l, 0, 7); g.fill(); g.fillStyle = ['#40592b', '#4c6634', '#63794a'][i % 3]; g.beginPath(); g.arc(x, z, l, 0, 7); g.fill(); g.fillStyle = 'rgba(190,205,130,.16)'; g.beginPath(); g.arc(x + l * 0.25, z + l * 0.3, l * 0.55, 0, 7); g.fill(); }
+    // a estrada faz-se no material, menos sem placa gráfica, onde fica já pintada
+    if (estrada) for (const [dz, e, cor, traco] of [[0, 9.4, '#8f8d88', []], [0, 6.6, '#4b4d52', []], [-3.35, 0.2, '#b5b3ae', []], [3.35, 0.2, '#b5b3ae', []], [0, 0.16, '#cfcfcf', [3, 3]]]) {
+      g.strokeStyle = cor; g.lineWidth = e; g.lineCap = 'butt'; g.setLineDash(traco); g.beginPath();
+      for (let x = -M; x <= M; x += 5) g.lineTo(x, 13.7 + dz + 0.0006 * x * x); g.stroke();
+    }
+    const tex = new T.CanvasTexture(tela); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = estrada ? 1 : 8; return tex;
+  }
+  // O terreno sem placa gráfica: a mesma imagem, sem contas de luz nem de grão
+  const campoSimples = (T) => new T.ShaderMaterial({
+    transparent: true, uniforms: { uCampo: comum.uCampo, uTerra: comum.uTerra, uLuzC: comum.uLuzC },
+    vertexShader: 'varying vec2 m; void main() { m = vec2(position.x, -position.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `varying vec2 m; uniform sampler2D uCampo; uniform vec3 uTerra; uniform float uLuzC;
+      void main() {
+        if (uTerra.z > 0. && abs(m.x) < 13. && abs(m.y) < 9. && length(m - vec2(1., 3.)) / 17. < uTerra.z * 1.25) discard;
+        float d = length(m * vec2(.94, 1.)), a = 1. - smoothstep(mix(52., 150., uTerra.x), mix(108., 214., uTerra.x), d); if (a < .01) discard;
+        vec3 c = texture2D(uCampo, vec2(m.x, -m.y) / ${CAMPO}. + .5).rgb * mix(.5 + .5 * (1. - smoothstep(18., 74., d)), .8, uTerra.x) * uLuzC;
+        gl_FragColor = vec4(mix(c, c * .2 + vec3(.006, .017, .055), uTerra.y), a);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  // uTerra: [acabado de sair das nuvens, planta por cima, erva tirada do lote]
+  const NO_CAMPO = `
+            vec2 m = vMun.xz; float z = m.y - .0006 * m.x * m.x, f = fwidth(z) + .02;
+            float n1 = ruido(vec3(m * .13, 1.)), n2 = ruido(vec3(m * .9, 2.)), n3 = ruido(vec3(m * 6.5, 3.)), lote = step(abs(m.x), 13.) * step(abs(m.y), 9.);
+            if (lote > .5 && uTerra.z > 0. && length(m - vec2(1., 3.)) / 17. + .22 * (n2 - .5) < uTerra.z * 1.25) discard;
+            vec3 c = texture2D(uCampo, vec2(m.x, -m.y) / ${CAMPO}. + .5).rgb * (.5 + .46 * n1 + .32 * n2 + .3 * n3 * mix(.4, 1., perto)) * vec3(.94, 1., .86);
+            c = mix(c, vec3(.27, .2, .12) * (.7 + .6 * n3), smoothstep(.55, .95, .55 * n2 + .45 * n1) * .4);
+            vec3 asf = vec3(.07, .073, .08) * (.75 + .3 * n1 + .35 * n3), pd = vec3(.33, .32, .3) * (.8 + .3 * n2) * mix(.72, 1., smoothstep(0., .05 + f, .6 - abs(mod(m.x, 1.2) - .6)));
+            asf = mix(asf, vec3(.62), (1. - smoothstep(.07, .07 + f, abs(z - 13.7))) * step(fract(m.x / 6.), .5) * .8);
+            pd = mix(pd, vec3(.5, .49, .47), (1. - smoothstep(.09, .09 + f, abs(abs(z - 13.7) - 3.35))) * .7);
+            c = mix(c, pd, smoothstep(9. - f, 9. + f, z) * (1. - smoothstep(18.4 - f, 18.4 + f, z)));
+            c = mix(c, asf, 1. - smoothstep(3.3 - f, 3.3 + f, abs(z - 13.7)));
+            c *= mix(.5 + .5 * (1. - smoothstep(18., 74., length(m))), .8, uTerra.x);   // a luz fica na obra
+            diffuseColor.rgb = mix(c, c * .2 + vec3(.006, .017, .055), uTerra.y);
+            campoA = 1. - smoothstep(mix(52., 150., uTerra.x), mix(108., 214., uTerra.x), length(m * vec2(.94, 1.)));`;
+
+  const comum = { uLuz: { value: 0 }, uRaioX: { value: 0 }, uTempo: { value: 0 }, uZona: { value: [0, 0, 0, 0] }, uCont: { value: null }, uTela: { value: [1, 1, 0] }, uTerra: { value: [0, 0, 0] }, uCampo: { value: null }, uLuzC: { value: 1 } };   // uZona: [atividade, força, a anterior, força]
   // `recorta`: aparece por grão e tem folhas soltas; só para pessoas, carro e folhagem,
   // porque um material com recortes obriga a pintar também o que está tapado.
-  function veste(mat, opacidade, recorta) {
+  function veste(mat, opacidade, recorta, noCampo) {
     mat.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, comum);
       s.vertexShader = s.vertexShader
@@ -897,7 +1001,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
           vMun = (modelMatrix * instanceMatrix * vec4(position, 1.)).xyz;`);
       s.fragmentShader = s.fragmentShader
         .replace('#include <common>', `#include <common>
-          uniform float uLuz, uRaioX, uTempo; uniform vec4 uZona; uniform sampler2D uCont; uniform vec3 uTela;
+          uniform float uLuz, uRaioX, uTempo; uniform vec4 uZona; uniform sampler2D uCont; uniform vec3 uTela; ${noCampo ? 'uniform sampler2D uCampo; uniform vec3 uTerra;' : ''}
           varying vec3 vLoc, vMeia, vNl, vMun; varying vec4 vFixo; varying float vFant;
           float hx(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
           float ruido(vec3 p) {
@@ -907,7 +1011,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
           }`)
         .replace('#include <color_fragment>', `#include <color_fragment>
           ${recorta ? 'if (vFant < -.002 && hx(vec3(floor(gl_FragCoord.xy), 3.)) < -vFant) discard;' : ''}
-          float tx = vFixo.x; vec3 agua = vec3(0.);
+          float tx = vFixo.x, campoA = 1.; vec3 agua = vec3(0.);
           // alt: relevo em metros, que mais abaixo inclina a luz; ao longe apaga-se para não cintilar
           float alt = 0., perto = clamp(.03 / max(length(fwidth(vMun)), 1e-4), 0., 1.);
           vec2 uvM = vNl.x > .5 ? vMun.zy : vNl.y > .5 ? vMun.xz : vMun.xy;
@@ -958,6 +1062,8 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
             vec2 o = vec2(abs(vLoc.x) - vMeia.x * .42, vLoc.y - vMeia.y * .1); float fr = step(0., vLoc.z);
             float tr = max(step(length(o), vMeia.x * .16), step(abs(o.x), vMeia.x * .22) * step(abs(o.y - vMeia.y * .2), vMeia.y * .045));
             tr = max(tr, step(abs(vLoc.x), vMeia.x * .32) * step(abs(vLoc.y + vMeia.y * .48), vMeia.y * .05) * .7); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.09, .05, .04), tr * fr * .85);
+          } else if (tx > 24.5) {              // o campo à volta do lote
+            ${noCampo ? NO_CAMPO : ''}
           } else if (tx > 23.5) {              // erva: mais escura junto à terra
             diffuseColor.rgb *= mix(.5, 1.28, smoothstep(-.5, .6, vLoc.y / max(vMeia.y * 2., .01))) * (.8 + .4 * vFixo.z);
           } else if (tx > 22.5) {              // folhas soltas
@@ -982,7 +1088,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
           // sombra de contacto: as paredes escurecem junto ao chão
           if (vNl.y < .5 && (tx < 3.5 || tx > 7.5)) diffuseColor.rgb *= mix(.8, 1., smoothstep(-.06, .5, vMun.y));`)
         .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-          if (tx > 4.5 && tx < 5.5) roughnessFactor = .08; else if (tx > 6.5 && tx < 7.5) roughnessFactor = .18; else if (tx > 9.5 && tx < 10.5) roughnessFactor = .1; else if (tx > 15.5 && tx < 16.5) roughnessFactor = .26; else if (tx > .5 && tx < 1.5) roughnessFactor = .62; else if (tx > 22.5) roughnessFactor = .7;`)
+          if (tx > 4.5 && tx < 5.5) roughnessFactor = .08; else if (tx > 6.5 && tx < 7.5) roughnessFactor = .18; else if (tx > 9.5 && tx < 10.5) roughnessFactor = .1; else if (tx > 15.5 && tx < 16.5) roughnessFactor = .26; else if (tx > .5 && tx < 1.5) roughnessFactor = .62; else if (tx > 24.5) roughnessFactor = .97; else if (tx > 22.5) roughnessFactor = .7;`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
           if (tx > 22.5) normal = normalize(vNormal);   // folhas: a mesma luz dos dois lados
           else {
@@ -1006,7 +1112,7 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
           outgoingLight = mix(outgoingLight, mix(outgoingLight * vec3(1.05, .5, .17) + vec3(.8, .23, .02) * (.2 + .06 * sin(uTempo * 5.)), vec3(1.7, .82, .3), traco * .85), zn);
           #include <opaque_fragment>`);
     };
-    mat.customProgramCacheKey = () => opacidade + !!recorta;   // sem isto, o fumo e o vidro partilhavam o mesmo programa
+    mat.customProgramCacheKey = () => opacidade + !!recorta + !!noCampo;   // sem isto, o fumo e o vidro partilhavam o mesmo programa
     return mat;
   }
 
@@ -1223,9 +1329,14 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       [[-1.5, 1.36, 1.4, 0.5], [-1.1, 1.45, 1.51, 0.58], [-0.4, 1.49, 1.557, 0.6], [0.1, 1.46, 1.525, 0.58], [0.36, 1.42, 1.46, 0.52]]].forEach((est, parte) => poe(casco(T, est, parte === 1 ? 0.24 : 0, f(16, 24)), recorte, pc.carros.filter(i => i.parte === parte), true));
     poe(cubo, mVidro, pc.vidros, false, 2); poe(esfera, mFumo, pc.fumos, false, 3);
     const lArame = poe(cubo, mArame, pc.arame.map(i => ({ ...i, fd: 1e6 })), false, 3), lTubos = ['eletricistas', 'picheleiros', 'climatizacao_avac'].map(k => { const l = poe(cubo, mTubo(), pc.tubos.filter(i => i.ar === k), false, 4); l.zona = INTRO_ZONA[k]; return l; });
-    cena.add(...lotes); lotes.forEach(l => { if (!l.material.transparent) l.layers.enable(1); });
+    // o campo à volta: sem sombras calculadas (são pintadas) nem cantos escuros
+    const volta = campo(leve, semPlaca), semCantos = [poe(copa, recorte, volta.copas), poe(cubo, opaco, volta.cubos)], mapaCampo = comum.uCampo.value = pintaCampo(T, volta.sombras, leve, semPlaca);
+    if (volta.ramos.length) semCantos.push(poe(laminas(T, f(5, 7)), folhagem, volta.ramos));
+    if (semPlaca) { const m = new T.Mesh(new T.PlaneGeometry(CAMPO, CAMPO), campoSimples(T)); m.rotation.x = -Math.PI / 2; m.position.y = -0.05; m.renderOrder = -1; cena.add(m); }
+    else poe(new T.PlaneGeometry(1, 1), veste(new T.MeshStandardMaterial({ roughness: 1, metalness: 0, transparent: true, envMapIntensity: 0.3 }), 'diffuseColor.a = campoA;', false, true), [{ c: [0, -0.05, 0], s: [CAMPO, CAMPO, 1], rot: [-Math.PI / 2, 0, 0], cor: 0xffffff, t: -9, d: 0.1, modo: 'surge', fd: 0, tex: TEX.campo, n: 1 }], false, -1).receiveShadow = true;
+    cena.add(...lotes); lotes.forEach(l => { if (!l.material.transparent && !semCantos.includes(l)) l.layers.enable(1); });
 
-    // a folha: quadrícula de desenho que se perde no fundo, e a sombra do terreno
+    // a quadrícula de desenho, por cima do terreno enquanto há planta
     const folha = new T.Mesh(new T.PlaneGeometry(120, 120), new T.ShaderMaterial({
       transparent: true, depthWrite: false, uniforms: { uF: { value: 1 } },
       vertexShader: 'varying vec2 p; void main() { p = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
@@ -1234,9 +1345,8 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
         void main() { float d = length(p * vec2(.9, 1.1)); float k = 1. - smoothstep(10., 44., d);
           gl_FragColor = vec4(.56, .7, 1., (max(g(p, 1.) * .1, g(p / 5., 1.3) * .22)) * k * uF); }`,
     }));
-    folha.rotation.x = -Math.PI / 2; folha.position.y = -1.22;
-    const chao = new T.Mesh(new T.PlaneGeometry(90, 90), new T.ShadowMaterial({ opacity: 0.38, depthWrite: false })); chao.rotation.x = -Math.PI / 2; chao.position.y = -1.21; chao.receiveShadow = true;
-    cena.add(folha, chao);
+    folha.rotation.x = -Math.PI / 2; folha.position.y = -0.04;
+    cena.add(folha);
 
     // a planta: cada traço é uma fita com a hora a que o lápis passa em cada ponta
     const pos = [], hora = [], idx = [], zon = [];
@@ -1304,17 +1414,17 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       { const o = 1 - entre(t, em(I, 0.76), em(I, 0.98)), z = comum.uZona.value; for (const l of lTubos) { l.material.opacity = o * (0.3 + 0.7 * Math.min(1, (l.zona === z[0] ? z[1] : 0) + (l.zona === z[2] ? z[3] : 0))); l.visible = o > 0.01 && t > em(I, 0); } }
       lotes.forEach(l => l.visible && l.atualizar(t, grupos));
 
-      const risca = 1 - entre(t, em(F, 0.2), em(F, 0.62)), nivel = -1.2 + 1.16 * suave((t - em(F, 0)) / 0.55);
-      planta.position.y = nivel + 0.03; cotas.position.y = nivel + 0.035; planta.visible = cotas.visible = risca > 0.01;
+      const risca = 1 - entre(t, em(F, 0.2), em(F, 0.62)), limpa = entre(t, em(F, 0.02), em(F, 0.3)), desenho = entre(t, em(P, 0), em(P, 0.24)) * (1 - entre(t, em(F, 0), em(F, 0.34)));
+      planta.position.y = -0.03; cotas.position.y = -0.025; planta.visible = cotas.visible = risca > 0.01;
       planta.material.uniforms.uT.value = t; planta.material.uniforms.uA.value = risca; cotas.material.opacity = risca * entre(t, em(P, 0.34), em(P, 0.48)) * 0.95;
-      folha.material.uniforms.uF.value = 1 - 0.45 * noite;
+      comum.uTerra.value = [lim((desvio.longe - 1) / 1.1), desenho * 0.66, limpa]; comum.uLuzC.value = 1.5 - 0.75 * noite; folha.material.uniforms.uF.value = desenho; folha.visible = desenho > 0.01;
 
       // ── câmara: cabe na zona livre (fora do painel) e roda devagar no fim ──
       const [az, el, lg, al, tx0, ty, tz] = vista(t), tx = medida.alto ? tx0 + 0.6 : tx0, A0 = (az + desvio.az) * Math.PI / 180, E0 = (el + desvio.el) * Math.PI / 180;
       const k = medida.h / (2 * Math.tan(cam.fov * Math.PI / 360)), L = medida.livre, aperto = medida.alto ? 0.95 : 1;   // ao alto, o terreno pode sair dos lados; a casa não
       const d = Math.max(lg * aperto * k / L.w, al * k / L.h) * desvio.longe;   // `longe`: a descer do globo
       alvo.set(tx, ty, tz); cam.position.set(tx + d * Math.sin(A0) * Math.cos(E0), ty + d * Math.sin(E0), tz + d * Math.cos(A0) * Math.cos(E0));
-      cam.near = Math.max(1, d - 45); cam.far = d + 75;
+      cam.near = Math.max(1, Math.min(d - 45, d * 0.42)); cam.far = d + 190;
       cam.setViewOffset(medida.w, medida.h, medida.w / 2 - (L.x + L.w / 2), medida.h / 2 - (L.y + L.h / 2), medida.w, medida.h);
       cam.lookAt(alvo); cam.updateMatrixWorld();
       return noite;
@@ -1336,16 +1446,16 @@ const INTRO_ZONA = Object.fromEntries(INTRO_FASES.flatMap((f) => Object.keys(f.p
       alivia() { if (cantos) { cantos.fecha(); cantos = null; poeTamanho(); return true; } if (densidade <= 0.8) { r.shadowMap.autoUpdate = false; cadaSombra = 3; return false; } densidade = Math.max(0.8, densidade * 0.72); poeTamanho(); return true; },
       // ponto da casa → píxeis do ecrã da intro
       projeta(p3) { const q = alvo.set(...p3).project(cam); return [(q.x * 0.5 + 0.5) * medida.w, (0.5 - q.y * 0.5) * medida.h]; },
-      fecha() { this.globo.fecha(); lotes.forEach(l => { l.geometry.dispose(); l.dispose(); }); if (cantos) cantos.fecha(); amb.dispose(); r.dispose(); r.forceContextLoss(); },
+      fecha() { this.globo.fecha(); lotes.forEach(l => { l.geometry.dispose(); l.dispose(); }); if (cantos) cantos.fecha(); amb.dispose(); mapaCampo.dispose(); r.dispose(); r.forceContextLoss(); },
     };
   }
 
   // ── GLOBO: o princípio da intro (pedido do dono, 2027-01-02) ─────────────────
   // A Terra roda até ao sítio de quem está a ver, a câmara desce, passa pelas nuvens e, por
-  // baixo delas, já está a planta da casa. É tudo um plano do tamanho do ecrã: cada ponto
+  // baixo delas, já está o terreno onde a casa se vai construir. É tudo um plano do tamanho do ecrã: cada ponto
   // pergunta que bocado da Terra, ou que nuvem, tem à frente. Tempos em segundos reais;
   // alturas em raios da Terra.
-  const VOO = { roda: 1.9, desce: 0.9, dura: 3.4, casa: 3.45, fim: 4.9 }, ALTO = 2.55, BAIXO = 0.006, BRANCO = 0.032;
+  const VOO = { roda: 1.9, desce: 0.9, dura: 3.4, casa: 4, fim: 5.4 }, ALTO = 2.55, BAIXO = 0.006, BRANCO = 0.032;
   const IBERIA = [-12, 35, 4, 45];   // o que a fotografia de perto mostra (oeste, sul, este, norte): ver gerar-globo.js
   // Nuvens, da mais alta para a mais baixa: [altura, ponto da imagem "ceu" que fica por cima do sítio]. São abertas
   // entre nuvens, para se ver sempre o sítio, menos na 4.ª, que tapa tudo quando a Terra dá lugar à casa.

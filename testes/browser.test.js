@@ -929,7 +929,7 @@ test('8. a intro 3D aparece sempre que se abre a página inicial, e salta-se', (
   assert.equal(await p.evaluate(naIntro), true, 'a exceção só vale uma vez');
 }, { pessoa: true }));
 
-// A intro começa no globo, desce ao sítio de quem está a ver e, por baixo das nuvens, já está a planta da casa.
+// A intro começa no globo, desce ao sítio de quem está a ver e, por baixo das nuvens, já está o terreno da casa.
 // A localização nunca se pede aqui: usa-se o que já se sabe e, sem nada, desce-se a Portugal.
 const noGlobo = (p, v) => p.evaluate(v => { const r = hxIntro.agora.globo(v), q = document.querySelector('.intro-sitio').getBoundingClientRect(); return { nome: r.nome, lat: r.lat, lng: r.lng, x: q.x / innerWidth, y: q.y / innerHeight, ve: +document.querySelector('.intro-sitio').style.opacity }; }, v);
 const espiaGps = p => p.addInitScript(() => { window.pedidos = 0; for (const k of ['watchPosition', 'getCurrentPosition']) { const f = Geolocation.prototype[k]; Geolocation.prototype[k] = function (...a) { window.pedidos++; return f.apply(this, a); }; } });
@@ -967,6 +967,19 @@ test('8e. sem as imagens do globo, a intro começa logo na casa', { timeout: 600
   await abreIntro(p);
   assert.deepEqual(await p.evaluate(() => [introCasa.classList.contains('no-globo'), getComputedStyle(document.querySelector('.intro-painel')).visibility]), [false, 'visible']);
   await p.waitForFunction(() => hxIntro.agora.estado.tempo > 0);
+}));
+
+// Por baixo das nuvens está um terreno, e é nele que se constrói (antes era a folha azul da planta)
+test('8f. ao sair das nuvens vê-se o terreno, e a casa constrói-se nele', { timeout: 90000 }, () => visita(async p => {
+  await abreIntro(p);
+  // parte do ecrã que é erva, campo ou terra: opaca e com mais verde ou vermelho do que azul
+  const terreno = (como, v) => p.evaluate(([como, v]) => {
+    como === 'globo' ? hxIntro.agora.globo(v === 'casa' ? hxIntro.agora.voo.casa : v) : hxIntro.agora.ver(v);
+    const t = document.querySelector('.intro-tela'), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 80; c.height = 50; g.drawImage(t, 0, 0, 80, 50);
+    const d = g.getImageData(0, 0, 80, 50).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200 && Math.max(d[i], d[i + 1]) > d[i + 2] + 8) n++; return n / 4000;
+  }, [como, v]);
+  const chega = await terreno('globo', 'casa'), obra = await terreno('ver', 7), fim = await terreno('ver', 24);
+  assert.ok(chega > 0.6, 'à saída das nuvens: ' + chega); assert.ok(obra > 0.5, 'durante a obra: ' + obra); assert.ok(fim > 0.5, 'no exterior: ' + fim);
 }));
 
 // O dono viu a intro parar e recomeçar sozinha: a página recarregava-se por causa de uma versão que já tinha
